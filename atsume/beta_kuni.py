@@ -40,7 +40,9 @@ APPS = {
         "photos": ["img/beta/enishi_g1.jpg", "img/beta/enishi_g2.jpg", "img/beta/enishi_g3.jpg"], "gamen": "gamen",
     },
     "kotodama": {
-        "group": None, "play": None, "play_open": False, "ios": None, "ios_open": False,   # 参加の道はまだ届いていない
+        "group": "https://groups.google.com/g/enishi-testers",   # 言霊は enishi/babel の集まりで通る（主任 2026-11-29）
+        "play": "https://play.google.com/apps/testing/jp.madbro.rokuon", "play_open": False,   # 審査待ち（2026-11-29）
+        "ios": "https://testflight.apple.com/join/b6f8wJzv", "ios_open": False,   # 審査待ち（2026-11-29）
         "thumb": "img/beta/kotodama_1.jpg",
         "photos": ["img/beta/kotodama_g1.jpg", "img/beta/kotodama_g2.jpg"], "gamen": "gamen hiroi",
     },
