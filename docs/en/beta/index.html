@@ -111,6 +111,29 @@ br.sp{display:none}
 #gengo-obi button{flex:none;background:none;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer}
 /* 日本の PC の system-ui（日本語の字）ではベトナム語の印が崩れるので、ラテン文字の言葉は欧文の字で */
 .gengo a[lang=en],.gengo a[lang=es],.gengo a[lang=vi],#gengo-obi[lang=en],#gengo-obi[lang=es],#gengo-obi[lang=vi]{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+/* メールの登録の欄（atsume/beta_kuni.py が書く） */
+.touroku{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0 0;position:relative}
+.touroku h3{margin:0 0 4px;font-size:18px;line-height:1.5}
+.touroku>p{margin:0 0 12px;font-size:14.5px;color:var(--sub);line-height:1.7}
+.touroku .tm{display:block;margin:0 0 12px}
+.touroku .tm>span,.touroku legend{display:block;font-weight:700;font-size:14px;margin:0 0 6px;padding:0}
+.touroku input[type=email]{display:block;width:100%;max-width:460px;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.touroku input[type=email]:focus{outline:2px solid var(--acc);outline-offset:1px}
+.touroku fieldset{border:0;margin:0 0 12px;padding:0;min-width:0}
+.touroku .chk{display:flex;flex-wrap:wrap;gap:8px}
+.touroku .chk label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14.5px;line-height:1.5;cursor:pointer;background:var(--bg)}
+.touroku .chk input{width:17px;height:17px;margin:0;accent-color:var(--acc);flex:none}
+.touroku .chk label:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.touroku .btn{margin:2px 0 0;border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.touroku .btn[disabled]{opacity:.6;cursor:wait}
+.touroku .kekka{margin:10px 0 0;font-weight:700;font-size:14.5px;line-height:1.6}
+.touroku .kekka:empty{display:none}
+.touroku .kekka.ok{color:var(--acc)}
+.touroku .kekka.ng{color:#b3261e}
+.touroku .tm-note{margin:10px 0 0;font-size:12.5px;color:var(--sub)}
+.touroku .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.sanka+.touroku,.tok+.touroku{margin-top:14px}
+@media (prefers-color-scheme:dark){.touroku .btn{color:#0b1520}.touroku .kekka.ng{color:#ff8a80}}
 body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",system-ui,sans-serif}
 
 </style>
@@ -136,6 +159,17 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <div><i>4</i><b>Your name in the credits</b><span>When the app launches, we&#x27;ll list you as one of the people who helped build it (only if you want).</span></div>
 </div>
 <p class="tokuten-ato">These perks apply to every app. Joining and the perks are free — there is no cash reward. Each app&#x27;s own perks are listed in its section below.</p>
+<form class="touroku" id="touroku" data-basho="ue" novalidate>
+<h3>Get beta news by email</h3>
+<p>Apps that aren&#x27;t open yet (Kotodama, DOKUDAN) and the iPhone versions: we&#x27;ll email you when they open. All you need is an email address.</p>
+<label class="tm"><span>Email address</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
+<fieldset><legend>Apps you&#x27;d like to try (choose any)</legend><div class="chk"><label><input type="checkbox" name="app" value="babel"> Babel</label><label><input type="checkbox" name="app" value="enishi"> Enything</label><label><input type="checkbox" name="app" value="kotodama"> Kotodama</label><label><input type="checkbox" name="app" value="dokudan"> DOKUDAN</label></div></fieldset>
+<fieldset><legend>Your phone</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit">Sign up</button>
+<p class="kekka" role="status" aria-live="polite"></p>
+<p class="tm-note">Used only for beta news. You can stop it at any time.</p>
+</form>
 
 <h2><small>APPS</small>Apps you can test</h2>
 <p class="lead">Tap an app to see what it does and how to join.</p>
@@ -184,6 +218,16 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 </div>
 </details>
 </div>
+<form class="touroku" id="touroku-babel" data-basho="babel" data-app="babel" novalidate>
+<h3>Get Babel news by email</h3>
+<p>We&#x27;ll email you when the iPhone version (TestFlight) opens.</p>
+<label class="tm"><span>Email address</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
+<fieldset><legend>Your phone</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit">Sign up</button>
+<p class="kekka" role="status" aria-live="polite"></p>
+<p class="tm-note">Used only for beta news. You can stop it at any time.</p>
+</form>
 </section>
 <section class="app" id="enishi">
 <h2><small>ENYTHING</small>Enything</h2>
@@ -212,6 +256,16 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 </div>
 </details>
 </div>
+<form class="touroku" id="touroku-enishi" data-basho="enishi" data-app="enishi" novalidate>
+<h3>Get Enything news by email</h3>
+<p>We&#x27;ll email you when the iPhone version (TestFlight) opens.</p>
+<label class="tm"><span>Email address</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
+<fieldset><legend>Your phone</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit">Sign up</button>
+<p class="kekka" role="status" aria-live="polite"></p>
+<p class="tm-note">Used only for beta news. You can stop it at any time.</p>
+</form>
 </section>
 <section class="app" id="kotodama">
 <h2><small>KOTODAMA</small>Kotodama (Recorder)</h2>
@@ -228,6 +282,16 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 </ul>
 <p class="onegai"><b>What we&#x27;d like you to try: </b>Tap the record button once during a meeting. Afterwards, read the summary you receive, and if anything is unclear, send us a note from “Suggestions” in the app.</p>
 <div class="sanka"><div class="mada"><span class="fu jb">Coming soon</span><p>We&#x27;ll announce it on this page as soon as sign-ups open.</p></div></div>
+<form class="touroku" id="touroku-kotodama" data-basho="kotodama" data-app="kotodama" novalidate>
+<h3>Get Kotodama news by email</h3>
+<p>We&#x27;ll email you when sign-ups open.</p>
+<label class="tm"><span>Email address</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
+<fieldset><legend>Your phone</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit">Sign up</button>
+<p class="kekka" role="status" aria-live="polite"></p>
+<p class="tm-note">Used only for beta news. You can stop it at any time.</p>
+</form>
 </section>
 <section class="app" id="dokudan">
 <h2><small>DOKUDAN</small>DOKUDAN</h2>
@@ -246,6 +310,16 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <p class="onegai"><b>What we&#x27;d like you to try: </b>Watch one stream, post one comment, and if anything seems off, tell us with the feedback button in the app.</p>
 <div class="tok"><b>DOKUDAN-only perk: Beta Points and Beta Ranking</b><p>The more you play, the more Beta Points you earn, and you&#x27;ll appear on the Beta Ranking. Top testers start at a higher rank when the app officially launches.</p><p class="chui">Points are only for testers who agree to share usage data. There is no cash reward. Points reset when the beta ends.</p></div>
 <div class="sanka"><div class="mada"><span class="fu jb">Coming soon</span><p>We&#x27;ll announce it on this page as soon as sign-ups open.</p></div></div>
+<form class="touroku" id="touroku-dokudan" data-basho="dokudan" data-app="dokudan" novalidate>
+<h3>Get DOKUDAN news by email</h3>
+<p>We&#x27;ll email you when sign-ups open.</p>
+<label class="tm"><span>Email address</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
+<fieldset><legend>Your phone</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit">Sign up</button>
+<p class="kekka" role="status" aria-live="polite"></p>
+<p class="tm-note">Used only for beta news. You can stop it at any time.</p>
+</form>
 </section>
 
 <section class="app qa" id="shitsumon">
@@ -270,5 +344,24 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <div class="owari"><a class="btn s" href="../../">Back to KAI Lab home (Japanese)</a></div>
 <footer>© KAI Lab<span class="toi1">Contact: <a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></span></footer>
 </main>
+<script>(function(){var U="https://script.google.com/macros/s/AKfycbxDemGmkMc4uKcHaYLR9QHZP7GHcy1IEz_yUH-LypskwWq98hThxnSij5tvX0KrkuzWGA/exec",L="en",M={"okuri": "Sending…", "ok_shin": "You're signed up. We've sent you a confirmation email (if you can't find it, check your spam folder).", "ok_mata": "Your sign-up has been updated (we added your new choices).", "err_mail": "Please check your email address.", "err_app": "Please choose at least one app.", "err_kikai": "Please choose Android or iPhone.", "err": "Something went wrong. Please wait a moment and try again.", "err_many": "We're busy right now. Please wait a moment and try again."},t0=Date.now(),cid="";
+try{cid=localStorage.getItem("kai_beta_cid")||"";if(!cid){cid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("kai_beta_cid",cid)}}catch(e){}
+function ck(f,n){return Array.prototype.map.call(f.querySelectorAll("input[name="+n+"]:checked"),function(x){return x.value})}
+Array.prototype.forEach.call(document.querySelectorAll("form.touroku"),function(f){
+var o=f.querySelector(".kekka"),b=f.querySelector("button[type=submit]");
+function say(k,c){o.textContent=M[k];o.className="kekka"+(c?" "+c:"")}
+f.addEventListener("submit",function(ev){ev.preventDefault();if(b.disabled)return;
+var mail=f.mail.value.trim(),apps=f.getAttribute("data-app")?[f.getAttribute("data-app")]:ck(f,"app"),kikai=ck(f,"kikai");
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){say("err_mail","ng");f.mail.focus();return}
+if(!apps.length){say("err_app","ng");return}
+if(!kikai.length){say("err_kikai","ng");return}
+b.disabled=true;say("okuri");
+fetch(U,{method:"POST",body:JSON.stringify({a:"touroku",mail:mail,apps:apps,kikai:kikai,l:L,basho:f.getAttribute("data-basho"),hp:f.hp.value,t:Date.now()-t0,cid:cid})})
+.then(function(r){return r.json()}).then(function(j){
+if(j.ok){say(j.shin?"ok_shin":"ok_mata","ok")}
+else if(j.err==="mail"){say("err_mail","ng")}else if(j.err==="app"){say("err_app","ng")}else if(j.err==="kikai"){say("err_kikai","ng")}
+else if(j.err==="konzatsu"||j.err==="renda"){say("err_many","ng")}else{say("err","ng")}
+}).catch(function(){say("err","ng")}).then(function(){setTimeout(function(){b.disabled=false},2500)});
+});});})();</script>
 </body>
 </html>

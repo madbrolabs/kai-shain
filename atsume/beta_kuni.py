@@ -5,6 +5,11 @@
   - 見た目（<style>）は日本語版の物をそのまま使う＝日本語版の見た目を直せば、作り直すだけで全部の言葉に移る。
 参加のリンク：下の APPS だけを正とする。まだ開いていない物は open=False（準備中の札・リンクを出さない）。
   主任から「通った」と届いたら open=True にして作り直す（日本語版の参加ボタンは手で直す）。
+メールの登録（2026-11-29 社長「ベータテスター登録メールアドレスはこちら　みたいなのでいいじゃね」）：
+  - 各頁の特典の下と各アプリの節に、メール1つで登録できる欄を出す（日本語版も同じ部品・印 <!--touroku*--> の間）。
+  - 文は beta_kotoba/<言葉>.json の "touroku"（日本語は ja.json）。受け口＝UKETSUKE_URL（KAI Lab の Google の Apps Script）。
+  - 確かめのメールの文は uketsuke/gas/Kotoba.js に書き出す（GAS へ置くのは C:/cl/kai_shain_private/beta_uketsuke/oku.sh）。
+  - 止める頁 docs/beta/teishi/index.html も作る（確かめのメールのリンクの先）。
 """
 from __future__ import annotations
 
@@ -55,6 +60,34 @@ APPS = {
     },
 }
 JUN_APP = ["babel", "enishi", "kotodama", "dokudan"]
+
+# メール登録の受け口（KAI Lab の Google アカウントの Apps Script・Webアプリ）。社長の PC が消えていても動く。
+UKETSUKE_URL = "https://script.google.com/macros/s/AKfycbxDemGmkMc4uKcHaYLR9QHZP7GHcy1IEz_yUH-LypskwWq98hThxnSij5tvX0KrkuzWGA/exec"
+GAS_KOTOBA = ROOT / "uketsuke" / "gas" / "Kotoba.js"
+
+TOUROKU_CSS = """/* メールの登録の欄（atsume/beta_kuni.py が書く） */
+.touroku{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0 0;position:relative}
+.touroku h3{margin:0 0 4px;font-size:18px;line-height:1.5}
+.touroku>p{margin:0 0 12px;font-size:14.5px;color:var(--sub);line-height:1.7}
+.touroku .tm{display:block;margin:0 0 12px}
+.touroku .tm>span,.touroku legend{display:block;font-weight:700;font-size:14px;margin:0 0 6px;padding:0}
+.touroku input[type=email]{display:block;width:100%;max-width:460px;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.touroku input[type=email]:focus{outline:2px solid var(--acc);outline-offset:1px}
+.touroku fieldset{border:0;margin:0 0 12px;padding:0;min-width:0}
+.touroku .chk{display:flex;flex-wrap:wrap;gap:8px}
+.touroku .chk label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14.5px;line-height:1.5;cursor:pointer;background:var(--bg)}
+.touroku .chk input{width:17px;height:17px;margin:0;accent-color:var(--acc);flex:none}
+.touroku .chk label:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.touroku .btn{margin:2px 0 0;border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.touroku .btn[disabled]{opacity:.6;cursor:wait}
+.touroku .kekka{margin:10px 0 0;font-weight:700;font-size:14.5px;line-height:1.6}
+.touroku .kekka:empty{display:none}
+.touroku .kekka.ok{color:var(--acc)}
+.touroku .kekka.ng{color:#b3261e}
+.touroku .tm-note{margin:10px 0 0;font-size:12.5px;color:var(--sub)}
+.touroku .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.sanka+.touroku,.tok+.touroku{margin-top:14px}
+@media (prefers-color-scheme:dark){.touroku .btn{color:#0b1520}.touroku .kekka.ng{color:#ff8a80}}"""
 
 GENGO_CSS = """/* 言葉の切り替え（atsume/beta_kuni.py が書く） */
 .gengo{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:12px 0 0;font-size:12.5px;line-height:1.7}
@@ -109,6 +142,144 @@ x.onclick=function(){o.hidden=true;try{localStorage.setItem(K,"0")}catch(e){}};}
             '<button type="button" aria-label="Close">×</button></div></div>\n<script>' + js + "</script>")
 
 
+def app_p(key, t):
+    """各アプリの節の登録の欄の一言（まだ開いていない物を先に）。"""
+    A = APPS[key]
+    if not A["play_open"]:
+        return t["app_p_soon"]
+    if A["ios"] and not A["ios_open"]:
+        return t["app_p_ios"]
+    return t["app_p_open"]
+
+
+def touroku_form(t, basho, app=None):
+    """メール1つで登録する欄。app を渡すとそのアプリの節の小さい欄（アプリは決まっている）。"""
+    E = lambda x: html.escape(x, quote=True)
+    kikai = "".join(f'<label><input type="checkbox" name="kikai" value="{k}"> {E(t[k])}</label>' for k in ("android", "iphone"))
+    if app:
+        h, p, apps = t["app_h"].replace("{app}", t["app"][app]), app_p(app, t), ""
+    else:
+        h, p = t["h"], t["p"]
+        apps = (f'<fieldset><legend>{E(t["apps_label"])}</legend><div class="chk">'
+                + "".join(f'<label><input type="checkbox" name="app" value="{k}"> {E(t["app"][k])}</label>' for k in JUN_APP)
+                + "</div></fieldset>\n")
+    da = f' data-app="{app}"' if app else ""
+    fid = f"touroku-{app}" if app else "touroku"
+    return (f'<form class="touroku" id="{fid}" data-basho="{basho}"{da} novalidate>\n'
+            f'<h3>{E(h)}</h3>\n<p>{E(p)}</p>\n'
+            f'<label class="tm"><span>{E(t["mail_label"])}</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="{E(t["mail_ph"])}" required></label>\n'
+            + apps +
+            f'<fieldset><legend>{E(t["kikai_label"])}</legend><div class="chk">{kikai}</div></fieldset>\n'
+            '<div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>\n'
+            f'<button class="btn" type="submit">{E(t["btn"])}</button>\n'
+            '<p class="kekka" role="status" aria-live="polite"></p>\n'
+            f'<p class="tm-note">{E(t["note"])}</p>\n</form>')
+
+
+def touroku_js(t, l):
+    """登録の欄を動かす（受け口へ text/plain で送る＝前問い合わせなし）。"""
+    M = {k: t[k] for k in ("okuri", "ok_shin", "ok_mata", "err_mail", "err_app", "err_kikai", "err", "err_many")}
+    js = """(function(){var U=%s,L=%s,M=%s,t0=Date.now(),cid="";
+try{cid=localStorage.getItem("kai_beta_cid")||"";if(!cid){cid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("kai_beta_cid",cid)}}catch(e){}
+function ck(f,n){return Array.prototype.map.call(f.querySelectorAll("input[name="+n+"]:checked"),function(x){return x.value})}
+Array.prototype.forEach.call(document.querySelectorAll("form.touroku"),function(f){
+var o=f.querySelector(".kekka"),b=f.querySelector("button[type=submit]");
+function say(k,c){o.textContent=M[k];o.className="kekka"+(c?" "+c:"")}
+f.addEventListener("submit",function(ev){ev.preventDefault();if(b.disabled)return;
+var mail=f.mail.value.trim(),apps=f.getAttribute("data-app")?[f.getAttribute("data-app")]:ck(f,"app"),kikai=ck(f,"kikai");
+if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(mail)){say("err_mail","ng");f.mail.focus();return}
+if(!apps.length){say("err_app","ng");return}
+if(!kikai.length){say("err_kikai","ng");return}
+b.disabled=true;say("okuri");
+fetch(U,{method:"POST",body:JSON.stringify({a:"touroku",mail:mail,apps:apps,kikai:kikai,l:L,basho:f.getAttribute("data-basho"),hp:f.hp.value,t:Date.now()-t0,cid:cid})})
+.then(function(r){return r.json()}).then(function(j){
+if(j.ok){say(j.shin?"ok_shin":"ok_mata","ok")}
+else if(j.err==="mail"){say("err_mail","ng")}else if(j.err==="app"){say("err_app","ng")}else if(j.err==="kikai"){say("err_kikai","ng")}
+else if(j.err==="konzatsu"||j.err==="renda"){say("err_many","ng")}else{say("err","ng")}
+}).catch(function(){say("err","ng")}).then(function(){setTimeout(function(){b.disabled=false},2500)});
+});});})();""" % (json.dumps(UKETSUKE_URL), json.dumps(l), json.dumps(M, ensure_ascii=False))
+    return "<script>" + js + "</script>"
+
+
+def gas_kotoba(touroku):
+    """確かめのメールの文を GAS 用に書き出す（uketsuke/gas/Kotoba.js）。"""
+    d = {l: {"m_subject": t["m_subject"], "m_body": t["m_body"], "app": t["app"],
+             "kikai": {"android": t["android"], "iphone": t["iphone"]}, "sep": t["sep"]} for l, t in touroku.items()}
+    out = ("// このファイルは atsume/beta_kuni.py が atsume/beta_kotoba/*.json の \"touroku\" から作った物。手で直さない。\n"
+           "var BU_KOTOBA = " + json.dumps(d, ensure_ascii=False, indent=1) + ";\n")
+    out = out.replace(chr(0x2028), chr(92) + "u2028").replace(chr(0x2029), chr(92) + "u2029")
+    GAS_KOTOBA.parent.mkdir(parents=True, exist_ok=True)
+    data = out.encode("utf-8")
+    if not GAS_KOTOBA.exists() or GAS_KOTOBA.read_bytes() != data:
+        GAS_KOTOBA.write_bytes(data)
+        print("書いた", GAS_KOTOBA.relative_to(ROOT))
+
+
+def teishi_page(touroku, style):
+    """確かめのメールの「止める」リンクの先。?t=札&l=言葉。ボタンを押して初めて止める（メールの見張りが開いただけでは止まらない）。"""
+    M = {l: {k: t[k] for k in ("t_title", "t_h", "t_p", "t_btn", "t_ok", "t_err", "t_back", "okuri", "err_many")} for l, t in touroku.items()}
+    fonts = {"zh": '"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif',
+             "ko": '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif',
+             "en": '-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif'}
+    fonts["es"] = fonts["vi"] = fonts["en"]
+    js = """(function(){var U=%s,M=%s,F=%s;
+var q=new URLSearchParams(location.search),t=q.get("t")||"",l=q.get("l")||"";
+if(!M[l]){l="ja";var N=navigator.languages||[navigator.language||""];for(var i=0;i<N.length;i++){var c=String(N[i]).toLowerCase().split(/[-_;]/)[0];if(M[c]){l=c;break}}}
+var m=M[l];document.documentElement.lang=l;document.title=m.t_title;if(F[l])document.body.style.fontFamily=F[l];
+var $=function(i){return document.getElementById(i)};
+$("h").textContent=m.t_h;$("p").textContent=m.t_p;$("b").textContent=m.t_btn;$("back").textContent=m.t_back;
+$("back").href=l==="ja"?"../":"../../"+l+"/beta/";
+if(!/^[0-9a-f]{32}$/i.test(t)){$("p").textContent=m.t_err;$("b").hidden=true;return}
+$("b").onclick=function(){var b=this;b.disabled=true;$("k").textContent=m.okuri;
+fetch(U,{method:"POST",body:JSON.stringify({a:"tomeru",t:t})}).then(function(r){return r.json()}).then(function(j){
+if(j.ok){$("k").textContent=m.t_ok;b.hidden=true;$("p").hidden=true}else{$("k").textContent=j.err==="konzatsu"?m.err_many:m.t_err;b.disabled=false}
+}).catch(function(){$("k").textContent=m.t_err;b.disabled=false})};})();""" % (
+        json.dumps(UKETSUKE_URL), json.dumps(M, ensure_ascii=False), json.dumps(fonts))
+    page = f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KAI Lab</title>
+<link rel="icon" href="../../img/kai_logo_s.png">
+<link rel="stylesheet" href="../../seihin.css">
+<!-- このファイルは atsume/beta_kuni.py が作った物。手で直さない。 -->
+<style>
+{style}
+.teishi{{max-width:560px;margin:48px auto;padding:0 16px}}
+.teishi .toibox{{text-align:center}}
+.teishi h1{{font-size:21px;line-height:1.5;margin:6px 0 10px}}
+.teishi #k{{font-weight:700;color:var(--acc);margin:12px 0 0}}
+.teishi #k:empty{{display:none}}
+.teishi button.btn{{border:0;font:inherit;font-weight:700;font-size:16px;cursor:pointer}}
+.teishi .logo{{display:block;margin:0 auto 18px;width:120px}}
+@media (prefers-color-scheme:dark){{.teishi button.btn{{color:#0b1520}}}}
+</style>
+</head>
+<body>
+<main class="teishi">
+<a href="../../"><img class="logo" src="../../img/kai_logo_s.png" alt="KAI"></a>
+<div class="toibox">
+<h1 id="h"></h1>
+<p id="p"></p>
+<button class="btn" type="button" id="b"></button>
+<p id="k" role="status" aria-live="polite"></p>
+</div>
+<div class="owari" style="text-align:center;margin:18px 0"><a class="btn s" id="back" href="../"></a></div>
+</main>
+<script>{js}</script>
+</body>
+</html>
+"""
+    out = DOCS / "beta" / "teishi" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    data = page.replace("\n", "\r\n").encode("utf-8")
+    if not out.exists() or out.read_bytes() != data:
+        out.write_bytes(data)
+        print("書いた", out.relative_to(ROOT))
+
+
 def oki(s, mae, ato, naka):
     """印の間を入れ替える。無ければ False。"""
     pat = re.compile(re.escape(mae) + r".*?" + re.escape(ato), re.S)
@@ -117,12 +288,30 @@ def oki(s, mae, ato, naka):
     return pat.sub(lambda m: mae + naka + ato, s, count=1), True
 
 
-def nihongo_ni_kaku(langs, kotoba):
+def nihongo_ni_kaku(langs, kotoba, ja_t):
     p = DOCS / "beta" / "index.html"
     raw = p.read_bytes().decode("utf-8")
     nl = "\r\n" if "\r\n" in raw else "\n"
     s = raw.replace("\r\n", "\n")
-    head = "\n" + alternates(langs) + "\n<style>\n" + GENGO_CSS + "\n</style>\n"
+    head = "\n" + alternates(langs) + "\n<style>\n" + GENGO_CSS + "\n" + TOUROKU_CSS + "\n</style>\n"
+    # メールの登録の欄：特典の下・各アプリの節の終わり・頁の終わりの動かす係
+    for mae, ato, naka, ikari, mae_ni in [("<!--touroku-->", "<!--/touroku-->", "\n" + touroku_form(ja_t, "ue") + "\n", None, None)] + [
+            (f"<!--touroku_{k}-->", f"<!--/touroku_{k}-->", "\n" + touroku_form(ja_t, k, k) + "\n", None, k) for k in JUN_APP] + [
+            ("<!--touroku_js-->", "<!--/touroku_js-->", touroku_js(ja_t, "ja"), "</body>", None)]:
+        s, ok = oki(s, mae, ato, naka)
+        if ok:
+            continue
+        blk = mae + naka + ato
+        if ikari == "</body>":
+            s = s.replace(ikari, blk + "\n" + ikari, 1)
+        elif mae_ni:   # そのアプリの節の </section> の前
+            i = s.index(f'<section class="app" id="{mae_ni}">')
+            j = s.index("\n</section>", i)
+            s = s[:j] + "\n" + blk + s[j:]
+        else:   # 特典の後の一言の後
+            i = s.index('<p class="tokuten-ato">')
+            j = s.index("</p>", i) + len("</p>")
+            s = s[:j] + "\n" + blk + s[j:]
     bar = gengo_bar("ja", langs, "言葉を選ぶ")
     ob = "\n" + obi(langs, kotoba) + "\n"
     for mae, ato, naka, ikari in [
@@ -157,6 +346,7 @@ def R(s):
 
 
 def tsukuru(l, T, langs, style):
+    t = T["touroku"]
     a_html = []
     for key in JUN_APP:
         A, C = APPS[key], T["apps"][key]
@@ -206,6 +396,7 @@ def tsukuru(l, T, langs, style):
 {handy}
 <p class="onegai"><b>{e(T["ask_label"])}</b>{e(C["ask"])}</p>
 {tok}{join}
+{touroku_form(t, key, key)}
 </section>""")
 
     cards = "\n".join(
@@ -240,6 +431,7 @@ def tsukuru(l, T, langs, style):
 <style>
 {style}
 {GENGO_CSS}
+{TOUROKU_CSS}
 body{{font-family:{T["font"]}}}
 {T.get("extra_css", "")}
 </style>
@@ -262,6 +454,7 @@ body{{font-family:{T["font"]}}}
 {perks}
 </div>
 <p class="tokuten-ato">{e(T["perks_note"])}</p>
+{touroku_form(t, "ue")}
 
 <h2><small>APPS</small>{e(T["apps_h"])}</h2>
 <p class="lead">{e(T["apps_lead"])}</p>
@@ -290,6 +483,7 @@ body{{font-family:{T["font"]}}}
 <div class="owari"><a class="btn s" href="../../">{e(T["back_home"])}</a></div>
 <footer>© KAI Lab<span class="toi1">{e(T["footer_contact"])} <a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></span></footer>
 </main>
+{touroku_js(t, l)}
 </body>
 </html>
 """
@@ -308,10 +502,15 @@ def main():
     style = re.search(r"<style>\n?(.*?)</style>", ja.replace("\r\n", "\n"), re.S).group(1).rstrip()
     if "gengo" in style:   # 印の中の <style> を拾わないように
         sys.exit("日本語版の最初の <style> が言葉の切り替えの物になっている")
+    if "__" in UKETSUKE_URL:
+        sys.exit("UKETSUKE_URL がまだ入っていない")
+    touroku = {l: json.loads((KOTOBA / f"{l}.json").read_text(encoding="utf-8"))["touroku"] for l in langs}
     for l in langs:
         if l != "ja":
             tsukuru(l, kotoba[l], langs, style)
-    nihongo_ni_kaku(langs, kotoba)
+    nihongo_ni_kaku(langs, kotoba, touroku["ja"])
+    gas_kotoba(touroku)
+    teishi_page(touroku, style)
     print("言葉:", " ".join(langs))
 
 

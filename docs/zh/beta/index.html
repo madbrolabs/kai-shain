@@ -111,6 +111,29 @@ br.sp{display:none}
 #gengo-obi button{flex:none;background:none;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer}
 /* 日本の PC の system-ui（日本語の字）ではベトナム語の印が崩れるので、ラテン文字の言葉は欧文の字で */
 .gengo a[lang=en],.gengo a[lang=es],.gengo a[lang=vi],#gengo-obi[lang=en],#gengo-obi[lang=es],#gengo-obi[lang=vi]{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+/* メールの登録の欄（atsume/beta_kuni.py が書く） */
+.touroku{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0 0;position:relative}
+.touroku h3{margin:0 0 4px;font-size:18px;line-height:1.5}
+.touroku>p{margin:0 0 12px;font-size:14.5px;color:var(--sub);line-height:1.7}
+.touroku .tm{display:block;margin:0 0 12px}
+.touroku .tm>span,.touroku legend{display:block;font-weight:700;font-size:14px;margin:0 0 6px;padding:0}
+.touroku input[type=email]{display:block;width:100%;max-width:460px;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.touroku input[type=email]:focus{outline:2px solid var(--acc);outline-offset:1px}
+.touroku fieldset{border:0;margin:0 0 12px;padding:0;min-width:0}
+.touroku .chk{display:flex;flex-wrap:wrap;gap:8px}
+.touroku .chk label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14.5px;line-height:1.5;cursor:pointer;background:var(--bg)}
+.touroku .chk input{width:17px;height:17px;margin:0;accent-color:var(--acc);flex:none}
+.touroku .chk label:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.touroku .btn{margin:2px 0 0;border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.touroku .btn[disabled]{opacity:.6;cursor:wait}
+.touroku .kekka{margin:10px 0 0;font-weight:700;font-size:14.5px;line-height:1.6}
+.touroku .kekka:empty{display:none}
+.touroku .kekka.ok{color:var(--acc)}
+.touroku .kekka.ng{color:#b3261e}
+.touroku .tm-note{margin:10px 0 0;font-size:12.5px;color:var(--sub)}
+.touroku .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.sanka+.touroku,.tok+.touroku{margin-top:14px}
+@media (prefers-color-scheme:dark){.touroku .btn{color:#0b1520}.touroku .kekka.ng{color:#ff8a80}}
 body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
 
 </style>
@@ -136,6 +159,17 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans S
 <div><i>4</i><b>名字列入“共同开发者”</b><span>正式发布时，把您的名字列入共同开发者名单（仅限希望署名的人）。</span></div>
 </div>
 <p class="tokuten-ato">以上福利适用于所有应用。参加和福利均免费，没有现金奖励。各应用的专属福利写在下方各应用的介绍中。</p>
+<form class="touroku" id="touroku" data-basho="ue" novalidate>
+<h3>通过邮件接收内测通知</h3>
+<p>尚未开放的应用（Kotodama、DOKUDAN）和 iPhone 版，开放后会发邮件通知您。只需填写邮箱即可登记。</p>
+<label class="tm"><span>邮箱地址</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
+<fieldset><legend>想使用的应用（可多选）</legend><div class="chk"><label><input type="checkbox" name="app" value="babel"> Babel（巴别）</label><label><input type="checkbox" name="app" value="enishi"> Enything（缘）</label><label><input type="checkbox" name="app" value="kotodama"> Kotodama（录音君）</label><label><input type="checkbox" name="app" value="dokudan"> DOKUDAN（独坛场）</label></div></fieldset>
+<fieldset><legend>您的手机</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit">登记</button>
+<p class="kekka" role="status" aria-live="polite"></p>
+<p class="tm-note">仅用于内测通知，可随时退订。</p>
+</form>
 
 <h2><small>APPS</small>可参加内测的应用</h2>
 <p class="lead">点击感兴趣的应用，查看介绍和参加方法。</p>
@@ -184,6 +218,16 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans S
 </div>
 </details>
 </div>
+<form class="touroku" id="touroku-babel" data-basho="babel" data-app="babel" novalidate>
+<h3>通过邮件接收 Babel（巴别） 的通知</h3>
+<p>iPhone 版（TestFlight）开始报名后，会发邮件通知您。</p>
+<label class="tm"><span>邮箱地址</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
+<fieldset><legend>您的手机</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit">登记</button>
+<p class="kekka" role="status" aria-live="polite"></p>
+<p class="tm-note">仅用于内测通知，可随时退订。</p>
+</form>
 </section>
 <section class="app" id="enishi">
 <h2><small>ENYTHING</small>Enything（缘）</h2>
@@ -212,6 +256,16 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans S
 </div>
 </details>
 </div>
+<form class="touroku" id="touroku-enishi" data-basho="enishi" data-app="enishi" novalidate>
+<h3>通过邮件接收 Enything（缘） 的通知</h3>
+<p>iPhone 版（TestFlight）开始报名后，会发邮件通知您。</p>
+<label class="tm"><span>邮箱地址</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
+<fieldset><legend>您的手机</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit">登记</button>
+<p class="kekka" role="status" aria-live="polite"></p>
+<p class="tm-note">仅用于内测通知，可随时退订。</p>
+</form>
 </section>
 <section class="app" id="kotodama">
 <h2><small>KOTODAMA</small>Kotodama（录音君）</h2>
@@ -228,6 +282,16 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans S
 </ul>
 <p class="onegai"><b>希望测试者帮忙做的事：</b>在会议或商谈中按一次录音按钮。结束后看看收到的摘要，如有不清楚的地方，请通过应用内的“改进建议”告诉我们。</p>
 <div class="sanka"><div class="mada"><span class="fu jb">即将开放</span><p>开始报名后，我们会在本页面通知。</p></div></div>
+<form class="touroku" id="touroku-kotodama" data-basho="kotodama" data-app="kotodama" novalidate>
+<h3>通过邮件接收 Kotodama（录音君） 的通知</h3>
+<p>开始报名后，会发邮件通知您。</p>
+<label class="tm"><span>邮箱地址</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
+<fieldset><legend>您的手机</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit">登记</button>
+<p class="kekka" role="status" aria-live="polite"></p>
+<p class="tm-note">仅用于内测通知，可随时退订。</p>
+</form>
 </section>
 <section class="app" id="dokudan">
 <h2><small>DOKUDAN</small>DOKUDAN（独坛场）</h2>
@@ -246,6 +310,16 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans S
 <p class="onegai"><b>希望测试者帮忙做的事：</b>看一次直播，写一条评论，如有奇怪的地方，请用应用内的反馈按钮告诉我们。</p>
 <div class="tok"><b>DOKUDAN 专属福利：内测积分和内测排行榜</b><p>玩得越多，内测积分越多，还会登上内测排行榜。排名靠前的测试者，正式发布时可从更高等级开始。</p><p class="chui">只有同意提供使用数据的测试者才能获得积分。没有现金奖励。内测结束后积分将清零。</p></div>
 <div class="sanka"><div class="mada"><span class="fu jb">即将开放</span><p>开始报名后，我们会在本页面通知。</p></div></div>
+<form class="touroku" id="touroku-dokudan" data-basho="dokudan" data-app="dokudan" novalidate>
+<h3>通过邮件接收 DOKUDAN（独坛场） 的通知</h3>
+<p>开始报名后，会发邮件通知您。</p>
+<label class="tm"><span>邮箱地址</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
+<fieldset><legend>您的手机</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit">登记</button>
+<p class="kekka" role="status" aria-live="polite"></p>
+<p class="tm-note">仅用于内测通知，可随时退订。</p>
+</form>
 </section>
 
 <section class="app qa" id="shitsumon">
@@ -270,5 +344,24 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans S
 <div class="owari"><a class="btn s" href="../../">返回 KAI Lab 首页（日语）</a></div>
 <footer>© KAI Lab<span class="toi1">联系我们： <a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></span></footer>
 </main>
+<script>(function(){var U="https://script.google.com/macros/s/AKfycbxDemGmkMc4uKcHaYLR9QHZP7GHcy1IEz_yUH-LypskwWq98hThxnSij5tvX0KrkuzWGA/exec",L="zh",M={"okuri": "正在发送…", "ok_shin": "登记成功。确认邮件已发出（如果没收到，请查看垃圾邮件箱）。", "ok_mata": "登记已更新（已加入您新选的内容）。", "err_mail": "请检查邮箱地址。", "err_app": "请至少选择一个应用。", "err_kikai": "请选择 Android 或 iPhone。", "err": "发送失败。请稍后再试。", "err_many": "当前访问较多。请稍后再试。"},t0=Date.now(),cid="";
+try{cid=localStorage.getItem("kai_beta_cid")||"";if(!cid){cid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("kai_beta_cid",cid)}}catch(e){}
+function ck(f,n){return Array.prototype.map.call(f.querySelectorAll("input[name="+n+"]:checked"),function(x){return x.value})}
+Array.prototype.forEach.call(document.querySelectorAll("form.touroku"),function(f){
+var o=f.querySelector(".kekka"),b=f.querySelector("button[type=submit]");
+function say(k,c){o.textContent=M[k];o.className="kekka"+(c?" "+c:"")}
+f.addEventListener("submit",function(ev){ev.preventDefault();if(b.disabled)return;
+var mail=f.mail.value.trim(),apps=f.getAttribute("data-app")?[f.getAttribute("data-app")]:ck(f,"app"),kikai=ck(f,"kikai");
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){say("err_mail","ng");f.mail.focus();return}
+if(!apps.length){say("err_app","ng");return}
+if(!kikai.length){say("err_kikai","ng");return}
+b.disabled=true;say("okuri");
+fetch(U,{method:"POST",body:JSON.stringify({a:"touroku",mail:mail,apps:apps,kikai:kikai,l:L,basho:f.getAttribute("data-basho"),hp:f.hp.value,t:Date.now()-t0,cid:cid})})
+.then(function(r){return r.json()}).then(function(j){
+if(j.ok){say(j.shin?"ok_shin":"ok_mata","ok")}
+else if(j.err==="mail"){say("err_mail","ng")}else if(j.err==="app"){say("err_app","ng")}else if(j.err==="kikai"){say("err_kikai","ng")}
+else if(j.err==="konzatsu"||j.err==="renda"){say("err_many","ng")}else{say("err","ng")}
+}).catch(function(){say("err","ng")}).then(function(){setTimeout(function(){b.disabled=false},2500)});
+});});})();</script>
 </body>
 </html>
