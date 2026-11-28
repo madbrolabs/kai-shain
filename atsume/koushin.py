@@ -66,6 +66,12 @@ def main() -> int:
     if r.returncode:
         log(naishō, "コミットなし: " + (r.stdout + r.stderr)[-300:])
         return 0
+    # ほかの部屋も直に push する（docs/babel/ はリバベル主任が版上げで push）ので、先に取り込んでから出す。取り込めなければ元に戻して今回は出さない
+    r = hashiru([GIT, "pull", "-q", "--rebase", "--autostash", "origin", "main"])
+    if r.returncode:
+        hashiru([GIT, "rebase", "--abort"])
+        log(naishō, "取り込み失敗（今回は push しない）: " + (r.stdout + r.stderr)[-300:])
+        return 1
     r = hashiru([GIT, "push", "-q", "origin", "main"])
     log(naishō, "更新して push した" if r.returncode == 0 else "push 失敗: " + r.stderr[-500:])
     return r.returncode
