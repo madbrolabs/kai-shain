@@ -1,6 +1,6 @@
 {
  "katachi": "madbro.iriguchi.ichiran.v1",
- "setsumei": "入口アプリの一覧表（ここ1か所だけ）。1行＝1ソフト。windows／android／iphone に入れ方を書く。無い機械は書かない（＝その機械では出ない）。jumbi が true の行は「準備中」で押せない（機械の中に jumbi: true を書くと、その機械だけ準備中。jumbi_wake も機械の中に書ける）。{u} などの波かっこは招待の中の値で埋まる（{kaisha}・{namae} は全ソフト共通）。url は一覧表の置き場からの相対でもよい。sha256・size は tsukuru.py が配り物から計って書く。tesuto が true の行は、社員ページの「テスト中のアプリ」に出る（スマホしかない人がテストして感想を送る）。shunin＝感想を届ける主任の部屋（主任名簿の案件名）。",
+ "setsumei": "入口アプリの一覧表（ここ1か所だけ）。1行＝1ソフト。windows／android／iphone に入れ方を書く。無い機械は書かない（＝その機械では出ない）。jumbi が true の行は「準備中」で押せない（機械の中に jumbi: true を書くと、その機械だけ準備中。jumbi_wake も機械の中に書ける）。{u} などの波かっこは招待の中の値で埋まる（{kaisha}・{namae} は全ソフト共通）。url は一覧表の置き場からの相対でもよい。sha256・size は tsukuru.py が配り物から計って書く。android の中の chuui＝持ち主からの一言（入口の Android の札に赤い小さな字で出る。例：前の版を消してください）。tesuto が true の行は、社員ページの「テスト中のアプリ」に出る（スマホしかない人がテストして感想を送る）。shunin＝感想を届ける主任の部屋（主任名簿の案件名）。",
  "soft": [
   {
    "id": "iriguchi",
@@ -14,19 +14,19 @@
    "windows": {
     "kata": "jibun",
     "url": "iriguchi.exe",
-    "sha256": "1839230fca984f299b6c8704b4dfec51893f4affc164b3e23a862a739e48674c",
+    "sha256": "5632866cbc78495b77c1a4b7f17bf3b2d01dddd22feb62a8891e7c14cb25dc39",
     "size": 29696,
-    "tsuuban": 7,
-    "ban": "0.1.6"
+    "tsuuban": 8,
+    "ban": "0.1.7"
    },
    "android": {
     "kata": "apk",
     "package": "jp.madbrolab.iriguchi",
     "url": "iriguchi.apk",
-    "sha256": "b7acbba98bccf906126154640f8fd60f57156b4d48f7d5b940b7f8cf76a12397",
+    "sha256": "33aa740b43bc71c0c5363129a49583c394629719179782af5c309817b1d73f9e",
     "size": 111165,
-    "tsuuban": 7,
-    "ban": "0.1.6"
+    "tsuuban": 8,
+    "ban": "0.1.7"
    },
    "iphone": {
     "kata": "web",
@@ -147,13 +147,14 @@
    },
    "android": {
     "kata": "apk",
-    "package": "jp.madbrolab.dokudan",
+    "package": "jp.madbrolab.dokudan.full",
+    "chuui": "前の版（1.0.0）が入っている人は、古い方を消してください",
     "url": "soft/dokudan.apk",
     "settei_link": "dokudan://setup?url={url}",
-    "sha256": "6835170b869f83b2e2372ca7a6494b3a26df15085d17cfca2287dbd98e9781db",
+    "sha256": "95576278161cfd1df24b3a92e17bb587e53229beb61696d8fab834f74ad0a4bf",
     "size": 37671,
-    "tsuuban": 1,
-    "ban": "1.0.0"
+    "tsuuban": 2,
+    "ban": "1.0.1"
    },
    "iphone": {
     "kata": "web",
