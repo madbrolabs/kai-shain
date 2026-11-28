@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>バベル（Babel）公式版のダウンロード</title>
+<meta name="description" content="同時通訳アプリ「バベル」の公式版（Android）をダウンロードして入れる">
+<link rel="icon" href="icon-192.png">
+<!-- 2026-11-29 社長「公式サイトから簡単にダウンロードしてインストールできるようにしておいてください」。
+     公式版＝jp.madbro.ribaberu.koushiki（Play 版と別の名札・入れた後はアプリの中で自分で更新する）。
+     置き場＝会社の公式ホームページ https://madbrolabs.github.io/kai-shain/babel/（倉庫 madbrolabs/kai-shain の docs/babel/）。
+     正本＝tsuuyaku の haifu/babel/index.html。babel.apk と version.json は android/build.py の出来た物（haifu/kumu.py が揃える）。 -->
+<style>
+  :root { --bg: #f6f7fb; --card: #fff; --fg: #1d2230; --sub: #5b6273; --ac: #2f6bff; --ac2: #1b4fd6; --line: #e3e6ee; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f1218; --card: #181c25; --fg: #e9ecf3; --sub: #a3aabb; --ac: #5b8cff; --ac2: #8fb0ff; --line: #2a3040; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.7 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 28px 16px 64px; }
+  .kao { display: flex; gap: 16px; align-items: center; }
+  .kao img { width: 76px; height: 76px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+  h1 { font-size: 1.5em; line-height: 1.3; margin: 0; }
+  .aikotoba { color: var(--sub); margin: 2px 0 0; font-size: .95em; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 20px; }
+  .btn { display: block; width: 100%; text-align: center; background: var(--ac); color: #fff; text-decoration: none;
+         font-size: 1.25em; font-weight: 700; padding: 18px 12px; border-radius: 14px; }
+  .btn:active { background: var(--ac2); }
+  .han { color: var(--sub); font-size: .88em; text-align: center; margin-top: 8px; }
+  ol { padding-left: 1.4em; margin: 8px 0 0; }
+  ol li { margin: 6px 0; }
+  h2 { font-size: 1.1em; margin: 0 0 4px; }
+  .qr { display: flex; justify-content: center; margin: 12px 0 4px; }
+  .qr svg { width: 220px; height: 220px; background: #fff; padding: 10px; border-radius: 12px; }
+  .chui { color: var(--sub); font-size: .9em; }
+  a { color: var(--ac); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kao">
+    <img src="icon-192.png" alt="">
+    <div>
+      <h1 data-ja="バベル 公式版" data-en="Babel — official version">バベル 公式版</h1>
+      <p class="aikotoba" data-ja="同時通訳アプリ・世界を一つに" data-en="Real-time interpreter app — one world">同時通訳アプリ・世界を一つに</p>
+    </div>
+  </div>
+
+  <!-- Android：ボタン1つで落とす -->
+  <section class="card" id="android" hidden>
+    <a class="btn" id="dlbtn" href="babel.apk" download="babel.apk" data-ja="ダウンロード（Android）" data-en="Download (Android)">ダウンロード（Android）</a>
+    <p class="han" id="han"></p>
+    <h2 data-ja="入れ方" data-en="How to install">入れ方</h2>
+    <ol id="tejun"></ol>
+    <p class="chui" data-ja="入れた後の更新は、アプリの中で「新しいバベルがあります」と出た時に押すだけです。" data-en="After installing, updates come inside the app: just tap Update when it tells you a new version is ready.">入れた後の更新は、アプリの中で「新しいバベルがあります」と出た時に押すだけです。</p>
+  </section>
+
+  <!-- パソコン：スマホで読む QR -->
+  <section class="card" id="pc" hidden>
+    <h2 data-ja="スマホのカメラで読んでください" data-en="Scan with your phone camera">スマホのカメラで読んでください</h2>
+    <div class="qr" id="qr"></div>
+    <p class="chui" data-ja="Android のスマホで開くと、ダウンロードのボタンが出ます。" data-en="Open it on an Android phone to get the download button.">Android のスマホで開くと、ダウンロードのボタンが出ます。</p>
+    <p class="chui"><a href="babel.apk" download="babel.apk" data-ja="このパソコンに apk を保存する" data-en="Save the apk to this computer">このパソコンに apk を保存する</a></p>
+  </section>
+
+  <!-- iPhone：アプリはまだ。ブラウザで使える -->
+  <section class="card" id="ios" hidden>
+    <h2 data-ja="iPhone の方へ" data-en="For iPhone">iPhone の方へ</h2>
+    <p data-ja="iPhone のアプリはまだありません。このままブラウザで使えます。" data-en="There is no iPhone app yet. You can use Babel in your browser.">iPhone のアプリはまだありません。このままブラウザで使えます。</p>
+    <a class="btn" href="https://galleria.tail26f071.ts.net/app" data-ja="ブラウザで始める" data-en="Start in browser">ブラウザで始める</a>
+  </section>
+
+  <p class="chui" style="margin-top:28px">
+    <a href="https://galleria.tail26f071.ts.net/static/privacy.html" data-ja="プライバシーポリシー" data-en="Privacy policy">プライバシーポリシー</a>
+  </p>
+</main>
+<script src="qrcode.js"></script>
+<script>
+(function () {
+  var en = !/^ja\b/i.test(navigator.language || 'ja');
+  var L = function (ja, e) { return en ? e : ja; };
+  if (en) {
+    document.documentElement.lang = 'en';
+    document.title = 'Babel — official version download';
+    document.querySelectorAll('[data-en]').forEach(function (e) { e.textContent = e.getAttribute('data-en'); });
+  }
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  document.getElementById(android ? 'android' : ios ? 'ios' : 'pc').hidden = false;
+
+  // 入れ方（画面の言葉は端末で確かめるまで、ボタンの名前を書かない）
+  var TEJUN = [
+    [L('上の青いボタンを押します。', 'Tap the blue button above.')],
+    [L('ダウンロードが終わったら、画面に出る知らせからファイルを開きます。', 'When the download finishes, open the file from the message on screen.')],
+    [L('初めての時だけ、ブラウザからのインストールを許可するか聞かれます。設定の画面で「この提供元のアプリを許可」をオンにして戻ります。', 'The first time only, Android asks whether to allow installs from your browser. Turn on permission for this source in Settings and go back.')],
+    [L('インストールを押し、終わったら開きます。', 'Tap install, then open Babel.')]
+  ];
+  var ol = document.getElementById('tejun');
+  TEJUN.forEach(function (t) { var li = document.createElement('li'); li.textContent = t[0]; ol.appendChild(li); });
+
+  // 版と大きさ
+  fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+    var mb = (v.size / 1048576).toFixed(1);
+    document.getElementById('han').textContent = L('版 ' + v.version_name + '・' + mb + ' MB・Android 13 以上', 'Version ' + v.version_name + ' · ' + mb + ' MB · Android 13 or later');
+  }).catch(function () {});
+
+  // パソコン：このページの QR
+  if (!android && !ios && window.qrcode) {
+    var q = qrcode(0, 'M'); q.addData(location.origin + location.pathname); q.make();
+    document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+  }
+})();
+</script>
+</body>
+</html>
