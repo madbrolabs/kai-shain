@@ -1,0 +1,158 @@
+{
+  "html_lang": "vi",
+  "font": "-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,\"Noto Sans\",system-ui,sans-serif",
+  "obi": "Bản tiếng Việt →",
+  "obi_close": "Đóng",
+  "gengo_label": "Chọn ngôn ngữ",
+  "title": "Tham gia thử nghiệm beta ｜ KAI Lab",
+  "desc": "Dùng thử trước mọi người các ứng dụng mới của KAI Lab (Babel, Enything, Kotodama, DOKUDAN). Tham gia beta miễn phí, có quyền lợi dành riêng cho người thử nghiệm đầu tiên.",
+  "og_desc": "Dùng thử trước mọi người những ứng dụng chưa ra mắt. Miễn phí, có quyền lợi cho người thử nghiệm đầu tiên.",
+  "nav_logo_title": "Trang chủ KAI Lab (tiếng Nhật)",
+  "nav_contact": "Liên hệ",
+  "nav_home": "← Trang chủ",
+  "tag": "Thử nghiệm beta · Miễn phí",
+  "h1": "Ứng dụng chưa ra mắt,<br>dùng thử trước tiên.",
+  "hero_p": "Ứng dụng của KAI Lab được hoàn thiện nhờ ý kiến của chính người dùng. Khi tham gia beta, bạn được dùng ứng dụng trước khi ra mắt, và mọi điều bạn nhận thấy sẽ đến thẳng đội ngũ phát triển. Người tham gia còn có quyền lợi riêng.",
+  "perks_label": "Quyền lợi cho người thử nghiệm (mọi ứng dụng)",
+  "perks": [
+    ["Huy hiệu “Người thử nghiệm đầu tiên”", "Huy hiệu bên cạnh tên bạn, vẫn giữ nguyên sau khi ra mắt chính thức."],
+    ["Phiên bản mới, dùng trước tiên", "Được dùng các bản sửa lỗi và tính năng mới trước mọi người."],
+    ["Ý kiến của bạn luôn được hồi âm", "Gửi cho chúng tôi điều bạn nhận thấy, đội ngũ sẽ trả lời. Nếu ý kiến được áp dụng, chúng tôi sẽ báo: “Đã sửa nhờ bạn”."],
+    ["Tên bạn trong danh sách người cùng xây dựng", "Khi ra mắt chính thức, tên bạn sẽ có trong danh sách những người cùng xây dựng ứng dụng (chỉ khi bạn muốn)."]
+  ],
+  "perks_note": "Các quyền lợi trên áp dụng cho mọi ứng dụng. Tham gia và quyền lợi đều miễn phí; không có thưởng bằng tiền. Quyền lợi riêng của từng ứng dụng được ghi ở phần giới thiệu bên dưới.",
+  "apps_h": "Các ứng dụng bạn có thể thử",
+  "apps_lead": "Chạm vào ứng dụng bạn quan tâm để xem giới thiệu và cách tham gia.",
+  "fu_open": "Đang nhận người thử nghiệm",
+  "fu_soon": "Sắp mở",
+  "see": "Xem ↓",
+  "how": {
+    "small": "HOW TO JOIN",
+    "h": "Cách tham gia",
+    "android_h": "Android",
+    "android": [
+      "Dùng tài khoản Google cá nhân (Gmail) để <b>tham gia nhóm người thử nghiệm</b> của ứng dụng trên Google Groups.",
+      "Trên trang thử nghiệm của Google Play, <b>chạm “Trở thành người thử nghiệm”</b>.",
+      "<b>Cài ứng dụng</b> từ Google Play."
+    ],
+    "ios_h": "iPhone",
+    "ios": "Sẽ tham gia qua TestFlight của Apple. <b>Sắp mở</b> — chúng tôi đang chờ Apple xét duyệt.",
+    "notes": [
+      "Tài khoản Google của công ty hoặc trường học có thể không mở được. Vui lòng dùng tài khoản Google cá nhân (Gmail).",
+      "Màn hình ứng dụng trong ảnh là tiếng Nhật. Nếu Google Play báo ứng dụng không có ở quốc gia của bạn, hãy gửi email tới <a href='mailto:partners@kai-lab.jp'>partners@kai-lab.jp</a>."
+    ]
+  },
+  "tag_android_open": "Đang nhận người thử nghiệm (Android)",
+  "tag_join_soon": "Sắp mở đăng ký",
+  "tag_ios_open": "iPhone: đã mở (TestFlight)",
+  "tag_ios_soon": "Bản iPhone sắp ra mắt",
+  "handy_h": "Hữu ích khi",
+  "ask_label": "Điều chúng tôi mong bạn thử: ",
+  "mada_tag": "Sắp mở",
+  "mada_p": "Khi bắt đầu nhận đăng ký, chúng tôi sẽ thông báo trên trang này.",
+  "join": {
+    "summary": "Tham gia beta {app}",
+    "s1_b": "① Tham gia nhóm người thử nghiệm",
+    "s1_span": "Mở bằng tài khoản Google cá nhân (Gmail) và chạm “Tham gia nhóm”.",
+    "btn_group": "Nhóm thử nghiệm {app}",
+    "s2_b": "② Trở thành người thử nghiệm (Android)",
+    "s2_span": "Chạm “Trở thành người thử nghiệm”, rồi cài ứng dụng từ Google Play.",
+    "btn_tester": "Trở thành người thử nghiệm",
+    "s3_b": "③ iPhone (TestFlight)",
+    "s3_span": "Cài ứng dụng TestFlight của Apple trên iPhone, rồi mở liên kết này.",
+    "btn_ios": "Mở trong TestFlight",
+    "chui_work": "Tài khoản của công ty hoặc trường học có thể không mở được. Vui lòng dùng tài khoản Google cá nhân (Gmail)."
+  },
+  "apps": {
+    "babel": {
+      "small": "BABEL",
+      "name": "Babel",
+      "short": "Babel",
+      "card": "Ứng dụng phiên dịch: bạn nói, người kia đọc ngay bằng ngôn ngữ của họ.",
+      "tag_ios": "Ứng dụng iPhone sắp ra mắt · có bản trình duyệt",
+      "hitokoto": "Bạn nói, người kia đọc ngay bằng ngôn ngữ của họ.<br>Khẩu hiệu của chúng tôi: “Kết nối thế giới làm một”.",
+      "photos": [
+        ["Màn hình Babel: câu tiếng Nhật và tiếng Anh xếp cạnh nhau với cùng số thứ tự", "Nói là có bản dịch ngay", "Câu cùng số ở trên và dưới là một cặp"],
+        ["Màn hình phía khách của Babel: ngôn ngữ của khách ở trên", "Màn hình của khách, ngôn ngữ của khách ở trên", "Ngồi đối diện, mỗi người đọc ngôn ngữ của mình"],
+        ["Màn hình Babel hiển thị mã QR (đã làm mờ trong ảnh)", "Chỉ cần đưa mã QR là kết nối", "Khách không cần cài ứng dụng (mã QR trong ảnh đã làm mờ)"]
+      ],
+      "handy": [
+        ["Khi khách đến cửa hàng hay sự kiện là người nước ngoài", "Nói xong là có bản dịch ngay, hai câu cùng số xếp trên dưới nên dù không hiểu ngôn ngữ vẫn biết “câu này ứng với câu kia”. Bình tĩnh tiếp tục trao đổi."],
+        ["Khi người kia chưa cài ứng dụng", "Chỉ cần đưa mã QR. Người kia quét bằng camera điện thoại là đọc được bằng ngôn ngữ của mình."],
+        ["Khi nói chuyện mặt đối mặt", "Màn hình của khách hiển thị ngôn ngữ của khách ở trên, nên dù chỉ có một chiếc điện thoại ở giữa, mỗi người vẫn đọc được ngôn ngữ của mình. Hỗ trợ 21 ngôn ngữ."]
+      ],
+      "ask": "Giữ ứng dụng trong máy 14 ngày, mở ít nhất một lần khi nói chuyện với ai đó, và cho chúng tôi biết bằng giọng nói những chỗ dịch sai hoặc khó dùng qua mục “Ý kiến / Báo lỗi” trong ứng dụng.",
+      "tok": {"b": "Quyền lợi riêng của Babel", "p": ["Sau khi ra mắt chính thức, bạn sẽ có “thời gian dùng thử” miễn phí bản dịch cao cấp (thời gian cụ thể sẽ thông báo khi quyết định)."]},
+      "join_note": "Cũng có bản chính thức cho Android cài không cần Google Play: <a href='{R}babel/'>Tải bản chính thức (Android)</a> · Trên iPhone hoặc máy tính, hãy dùng bản trình duyệt: <a href='{R}tsuuyaku.html'>Xem chi tiết</a> (tiếng Nhật)"
+    },
+    "enishi": {
+      "small": "ENYTHING",
+      "name": "Enything",
+      "short": "Enything",
+      "card": "Ứng dụng nhắn tin như Zalo hay LINE, có sẵn tính năng dịch.",
+      "hitokoto": "Ứng dụng nhắn tin có sẵn tính năng dịch.<br>Bạn viết bằng ngôn ngữ của mình, người kia nhận bằng ngôn ngữ của họ.",
+      "photos": [
+        ["Màn hình phía khách của Enything: lời nói bằng tiếng Việt", "Khách nói", "(bằng ngôn ngữ của khách)"],
+        ["Màn hình phía nhân viên của Enything: lời của khách đến bằng tiếng Nhật", "Nhân viên đọc và trả lời", "(bằng tiếng Nhật)"],
+        ["Màn hình phía khách của Enything: câu trả lời đến bằng tiếng Việt", "Câu trả lời đến", "(bằng ngôn ngữ của khách)"]
+      ],
+      "handy": [
+        "Khách nước ngoài báo sự cố (“Bình nóng lạnh bị hỏng”) bằng ngôn ngữ của họ, còn bạn đọc và trả lời bằng ngôn ngữ của mình.",
+        "Tiếp tục nhắn tin, gọi điện có phiên dịch với người nước ngoài quen khi đi du lịch hay qua sở thích.",
+        "Kết nối chỉ bằng một nút, không cần trao đổi tài khoản."
+      ],
+      "ask": "Hãy dùng cho việc liên lạc hằng ngày, và gửi cho chúng tôi những chỗ dịch sai hoặc khó hiểu qua mục góp ý trong ứng dụng.",
+      "tok": {"b": "Quyền lợi riêng của Enything: Điểm Beta và Bảng xếp hạng Beta", "p": ["Càng dùng nhiều, bạn càng tích được nhiều Điểm Beta và có tên trên Bảng xếp hạng Beta. Những người dẫn đầu sẽ bắt đầu ở hạng cao hơn khi ứng dụng ra mắt chính thức."], "chui": "Không có thưởng bằng tiền. Điểm sẽ được đặt lại khi beta kết thúc."}
+    },
+    "kotodama": {
+      "small": "KOTODAMA",
+      "name": "Kotodama (Máy ghi âm)",
+      "short": "Kotodama",
+      "card": "Ứng dụng ghi âm cuộc họp và trao đổi tại hiện trường, thuộc hệ thống biên bản họp của chúng tôi.",
+      "hitokoto": "Ứng dụng ghi âm cuộc họp và trao đổi tại hiện trường.<br>Chỉ cần ghi âm bằng điện thoại, cuộc nói chuyện được lưu lại thành chữ.",
+      "photos": [
+        ["Kotodama trước khi ghi âm: nút ghi âm màu đỏ ở giữa", "Chạm là bắt đầu ghi âm ngay", "Chỉ một nút"],
+        ["Kotodama đang ghi âm: thời gian và nút kết thúc", "Đang ghi âm", "Tắt màn hình vẫn tiếp tục ghi âm"]
+      ],
+      "handy": [
+        "Không cần người ghi biên bản họp. Ghi âm bằng một nút, xong là AI tóm tắt thành bản ý chính ngắn gọn.",
+        "Không còn chuyện “Tuần trước tôi nói rồi mà!”. Sau này vẫn tìm lại được ai nói gì, khi nào, và nghe lại.",
+        "Dùng được cả ở công trường hay khi đang di chuyển. Tắt màn hình vẫn ghi âm, ghi chú sau cuộc gọi cũng được lưu lại."
+      ],
+      "ask": "Hãy chạm nút ghi âm một lần trong một cuộc họp. Xong rồi xem bản tóm tắt nhận được, nếu có chỗ khó hiểu, hãy góp ý một câu qua mục “Đề xuất cải tiến” trong ứng dụng."
+    },
+    "dokudan": {
+      "small": "DOKUDAN",
+      "name": "DOKUDAN",
+      "short": "DOKUDAN",
+      "card": "Câu nói gây cười cũng thành tiền. Livestream và đấu ứng biến hài hước.",
+      "atama_alt": "DOKUDAN — câu nói gây cười trở thành nhân vật chính.",
+      "hitokoto": "Câu nói gây cười cũng thành tiền.<br>Nơi chơi livestream, đấu ứng biến hài hước và xem clip.",
+      "photos": [
+        ["Trang chủ DOKUDAN: livestream đề xuất, đấu ứng biến hài hước, tiệc phiêu lưu", "Chọn livestream muốn xem", "Có cả đấu ứng biến hài hước và tiệc phiêu lưu"],
+        ["Đang xem livestream trên DOKUDAN: nút thích, bình luận và điểm", "Xem và bình luận", "Chọn ngôn ngữ là bình luận được dịch tự động"],
+        ["Màn hình clip của DOKUDAN", "Clip", "Những khoảnh khắc gây cười được lưu lại"]
+      ],
+      "handy": [
+        "Muốn nổi bật bằng một câu nói hài hước (đấu ứng biến hài hước — câu gây cười sẽ thành clip)",
+        "Muốn xem livestream của người nói ngôn ngữ khác (bình luận được dịch tự động)",
+        "Muốn chơi cùng mọi người (tiệc phiêu lưu — bỏ phiếu và cùng chiến đấu)"
+      ],
+      "ask": "Xem một livestream, viết một bình luận, và nếu thấy chỗ nào lạ, hãy cho chúng tôi biết bằng nút góp ý trong ứng dụng.",
+      "tok": {"b": "Quyền lợi riêng của DOKUDAN: Điểm Beta và Bảng xếp hạng Beta", "p": ["Càng chơi nhiều, bạn càng tích được nhiều Điểm Beta và có tên trên Bảng xếp hạng Beta. Những người dẫn đầu sẽ bắt đầu ở hạng cao hơn khi ứng dụng ra mắt chính thức."], "chui": "Chỉ những người đồng ý chia sẻ dữ liệu sử dụng mới nhận được điểm. Không có thưởng bằng tiền. Điểm sẽ được đặt lại khi beta kết thúc."}
+    }
+  },
+  "faq_h": "Câu hỏi thường gặp",
+  "faq": [
+    ["Có mất phí không?", "Không. Tham gia beta và mọi quyền lợi đều miễn phí."],
+    ["Tôi không mở được bằng tài khoản công ty hoặc trường học.", "Tài khoản của công ty hoặc trường học có thể không mở được nhóm người thử nghiệm và trang thử nghiệm. Vui lòng dùng tài khoản Google cá nhân (Gmail)."],
+    ["Tôi có tham gia bằng iPhone được không?", "Bản iPhone của Enything, Kotodama và DOKUDAN sắp ra mắt, chúng tôi sẽ thông báo trên trang này. Với Babel, trên iPhone bạn có thể dùng bản trình duyệt bằng cách “Thêm vào Màn hình chính” (<a href='{R}tsuuyaku.html'>chi tiết, tiếng Nhật</a>)."],
+    ["Có phải đăng ký riêng cho từng ứng dụng không?", "Nhóm người thử nghiệm chỉ cần tham gia một nhóm là đủ. “Trở thành người thử nghiệm” là quy định của Google Play nên cần chạm một lần cho mỗi ứng dụng."],
+    ["Điểm Beta có đổi ra tiền được không?", "Không. Những người dẫn đầu sẽ bắt đầu ở hạng cao hơn khi ứng dụng ra mắt chính thức. Điểm sẽ được đặt lại khi beta kết thúc."],
+    ["Tôi không muốn công khai tên.", "Tên chỉ có trong danh sách người cùng xây dựng nếu bạn muốn. Bạn vẫn tham gia được mà không cần ghi tên."]
+  ],
+  "contact_h": "Liên hệ",
+  "contact_p": "Nếu chưa biết cách cài hoặc có điều gì nhận thấy, hãy gửi email cho chúng tôi.",
+  "back_home": "Về trang chủ KAI Lab (tiếng Nhật)",
+  "footer_contact": "Liên hệ:"
+}
