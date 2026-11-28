@@ -50,6 +50,15 @@ br.sp{display:none}
 .shashin figure{margin:0}
 .shashin img{border-radius:14px;aspect-ratio:16/10;object-fit:cover;width:100%;box-shadow:0 8px 22px rgba(13,40,67,.12)}
 .shashin figcaption{font-size:13px;color:var(--sub);margin:6px 2px 0;line-height:1.6}
+.shashin figcaption b{display:block;color:var(--ink);font-size:14px}
+/* アプリの画面写真（切らずにそのまま見せる） */
+.shashin.gamen{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));max-width:820px}
+.shashin.gamen img{aspect-ratio:auto;object-fit:contain;border:1px solid var(--line);background:#fff}
+.shashin.gamen.hiroi{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));max-width:640px}
+.atama{margin:0 0 14px}
+.atama img{border-radius:14px;width:100%;max-width:820px;box-shadow:0 8px 22px rgba(13,40,67,.12)}
+.hito.ben li b{display:block;font-size:15.5px}
+.hito.ben li span{display:block;color:var(--sub);font-size:14px;line-height:1.7;margin-top:2px}
 .app h3{font-size:17px;margin:20px 0 10px}
 .onegai{border-left:4px solid var(--acc);background:var(--card);border-radius:0 14px 14px 0;padding:12px 18px;font-size:15px;margin:18px 0 0}
 .onegai b{color:var(--acc)}
@@ -113,7 +122,7 @@ br.sp{display:none}
 <a href="#babel"><img src="../img/p/tsuuyaku_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">ベータ参加受付中</span></div><b>バベル（Babel）</b><small>話した言葉が、相手の言葉で同時に出る通訳アプリ。</small><span class="yaji">見る ↓</span></div></a>
 <a href="#enishi"><img src="../img/beta/enishi_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">ベータ参加受付中</span></div><b>縁ything（エニシ）</b><small>翻訳つきの LINE みたいな連絡アプリ。</small><span class="yaji">見る ↓</span></div></a>
 <a href="#kotodama"><img src="../img/beta/kotodama_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu jb">準備中・近日ひらきます</span></div><b>言霊（録音君）</b><small>会議や現場の声を録る、超議事録の録音アプリ。</small><span class="yaji">見る ↓</span></div></a>
-<a href="#dokudan"><img src="../img/beta/dokudan.png" alt="" loading="lazy"><div class="u"><div><span class="fu jb">準備中・近日ひらきます</span></div><b>独壇場（DOKUDAN）</b><small>ウケた一言が、金になる。配信と大喜利で遊べる場所。</small><span class="yaji">見る ↓</span></div></a>
+<a href="#dokudan"><img src="../img/beta/dokudan_feature.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu jb">準備中・近日ひらきます</span></div><b>独壇場（DOKUDAN）</b><small>ウケた一言が、金になる。配信と大喜利で遊べる場所。</small><span class="yaji">見る ↓</span></div></a>
 </div>
 
 <!-- ───── バベル ───── -->
@@ -121,18 +130,18 @@ br.sp{display:none}
 <h2><small>BABEL</small>バベル（Babel）</h2>
 <div class="yoko"><span class="fu ok">ベータ参加受付中（Android）</span><span class="fu jb">iPhone アプリは準備中・ブラウザ版あり</span></div>
 <p class="hitokoto">話した言葉が、相手の言葉で同時に出る通訳アプリ。<br>合言葉は「世界を一つに」。</p>
-<div class="shashin">
-<figure><img src="../img/p/tsuuyaku_1.jpg" alt="外国のお客様との商談で、スマホに訳が並ぶ" loading="lazy"><figcaption>商談のテーブルで。左に話した言葉、右にその訳。</figcaption></figure>
-<figure><img src="../img/beta/babel_3.jpg" alt="展示場で営業が外国のお客様2人とタブレットを囲んで話している" loading="lazy"><figcaption>展示場で、いつもの営業が一人で。</figcaption></figure>
-<figure><img src="../img/p/tsuuyaku_2.jpg" alt="QR コードでお客様のスマホとつながる" loading="lazy"><figcaption>QR を読むだけで、お客様のスマホもつながる。</figcaption></figure>
+<div class="shashin gamen">
+<figure><img src="../img/beta/babel_g1.jpg" alt="バベルの画面：日本語と英語の文が同じ番号で並ぶ" loading="lazy"><figcaption><b>話すと、すぐに訳が出る</b>上と下、同じ番号の文がつながる</figcaption></figure>
+<figure><img src="../img/beta/babel_g2.jpg" alt="バベルのお客様側の画面：英語が上に来る" loading="lazy"><figcaption><b>お客様の画面は、お客様の言葉が上</b>向かい合ったまま、それぞれ読める</figcaption></figure>
+<figure><img src="../img/beta/babel_g3.jpg" alt="バベルの QR を見せる画面（QR はぼかしています）" loading="lazy"><figcaption><b>QRを見せるだけで、つながる</b>お客様はアプリを入れなくていい（写真の QR はぼかしています）</figcaption></figure>
 </div>
 <h3>こんな時に便利</h3>
-<ul class="hito">
-<li>外国のお客様の接客・商談を、通訳さんなしで</li>
-<li>家族それぞれ、話す言葉が違うお客様に</li>
-<li>大事な説明を、誤解なく伝えたい時に（21の言葉に対応）</li>
+<ul class="hito ben">
+<li><b>来店・来場のお客様が外国の方だった時</b><span>話すとすぐ訳が出て、上と下に同じ番号の文が並ぶので、言葉が分からなくても「これがこれ」と分かります。あわてずにそのまま商談できます。</span></li>
+<li><b>相手がアプリを入れていない時</b><span>QR を見せるだけでつながります。相手は自分のスマホのカメラで読むだけで、自分の言葉で読めます。</span></li>
+<li><b>向かい合って話す時</b><span>お客様の画面は、お客様の言葉が上に来ます。1台を挟んで向かい合っても、それぞれが自分の言葉で読めます。21の言葉に対応しています。</span></li>
 </ul>
-<p class="onegai"><b>テスターにお願いしたい事：</b>いつもの会話で使ってみて、訳がおかしい所・使いにくい所を送るだけ。</p>
+<p class="onegai"><b>テスターにお願いしたい事：</b>入れたまま14日間、だれかと話す時に1回でも開いて、訳がおかしい所・使いにくい所を、画面の「ご意見・不具合」から声で教えてください。</p>
 <div class="tok"><b>バベルだけの特典</b><p>正式に出た後、上等な訳を試せる「お試し期間」をご用意します（期間は決まり次第お知らせします）。</p></div>
 <div class="sanka">
 <details>
@@ -153,17 +162,18 @@ br.sp{display:none}
 <h2><small>ENYTHING</small>縁ything（エニシ）</h2>
 <div class="yoko"><span class="fu ok">ベータ参加受付中（Android）</span><span class="fu jb">iPhone 版は準備中</span></div>
 <p class="hitokoto">翻訳つきの LINE みたいな連絡アプリ。<br>こちらは日本語のまま、相手の言葉で届きます。</p>
-<div class="shashin">
-<figure><img src="../img/beta/enishi_1.jpg" alt="自宅のソファで外国の女性がスマホのメッセージを見て微笑んでいる" loading="lazy"><figcaption>日本語で送った言葉が、相手の言葉で届く。</figcaption></figure>
-<figure><img src="../img/beta/enishi_2.jpg" alt="営業と同僚がスマホを見て満足そうにしている" loading="lazy"><figcaption>お客様の返事も、日本語になって届く。</figcaption></figure>
+<div class="shashin gamen">
+<figure><img src="../img/beta/enishi_g1.jpg" alt="縁ything のお客様側の画面：ベトナム語で話した言葉が入っている" loading="lazy"><figcaption><b>お客様が話す</b>（お客様は自分の言葉で話す）</figcaption></figure>
+<figure><img src="../img/beta/enishi_g2.jpg" alt="縁ything の社員側の画面：お客様の言葉が日本語で届いている" loading="lazy"><figcaption><b>社員が読んで返す</b>（社員の側は日本語で読んで返せる）</figcaption></figure>
+<figure><img src="../img/beta/enishi_g3.jpg" alt="縁ything のお客様側の画面：返事がベトナム語で届いている" loading="lazy"><figcaption><b>返事が届く</b>（返事がお客様の言葉で届く）</figcaption></figure>
 </div>
 <h3>こんな時に便利</h3>
 <ul class="hito">
-<li>言葉が違う人と、LINE のように連絡を取り合いたい時</li>
-<li>文字を打つのが手間な時に、声で送れる。返事は読み上げ</li>
-<li>スマホを替えても、電話番号だけで元どおり</li>
+<li>外国のお客様からの連絡（「給湯器が壊れた」）を、お客様は自分の言葉で話し、こちらは日本語で読んで返せる。</li>
+<li>旅先や趣味で知り合った外国の人とも、通訳つきでチャットや通話がそのまま続けられる。</li>
+<li>「LINE 交換しましょう」と言わなくても、ボタン1つで連絡先がつながる。</li>
 </ul>
-<p class="onegai"><b>テスターにお願いしたい事：</b>家族や友だち・仕事の連絡で使ってみて、気づいた事を送るだけ。</p>
+<p class="onegai"><b>テスターにお願いしたい事：</b>いつもの連絡に使ってみて、訳がおかしかった所・分かりにくかった所を、アプリの感想から送ってください。</p>
 <div class="tok"><b>縁ything だけの特典：ベータポイントとベータランキング</b><p>使うほどベータポイントがたまり、ベータランキングに載ります。上位の方は、正式に出た時に高いランクから始められます。</p><p class="chui">現金のお礼はありません。ベータが終わったら、ポイントはリセットされます。</p></div>
 <div class="sanka">
 <details>
@@ -173,7 +183,10 @@ br.sp{display:none}
 <li><b>① テスターの集まりに入る</b><span>個人の Google アカウント（Gmail）で開き、「グループに参加」を押します。</span><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">縁ything テスターの集まり</a></li>
 <li><b>② テスターになる（Android）</b><span>「テスターになる」を押した後、Google Play から入れます。</span><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">テスターになる</a></li>
 </ol>
-<p class="chui">会社や学校のアカウントでは開けない場合があります。個人の Google アカウント（Gmail）でお試しください。iPhone 版は準備中です。</p>
+<p class="chui">会社や学校のアカウントでは開けない場合があります。個人の Google アカウント（Gmail）でお試しください。iPhone 版は準備中・近日ひらきます。</p>
+<!-- 控え（まだ出さない）：縁ything の iPhone 参加リンク＝TestFlight https://testflight.apple.com/join/N6RkBEV5 （2026-11-29 アップルの確認待ち）。
+     通ったと主任から届いたら、上の「iPhone 版は準備中」の札を外し、③ iPhone の流れ「iPhone でリンクを開く →「TestFlight」アプリを入れる →「受け入れる」→「インストール」」を足す -->
+
 </div>
 </details>
 </div>
@@ -184,36 +197,41 @@ br.sp{display:none}
 <h2><small>KOTODAMA</small>言霊（録音君）</h2>
 <div class="yoko"><span class="fu jb">参加の受付は準備中・近日ひらきます</span><span class="fu jb">iPhone 版は準備中</span></div>
 <p class="hitokoto">会議や現場の声を録る、超議事録の録音アプリ。<br>スマホで録るだけで、話が字になって残ります。</p>
-<div class="shashin">
-<figure><img src="../img/beta/kotodama_1.jpg" alt="机の上でスマホが商談を録音している" loading="lazy"><figcaption>机に置いて録るだけ。</figcaption></figure>
-<figure><img src="../img/p/giji_pinmic.jpg" alt="胸元の小さなマイク" loading="lazy"><figcaption>胸元のピンマイクにも。</figcaption></figure>
+<div class="shashin gamen hiroi">
+<figure><img src="../img/beta/kotodama_g1.jpg" alt="言霊の録音前の画面：まん中に赤い録音ボタン" loading="lazy"><figcaption><b>押すと、その場で録音がはじまる</b>ボタン1つ</figcaption></figure>
+<figure><img src="../img/beta/kotodama_g2.jpg" alt="言霊の録音中の画面：時間と「おわる」ボタン" loading="lazy"><figcaption><b>録音中</b>画面を消しても録音は続く</figcaption></figure>
 </div>
 <h3>こんな時に便利</h3>
 <ul class="hito">
-<li>会議や打ち合わせを、メモを取らずに残したい時</li>
-<li>現場や商談で「言った・言わない」を無くしたい時</li>
-<li>録った話を、あとで議事録や答えにしたい時（<a href="../gijiroku.html">超議事録</a>）</li>
+<li>会議の議事録係がいらない。ボタン1つで録れて、終わると AI が要点の概要書（約400字）にまとめます。</li>
+<li>「先週言ったじゃないですか」がなくなる。誰がいつ何を話したか、「聞ける帳」で後から探して聞き直せます。</li>
+<li>現場や移動中の打ち合わせにも。画面を消しても録音は続き、電話の後の記録もそのまま残ります。</li>
 </ul>
-<p class="onegai"><b>テスターにお願いしたい事：</b>いつもの会議や現場で録ってみて、気づいた事を送るだけ。</p>
+<p class="onegai"><b>テスターにお願いしたい事：</b>会議か打ち合わせで1回、録音ボタンを押してください。終わったら届いた概要書を見て、分かりにくい所があればアプリの「改善要望」から一言ください。</p>
 <div class="sanka"><div class="mada"><span class="fu jb">準備中・近日ひらきます</span><p>参加の受付が始まったら、このページでお知らせします。</p></div></div>
 </section>
 
 <!-- ───── 独壇場 ───── -->
 <section class="app" id="dokudan">
 <h2><small>DOKUDAN</small>独壇場（DOKUDAN）</h2>
-<div class="yoko"><span class="fu jb">参加の受付は準備中・近日ひらきます</span></div>
+<div class="yoko"><span class="fu jb">参加の受付は準備中・近日ひらきます</span><span class="fu jb">iPhone 版は準備中</span></div>
 <p class="hitokoto">ウケた一言が、金になる。<br>配信と大喜利、切り抜きで遊べる場所。</p>
-<div class="shashin">
-<figure><img src="../img/beta/dokudan.png" alt="独壇場 ウケた一言が、金になる。" loading="lazy"><figcaption>ブラウザで開くだけ。どの機械でも遊べます。</figcaption></figure>
+<div class="atama"><img src="../img/beta/dokudan_feature.jpg" alt="独壇場 ウケた一言が、主役になる。" loading="lazy"></div>
+<div class="shashin gamen">
+<figure><img src="../img/beta/dokudan_g1.jpg" alt="独壇場のホーム画面：おすすめ・大喜利バトル・冒険パーティーの配信が並ぶ" loading="lazy"><figcaption><b>見たい配信を選ぶ</b>大喜利バトル・冒険パーティーも</figcaption></figure>
+<figure><img src="../img/beta/dokudan_g2.jpg" alt="独壇場の配信を見ている画面：いいね・コメント・ポイントのボタン" loading="lazy"><figcaption><b>配信を見て、コメント</b>言葉を選べば、自動で訳される</figcaption></figure>
+<figure><img src="../img/beta/dokudan_g3.jpg" alt="独壇場の切り抜きの画面" loading="lazy"><figcaption><b>切り抜き</b>ウケた場面が残る</figcaption></figure>
 </div>
 <h3>こんな時に便利</h3>
 <ul class="hito">
-<li>大喜利で、自分の一言の面白さを試したい時</li>
-<li>配信を見ながら、みんなで盛り上がりたい時</li>
-<li>面白かった場面を、切り抜きで残したい時</li>
+<li>面白い一言で目立ちたい時（大喜利バトル・ウケた一言が切り抜きになる）</li>
+<li>言葉の違う人の配信を見たい時（コメントが自動で訳される）</li>
+<li>みんなで遊びたい時（冒険パーティー・投票で一緒に戦う）</li>
 </ul>
-<p class="onegai"><b>テスターにお願いしたい事：</b>遊んでみて、気づいた事を送るだけ。</p>
-<div class="tok"><b>独壇場だけの特典：ベータポイントとベータランキング</b><p>遊ぶほどベータポイントがたまり、ベータランキングに載ります。上位の方は、正式に出た時に高いランクから始められます。</p><p class="chui">現金のお礼はありません。ベータが終わったら、ポイントはリセットされます。</p></div>
+<p class="onegai"><b>テスターにお願いしたい事：</b>配信を1回見て、コメントを1つ書いて、変な所があればアプリの感想ボタンから教えてください。</p>
+<div class="tok"><b>独壇場だけの特典：ベータポイントとベータランキング</b><p>遊ぶほどベータポイントがたまり、ベータランキングに載ります。上位の方は、正式に出た時に高いランクから始められます。</p><p class="chui">ポイントがもらえるのは、データ協力をしてくださった方だけです。現金のお礼はありません。ベータが終わったら、ポイントはリセットされます。</p></div>
+<!-- 控え（まだ出さない）：独壇場の Play の参加リンク https://play.google.com/apps/testing/jp.madbrolab.dokudan は審査待ち（2026-11-29）。通ったと主任から届いたら、下の「準備中」を参加ボタン（①集まり ②テスターになる）に替える -->
+
 <div class="sanka"><div class="mada"><span class="fu jb">準備中・近日ひらきます</span><p>参加の受付が始まったら、このページでお知らせします。</p></div></div>
 </section>
 
@@ -221,7 +239,7 @@ br.sp{display:none}
 <h2><small>FAQ</small>よくある質問</h2>
 <details><summary>お金はかかりますか？</summary><p>かかりません。ベータテストへの参加も、特典も無料です。</p></details>
 <details><summary>会社や学校のアカウントで開けません。</summary><p>会社や学校のアカウントでは、テスターの集まりや参加の頁が開けない場合があります。個人の Google アカウント（Gmail）でお試しください。</p></details>
-<details><summary>iPhone でも参加できますか？</summary><p>縁ything・言霊の iPhone 版は準備中です。近日お知らせします。バベルは、iPhone ではブラウザ版を「ホーム画面に追加」して使えます。独壇場はブラウザで開くだけで遊べます（ベータの受付は準備中）。</p></details>
+<details><summary>iPhone でも参加できますか？</summary><p>縁ything・言霊・独壇場の iPhone 版は準備中です。近日このページでお知らせします。バベルは、iPhone ではブラウザ版を「ホーム画面に追加」して使えます（<a href="../tsuuyaku.html">くわしく</a>）。</p></details>
 <details><summary>アプリごとに手続きが要りますか？</summary><p>「テスターの集まりに入る」は、どちらか1つに入れば大丈夫です。「テスターになる」は Google Play の決まりで、アプリごとに1回ずつ押します。</p></details>
 <details><summary>ベータポイントはお金になりますか？</summary><p>なりません。上位の方は正式に出た時に高いランクから始められます。ベータが終わったら、ポイントはリセットされます。</p></details>
 <details><summary>名前が載るのは嫌です。</summary><p>「一緒に作った人」の欄に名前を載せるのは、載せたい方だけです。載せずに参加できます。</p></details>
