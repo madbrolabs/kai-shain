@@ -237,6 +237,7 @@ def tsukuru(l, T, langs, style):
 {style}
 {GENGO_CSS}
 body{{font-family:{T["font"]}}}
+{T.get("extra_css", "")}
 </style>
 </head>
 <body>
