@@ -14,19 +14,19 @@
    "windows": {
     "kata": "jibun",
     "url": "iriguchi.exe",
-    "sha256": "2227f1742890225dc1495faa889832b1b3a719502ea92bb2d04f8bd03734a9dc",
+    "sha256": "1839230fca984f299b6c8704b4dfec51893f4affc164b3e23a862a739e48674c",
     "size": 29696,
-    "tsuuban": 6,
-    "ban": "0.1.5"
+    "tsuuban": 7,
+    "ban": "0.1.6"
    },
    "android": {
     "kata": "apk",
     "package": "jp.madbrolab.iriguchi",
     "url": "iriguchi.apk",
-    "sha256": "e05f4110ee9364d9a73464b1a39bf40c4850048218fc7c366825b6b68620b705",
+    "sha256": "b7acbba98bccf906126154640f8fd60f57156b4d48f7d5b940b7f8cf76a12397",
     "size": 111165,
-    "tsuuban": 6,
-    "ban": "0.1.5"
+    "tsuuban": 7,
+    "ban": "0.1.6"
    },
    "iphone": {
     "kata": "web",
@@ -91,11 +91,12 @@
    "android": {
     "kata": "apk",
     "package": "jp.madbro.ribaberu.koushiki",
-    "url": "soft/babel.apk",
-    "sha256": "2eed1b54b6633ad172e2ff776d17cc3feb8443a3ac577e6db304c708dcaceb2b",
-    "size": 13128704,
+    "url": "https://madbrolabs.github.io/kai-shain/babel/babel.apk",
+    "ban_url": "https://madbrolabs.github.io/kai-shain/babel/version.json",
     "tsuuban": 7,
-    "ban": "1.0.6"
+    "ban": "1.0.6",
+    "sha256": "2eed1b54b6633ad172e2ff776d17cc3feb8443a3ac577e6db304c708dcaceb2b",
+    "size": 13128704
    },
    "iphone": {
     "kata": "web",
@@ -145,8 +146,14 @@
     "url": "{url}"
    },
    "android": {
-    "kata": "web",
-    "url": "{url}"
+    "kata": "apk",
+    "package": "jp.madbrolab.dokudan",
+    "url": "soft/dokudan.apk",
+    "settei_link": "dokudan://setup?url={url}",
+    "sha256": "6835170b869f83b2e2372ca7a6494b3a26df15085d17cfca2287dbd98e9781db",
+    "size": 37671,
+    "tsuuban": 1,
+    "ban": "1.0.0"
    },
    "iphone": {
     "kata": "web",
