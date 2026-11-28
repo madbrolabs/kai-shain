@@ -89,8 +89,13 @@
     "url": "{url}"
    },
    "android": {
-    "kata": "web",
-    "url": "{url}"
+    "kata": "apk",
+    "package": "jp.madbro.ribaberu.koushiki",
+    "url": "soft/babel.apk",
+    "sha256": "2eed1b54b6633ad172e2ff776d17cc3feb8443a3ac577e6db304c708dcaceb2b",
+    "size": 13128704,
+    "tsuuban": 7,
+    "ban": "1.0.6"
    },
    "iphone": {
     "kata": "web",
