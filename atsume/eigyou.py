@@ -31,7 +31,7 @@ import seika  # noqa: E402
 NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 GIT = shutil.which("git") or "git"
 PUB = REPO / "docs" / "eigyou"
-URL = "https://madbrolabs.github.io/kai-shain/eigyou/"
+URL = "https://kailab.co.jp/eigyou/"
 SCRUB_GLOB = os.environ.get("KAI_SCRUB_GLOB", r"C:\cl\*_private\scrub_words.txt")
 KAGI = re.compile(
     r"(ghp_|github_pat_|gho_|sk-[A-Za-z0-9]{8}|AIza[0-9A-Za-z]|xox[bp]-|-----BEGIN|"

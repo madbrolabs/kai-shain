@@ -162,14 +162,14 @@ details.shirase div{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}
   <a class="mazu" id="mazu" href="./hajimete/" hidden><b>👉 はじめての人は、ここを上から順に</b><span>① 入口に入る　② あいさつ　③ 課金　④ アプリを入れる　⑤ 会社に参加</span></a>
   <a class="mazu kakari-e" id="kakari-e" href="#heya-ichiran" hidden><b>👉 まず最初に、課長の部屋で『亀井です、よろしく』と書き込んでください</b><span>押すと課長の部屋のチャットが開きます</span></a>
   <nav class="dekai" aria-label="大きな入口">
-    <a id="shain-link" href="https://madbrolabs.github.io/kai-shain/shain/" target="_blank" rel="noopener">社員ページ<span>を開く</span></a>
-    <a class="kou" href="https://madbrolabs.github.io/kai-shain/" target="_blank" rel="noopener">公式ページ<span>を開く</span></a>
+    <a id="shain-link" href="https://kailab.co.jp/shain/" target="_blank" rel="noopener">社員ページ<span>を開く</span></a>
+    <a class="kou" href="https://kailab.co.jp/" target="_blank" rel="noopener">公式ページ<span>を開く</span></a>
   </nav>
   <a class="mazu hiroba" id="kyouryoku" href="./kyouryoku/" target="_blank" rel="noopener" hidden><b>💬 チャット部屋（協力者の広場）</b><span>協力者だけのチャットと掲示板。みんなで話す・お知らせを見る</span></a>
   <section class="soft-ireru" aria-label="会社のソフトを入れる">
     <h2>🔧 会社のソフトを入れる</h2>
     <!-- 行き先は今は招待なし。招待リンク（#i=…）は会社のつなぎ先が入るので、ここ（倉庫）には書かない。差し込みは門番が内緒の場所から読む形で後から -->
-    <a class="ireru" id="iriguchi-link" href="https://madbrolabs.github.io/kai-shain/iriguchi/" target="_blank" rel="noopener">入口アプリを入れる<span>（スマホ・パソコン）</span></a>
+    <a class="ireru" id="iriguchi-link" href="https://kailab.co.jp/iriguchi/" target="_blank" rel="noopener">入口アプリを入れる<span>（スマホ・パソコン）</span></a>
     <p>押すと、この電話に合った入れ方が出ます。入口アプリを1回入れれば、あとは使いたいソフトを押すだけです。</p>
     <a class="ireru rokuon" id="rokuon-annai" href="./rokuon_annai/" target="_blank" rel="noopener">録音君を入れる<span>（打ち合わせの声をスマホで録って、会社へ送るアプリ）</span></a>
   </section>
@@ -608,7 +608,7 @@ fetch("/kai/api/ore", {cache:"no-store"}).then(function(r){ if(r.status === 401 
   $("shin-url").textContent = location.origin + "/kai/"; $("shin-iriguchi").hidden = false; $("shain-link").href = "/kai/shain/"; } }).catch(function(){});
 fetch(BASE + "kyouryoku/", {cache:"no-store"}).then(function(r){ if(r.ok){ $("kyouryoku").href = BASE + "kyouryoku/"; $("kyouryoku").hidden = false;
   // 社員ページの端の「💬 チャット部屋」に、この人の広場を出すため、アドレスを渡す（# の後ろなのでサーバーへは送られない）
-  if(!KAI_ID) $("shain-link").href = "https://madbrolabs.github.io/kai-shain/shain/#kyo=" + encodeURIComponent(location.origin + BASE + "kyouryoku/"); } }).catch(function(){});
+  if(!KAI_ID) $("shain-link").href = "https://kailab.co.jp/shain/#kyo=" + encodeURIComponent(location.origin + BASE + "kyouryoku/"); } }).catch(function(){});
 fetch(BASE + "hajimete/md", {cache:"no-store"}).then(function(r){ if(r.ok){ $("mazu").href = BASE + "hajimete/"; $("mazu").hidden = false; } }).catch(function(){});
 api("ichiran").then(function(j){ (j.heya||[]).forEach(function(h){ NAMAE[h.id] = h.dai; }); if(j.dare) DARE = j.dare; michi(); });
 })();

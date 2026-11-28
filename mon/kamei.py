@@ -591,7 +591,7 @@ def seika(h: dict, ooku: int = 30, who: str | None = None) -> list[dict]:
                         "fid": f"{d.name}/{f.name}", "heya": h["id"], "heya_na": h["namae"]})
     st = KYOU.get(h["sid"]) or {}
     for u, at in list((st.get("links") or {}).items())[-12:]:
-        na = u.replace("https://madbrolabs.github.io/", "")
+        na = u.replace("https://madbrolabs.github.io/", "").replace("https://kailab.co.jp/", "kai-shain/")
         if "●" not in u and "#" not in u and seika_dasu("公開ページ", na) and not kyaku_dasanai(who, u):  # 鍵入りの入口（伏せた物）は成果物ではない
             out.append({"shurui": "公開ページ", "namae": na, "at": at, "url": u, "heya": h["id"], "heya_na": h["namae"]})
     for x in tsukutta():
@@ -702,7 +702,7 @@ def daichou(who: str, heya_dai: str | None = None) -> list[dict]:
     return out
 
 
-EIGYOU_URL = "https://madbrolabs.github.io/kai-shain/eigyou/"
+EIGYOU_URL = "https://kailab.co.jp/eigyou/"
 
 
 def eigyou_tana() -> dict:

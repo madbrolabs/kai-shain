@@ -180,7 +180,7 @@ var MADO = /[?&]mado=1(&|$)/.test(location.search) && window.parent !== window;
 // 小窓の親＝ID の入口（/kai/）なら同じ住所、前の形なら公開の置き場の社員ページ
 //   このPCで門番の住所（同じ名前の別の口）に開き直した社員ページの時は、その親にも知らせる（同じ名前のサイトだけ）
 var OYA = location.pathname.indexOf("/kai/") === 0 ? location.origin : "https://madbrolabs.github.io";
-var OYAS = [OYA];
+var OYAS = OYA === location.origin ? [OYA] : ["https://kailab.co.jp", "https://www.kailab.co.jp", OYA];  // 公式の住所（2026-11-29）と元の住所の両方へ知らせる（合わない方は届かないだけ）
 try{ var ao = location.ancestorOrigins && location.ancestorOrigins[0]; if(ao && ao !== OYA && new URL(ao).hostname === location.hostname && /^https:/.test(ao)) OYAS.push(ao); }catch(e){}
 function oyaE(m){ OYAS.forEach(function(o){ try{ window.parent.postMessage(m, o); }catch(e){} }); }
 if(MADO){ document.documentElement.classList.add("mado"); oyaE({kai_kyo:"hiraita"}); }

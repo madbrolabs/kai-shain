@@ -31,7 +31,8 @@ GH = os.environ.get("KAI_GH", r"C:\Users\hiroy\tools\gh\bin\gh.exe")  # 試験�
 OWNER = "madbrolabs"
 NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 JST = dt.timezone(dt.timedelta(hours=9))
-YURUSU = {"https://madbrolabs.github.io", "http://localhost:8801", "http://127.0.0.1:8801"}
+YURUSU = {"https://kailab.co.jp", "https://www.kailab.co.jp",  # 公式の住所（2026-11-29 社長「トップページ出してください」）
+          "https://madbrolabs.github.io", "http://localhost:8801", "http://127.0.0.1:8801"}
 TAMESHI_DIR = NAISHO / "tameshi"
 SANKA_DIR = NAISHO / "sanka"
 JOUTAI = NAISHO / "mon_joutai.json"
@@ -337,7 +338,7 @@ def jres(req, o, status=200):
 MON_HTML = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>KAI Lab 社員の入口</title><body style="font:16px/1.8 system-ui,sans-serif;max-width:460px;margin:15vh auto;padding:0 16px;color:#1d1f24">
 <h1 style="font-size:20px">ここは KAI Lab 社員の入口です</h1><p>社員ページの「試す」ボタンから入ってください。</p>
-<p><a href="https://madbrolabs.github.io/kai-shain/shain/">社員ページへ</a></p></body>"""
+<p><a href="https://kailab.co.jp/shain/">社員ページへ</a></p></body>"""
 
 
 async def t_iriguchi(req: web.Request) -> web.StreamResponse:
@@ -514,7 +515,7 @@ async def kettei_suru(d: dict) -> tuple[dict, int]:
     return {"ok": True}, 200
 
 
-PAGES = os.environ.get("KAI_PAGES", "https://madbrolabs.github.io/kai-shain")
+PAGES = os.environ.get("KAI_PAGES", "https://kailab.co.jp")  # 公式の住所（2026-11-29 から。元の madbrolabs.github.io/kai-shain はここへ飛ぶ）
 PAGES_MAE = "/kai_mon/pages"
 
 
@@ -531,10 +532,10 @@ async def pages(req: web.Request) -> web.StreamResponse:
                               headers={"Accept-Encoding": "identity"}) as r:
                 if r.status in (301, 302, 307, 308):
                     to = r.headers.get("Location", "")
-                    michi = "/" + PAGES.split("://", 1)[-1].partition("/")[2]  # 例 /kai-shain
-                    for mae in (PAGES, michi):  # 置き場の外へ飛ばす答えは通さない
-                        if to == mae or to.startswith(mae + "/"):
-                            return web.HTTPFound(PAGES_MAE + to[len(mae):])
+                    michi = "/" + PAGES.split("://", 1)[-1].partition("/")[2].strip("/")  # 例 /kai-shain（住所の直下なら /）
+                    for mae in (PAGES.rstrip("/"), michi.rstrip("/")):  # 置き場の外へ飛ばす答えは通さない
+                        if (mae and to == mae) or (to.startswith(mae + "/") and not to.startswith("//")):
+                            return web.HTTPFound(PAGES_MAE + (to[len(mae):] or "/"))
                     return web.Response(status=404, text="404 Not Found")
                 body = await r.read()
                 res = web.Response(body=body, status=r.status)
