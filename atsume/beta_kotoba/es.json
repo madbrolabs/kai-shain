@@ -1,0 +1,158 @@
+{
+  "html_lang": "es",
+  "font": "system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif",
+  "obi": "Versión en español →",
+  "obi_close": "Cerrar",
+  "gengo_label": "Elegir idioma",
+  "title": "Únete a la beta ｜ KAI Lab",
+  "desc": "Prueba antes que nadie las nuevas apps de KAI Lab (Babel, Enything, Kotodama, DOKUDAN). Participar en la beta es gratis y hay ventajas para los primeros testers.",
+  "og_desc": "Prueba nuestras nuevas apps antes que nadie. Gratis, con ventajas para los primeros testers.",
+  "nav_logo_title": "Inicio de KAI Lab (en japonés)",
+  "nav_contact": "Contacto",
+  "nav_home": "← Inicio",
+  "tag": "Beta abierta · Gratis",
+  "h1": "Prueba nuestras apps<br>antes que nadie.",
+  "hero_p": "En KAI Lab mejoramos nuestras apps escuchando a quienes las usan. Si te unes a la beta, podrás usarlas antes del lanzamiento, y todo lo que nos cuentes llegará directo al equipo. Además, los testers tienen ventajas.",
+  "perks_label": "Ventajas para los testers (todas las apps)",
+  "perks": [
+    ["Insignia de “Tester pionero”", "Una insignia junto a tu nombre que se queda incluso tras el lanzamiento oficial."],
+    ["Las versiones nuevas, primero", "Recibe las mejoras y funciones nuevas antes que nadie."],
+    ["Respondemos a tus comentarios", "Cuéntanos lo que notes y el equipo te contestará. Si usamos tu idea, te avisaremos: “Lo arreglamos gracias a ti”."],
+    ["Tu nombre en los créditos", "Cuando la app salga oficialmente, te incluiremos entre las personas que ayudaron a crearla (solo si quieres)."]
+  ],
+  "perks_note": "Estas ventajas valen para todas las apps. Participar y las ventajas son gratis; no hay recompensa en dinero. Las ventajas propias de cada app están en su sección, más abajo.",
+  "apps_h": "Apps que puedes probar",
+  "apps_lead": "Toca una app para ver qué hace y cómo unirte.",
+  "fu_open": "Beta abierta",
+  "fu_soon": "Muy pronto",
+  "see": "Ver más ↓",
+  "how": {
+    "small": "HOW TO JOIN",
+    "h": "Cómo unirte",
+    "android_h": "Android",
+    "android": [
+      "<b>Únete al grupo de testers</b> de la app en Google Groups con una cuenta personal de Google (Gmail).",
+      "En la página de pruebas de Google Play, <b>toca “Convertirse en tester”</b>.",
+      "<b>Instala la app</b> desde Google Play."
+    ],
+    "ios_h": "iPhone",
+    "ios": "Usaremos TestFlight de Apple. <b>Muy pronto</b>: estamos esperando la revisión de Apple.",
+    "notes": [
+      "Las cuentas de Google del trabajo o de la escuela pueden no funcionar. Usa una cuenta personal de Google (Gmail).",
+      "Las pantallas de las fotos están en japonés. Si Google Play dice que una app no está disponible en tu país, escríbenos a <a href='mailto:partners@kai-lab.jp'>partners@kai-lab.jp</a>."
+    ]
+  },
+  "tag_android_open": "Beta abierta (Android)",
+  "tag_join_soon": "Inscripciones muy pronto",
+  "tag_ios_open": "iPhone: abierta (TestFlight)",
+  "tag_ios_soon": "Versión para iPhone muy pronto",
+  "handy_h": "Ideal para",
+  "ask_label": "Lo que te pedimos: ",
+  "mada_tag": "Muy pronto",
+  "mada_p": "Lo anunciaremos en esta página en cuanto se abran las inscripciones.",
+  "join": {
+    "summary": "Unirme a la beta de {app}",
+    "s1_b": "① Únete al grupo de testers",
+    "s1_span": "Ábrelo con una cuenta personal de Google (Gmail) y toca “Unirse al grupo”.",
+    "btn_group": "Grupo de testers de {app}",
+    "s2_b": "② Hazte tester (Android)",
+    "s2_span": "Toca “Convertirse en tester” y luego instala la app desde Google Play.",
+    "btn_tester": "Convertirse en tester",
+    "s3_b": "③ iPhone (TestFlight)",
+    "s3_span": "Instala la app TestFlight de Apple en tu iPhone y luego abre este enlace.",
+    "btn_ios": "Abrir en TestFlight",
+    "chui_work": "Las cuentas del trabajo o de la escuela pueden no funcionar. Usa una cuenta personal de Google (Gmail)."
+  },
+  "apps": {
+    "babel": {
+      "small": "BABEL",
+      "name": "Babel",
+      "short": "Babel",
+      "card": "Una app de interpretación: hablas y la otra persona lo lee al instante en su idioma.",
+      "tag_ios": "App para iPhone muy pronto · versión web disponible",
+      "hitokoto": "Hablas, y la otra persona lo lee al instante en su idioma.<br>Nuestro lema: “Unir el mundo”.",
+      "photos": [
+        ["Pantalla de Babel: frases en japonés e inglés una junto a otra con el mismo número", "Hablas y aparece la traducción", "Las frases con el mismo número se corresponden"],
+        ["Pantalla de Babel del cliente: su idioma aparece arriba", "El cliente ve su idioma arriba", "Cara a cara, cada uno lee el suyo"],
+        ["Pantalla de Babel mostrando un código QR (difuminado en esta foto)", "Conéctate con un código QR", "El cliente no necesita instalar nada (el QR está difuminado)"]
+      ],
+      "handy": [
+        ["Cuando un cliente o visitante habla otro idioma", "La traducción aparece al momento y las dos versiones se alinean con el mismo número, así sabes qué corresponde a qué aunque no entiendas el idioma. Sigue la conversación con calma."],
+        ["Cuando la otra persona no tiene la app", "Solo muestra un código QR. La otra persona lo escanea con la cámara de su móvil y lo lee todo en su idioma."],
+        ["Cuando hablan cara a cara", "En la pantalla del cliente, su idioma aparece arriba, así que dos personas con un solo móvil pueden leer cada una en su idioma. Funciona en 21 idiomas."]
+      ],
+      "ask": "Mantén la app instalada 14 días. Ábrela al menos una vez cuando hables con alguien y cuéntanos por voz, desde “Comentarios / Reportar un problema” en la app, lo que se tradujo mal o fue difícil de usar.",
+      "tok": {"b": "Ventaja exclusiva de Babel", "p": ["Después del lanzamiento, tendrás un periodo de prueba gratis de nuestra traducción premium (anunciaremos la duración cuando esté decidida)."]},
+      "join_note": "También hay una versión oficial para Android que se instala sin Google Play: <a href='{R}babel/'>Descargar (Android)</a> · En iPhone o computadora, usa la versión web: <a href='{R}tsuuyaku.html'>Más información</a> (en japonés)"
+    },
+    "enishi": {
+      "small": "ENYTHING",
+      "name": "Enything",
+      "short": "Enything",
+      "card": "Una app de mensajería, como WhatsApp o LINE, con traducción incorporada.",
+      "hitokoto": "Una app de mensajería con traducción incorporada.<br>Tú escribes en tu idioma y llega en el suyo.",
+      "photos": [
+        ["Pantalla de Enything del cliente: un mensaje dicho en vietnamita", "El cliente habla", "(en su propio idioma)"],
+        ["Pantalla de Enything del personal: el mensaje del cliente llega en japonés", "El personal lee y responde", "(en japonés)"],
+        ["Pantalla de Enything del cliente: la respuesta llega en vietnamita", "Llega la respuesta", "(en el idioma del cliente)"]
+      ],
+      "handy": [
+        "Un cliente extranjero te avisa de un problema (“Se rompió el calentador”) en su idioma, y tú lo lees y respondes en el tuyo.",
+        "Sigue chateando o llamando, con traducción, con gente que conociste viajando o por un hobby.",
+        "Conéctate con un botón, sin intercambiar usuarios."
+      ],
+      "ask": "Úsala para tus mensajes del día a día y envíanos, desde los comentarios de la app, lo que se tradujo mal o no se entendió.",
+      "tok": {"b": "Ventaja exclusiva de Enything: Puntos Beta y Ranking Beta", "p": ["Cuanto más la uses, más Puntos Beta ganarás y aparecerás en el Ranking Beta. Los mejores testers empezarán con un rango más alto cuando la app salga oficialmente."], "chui": "No hay recompensa en dinero. Los puntos se reinician cuando termina la beta."}
+    },
+    "kotodama": {
+      "small": "KOTODAMA",
+      "name": "Kotodama (Grabadora)",
+      "short": "Kotodama",
+      "card": "Una app para grabar reuniones y conversaciones en el lugar de trabajo, parte de nuestro sistema de actas.",
+      "hitokoto": "Una app para grabar reuniones y conversaciones en el lugar de trabajo.<br>Graba con tu móvil y la conversación queda guardada como texto.",
+      "photos": [
+        ["Kotodama antes de grabar: un gran botón rojo en el centro", "Tócalo y empieza a grabar", "Con un solo botón"],
+        ["Kotodama grabando: el tiempo y un botón para terminar", "Grabando", "Sigue grabando aunque apagues la pantalla"]
+      ],
+      "handy": [
+        "Ya no hace falta que alguien tome notas en las reuniones. Graba con un botón y, al terminar, la IA lo resume en pocas líneas.",
+        "Se acabó el “¡Pero si te lo dije la semana pasada!”. Busca quién dijo qué y cuándo, y vuelve a escucharlo después.",
+        "Sirve también en obra o de camino. Sigue grabando con la pantalla apagada y guarda también las notas tras una llamada."
+      ],
+      "ask": "Toca el botón de grabar una vez en una reunión. Después, lee el resumen que recibas y, si algo no se entiende, escríbenos desde “Sugerencias” en la app."
+    },
+    "dokudan": {
+      "small": "DOKUDAN",
+      "name": "DOKUDAN",
+      "short": "DOKUDAN",
+      "card": "Si tu frase hace reír, vale oro. Directos y batallas de humor.",
+      "atama_alt": "DOKUDAN: tu mejor frase se lleva el protagonismo.",
+      "hitokoto": "Si tu frase hace reír, vale oro.<br>Directos, batallas de humor y clips.",
+      "photos": [
+        ["Inicio de DOKUDAN: directos recomendados, batallas de humor y fiestas de aventura", "Elige el directo que quieres ver", "También batallas de humor y fiestas de aventura"],
+        ["Viendo un directo en DOKUDAN: botones de me gusta, comentarios y puntos", "Mira y comenta", "Elige tu idioma y los comentarios se traducen solos"],
+        ["Pantalla de clips de DOKUDAN", "Clips", "Tus momentos más graciosos se guardan"]
+      ],
+      "handy": [
+        "¿Quieres destacar con una frase ingeniosa? (Batallas de humor: tus mejores frases se convierten en clips.)",
+        "¿Quieres ver directos de gente que habla otros idiomas? (Los comentarios se traducen solos.)",
+        "¿Quieres jugar en grupo? (Fiestas de aventura: voten y luchen en equipo.)"
+      ],
+      "ask": "Mira un directo, escribe un comentario y, si algo parece raro, avísanos con el botón de comentarios de la app.",
+      "tok": {"b": "Ventaja exclusiva de DOKUDAN: Puntos Beta y Ranking Beta", "p": ["Cuanto más juegues, más Puntos Beta ganarás y aparecerás en el Ranking Beta. Los mejores testers empezarán con un rango más alto cuando la app salga oficialmente."], "chui": "Los puntos son solo para quienes aceptan compartir sus datos de uso. No hay recompensa en dinero. Los puntos se reinician cuando termina la beta."}
+    }
+  },
+  "faq_h": "Preguntas frecuentes",
+  "faq": [
+    ["¿Cuesta algo?", "No. Participar en la beta y todas las ventajas son gratis."],
+    ["No puedo abrir las páginas con mi cuenta del trabajo o de la escuela.", "Es posible que las cuentas del trabajo o de la escuela no puedan abrir los grupos de testers ni las páginas de prueba. Usa una cuenta personal de Google (Gmail)."],
+    ["¿Puedo participar con iPhone?", "Las versiones para iPhone de Enything, Kotodama y DOKUDAN llegarán muy pronto; lo anunciaremos en esta página. Babel se puede usar en iPhone con la versión web, añadiéndola a la pantalla de inicio (<a href='{R}tsuuyaku.html'>detalles, en japonés</a>)."],
+    ["¿Tengo que inscribirme en cada app por separado?", "Basta con unirte a uno de los grupos de testers. “Convertirse en tester” es una regla de Google Play, así que hay que tocarlo una vez en cada app."],
+    ["¿Los Puntos Beta se pueden cambiar por dinero?", "No. Los mejores testers empiezan con un rango más alto cuando la app sale oficialmente. Los puntos se reinician cuando termina la beta."],
+    ["No quiero que aparezca mi nombre.", "Tu nombre solo aparece en los créditos si tú quieres. Puedes participar sin aparecer."]
+  ],
+  "contact_h": "Contacto",
+  "contact_p": "Si no sabes cómo instalar la app o quieres contarnos algo, escríbenos a este correo.",
+  "back_home": "Volver al inicio de KAI Lab (en japonés)",
+  "footer_contact": "Contacto:"
+}

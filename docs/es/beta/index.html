@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Únete a la beta ｜ KAI Lab</title>
+<meta name="description" content="Prueba antes que nadie las nuevas apps de KAI Lab (Babel, Enything, Kotodama, DOKUDAN). Participar en la beta es gratis y hay ventajas para los primeros testers.">
+<meta property="og:title" content="Únete a la beta ｜ KAI Lab">
+<meta property="og:description" content="Prueba nuestras nuevas apps antes que nadie. Gratis, con ventajas para los primeros testers.">
+<meta property="og:image" content="https://kailab.co.jp/img/hero.jpg">
+<link rel="canonical" href="https://kailab.co.jp/es/beta/">
+<link rel="alternate" hreflang="ja" href="https://kailab.co.jp/beta/">
+<link rel="alternate" hreflang="en" href="https://kailab.co.jp/en/beta/">
+<link rel="alternate" hreflang="zh" href="https://kailab.co.jp/zh/beta/">
+<link rel="alternate" hreflang="ko" href="https://kailab.co.jp/ko/beta/">
+<link rel="alternate" hreflang="es" href="https://kailab.co.jp/es/beta/">
+<link rel="alternate" hreflang="x-default" href="https://kailab.co.jp/beta/">
+<link rel="icon" href="../../img/kai_logo_s.png">
+<link rel="stylesheet" href="../../seihin.css">
+<!-- このファイルは atsume/beta_kuni.py が atsume/beta_kotoba/es.json から作った物。手で直さない。 -->
+<style>
+nav a.toi{background:#fff;color:#0d2843;border-color:#fff;font-weight:700}
+nav a.logo{border:0;padding:0;backdrop-filter:none}
+html{scroll-behavior:smooth}
+section[id],#toiawase,#shitsumon{scroll-margin-top:12px}
+.lead{font-size:16px;margin:0 0 14px}
+/* 共通の特典の帯 */
+.tokuten{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:-36px 0 0;position:relative;z-index:2}
+.tokuten div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 10px 28px rgba(13,40,67,.10)}
+.tokuten b{display:block;font-size:16px;line-height:1.5;margin:0 0 4px}
+.tokuten span{display:block;color:var(--sub);font-size:14px;line-height:1.65}
+.tokuten i{font-style:normal;display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:14px;margin:0 0 6px}
+@media (prefers-color-scheme:dark){.tokuten i{color:#0b1520}}
+br.sp{display:none}
+@media (max-width:560px){br.sp{display:inline}.tokuten{gap:8px}.tokuten div{display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:12px 14px}.tokuten i{grid-row:span 2;margin:0}.tokuten b{font-size:15.5px;margin:0}.tokuten span{font-size:13.5px}}
+.tokuten-ato{font-size:14px;color:var(--sub);margin:10px 0 0}
+/* アプリの札（押すと節へ） */
+.fuda{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fuda a{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.fuda a:hover,.fuda a:focus-visible{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2),0 12px 30px rgba(27,111,120,.22);outline:none}
+.fuda img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.fuda .u{padding:12px 16px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.fuda b{font-size:17px;line-height:1.4}
+.fuda small{color:var(--sub);font-size:13.5px;line-height:1.6}
+.fuda .yaji{margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:700;color:var(--acc)}
+/* 札（受付中・準備中） */
+.fu{display:inline-block;font-size:12.5px;border-radius:99px;padding:1px 12px;font-weight:700;line-height:1.8;margin:0 6px 4px 0}
+.fu.ok{background:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){.fu.ok{color:#0b1520}}
+.fu.jb{background:var(--acc2);color:var(--acc)}
+/* アプリの節 */
+.app{border-top:1px solid var(--line);padding-top:8px;margin-top:56px}
+.app h2{margin-top:28px}
+.app .hitokoto{font-size:19px;font-weight:700;line-height:1.6;margin:6px 0 16px}
+.shashin{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:0 0 22px}
+.shashin figure{margin:0}
+.shashin img{border-radius:14px;aspect-ratio:16/10;object-fit:cover;width:100%;box-shadow:0 8px 22px rgba(13,40,67,.12)}
+.shashin figcaption{font-size:13px;color:var(--sub);margin:6px 2px 0;line-height:1.6}
+.shashin figcaption b{display:block;color:var(--ink);font-size:14px}
+/* アプリの画面写真（切らずにそのまま見せる） */
+.shashin.gamen{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));max-width:820px}
+.shashin.gamen img{aspect-ratio:auto;object-fit:contain;border:1px solid var(--line);background:#fff}
+.shashin.gamen.hiroi{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));max-width:640px}
+.atama{margin:0 0 14px}
+.atama img{border-radius:14px;width:100%;max-width:820px;box-shadow:0 8px 22px rgba(13,40,67,.12)}
+.hito.ben li b{display:block;font-size:15.5px}
+.hito.ben li span{display:block;color:var(--sub);font-size:14px;line-height:1.7;margin-top:2px}
+.app h3{font-size:17px;margin:20px 0 10px}
+.onegai{border-left:4px solid var(--acc);background:var(--card);border-radius:0 14px 14px 0;padding:12px 18px;font-size:15px;margin:18px 0 0}
+.onegai b{color:var(--acc)}
+.tok{background:var(--acc2);border-radius:14px;padding:14px 18px;font-size:15px;margin:14px 0 0}
+.tok b{display:block;color:var(--acc);margin:0 0 4px}
+.tok p{margin:0 0 6px}
+.tok p:last-child{margin:0}
+.tok .chui{font-size:13.5px;color:var(--sub)}
+/* 参加のボタン（押すと手順が開く） */
+.sanka{margin:20px 0 0}
+.sanka details{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sanka summary{list-style:none;cursor:pointer;display:block;background:var(--acc);color:#fff;text-align:center;font-weight:800;font-size:17px;padding:14px 18px}
+.sanka summary::-webkit-details-marker{display:none}
+.sanka summary::after{content:"　▼";font-size:13px}
+.sanka details[open] summary::after{content:"　▲"}
+@media (prefers-color-scheme:dark){.sanka summary{color:#0b1520}}
+.sanka .te{padding:16px 18px 18px}
+.sanka ol{margin:0;padding-left:1.4em}
+.sanka li{margin:0 0 14px}
+.sanka li b{display:block}
+.sanka li span{display:block;color:var(--sub);font-size:14px;line-height:1.65}
+.sanka .btn{margin:8px 8px 0 0;padding:8px 20px;font-size:15px}
+@media (prefers-color-scheme:dark){.sanka .btn:not(.s){color:#0b1520}}
+.sanka .chui{font-size:13.5px;color:var(--sub);margin:4px 0 0}
+.sanka .mada{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:16px 18px;text-align:center}
+.sanka .mada p{margin:6px 0 0;font-size:14px;color:var(--sub)}
+.yoko{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+/* よくある質問 */
+.qa details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 16px;font-size:15.5px}
+.qa details p{margin:0;padding:0 16px 14px;font-size:15px;color:var(--sub)}
+.toibox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.toibox p{margin:0 0 10px;font-size:15px}
+@media (prefers-color-scheme:dark){.toibox .btn{color:#0b1520}}
+/* 言葉の切り替え（atsume/beta_kuni.py が書く） */
+.gengo{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:12px 0 0;font-size:12.5px;line-height:1.7}
+.gengo a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:1px 11px}
+.gengo a:hover{background:rgba(255,255,255,.14)}
+.gengo a[aria-current]{background:#fff;color:#0d2843;border-color:#fff;font-weight:700}
+#gengo-obi{background:#0d2843;color:#fff;font-size:15px;line-height:1.5}
+#gengo-obi .w{display:flex;align-items:center;gap:10px;padding-top:9px;padding-bottom:9px}
+#gengo-obi a{color:#fff;font-weight:700;flex:1;text-decoration:underline;text-underline-offset:3px}
+#gengo-obi button{flex:none;background:none;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+
+</style>
+</head>
+<body>
+<header class="hero" style="background-image:url(../../img/hero.jpg)">
+<div class="w">
+<div class="gengo" aria-label="Elegir idioma"><a href="../../beta/" lang="ja" hreflang="ja">日本語</a><a href="../../en/beta/" lang="en" hreflang="en">English</a><a href="../../zh/beta/" lang="zh" hreflang="zh">简体中文</a><a href="../../ko/beta/" lang="ko" hreflang="ko">한국어</a><a href="../../es/beta/" lang="es" hreflang="es" aria-current="page">Español</a></div>
+<nav><a class="logo" href="../../" title="Inicio de KAI Lab (en japonés)"><img src="../../img/kai_logo_shiro_s.png" alt="KAI"></a><span class="sp"></span><a class="toi" href="#toiawase">Contacto</a><a href="../../" title="Inicio de KAI Lab (en japonés)">← Inicio</a></nav>
+<div class="hero-in">
+<span class="tag">Beta abierta · Gratis</span>
+<h1>Prueba nuestras apps<br>antes que nadie.</h1>
+<p>En KAI Lab mejoramos nuestras apps escuchando a quienes las usan. Si te unes a la beta, podrás usarlas antes del lanzamiento, y todo lo que nos cuentes llegará directo al equipo. Además, los testers tienen ventajas.</p>
+</div>
+</div>
+</header>
+<main class="w">
+
+<div class="tokuten" aria-label="Ventajas para los testers (todas las apps)">
+<div><i>1</i><b>Insignia de “Tester pionero”</b><span>Una insignia junto a tu nombre que se queda incluso tras el lanzamiento oficial.</span></div>
+<div><i>2</i><b>Las versiones nuevas, primero</b><span>Recibe las mejoras y funciones nuevas antes que nadie.</span></div>
+<div><i>3</i><b>Respondemos a tus comentarios</b><span>Cuéntanos lo que notes y el equipo te contestará. Si usamos tu idea, te avisaremos: “Lo arreglamos gracias a ti”.</span></div>
+<div><i>4</i><b>Tu nombre en los créditos</b><span>Cuando la app salga oficialmente, te incluiremos entre las personas que ayudaron a crearla (solo si quieres).</span></div>
+</div>
+<p class="tokuten-ato">Estas ventajas valen para todas las apps. Participar y las ventajas son gratis; no hay recompensa en dinero. Las ventajas propias de cada app están en su sección, más abajo.</p>
+
+<h2><small>APPS</small>Apps que puedes probar</h2>
+<p class="lead">Toca una app para ver qué hace y cómo unirte.</p>
+<div class="fuda">
+<a href="#babel"><img src="../../img/p/tsuuyaku_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">Beta abierta</span></div><b>Babel</b><small>Una app de interpretación: hablas y la otra persona lo lee al instante en su idioma.</small><span class="yaji">Ver más ↓</span></div></a>
+<a href="#enishi"><img src="../../img/beta/enishi_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">Beta abierta</span></div><b>Enything</b><small>Una app de mensajería, como WhatsApp o LINE, con traducción incorporada.</small><span class="yaji">Ver más ↓</span></div></a>
+<a href="#kotodama"><img src="../../img/beta/kotodama_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu jb">Muy pronto</span></div><b>Kotodama (Grabadora)</b><small>Una app para grabar reuniones y conversaciones en el lugar de trabajo, parte de nuestro sistema de actas.</small><span class="yaji">Ver más ↓</span></div></a>
+<a href="#dokudan"><img src="../../img/beta/dokudan_feature.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu jb">Muy pronto</span></div><b>DOKUDAN</b><small>Si tu frase hace reír, vale oro. Directos y batallas de humor.</small><span class="yaji">Ver más ↓</span></div></a>
+</div>
+
+<section class="app" id="join">
+<h2><small>HOW TO JOIN</small>Cómo unirte</h2>
+<div class="toibox">
+<h3 style="margin-top:0">Android</h3>
+<ol style="margin:0 0 14px;padding-left:1.4em"><li><b>Únete al grupo de testers</b> de la app en Google Groups con una cuenta personal de Google (Gmail).</li><li>En la página de pruebas de Google Play, <b>toca “Convertirse en tester”</b>.</li><li><b>Instala la app</b> desde Google Play.</li></ol>
+<h3>iPhone</h3>
+<p>Usaremos TestFlight de Apple. <b>Muy pronto</b>: estamos esperando la revisión de Apple.</p>
+<p class="tokuten-ato" style="margin:8px 0 0">Las cuentas de Google del trabajo o de la escuela pueden no funcionar. Usa una cuenta personal de Google (Gmail).</p><p class="tokuten-ato" style="margin:8px 0 0">Las pantallas de las fotos están en japonés. Si Google Play dice que una app no está disponible en tu país, escríbenos a <a href='mailto:partners@kai-lab.jp'>partners@kai-lab.jp</a>.</p>
+</div>
+</section>
+
+<section class="app" id="babel">
+<h2><small>BABEL</small>Babel</h2>
+<div class="yoko"><span class="fu ok">Beta abierta (Android)</span><span class="fu jb">App para iPhone muy pronto · versión web disponible</span></div>
+<p class="hitokoto">Hablas, y la otra persona lo lee al instante en su idioma.<br>Nuestro lema: “Unir el mundo”.</p>
+<div class="shashin gamen">
+<figure><img src="../../img/beta/babel_g1.jpg" alt="Pantalla de Babel: frases en japonés e inglés una junto a otra con el mismo número" loading="lazy"><figcaption><b>Hablas y aparece la traducción</b>Las frases con el mismo número se corresponden</figcaption></figure><figure><img src="../../img/beta/babel_g2.jpg" alt="Pantalla de Babel del cliente: su idioma aparece arriba" loading="lazy"><figcaption><b>El cliente ve su idioma arriba</b>Cara a cara, cada uno lee el suyo</figcaption></figure><figure><img src="../../img/beta/babel_g3.jpg" alt="Pantalla de Babel mostrando un código QR (difuminado en esta foto)" loading="lazy"><figcaption><b>Conéctate con un código QR</b>El cliente no necesita instalar nada (el QR está difuminado)</figcaption></figure>
+</div>
+<h3>Ideal para</h3>
+<ul class="hito ben">
+<li><b>Cuando un cliente o visitante habla otro idioma</b><span>La traducción aparece al momento y las dos versiones se alinean con el mismo número, así sabes qué corresponde a qué aunque no entiendas el idioma. Sigue la conversación con calma.</span></li>
+<li><b>Cuando la otra persona no tiene la app</b><span>Solo muestra un código QR. La otra persona lo escanea con la cámara de su móvil y lo lee todo en su idioma.</span></li>
+<li><b>Cuando hablan cara a cara</b><span>En la pantalla del cliente, su idioma aparece arriba, así que dos personas con un solo móvil pueden leer cada una en su idioma. Funciona en 21 idiomas.</span></li>
+</ul>
+<p class="onegai"><b>Lo que te pedimos: </b>Mantén la app instalada 14 días. Ábrela al menos una vez cuando hables con alguien y cuéntanos por voz, desde “Comentarios / Reportar un problema” en la app, lo que se tradujo mal o fue difícil de usar.</p>
+<div class="tok"><b>Ventaja exclusiva de Babel</b><p>Después del lanzamiento, tendrás un periodo de prueba gratis de nuestra traducción premium (anunciaremos la duración cuando esté decidida).</p></div>
+<div class="sanka">
+<details>
+<summary>Unirme a la beta de Babel</summary>
+<div class="te">
+<ol>
+<li><b>① Únete al grupo de testers</b><span>Ábrelo con una cuenta personal de Google (Gmail) y toca “Unirse al grupo”.</span><a class="btn" href="https://groups.google.com/g/babel-testers" target="_blank" rel="noopener">Grupo de testers de Babel</a></li>
+<li><b>② Hazte tester (Android)</b><span>Toca “Convertirse en tester” y luego instala la app desde Google Play.</span><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">Convertirse en tester</a></li>
+</ol>
+<p class="chui">Las cuentas del trabajo o de la escuela pueden no funcionar. Usa una cuenta personal de Google (Gmail).<br>También hay una versión oficial para Android que se instala sin Google Play: <a href='../../babel/'>Descargar (Android)</a> · En iPhone o computadora, usa la versión web: <a href='../../tsuuyaku.html'>Más información</a> (en japonés)</p>
+</div>
+</details>
+</div>
+</section>
+<section class="app" id="enishi">
+<h2><small>ENYTHING</small>Enything</h2>
+<div class="yoko"><span class="fu ok">Beta abierta (Android)</span><span class="fu jb">Versión para iPhone muy pronto</span></div>
+<p class="hitokoto">Una app de mensajería con traducción incorporada.<br>Tú escribes en tu idioma y llega en el suyo.</p>
+<div class="shashin gamen">
+<figure><img src="../../img/beta/enishi_g1.jpg" alt="Pantalla de Enything del cliente: un mensaje dicho en vietnamita" loading="lazy"><figcaption><b>El cliente habla</b>(en su propio idioma)</figcaption></figure><figure><img src="../../img/beta/enishi_g2.jpg" alt="Pantalla de Enything del personal: el mensaje del cliente llega en japonés" loading="lazy"><figcaption><b>El personal lee y responde</b>(en japonés)</figcaption></figure><figure><img src="../../img/beta/enishi_g3.jpg" alt="Pantalla de Enything del cliente: la respuesta llega en vietnamita" loading="lazy"><figcaption><b>Llega la respuesta</b>(en el idioma del cliente)</figcaption></figure>
+</div>
+<h3>Ideal para</h3>
+<ul class="hito">
+<li>Un cliente extranjero te avisa de un problema (“Se rompió el calentador”) en su idioma, y tú lo lees y respondes en el tuyo.</li>
+<li>Sigue chateando o llamando, con traducción, con gente que conociste viajando o por un hobby.</li>
+<li>Conéctate con un botón, sin intercambiar usuarios.</li>
+</ul>
+<p class="onegai"><b>Lo que te pedimos: </b>Úsala para tus mensajes del día a día y envíanos, desde los comentarios de la app, lo que se tradujo mal o no se entendió.</p>
+<div class="tok"><b>Ventaja exclusiva de Enything: Puntos Beta y Ranking Beta</b><p>Cuanto más la uses, más Puntos Beta ganarás y aparecerás en el Ranking Beta. Los mejores testers empezarán con un rango más alto cuando la app salga oficialmente.</p><p class="chui">No hay recompensa en dinero. Los puntos se reinician cuando termina la beta.</p></div>
+<div class="sanka">
+<details>
+<summary>Unirme a la beta de Enything</summary>
+<div class="te">
+<ol>
+<li><b>① Únete al grupo de testers</b><span>Ábrelo con una cuenta personal de Google (Gmail) y toca “Unirse al grupo”.</span><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Grupo de testers de Enything</a></li>
+<li><b>② Hazte tester (Android)</b><span>Toca “Convertirse en tester” y luego instala la app desde Google Play.</span><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Convertirse en tester</a></li>
+</ol>
+<p class="chui">Las cuentas del trabajo o de la escuela pueden no funcionar. Usa una cuenta personal de Google (Gmail).</p>
+</div>
+</details>
+</div>
+</section>
+<section class="app" id="kotodama">
+<h2><small>KOTODAMA</small>Kotodama (Grabadora)</h2>
+<div class="yoko"><span class="fu jb">Inscripciones muy pronto</span><span class="fu jb">Versión para iPhone muy pronto</span></div>
+<p class="hitokoto">Una app para grabar reuniones y conversaciones en el lugar de trabajo.<br>Graba con tu móvil y la conversación queda guardada como texto.</p>
+<div class="shashin gamen hiroi">
+<figure><img src="../../img/beta/kotodama_g1.jpg" alt="Kotodama antes de grabar: un gran botón rojo en el centro" loading="lazy"><figcaption><b>Tócalo y empieza a grabar</b>Con un solo botón</figcaption></figure><figure><img src="../../img/beta/kotodama_g2.jpg" alt="Kotodama grabando: el tiempo y un botón para terminar" loading="lazy"><figcaption><b>Grabando</b>Sigue grabando aunque apagues la pantalla</figcaption></figure>
+</div>
+<h3>Ideal para</h3>
+<ul class="hito">
+<li>Ya no hace falta que alguien tome notas en las reuniones. Graba con un botón y, al terminar, la IA lo resume en pocas líneas.</li>
+<li>Se acabó el “¡Pero si te lo dije la semana pasada!”. Busca quién dijo qué y cuándo, y vuelve a escucharlo después.</li>
+<li>Sirve también en obra o de camino. Sigue grabando con la pantalla apagada y guarda también las notas tras una llamada.</li>
+</ul>
+<p class="onegai"><b>Lo que te pedimos: </b>Toca el botón de grabar una vez en una reunión. Después, lee el resumen que recibas y, si algo no se entiende, escríbenos desde “Sugerencias” en la app.</p>
+<div class="sanka"><div class="mada"><span class="fu jb">Muy pronto</span><p>Lo anunciaremos en esta página en cuanto se abran las inscripciones.</p></div></div>
+</section>
+<section class="app" id="dokudan">
+<h2><small>DOKUDAN</small>DOKUDAN</h2>
+<div class="yoko"><span class="fu jb">Inscripciones muy pronto</span><span class="fu jb">Versión para iPhone muy pronto</span></div>
+<p class="hitokoto">Si tu frase hace reír, vale oro.<br>Directos, batallas de humor y clips.</p>
+<div class="atama"><img src="../../img/beta/dokudan_feature.jpg" alt="DOKUDAN: tu mejor frase se lleva el protagonismo." loading="lazy"></div>
+<div class="shashin gamen">
+<figure><img src="../../img/beta/dokudan_g1.jpg" alt="Inicio de DOKUDAN: directos recomendados, batallas de humor y fiestas de aventura" loading="lazy"><figcaption><b>Elige el directo que quieres ver</b>También batallas de humor y fiestas de aventura</figcaption></figure><figure><img src="../../img/beta/dokudan_g2.jpg" alt="Viendo un directo en DOKUDAN: botones de me gusta, comentarios y puntos" loading="lazy"><figcaption><b>Mira y comenta</b>Elige tu idioma y los comentarios se traducen solos</figcaption></figure><figure><img src="../../img/beta/dokudan_g3.jpg" alt="Pantalla de clips de DOKUDAN" loading="lazy"><figcaption><b>Clips</b>Tus momentos más graciosos se guardan</figcaption></figure>
+</div>
+<h3>Ideal para</h3>
+<ul class="hito">
+<li>¿Quieres destacar con una frase ingeniosa? (Batallas de humor: tus mejores frases se convierten en clips.)</li>
+<li>¿Quieres ver directos de gente que habla otros idiomas? (Los comentarios se traducen solos.)</li>
+<li>¿Quieres jugar en grupo? (Fiestas de aventura: voten y luchen en equipo.)</li>
+</ul>
+<p class="onegai"><b>Lo que te pedimos: </b>Mira un directo, escribe un comentario y, si algo parece raro, avísanos con el botón de comentarios de la app.</p>
+<div class="tok"><b>Ventaja exclusiva de DOKUDAN: Puntos Beta y Ranking Beta</b><p>Cuanto más juegues, más Puntos Beta ganarás y aparecerás en el Ranking Beta. Los mejores testers empezarán con un rango más alto cuando la app salga oficialmente.</p><p class="chui">Los puntos son solo para quienes aceptan compartir sus datos de uso. No hay recompensa en dinero. Los puntos se reinician cuando termina la beta.</p></div>
+<div class="sanka"><div class="mada"><span class="fu jb">Muy pronto</span><p>Lo anunciaremos en esta página en cuanto se abran las inscripciones.</p></div></div>
+</section>
+
+<section class="app qa" id="shitsumon">
+<h2><small>FAQ</small>Preguntas frecuentes</h2>
+<details><summary>¿Cuesta algo?</summary><p>No. Participar en la beta y todas las ventajas son gratis.</p></details>
+<details><summary>No puedo abrir las páginas con mi cuenta del trabajo o de la escuela.</summary><p>Es posible que las cuentas del trabajo o de la escuela no puedan abrir los grupos de testers ni las páginas de prueba. Usa una cuenta personal de Google (Gmail).</p></details>
+<details><summary>¿Puedo participar con iPhone?</summary><p>Las versiones para iPhone de Enything, Kotodama y DOKUDAN llegarán muy pronto; lo anunciaremos en esta página. Babel se puede usar en iPhone con la versión web, añadiéndola a la pantalla de inicio (<a href='../../tsuuyaku.html'>detalles, en japonés</a>).</p></details>
+<details><summary>¿Tengo que inscribirme en cada app por separado?</summary><p>Basta con unirte a uno de los grupos de testers. “Convertirse en tester” es una regla de Google Play, así que hay que tocarlo una vez en cada app.</p></details>
+<details><summary>¿Los Puntos Beta se pueden cambiar por dinero?</summary><p>No. Los mejores testers empiezan con un rango más alto cuando la app sale oficialmente. Los puntos se reinician cuando termina la beta.</p></details>
+<details><summary>No quiero que aparezca mi nombre.</summary><p>Tu nombre solo aparece en los créditos si tú quieres. Puedes participar sin aparecer.</p></details>
+</section>
+
+<section id="toiawase">
+<h2><small>CONTACT</small>Contacto</h2>
+<div class="toibox">
+<p>Si no sabes cómo instalar la app o quieres contarnos algo, escríbenos a este correo.</p>
+<p style="font-weight:700;margin:0 0 4px">KAI Lab</p>
+<a class="btn" href="mailto:partners@kai-lab.jp" style="word-break:break-all;margin:0">partners@kai-lab.jp</a>
+</div>
+</section>
+
+<div class="owari"><a class="btn s" href="../../">Volver al inicio de KAI Lab (en japonés)</a></div>
+<footer>© KAI Lab<span class="toi1">Contacto: <a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></span></footer>
+</main>
+</body>
+</html>
