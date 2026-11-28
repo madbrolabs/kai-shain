@@ -206,6 +206,49 @@ def soto_dake(naisho: Path, x: dict, ng: list[str], m: dict | None) -> tuple[dic
             "e": (dst / "e.jpg").is_file(), "kouhou": kouhou, "atari": 0 if kouhou else 1, "shimon": "", "link": link}, kawatta
 
 
+TSUTSUMI = ('<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1">'
+            '</head><body>')  # 正本が頁の中身だけの時に包む頭（元に包みがあれば、元の包みをそのまま使う）
+
+
+def seihon_utsusu(naisho: Path) -> None:
+    """台帳の元（moto）に「正本」が別にある物は、正本の方が新しければ元へ写してから使う（2026-11-29 総務部の決め）。
+    対応表＝内緒の場所/eigyou/seihon.json {"元の場所": "正本の場所"}。上書きの前の元は 内緒の場所/_bak/eigyou_seihon/ へ。
+    正本が頁の中身だけ（<!doctype が無い）の時は、元の1行目の包みと末尾の </body></html> で包む。"""
+    try:
+        hyou = json.loads((naisho / "eigyou" / "seihon.json").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return
+    except Exception as e:
+        log(naisho, f"正本の対応表が読めません {type(e).__name__}")
+        return
+    for moto_s, sei_s in hyou.items():
+        moto, sei = Path(moto_s), Path(sei_s)
+        if not sei.is_file():
+            log(naisho, f"正本が見つからないので、元のまま使う：{sei.name}")
+            continue
+        if moto.is_file() and sei.stat().st_mtime <= moto.stat().st_mtime:
+            continue
+        mae = moto.read_bytes().decode("utf-8") if moto.is_file() else ""
+        nl = "\r\n" if "\r\n" in mae else "\n"
+        atarashii = sei.read_bytes().decode("utf-8").lstrip("﻿").replace("\r\n", "\n")
+        if moto.suffix.lower() in (".html", ".htm") and not atarashii.lstrip().lower().startswith("<!doctype"):
+            ichi = mae.replace("\r\n", "\n").split("\n", 1)[0]
+            atama = ichi if ichi.lower().startswith("<!doctype") else TSUTSUMI
+            atarashii = atama + "\n" + atarashii.rstrip("\n") + "\n\n</body></html>"
+        atarashii = atarashii.replace("\n", nl)
+        if atarashii == mae:
+            continue
+        if mae:
+            bak = naisho / "_bak" / "eigyou_seihon"
+            bak.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(moto, bak / f"{moto.stem}_{dt.datetime.now():%Y%m%d_%H%M%S}{moto.suffix}")
+        moto.parent.mkdir(parents=True, exist_ok=True)
+        tmp = moto.with_name(moto.name + ".tmp")
+        tmp.write_bytes(atarashii.encode("utf-8"))
+        os.replace(tmp, moto)
+        log(naisho, f"正本の新しい中身を元へ写した：{sei.name} → {moto.parent.name}/{moto.name}")
+
+
 def tsukuru(naisho: Path) -> tuple[list[dict], bool]:
     priv = naisho / "eigyou"
     (priv / "moji").mkdir(parents=True, exist_ok=True)
@@ -215,6 +258,7 @@ def tsukuru(naisho: Path) -> tuple[list[dict], bool]:
         mae = {x["id"]: x for x in json.loads((priv / "tana.json").read_text(encoding="utf-8")).get("tana", [])}
     except Exception:
         mae = {}
+    seihon_utsusu(naisho)
     ng = scrub_kotoba()
     rows = [x for x in seika.matomeru() if str(x.get("busho", "")).strip() == seika.EIGYOU]
     tana, mita_shimon, kawatta = [], set(), False
