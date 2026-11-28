@@ -1,0 +1,190 @@
+{
+ "ja": {
+  "title": "プライバシーポリシー",
+  "ban": "版 1.1（2026年11月29日）",
+  "mae": "独壇場（DOKUDAN）は、KAI Lab Japan が作る配信の場です。縁ything（エニシ）の印で入ります。ここでは、独壇場が集める物・使い方・消し方を、やさしい言葉で書きます。",
+  "sections": [
+   {
+    "h": "集める物と使い道",
+    "li": [
+     "縁ything の印：入った人を見分けるため。名前・アイコンは縁ything に書いた物を使います。電話番号は独壇場には渡りません。",
+     "コメントの字：配信の部屋の人へ届けるため。自動翻訳が入っている時は、訳すために通訳の働き（外の AI サービス）へ渡ります。",
+     "配信の映像と声：見る人へ流れるだけで、保存しません。切り抜きは、ご本人が作った物だけが残ります。",
+     "配信の一コマの絵（カードの絵）：一覧に出すため、親の機械が最新の1枚だけを覚えます。保存はせず、配信を閉じると消えます。",
+     "投票・❤・ポイント：遊びの結果を出すため。ポイントはベータの印で、お金には替わりません。",
+     "順番セッションの音と素材広場の音：ご本人が録った音を、ご本人が選んだ範囲（順番セッションの中だけ／素材広場にも出す／どこにも出さない）でだけ使います。広場の音には聞こえない印を入れます。",
+     "通報：安全のため。通報された相手は押した人の画面から消え、記録は残ります。",
+     "お試しで参加（Demo）：入らずに全部の機能を試せます。付いたポイントとチャンネル登録は試しの帳面だけにあり、縁ything には送らず、1時間で丸ごと消えます。お金を払う所は使えません。"
+    ]
+   },
+   {
+    "h": "提供は、ご本人が押した時だけ",
+    "li": [
+     "コメントの字・配信の声と字幕・投票を、会社のデータづくりに使うのは、ご本人が画面で中身を見て「提供する」を押した時だけです。",
+     "押さなくても、見る・参加することは出来ます（お礼のポイントが付かないだけです）。",
+     "提供したデータからは、名前や番号を機械で伏せます。"
+    ]
+   },
+   {
+    "h": "使わない物",
+    "li": [
+     "広告は出しません。広告の識別子を集めません。",
+     "位置の情報は集めません。",
+     "アプリの使われ方を数える仕組み（Analytics など）は入れていません。"
+    ]
+   },
+   {
+    "h": "守り",
+    "li": [
+     "送る時はすべて暗号化（https）します。",
+     "マイクとカメラは、配信や順番セッションでご本人が使う時だけ開きます。",
+     "嫌な事をされたら、だれでも通報できます（見るだけの人も）。"
+    ]
+   },
+   {
+    "id": "kesu",
+    "h": "消し方（アカウントとデータの削除）",
+    "li": [
+     "この節は、アプリ「独壇場（DOKUDAN）」のアカウントとデータの消し方です。独壇場は KAI Lab Japan が作っています。",
+     "独壇場のアカウントは、縁ything（エニシ）のアカウントにつながっています。縁ything のアカウントを消すと、独壇場の分も消えます。",
+     "お試し（Demo）で使った分は、手順なしで1時間たつと自動で消えます。"
+    ],
+    "bu": [
+     {
+      "h": "消す手順",
+      "ol": [
+       "下の「アカウントを消す（縁ything）」を押します。縁ything の消す頁が開きます（アプリの中からは、縁ything の設定の「アカウントを消す」でも同じです）。",
+       "縁ything に入っていない時は、届いたリンクか電話番号を入れて「次へ」を押します。",
+       "「アカウントを消す」を押します。",
+       "「アカウントを消しますか？」と出たら「消す」を押します。",
+       "縁ything のアカウントはその場で消えます。独壇場の分も、1日以内に自動で消えます。"
+      ]
+     },
+     {
+      "h": "消える物",
+      "li": [
+       "名前とアイコンの写し・ユーザーの番号・入場券",
+       "コメント（字と声）・投票・❤",
+       "ポイントの控え・チャンネル登録",
+       "作った切り抜き・録った音・リミックス",
+       "見た記録・設定"
+      ]
+     },
+     {
+      "h": "残る物と残る期間",
+      "li": [
+       "通報の記録：安全のために残し、1年たったら消します。",
+       "提供して渡したデータ：名前と番号を伏せたまま残ります（伏せてあるので、どなたの物か分からず、戻せません）。",
+       "作った人へ送ったご意見：もう送った物として残ります。",
+       "お金を払った記録：帳簿として残ります（今はベータで、払う所はまだありません）。"
+      ]
+     }
+    ]
+   },
+   {
+    "h": "お問い合わせ",
+    "li": [
+     "partners@kai-lab.jp まで、メールでお知らせください。",
+     "この頁を変える時は、上の版と日付を新しくします。"
+    ]
+   }
+  ],
+  "kesu": "アカウントを消す（縁ything）",
+  "anzen": "子どもの安全の決まり",
+  "lang": "日本語"
+ },
+ "en": {
+  "title": "Privacy Policy",
+  "ban": "Version 1.1 (November 29, 2026)",
+  "mae": "DOKUDAN is a live streaming space made by KAI Lab Japan. You sign in with your Enything (Enishi) account. This page explains, in plain words, what DOKUDAN collects, how it is used, and how to delete it.",
+  "sections": [
+   {
+    "h": "What we collect and why",
+    "li": [
+     "Your Enything sign-in: to tell who you are. Your name and icon come from your Enything profile. Your phone number is not passed to DOKUDAN.",
+     "Comment text: to deliver it to people in the stream. When auto translation is on, it is sent to a translation service (an outside AI service) to be translated.",
+     "Stream video and voice: only streamed to viewers, never saved. Only clips you make yourself are kept.",
+     "One still image of a stream (the card picture): the server keeps only the latest one in memory to show it in the list. It is not saved and disappears when the stream ends.",
+     "Votes, hearts and points: to show game results. Points are a beta mark and cannot be exchanged for money.",
+     "Sounds in Turn Sessions and the Sound Plaza: sounds you record are used only within the range you choose (only inside the session / also in the Plaza / nowhere). An inaudible mark is added to Plaza sounds.",
+     "Reports: for safety. A reported person disappears from the reporter's screen, and the report is kept.",
+     "Try it (Demo): you can try every feature without signing in. Points and channel subscriptions are kept only in a trial record, are never sent to Enything, and are erased completely after 1 hour. Paid features are not available."
+    ]
+   },
+   {
+    "h": "Contributing data only when you tap",
+    "li": [
+     "Your comment text, stream voice and captions, and votes are used for our data work only after you see the list on screen and tap \"Contribute\".",
+     "You can still watch and join without tapping (you just do not get the thank-you points).",
+     "Names and numbers are masked by machine in contributed data."
+    ]
+   },
+   {
+    "h": "What we do not use",
+    "li": [
+     "No ads. We do not collect advertising IDs.",
+     "We do not collect location.",
+     "No usage analytics (such as Analytics SDKs) are built in."
+    ]
+   },
+   {
+    "h": "Safety",
+    "li": [
+     "Everything is encrypted in transit (https).",
+     "The microphone and camera are opened only when you use them to stream or in a Turn Session.",
+     "Anyone can report bad behavior (viewers too)."
+    ]
+   },
+   {
+    "id": "kesu",
+    "h": "How to delete your account and data",
+    "li": [
+     "This section explains how to delete your account and data for the app \"DOKUDAN\" (独壇場), made by KAI Lab Japan.",
+     "Your DOKUDAN account is linked to your Enything account. When you delete your Enything account, your DOKUDAN data is deleted too.",
+     "Anything used in Try it (Demo) is erased automatically after 1 hour, with no steps needed."
+    ],
+    "bu": [
+     {
+      "h": "Steps",
+      "ol": [
+       "Tap \"Delete account (Enything)\" below. Enything's deletion page opens (inside the app, \"Delete account\" in Enything's settings does the same).",
+       "If you are not signed in to Enything, enter the link you received or your phone number and tap \"Next\".",
+       "Tap \"Delete account\".",
+       "When \"Delete your account?\" appears, tap \"Delete\".",
+       "Your Enything account is deleted right away. Your DOKUDAN data is deleted automatically within 1 day."
+      ]
+     },
+     {
+      "h": "What is deleted",
+      "li": [
+       "Copies of your name and icon, your user ID, and sign-in tickets",
+       "Comments (text and voice), votes and ❤",
+       "Point records and channel subscriptions",
+       "Clips you made, sounds you recorded, and remixes",
+       "Viewing history and settings"
+      ]
+     },
+     {
+      "h": "What is kept, and for how long",
+      "li": [
+       "Report records: kept for safety and deleted after 1 year.",
+       "Data you contributed: kept with names and numbers masked (because it is masked, it cannot be traced back to you or returned).",
+       "Feedback you sent to the makers: kept as already-sent messages.",
+       "Payment records: kept as accounting records (during the beta there is nothing to pay for yet)."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Contact",
+    "li": [
+     "Please email partners@kai-lab.jp.",
+     "When we change this page, we update the version and date above."
+    ]
+   }
+  ],
+  "kesu": "Delete account (Enything)",
+  "anzen": "Child Safety Standards",
+  "lang": "English"
+ }
+}

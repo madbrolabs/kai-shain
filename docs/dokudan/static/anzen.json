@@ -1,0 +1,172 @@
+{
+"ja": {
+"title": "子どもの安全の決まり",
+"ban": "版 1.0（2026年11月29日）",
+"mae": "アプリ「独壇場（DOKUDAN）」は、KAI Lab Japan が作る配信の場です。この頁は、子どもを性的に狙う事から子どもを守るための、独壇場の決まりです（児童の性的虐待と搾取（CSAE）への基準）。",
+"sections": [
+{
+"id": "zero",
+"h": "一切許しません",
+"li": [
+"子どもを性的に扱う物は、どんな形でも一切許しません（ゼロ容認）。",
+"子どもを狙って近づき、手なずけて誘う事（グルーミング）は許しません。",
+"子どもの性的な絵や動画（CSAM）は、作る・見せる・送る・置く・求める、どれも許しません。",
+"配信・コメント・声・切り抜き・音・名前やアイコン、独壇場のどこでも同じです。"
+]
+},
+{
+"id": "suru",
+"h": "見つけた時に会社がする事",
+"li": [
+"その配信・コメント・切り抜き・音をすぐ止めて、消します。",
+"その人を止めます。縁ything（エニシ）のアカウントごと止めるので、独壇場にも縁ything にも入れなくなります。",
+"法律に従い、国や地域の当局へ届けます。日本では警察へ、米国の窓口 NCMEC（全米行方不明・被搾取児童センター）への報告も行います。",
+"証拠として要る記録は、当局の求めに応じて残し、渡します。"
+]
+},
+{
+"id": "todoke",
+"h": "通報のしかた（アプリの中から）",
+"li": [
+"通報はだれでも出来ます。見るだけの人も、子どもも押せます。",
+"通報すると、相手はあなたの画面からすぐ消えます。通報の中身は会社の通報の一覧に届き、会社の人が見ます。"
+],
+"bu": [
+{
+"h": "配信を知らせる（入らなくても押せます）",
+"ol": [
+"配信を見る画面の上にある「⚠ この配信を知らせる」を押します。",
+"わけを1つ選びます：「体を見せる・見せろと言う」「ひどい言葉」「おどし・しつこい」「そのほか」。",
+"「ひとこと（なくても大丈夫）」に、あれば一言書きます。",
+"「通報する」を押します。「通報しました。この人はもう見えません。」と出ます。"
+]
+},
+{
+"h": "人・コメントを通報する",
+"ol": [
+"コメントの横の「⚠」（名前は「⚠通報」）を押します。配信している人の横の「⚠通報」でも同じです。",
+"「この人を通報します」と出たら、わけを1つ選びます：「体を見せる・見せろと言う」「ひどい言葉」「おどし・しつこい」「そのほか」。",
+"「通報する」を押します。「通報しました。この人はもう見えません。」と出ます。",
+"入っていない時は、先に「縁ythingで入る」を押して入ります（見るだけの人も入れば押せます）。"
+]
+},
+{
+"h": "そのほか",
+"li": [
+"声のコメントの「⚠」は、その声ごと知らせます。",
+"ボタンの無い物（切り抜き・音など）や、急いで知らせたい時は、partners@kai-lab.jp へメールしてください。",
+"子どもが今まさに危ない時は、すぐ警察（日本は 110）へ知らせてください。"
+]
+}
+]
+},
+{
+"id": "mamori",
+"h": "使える年齢と、子どもを守る仕組み",
+"li": [
+"18歳未満の方（縁ything の「年代」が「〜12」「13–17」の方）は、保護者の同意が済むまで見るだけです。コメント・配信・投票・ゲームなどの参加はできません。",
+"「縁を結ぶ」（連絡先の交換）は、18歳未満の方は使えず、18歳未満の方には頼みも届きません。大人の方どうしでも、両方が OK した時だけ結ばれます。",
+"配信している人の端末では、肌の色が多い映像を機械が見張り、見つけるとその場で配信を休みにします。見ている人の端末でも同じ見張りをして、何人分か重なると休みにします。",
+"短い間に、ちがう何人もの人が同じ配信を知らせると、配信は自動で休みになります。",
+"通報された人のその配信でのポイントは、会社が見終わるまで止めておきます。",
+"広告は出さず、位置の情報も集めません。"
+]
+},
+{
+"id": "renraku",
+"h": "子どもの安全の窓口",
+"li": [
+"partners@kai-lab.jp（KAI Lab Japan）まで、メールでお知らせください。",
+"この頁を変える時は、上の版と日付を新しくします。"
+]
+}
+],
+"privacy": "プライバシーポリシー",
+"lang": "日本語"
+},
+"en": {
+"title": "Child Safety Standards",
+"ban": "Version 1.0 (November 29, 2026)",
+"mae": "DOKUDAN (独壇場) is a live streaming app made by KAI Lab Japan. This page sets out DOKUDAN's standards against child sexual abuse and exploitation (CSAE).",
+"sections": [
+{
+"id": "zero",
+"h": "Zero tolerance",
+"li": [
+"We do not allow any content that sexualizes children, in any form (zero tolerance).",
+"We do not allow grooming: approaching, befriending or luring a child for sexual purposes.",
+"We do not allow child sexual abuse material (CSAM): making, showing, sending, posting or asking for it is all forbidden.",
+"This applies everywhere in DOKUDAN: streams, comments, voice, clips, sounds, names and icons."
+]
+},
+{
+"id": "suru",
+"h": "What we do when we find it",
+"li": [
+"We stop and remove the stream, comment, clip or sound immediately.",
+"We ban the person, together with their Enything account, so they can no longer use DOKUDAN or Enything.",
+"We report it to the authorities as required by law: the police in Japan, and NCMEC (the National Center for Missing & Exploited Children) in the United States.",
+"We keep and hand over records needed as evidence when the authorities ask for them."
+]
+},
+{
+"id": "todoke",
+"h": "How to report (inside the app)",
+"li": [
+"Anyone can report, including people who only watch and children.",
+"When you report someone, they disappear from your screen right away. Your report goes to our report list and our staff review it."
+],
+"bu": [
+{
+"h": "Report a stream (no sign-in needed)",
+"ol": [
+"On the stream screen, tap “⚠ Report this stream” at the top.",
+"Choose one reason: “Showing or asking for body exposure”, “Abusive words”, “Threats or harassment” or “Other”.",
+"If you like, write a short note in “A few words (optional)”.",
+"Tap “Report”. You will see “Reported. You won't see this person anymore.”"
+]
+},
+{
+"h": "Report a person or a comment",
+"ol": [
+"Tap “⚠” next to the comment (its name is “⚠Report”). The “⚠Report” button next to the streamer works the same way.",
+"When “Report this person” appears, choose one reason: “Showing or asking for body exposure”, “Abusive words”, “Threats or harassment” or “Other”.",
+"Tap “Report”. You will see “Reported. You won't see this person anymore.”",
+"If you are not signed in, tap “Sign in with Enything” first (people who only watch can report once signed in)."
+]
+},
+{
+"h": "Other ways",
+"li": [
+"The “⚠” on a voice comment reports that voice.",
+"For things without a button (such as clips or sounds), or when it is urgent, email partners@kai-lab.jp.",
+"If a child is in danger right now, contact the police immediately (110 in Japan, 911 in the US)."
+]
+}
+]
+},
+{
+"id": "mamori",
+"h": "Age and how we protect children",
+"li": [
+"Users under 18 (“Age group” set to “〜12” or “13–17” in Enything) can only watch until a parent or guardian agrees. They cannot comment, stream, vote or play games.",
+"“Connect” (exchanging contacts) is not available to users under 18, and requests are never delivered to them. Between adults, it only happens when both sides agree.",
+"On the streamer's device, an automatic check watches for video with a lot of skin and pauses the stream on the spot. The same check runs on viewers' devices, and the stream is paused when several of them find it.",
+"If several different people report the same stream within a short time, the stream is paused automatically.",
+"Points that a reported person earned in that stream are held until our staff finish reviewing.",
+"We show no ads and do not collect location data."
+]
+},
+{
+"id": "renraku",
+"h": "Child safety contact",
+"li": [
+"Email partners@kai-lab.jp (KAI Lab Japan).",
+"When we change this page, we update the version and date above."
+]
+}
+],
+"privacy": "Privacy Policy",
+"lang": "English"
+}
+}
