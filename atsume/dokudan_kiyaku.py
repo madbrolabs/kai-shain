@@ -124,13 +124,13 @@ ENYTHING_KESU = {
            "mae": "縁ything（エニシ）のアカウントは、次のどれかで消せます。",
            "s": [["① アプリの中で消す", "プロフィールの一番下の『🗑 アカウントを消す』を押す"],
                  ["② この頁のボタンから消す", "下のボタンから、縁ything の消す頁を開きます。"],
-                 ["③ メールで頼む", "{m} へ「アカウントを消したい」とメールしてください。7日以内に消します。", "消える物：名前・やりとり・声・写真"]],
+                 ["③ メールで頼む", "{m} へ「アカウントを消したい」とメールしてください。7日以内に消します。", "消える物：名前・やりとり・声・写真", "残る物：安全のため、通報の記録だけは残します（名前や番号は伏せています）。データ協力ですでに渡したデータは戻せません。"]],
            "btn": "🗑 アカウントを消す", "junbi": "準備中・近日ひらきます", "subject": "アカウントを消したい", "lang": "日本語", "home": "← KAI Lab トップへ"},
     "en": {"title": "How to delete your Enything account", "ban": "KAI Lab Japan / November 29, 2026",
            "mae": "You can delete your Enything account in any of these ways.",
            "s": [["① Delete in the app", "Profile → \"Delete account\""],
                  ["② Delete from this page", "Open Enything's deletion page with the button below."],
-                 ["③ Ask by email", "Email {m} with \"Delete my account\". We delete it within 7 days.", "What is deleted: your name, messages, voice and photos."]],
+                 ["③ Ask by email", "Email {m} with \"Delete my account\". We delete it within 7 days.", "What is deleted: your name, messages, voice and photos.", "Kept: for safety, only report records are kept (names and numbers are hidden). Data already shared through Data Cooperation cannot be returned."]],
            "btn": "🗑 Delete account", "junbi": "Coming soon", "subject": "Delete my account", "lang": "English", "home": "← KAI Lab"},
 }
 
