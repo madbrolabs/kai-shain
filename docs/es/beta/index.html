@@ -134,6 +134,16 @@ br.sp{display:none}
 .touroku .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .sanka+.touroku,.tok+.touroku{margin-top:14px}
 @media (prefers-color-scheme:dark){.touroku .btn{color:#0b1520}.touroku .kekka.ng{color:#ff8a80}}
+/* お願いの一言とまとめて参加の箱（2026-11-29 社長「お願いするような感じで」） */
+.hero-in p.tanomu{font-weight:700;margin-top:10px}
+.matome{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:18px 20px;margin:18px 0 0}
+.matome h3{margin:0 0 6px;font-size:18px;line-height:1.5;color:var(--acc)}
+.matome p{margin:0 0 8px;font-size:15px;line-height:1.75}
+.matome .nara{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.matome .nara .btn{margin:0;padding:8px 18px;font-size:15px}
+.matome .nara.g .btn{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.matome .chui{font-size:13.5px;color:var(--sub);margin:0}
+@media (prefers-color-scheme:dark){.matome .nara:not(.g) .btn{color:#0b1520}}
 body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",system-ui,sans-serif}
 
 </style>
@@ -147,6 +157,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <span class="tag">Beta abierta · Gratis</span>
 <h1>Prueba nuestras apps<br>antes que nadie.</h1>
 <p>En KAI Lab mejoramos nuestras apps escuchando a quienes las usan. Si te unes a la beta, podrás usarlas antes del lanzamiento, y todo lo que nos cuentes llegará directo al equipo. Además, los testers tienen ventajas.</p>
+<p class="tanomu">Somos una empresa pequeña. Aunque solo pruebes nuestras apps unos minutos, nos ayudarías muchísimo. ¿Nos harías el favor de ayudarnos con las pruebas?</p>
 </div>
 </div>
 </header>
@@ -159,6 +170,15 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <div><i>4</i><b>Tu nombre en los créditos</b><span>Cuando la app salga oficialmente, te incluiremos entre las personas que ayudaron a crearla (solo si quieres).</span></div>
 </div>
 <p class="tokuten-ato">Estas ventajas valen para todas las apps. Participar y las ventajas son gratis; no hay recompensa en dinero. Las ventajas propias de cada app están en su sección, más abajo.</p>
+<section class="matome" id="matome">
+<h3>Lo que más nos ayuda: que te unas a todas</h3>
+<p>Si te unes a «Grupo de testers de Babel» y «Grupo de testers de Enything», podrás participar en todas las apps abiertas.</p>
+<div class="nara g"><a class="btn" href="https://groups.google.com/g/babel-testers" target="_blank" rel="noopener">Grupo de testers de Babel</a><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Grupo de testers de Enything</a></div>
+<p>Después, toca «Convertirse en tester» en cada app e instálala desde Google Play.</p>
+<div class="nara"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">Babel: Convertirse en tester</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Enything: Convertirse en tester</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">DOKUDAN: Convertirse en tester</a></div>
+<p>En Google Play, una app no puede publicarse para todos hasta que al menos 12 personas participen durante 14 días seguidos.</p>
+<p class="chui">Las cuentas del trabajo o de la escuela pueden no funcionar. Usa una cuenta personal de Google (Gmail).</p>
+</section>
 <form class="touroku" id="touroku" data-basho="ue" novalidate>
 <h3>Recibe las novedades de la beta por correo</h3>
 <p>Las apps que aún no están abiertas (Kotodama) y las versiones para iPhone: te avisaremos por correo cuando abran. Solo necesitas tu correo electrónico.</p>
@@ -242,7 +262,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <li>Sigue chateando o llamando, con traducción, con gente que conociste viajando o por un hobby.</li>
 <li>Conéctate con un botón, sin intercambiar usuarios.</li>
 </ul>
-<p class="onegai"><b>Lo que te pedimos: </b>Úsala para tus mensajes del día a día y envíanos, desde los comentarios de la app, lo que se tradujo mal o no se entendió.</p>
+<p class="onegai"><b>Lo que te pedimos: </b>Mantén la app instalada 14 días. Úsala para tus mensajes del día a día y envíanos, desde los comentarios de la app, lo que se tradujo mal o no se entendió.</p>
 <div class="tok"><b>Ventaja exclusiva de Enything: Puntos Beta y Ranking Beta</b><p>Cuanto más la uses, más Puntos Beta ganarás y aparecerás en el Ranking Beta. Los mejores testers empezarán con un rango más alto cuando la app salga oficialmente.</p><p class="chui">No hay recompensa en dinero. Los puntos se reinician cuando termina la beta.</p></div>
 <div class="sanka">
 <details>
@@ -280,7 +300,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <li>Se acabó el “¡Pero si te lo dije la semana pasada!”. Busca quién dijo qué y cuándo, y vuelve a escucharlo después.</li>
 <li>Sirve también en obra o de camino. Sigue grabando con la pantalla apagada y guarda también las notas tras una llamada.</li>
 </ul>
-<p class="onegai"><b>Lo que te pedimos: </b>Toca el botón de grabar una vez en una reunión. Después, lee el resumen que recibas y, si algo no se entiende, escríbenos desde “Sugerencias” en la app.</p>
+<p class="onegai"><b>Lo que te pedimos: </b>Mantén la app instalada 14 días. Toca el botón de grabar una vez en una reunión. Después, lee el resumen que recibas y, si algo no se entiende, escríbenos desde “Sugerencias” en la app.</p>
 <div class="sanka"><div class="mada"><span class="fu jb">Muy pronto</span><p>Lo anunciaremos en esta página en cuanto se abran las inscripciones.</p></div></div>
 <form class="touroku" id="touroku-kotodama" data-basho="kotodama" data-app="kotodama" novalidate>
 <h3>Recibe las novedades de Kotodama por correo</h3>
@@ -307,7 +327,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <li>¿Quieres ver directos de gente que habla otros idiomas? (Los comentarios se traducen solos.)</li>
 <li>¿Quieres jugar en grupo? (Fiestas de aventura: voten y luchen en equipo.)</li>
 </ul>
-<p class="onegai"><b>Lo que te pedimos: </b>Mira un directo, escribe un comentario y, si algo parece raro, avísanos con el botón de comentarios de la app.</p>
+<p class="onegai"><b>Lo que te pedimos: </b>Mantén la app instalada 14 días. Mira un directo, escribe un comentario y, si algo parece raro, avísanos con el botón de comentarios de la app.</p>
 <div class="tok"><b>Ventaja exclusiva de DOKUDAN: Puntos Beta y Ranking Beta</b><p>Cuanto más juegues, más Puntos Beta ganarás y aparecerás en el Ranking Beta. Los mejores testers empezarán con un rango más alto cuando la app salga oficialmente.</p><p class="chui">Los puntos son solo para quienes aceptan compartir sus datos de uso. No hay recompensa en dinero. Los puntos se reinician cuando termina la beta.</p></div>
 <div class="sanka">
 <details>

@@ -13,6 +13,8 @@
   "tag": "Beta abierta · Gratis",
   "h1": "Prueba nuestras apps<br>antes que nadie.",
   "hero_p": "En KAI Lab mejoramos nuestras apps escuchando a quienes las usan. Si te unes a la beta, podrás usarlas antes del lanzamiento, y todo lo que nos cuentes llegará directo al equipo. Además, los testers tienen ventajas.",
+  "onegai_ue": "Somos una empresa pequeña. Aunque solo pruebes nuestras apps unos minutos, nos ayudarías muchísimo. ¿Nos harías el favor de ayudarnos con las pruebas?",
+  "matome": {"h": "Lo que más nos ayuda: que te unas a todas", "p": "Si te unes a {groups}, podrás participar en todas las apps abiertas.", "g": "«Grupo de testers de {app}»", "and": " y ", "gbtn": "Grupo de testers de {app}", "p2": "Después, toca «{btn}» en cada app e instálala desde Google Play.", "bfmt": "{app}: {btn}", "wake": "En Google Play, una app no puede publicarse para todos hasta que al menos 12 personas participen durante 14 días seguidos."},
   "perks_label": "Ventajas para los testers (todas las apps)",
   "perks": [
     ["Insignia de “Tester pionero”", "Una insignia junto a tu nombre que se queda incluso tras el lanzamiento oficial."],
@@ -101,7 +103,7 @@
         "Sigue chateando o llamando, con traducción, con gente que conociste viajando o por un hobby.",
         "Conéctate con un botón, sin intercambiar usuarios."
       ],
-      "ask": "Úsala para tus mensajes del día a día y envíanos, desde los comentarios de la app, lo que se tradujo mal o no se entendió.",
+      "ask": "Mantén la app instalada 14 días. Úsala para tus mensajes del día a día y envíanos, desde los comentarios de la app, lo que se tradujo mal o no se entendió.",
       "tok": {"b": "Ventaja exclusiva de Enything: Puntos Beta y Ranking Beta", "p": ["Cuanto más la uses, más Puntos Beta ganarás y aparecerás en el Ranking Beta. Los mejores testers empezarán con un rango más alto cuando la app salga oficialmente."], "chui": "No hay recompensa en dinero. Los puntos se reinician cuando termina la beta."}
     },
     "kotodama": {
@@ -119,7 +121,7 @@
         "Se acabó el “¡Pero si te lo dije la semana pasada!”. Busca quién dijo qué y cuándo, y vuelve a escucharlo después.",
         "Sirve también en obra o de camino. Sigue grabando con la pantalla apagada y guarda también las notas tras una llamada."
       ],
-      "ask": "Toca el botón de grabar una vez en una reunión. Después, lee el resumen que recibas y, si algo no se entiende, escríbenos desde “Sugerencias” en la app."
+      "ask": "Mantén la app instalada 14 días. Toca el botón de grabar una vez en una reunión. Después, lee el resumen que recibas y, si algo no se entiende, escríbenos desde “Sugerencias” en la app."
     },
     "dokudan": {
       "join_note": "DOKUDAN usa el grupo de testers de Enything. Si ya te uniste al grupo de Enything o de Babel, salta el ① y ve al ②.",
@@ -139,7 +141,7 @@
         "¿Quieres ver directos de gente que habla otros idiomas? (Los comentarios se traducen solos.)",
         "¿Quieres jugar en grupo? (Fiestas de aventura: voten y luchen en equipo.)"
       ],
-      "ask": "Mira un directo, escribe un comentario y, si algo parece raro, avísanos con el botón de comentarios de la app.",
+      "ask": "Mantén la app instalada 14 días. Mira un directo, escribe un comentario y, si algo parece raro, avísanos con el botón de comentarios de la app.",
       "tok": {"b": "Ventaja exclusiva de DOKUDAN: Puntos Beta y Ranking Beta", "p": ["Cuanto más juegues, más Puntos Beta ganarás y aparecerás en el Ranking Beta. Los mejores testers empezarán con un rango más alto cuando la app salga oficialmente."], "chui": "Los puntos son solo para quienes aceptan compartir sus datos de uso. No hay recompensa en dinero. Los puntos se reinician cuando termina la beta."}
     }
   },

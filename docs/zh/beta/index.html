@@ -134,6 +134,16 @@ br.sp{display:none}
 .touroku .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .sanka+.touroku,.tok+.touroku{margin-top:14px}
 @media (prefers-color-scheme:dark){.touroku .btn{color:#0b1520}.touroku .kekka.ng{color:#ff8a80}}
+/* お願いの一言とまとめて参加の箱（2026-11-29 社長「お願いするような感じで」） */
+.hero-in p.tanomu{font-weight:700;margin-top:10px}
+.matome{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:18px 20px;margin:18px 0 0}
+.matome h3{margin:0 0 6px;font-size:18px;line-height:1.5;color:var(--acc)}
+.matome p{margin:0 0 8px;font-size:15px;line-height:1.75}
+.matome .nara{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.matome .nara .btn{margin:0;padding:8px 18px;font-size:15px}
+.matome .nara.g .btn{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.matome .chui{font-size:13.5px;color:var(--sub);margin:0}
+@media (prefers-color-scheme:dark){.matome .nara:not(.g) .btn{color:#0b1520}}
 body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
 
 </style>
@@ -147,6 +157,7 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans S
 <span class="tag">内测招募 · 免费</span>
 <h1>尚未发布的新应用，<br>抢先体验。</h1>
 <p>KAI Lab 的应用，靠用户的声音一点点打磨。参加内测，就能在正式发布前抢先使用，您发现的问题会直接传达给开发团队。参加者还有专属福利。</p>
+<p class="tanomu">我们是一家小公司。哪怕只是试用几分钟，对我们也是很大的帮助。能否请您协助我们测试？</p>
 </div>
 </div>
 </header>
@@ -159,6 +170,15 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans S
 <div><i>4</i><b>名字列入“共同开发者”</b><span>正式发布时，把您的名字列入共同开发者名单（仅限希望署名的人）。</span></div>
 </div>
 <p class="tokuten-ato">以上福利适用于所有应用。参加和福利均免费，没有现金奖励。各应用的专属福利写在下方各应用的介绍中。</p>
+<section class="matome" id="matome">
+<h3>如果能一起参加，对我们帮助最大</h3>
+<p>加入“Babel 测试者群组”和“Enything 测试者群组”，即可参加所有正在招募的应用。</p>
+<div class="nara g"><a class="btn" href="https://groups.google.com/g/babel-testers" target="_blank" rel="noopener">Babel 测试者群组</a><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Enything 测试者群组</a></div>
+<p>加入群组后，请为每个应用点按“成为测试者”，再从 Google Play 安装。</p>
+<div class="nara"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">Babel：成为测试者</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Enything：成为测试者</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">DOKUDAN：成为测试者</a></div>
+<p>在 Google Play 上，每个应用都需要至少 12 位测试者连续参加 14 天，才能正式公开。</p>
+<p class="chui">公司或学校的账号可能无法打开。请使用个人 Google 账号（Gmail）。</p>
+</section>
 <form class="touroku" id="touroku" data-basho="ue" novalidate>
 <h3>通过邮件接收内测通知</h3>
 <p>尚未开放的应用（Kotodama）和 iPhone 版，开放后会发邮件通知您。只需填写邮箱即可登记。</p>
@@ -242,7 +262,7 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans S
 <li>旅行中或因兴趣认识的外国朋友，也能借助翻译继续聊天、通话。</li>
 <li>不用互加账号，一个按钮就能互相连接。</li>
 </ul>
-<p class="onegai"><b>希望测试者帮忙做的事：</b>在日常联系中用一用，把翻译不对或看不懂的地方，通过应用内的反馈发给我们。</p>
+<p class="onegai"><b>希望测试者帮忙做的事：</b>安装后保留 14 天，在日常联系中用一用，把翻译不对或看不懂的地方，通过应用内的反馈发给我们。</p>
 <div class="tok"><b>Enything 专属福利：内测积分和内测排行榜</b><p>用得越多，内测积分越多，还会登上内测排行榜。排名靠前的测试者，正式发布时可从更高等级开始。</p><p class="chui">没有现金奖励。内测结束后积分将清零。</p></div>
 <div class="sanka">
 <details>
@@ -280,7 +300,7 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans S
 <li>不再有“上周不是说过了吗”。谁在什么时候说了什么，之后都能查到、再听一遍。</li>
 <li>现场和路上的商谈也能用。关掉屏幕也会继续录音，通话后的记录也会保存下来。</li>
 </ul>
-<p class="onegai"><b>希望测试者帮忙做的事：</b>在会议或商谈中按一次录音按钮。结束后看看收到的摘要，如有不清楚的地方，请通过应用内的“改进建议”告诉我们。</p>
+<p class="onegai"><b>希望测试者帮忙做的事：</b>安装后保留 14 天，在会议或商谈中按一次录音按钮。结束后看看收到的摘要，如有不清楚的地方，请通过应用内的“改进建议”告诉我们。</p>
 <div class="sanka"><div class="mada"><span class="fu jb">即将开放</span><p>开始报名后，我们会在本页面通知。</p></div></div>
 <form class="touroku" id="touroku-kotodama" data-basho="kotodama" data-app="kotodama" novalidate>
 <h3>通过邮件接收 Kotodama（录音君） 的通知</h3>
@@ -307,7 +327,7 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans S
 <li>想看说其他语言的人直播时（评论自动翻译）</li>
 <li>想和大家一起玩时（冒险派对，投票一起战斗）</li>
 </ul>
-<p class="onegai"><b>希望测试者帮忙做的事：</b>看一次直播，写一条评论，如有奇怪的地方，请用应用内的反馈按钮告诉我们。</p>
+<p class="onegai"><b>希望测试者帮忙做的事：</b>安装后保留 14 天，看一次直播，写一条评论，如有奇怪的地方，请用应用内的反馈按钮告诉我们。</p>
 <div class="tok"><b>DOKUDAN 专属福利：内测积分和内测排行榜</b><p>玩得越多，内测积分越多，还会登上内测排行榜。排名靠前的测试者，正式发布时可从更高等级开始。</p><p class="chui">只有同意提供使用数据的测试者才能获得积分。没有现金奖励。内测结束后积分将清零。</p></div>
 <div class="sanka">
 <details>

@@ -13,6 +13,8 @@
   "tag": "Thử nghiệm beta · Miễn phí",
   "h1": "Ứng dụng chưa ra mắt,<br>dùng thử trước tiên.",
   "hero_p": "Ứng dụng của KAI Lab được hoàn thiện nhờ ý kiến của chính người dùng. Khi tham gia beta, bạn được dùng ứng dụng trước khi ra mắt, và mọi điều bạn nhận thấy sẽ đến thẳng đội ngũ phát triển. Người tham gia còn có quyền lợi riêng.",
+  "onegai_ue": "Chúng tôi là một công ty nhỏ. Chỉ cần bạn dùng thử vài phút cũng đã giúp chúng tôi rất nhiều. Bạn có thể giúp chúng tôi thử nghiệm được không ạ?",
+  "matome": {"h": "Tham gia tất cả cùng lúc là giúp chúng tôi nhiều nhất", "p": "Khi tham gia {groups}, bạn có thể tham gia tất cả các ứng dụng đang mở.", "g": "“Nhóm thử nghiệm {app}”", "and": " và ", "gbtn": "Nhóm thử nghiệm {app}", "p2": "Sau đó, hãy bấm “{btn}” cho từng ứng dụng và cài từ Google Play.", "bfmt": "{app}: {btn}", "wake": "Trên Google Play, mỗi ứng dụng cần ít nhất 12 người tham gia liên tục 14 ngày thì mới được phát hành công khai."},
   "perks_label": "Quyền lợi cho người thử nghiệm (mọi ứng dụng)",
   "perks": [
     ["Huy hiệu “Người thử nghiệm đầu tiên”", "Huy hiệu bên cạnh tên bạn, vẫn giữ nguyên sau khi ra mắt chính thức."],
@@ -101,7 +103,7 @@
         "Tiếp tục nhắn tin, gọi điện có phiên dịch với người nước ngoài quen khi đi du lịch hay qua sở thích.",
         "Kết nối chỉ bằng một nút, không cần trao đổi tài khoản."
       ],
-      "ask": "Hãy dùng cho việc liên lạc hằng ngày, và gửi cho chúng tôi những chỗ dịch sai hoặc khó hiểu qua mục góp ý trong ứng dụng.",
+      "ask": "Giữ ứng dụng trong máy 14 ngày, hãy dùng cho việc liên lạc hằng ngày, và gửi cho chúng tôi những chỗ dịch sai hoặc khó hiểu qua mục góp ý trong ứng dụng.",
       "tok": {"b": "Quyền lợi riêng của Enything: Điểm Beta và Bảng xếp hạng Beta", "p": ["Càng dùng nhiều, bạn càng tích được nhiều Điểm Beta và có tên trên Bảng xếp hạng Beta. Những người dẫn đầu sẽ bắt đầu ở hạng cao hơn khi ứng dụng ra mắt chính thức."], "chui": "Không có thưởng bằng tiền. Điểm sẽ được đặt lại khi beta kết thúc."}
     },
     "kotodama": {
@@ -119,7 +121,7 @@
         "Không còn chuyện “Tuần trước tôi nói rồi mà!”. Sau này vẫn tìm lại được ai nói gì, khi nào, và nghe lại.",
         "Dùng được cả ở công trường hay khi đang di chuyển. Tắt màn hình vẫn ghi âm, ghi chú sau cuộc gọi cũng được lưu lại."
       ],
-      "ask": "Hãy chạm nút ghi âm một lần trong một cuộc họp. Xong rồi xem bản tóm tắt nhận được, nếu có chỗ khó hiểu, hãy góp ý một câu qua mục “Đề xuất cải tiến” trong ứng dụng."
+      "ask": "Giữ ứng dụng trong máy 14 ngày, hãy chạm nút ghi âm một lần trong một cuộc họp. Xong rồi xem bản tóm tắt nhận được, nếu có chỗ khó hiểu, hãy góp ý một câu qua mục “Đề xuất cải tiến” trong ứng dụng."
     },
     "dokudan": {
       "join_note": "DOKUDAN dùng chung nhóm thử nghiệm của Enything. Nếu bạn đã tham gia nhóm Enything hoặc Babel, hãy bỏ qua ① và làm ②.",
@@ -139,7 +141,7 @@
         "Muốn xem livestream của người nói ngôn ngữ khác (bình luận được dịch tự động)",
         "Muốn chơi cùng mọi người (tiệc phiêu lưu — bỏ phiếu và cùng chiến đấu)"
       ],
-      "ask": "Xem một livestream, viết một bình luận, và nếu thấy chỗ nào lạ, hãy cho chúng tôi biết bằng nút góp ý trong ứng dụng.",
+      "ask": "Giữ ứng dụng trong máy 14 ngày, xem một livestream, viết một bình luận, và nếu thấy chỗ nào lạ, hãy cho chúng tôi biết bằng nút góp ý trong ứng dụng.",
       "tok": {"b": "Quyền lợi riêng của DOKUDAN: Điểm Beta và Bảng xếp hạng Beta", "p": ["Càng chơi nhiều, bạn càng tích được nhiều Điểm Beta và có tên trên Bảng xếp hạng Beta. Những người dẫn đầu sẽ bắt đầu ở hạng cao hơn khi ứng dụng ra mắt chính thức."], "chui": "Chỉ những người đồng ý chia sẻ dữ liệu sử dụng mới nhận được điểm. Không có thưởng bằng tiền. Điểm sẽ được đặt lại khi beta kết thúc."}
     }
   },

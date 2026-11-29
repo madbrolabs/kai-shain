@@ -13,6 +13,8 @@
   "tag": "Beta testing · Free",
   "h1": "Try our new apps<br>before anyone else.",
   "hero_p": "We build KAI Lab's apps around the people who use them. Join the beta to use our apps before they launch — and everything you notice goes straight to the team. Beta testers also get a few perks.",
+  "onegai_ue": "We're a small company. Even a few minutes of trying our apps would help us a great deal. Would you be kind enough to help us test them?",
+  "matome": {"h": "It helps us most if you join them all", "p": "Join {groups}, and you can take part in every app that's open for testing.", "g": "the “{app} tester group”", "and": " and ", "gbtn": "{app} tester group", "p2": "Then tap “{btn}” for each app and install it from Google Play.", "bfmt": "{app}: {btn}", "wake": "On Google Play, an app can't be released to the public until at least 12 people have taken part for 14 days in a row."},
   "perks_label": "Perks for beta testers (all apps)",
   "perks": [
     ["“Early Tester” badge", "A badge next to your name that stays after the official launch."],
@@ -101,7 +103,7 @@
         "Keep chatting or calling with people you met while traveling or through a hobby, with translation built in.",
         "Connect with one button — no need to swap usernames."
       ],
-      "ask": "Use it for everyday messages, and send us anything that was mistranslated or confusing through the app's feedback.",
+      "ask": "Keep the app installed for 14 days. Use it for everyday messages, and send us anything that was mistranslated or confusing through the app's feedback.",
       "tok": {"b": "Enything-only perk: Beta Points and Beta Ranking", "p": ["The more you use it, the more Beta Points you earn, and you'll appear on the Beta Ranking. Top testers start at a higher rank when the app officially launches."], "chui": "There is no cash reward. Points reset when the beta ends."}
     },
     "kotodama": {
@@ -119,7 +121,7 @@
         "No more “But I told you last week!” Look up who said what and when, and listen again later.",
         "Works on site and on the go, too. Recording continues with the screen off, and notes after a phone call are kept as well."
       ],
-      "ask": "Tap the record button once during a meeting. Afterwards, read the summary you receive, and if anything is unclear, send us a note from “Suggestions” in the app."
+      "ask": "Keep the app installed for 14 days. Tap the record button once during a meeting. Afterwards, read the summary you receive, and if anything is unclear, send us a note from “Suggestions” in the app."
     },
     "dokudan": {
       "join_note": "DOKUDAN uses the Enything tester group. If you have already joined the Enything or Babel group, skip step 1 and go to step 2.",
@@ -139,7 +141,7 @@
         "Want to watch streamers who speak other languages? (Comments are translated automatically.)",
         "Want to play together? (Adventure parties — vote and battle as a team.)"
       ],
-      "ask": "Watch one stream, post one comment, and if anything seems off, tell us with the feedback button in the app.",
+      "ask": "Keep the app installed for 14 days. Watch one stream, post one comment, and if anything seems off, tell us with the feedback button in the app.",
       "tok": {"b": "DOKUDAN-only perk: Beta Points and Beta Ranking", "p": ["The more you play, the more Beta Points you earn, and you'll appear on the Beta Ranking. Top testers start at a higher rank when the app officially launches."], "chui": "Points are only for testers who agree to share usage data. There is no cash reward. Points reset when the beta ends."}
     }
   },

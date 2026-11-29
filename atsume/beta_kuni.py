@@ -88,7 +88,17 @@ TOUROKU_CSS = """/* メールの登録の欄（atsume/beta_kuni.py が書く） 
 .touroku .tm-note{margin:10px 0 0;font-size:12.5px;color:var(--sub)}
 .touroku .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .sanka+.touroku,.tok+.touroku{margin-top:14px}
-@media (prefers-color-scheme:dark){.touroku .btn{color:#0b1520}.touroku .kekka.ng{color:#ff8a80}}"""
+@media (prefers-color-scheme:dark){.touroku .btn{color:#0b1520}.touroku .kekka.ng{color:#ff8a80}}
+/* お願いの一言とまとめて参加の箱（2026-11-29 社長「お願いするような感じで」） */
+.hero-in p.tanomu{font-weight:700;margin-top:10px}
+.matome{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:18px 20px;margin:18px 0 0}
+.matome h3{margin:0 0 6px;font-size:18px;line-height:1.5;color:var(--acc)}
+.matome p{margin:0 0 8px;font-size:15px;line-height:1.75}
+.matome .nara{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.matome .nara .btn{margin:0;padding:8px 18px;font-size:15px}
+.matome .nara.g .btn{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.matome .chui{font-size:13.5px;color:var(--sub);margin:0}
+@media (prefers-color-scheme:dark){.matome .nara:not(.g) .btn{color:#0b1520}}"""
 
 GENGO_CSS = """/* 言葉の切り替え（atsume/beta_kuni.py が書く） */
 .gengo{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:12px 0 0;font-size:12.5px;line-height:1.7}
@@ -151,6 +161,32 @@ def app_p(key, t):
     if A["ios"] and not A["ios_open"]:
         return t["app_p_ios"]
     return t["app_p_open"]
+
+
+def matome_html(M, names, btn_tester, chui):
+    """まとめて参加の箱。APPS の play_open が True の物だけ、集まりと「テスターになる」を並べる。"""
+    hiraki = [k for k in JUN_APP if APPS[k]["play_open"]]
+    if not hiraki:
+        return ""
+    E = lambda x: html.escape(x, quote=True)
+    gs = []
+    for k in hiraki:
+        url = APPS[k]["group"]
+        if url not in [u for u, _ in gs]:
+            nushi = next(j for j in JUN_APP if APPS[j]["group"] == url)   # 集まりの名前はその集まりの元のアプリ
+            gs.append((url, names[nushi]))
+    groups = M["and"].join(M["g"].replace("{app}", n) for _, n in gs)
+    g_btn = "".join(f'<a class="btn" href="{u}" target="_blank" rel="noopener">{E(M["gbtn"].replace("{app}", n))}</a>' for u, n in gs)
+    t_btn = "".join(f'<a class="btn" href="{APPS[k]["play"]}" target="_blank" rel="noopener">{E(M["bfmt"].replace("{app}", names[k]).replace("{btn}", btn_tester))}</a>' for k in hiraki)
+    return ('<section class="matome" id="matome">\n'
+            f'<h3>{E(M["h"])}</h3>\n'
+            f'<p>{E(M["p"].replace("{groups}", groups))}</p>\n'
+            f'<div class="nara g">{g_btn}</div>\n'
+            f'<p>{E(M["p2"].replace("{btn}", btn_tester))}</p>\n'
+            f'<div class="nara">{t_btn}</div>\n'
+            f'<p>{E(M["wake"])}</p>\n'
+            f'<p class="chui">{E(chui)}</p>\n'
+            '</section>')
 
 
 def touroku_p(t):
@@ -297,13 +333,20 @@ def oki(s, mae, ato, naka):
     return pat.sub(lambda m: mae + naka + ato, s, count=1), True
 
 
-def nihongo_ni_kaku(langs, kotoba, ja_t):
+def nihongo_ni_kaku(langs, kotoba, ja_t, ja_all):
     p = DOCS / "beta" / "index.html"
     raw = p.read_bytes().decode("utf-8")
     nl = "\r\n" if "\r\n" in raw else "\n"
     s = raw.replace("\r\n", "\n")
     head = "\n" + alternates(langs) + "\n<style>\n" + GENGO_CSS + "\n" + TOUROKU_CSS + "\n</style>\n"
     # メールの登録の欄：特典の下・各アプリの節の終わり・頁の終わりの動かす係
+    M = ja_all["matome"]
+    for mae, ato, naka in [
+            ("<!--tanomu_ue-->", "<!--/tanomu_ue-->", '<p class="tanomu">' + html.escape(ja_all["onegai_ue"]) + "</p>"),
+            ("<!--matome-->", "<!--/matome-->", "\n" + matome_html(M, ja_t["p_mada_app"], M["btn"], M["chui"]) + "\n")]:
+        s, ok = oki(s, mae, ato, naka)
+        if not ok:
+            sys.exit("日本語の頁に印が無い: " + mae)
     for mae, ato, naka, ikari, mae_ni in [("<!--touroku-->", "<!--/touroku-->", "\n" + touroku_form(ja_t, "ue") + "\n", None, None)] + [
             (f"<!--touroku_{k}-->", f"<!--/touroku_{k}-->", "\n" + touroku_form(ja_t, k, k) + "\n", None, k) for k in JUN_APP] + [
             ("<!--touroku_js-->", "<!--/touroku_js-->", touroku_js(ja_t, "ja"), "</body>", None)]:
@@ -454,6 +497,7 @@ body{{font-family:{T["font"]}}}
 <span class="tag">{e(T["tag"])}</span>
 <h1>{T["h1"]}</h1>
 <p>{e(T["hero_p"])}</p>
+<p class="tanomu">{e(T["onegai_ue"])}</p>
 </div>
 </div>
 </header>
@@ -463,6 +507,7 @@ body{{font-family:{T["font"]}}}
 {perks}
 </div>
 <p class="tokuten-ato">{e(T["perks_note"])}</p>
+{matome_html(T["matome"], t["p_mada_app"], T["join"]["btn_tester"], T["join"]["chui_work"])}
 {touroku_form(t, "ue")}
 
 <h2><small>APPS</small>{e(T["apps_h"])}</h2>
@@ -517,7 +562,7 @@ def main():
     for l in langs:
         if l != "ja":
             tsukuru(l, kotoba[l], langs, style)
-    nihongo_ni_kaku(langs, kotoba, touroku["ja"])
+    nihongo_ni_kaku(langs, kotoba, touroku["ja"], json.loads((KOTOBA / "ja.json").read_text(encoding="utf-8")))
     gas_kotoba(touroku)
     teishi_page(touroku, style)
     print("言葉:", " ".join(langs))

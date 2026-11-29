@@ -134,6 +134,16 @@ br.sp{display:none}
 .touroku .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .sanka+.touroku,.tok+.touroku{margin-top:14px}
 @media (prefers-color-scheme:dark){.touroku .btn{color:#0b1520}.touroku .kekka.ng{color:#ff8a80}}
+/* お願いの一言とまとめて参加の箱（2026-11-29 社長「お願いするような感じで」） */
+.hero-in p.tanomu{font-weight:700;margin-top:10px}
+.matome{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:18px 20px;margin:18px 0 0}
+.matome h3{margin:0 0 6px;font-size:18px;line-height:1.5;color:var(--acc)}
+.matome p{margin:0 0 8px;font-size:15px;line-height:1.75}
+.matome .nara{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.matome .nara .btn{margin:0;padding:8px 18px;font-size:15px}
+.matome .nara.g .btn{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.matome .chui{font-size:13.5px;color:var(--sub);margin:0}
+@media (prefers-color-scheme:dark){.matome .nara:not(.g) .btn{color:#0b1520}}
 body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",system-ui,sans-serif}
 
 </style>
@@ -147,6 +157,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <span class="tag">Thử nghiệm beta · Miễn phí</span>
 <h1>Ứng dụng chưa ra mắt,<br>dùng thử trước tiên.</h1>
 <p>Ứng dụng của KAI Lab được hoàn thiện nhờ ý kiến của chính người dùng. Khi tham gia beta, bạn được dùng ứng dụng trước khi ra mắt, và mọi điều bạn nhận thấy sẽ đến thẳng đội ngũ phát triển. Người tham gia còn có quyền lợi riêng.</p>
+<p class="tanomu">Chúng tôi là một công ty nhỏ. Chỉ cần bạn dùng thử vài phút cũng đã giúp chúng tôi rất nhiều. Bạn có thể giúp chúng tôi thử nghiệm được không ạ?</p>
 </div>
 </div>
 </header>
@@ -159,6 +170,15 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <div><i>4</i><b>Tên bạn trong danh sách người cùng xây dựng</b><span>Khi ra mắt chính thức, tên bạn sẽ có trong danh sách những người cùng xây dựng ứng dụng (chỉ khi bạn muốn).</span></div>
 </div>
 <p class="tokuten-ato">Các quyền lợi trên áp dụng cho mọi ứng dụng. Tham gia và quyền lợi đều miễn phí; không có thưởng bằng tiền. Quyền lợi riêng của từng ứng dụng được ghi ở phần giới thiệu bên dưới.</p>
+<section class="matome" id="matome">
+<h3>Tham gia tất cả cùng lúc là giúp chúng tôi nhiều nhất</h3>
+<p>Khi tham gia “Nhóm thử nghiệm Babel” và “Nhóm thử nghiệm Enything”, bạn có thể tham gia tất cả các ứng dụng đang mở.</p>
+<div class="nara g"><a class="btn" href="https://groups.google.com/g/babel-testers" target="_blank" rel="noopener">Nhóm thử nghiệm Babel</a><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Nhóm thử nghiệm Enything</a></div>
+<p>Sau đó, hãy bấm “Trở thành người thử nghiệm” cho từng ứng dụng và cài từ Google Play.</p>
+<div class="nara"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">Babel: Trở thành người thử nghiệm</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Enything: Trở thành người thử nghiệm</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">DOKUDAN: Trở thành người thử nghiệm</a></div>
+<p>Trên Google Play, mỗi ứng dụng cần ít nhất 12 người tham gia liên tục 14 ngày thì mới được phát hành công khai.</p>
+<p class="chui">Tài khoản của công ty hoặc trường học có thể không mở được. Vui lòng dùng tài khoản Google cá nhân (Gmail).</p>
+</section>
 <form class="touroku" id="touroku" data-basho="ue" novalidate>
 <h3>Nhận tin beta qua email</h3>
 <p>Các ứng dụng chưa mở (Kotodama) và bản iPhone: khi mở, chúng tôi sẽ báo cho bạn qua email. Chỉ cần địa chỉ email là đăng ký được.</p>
@@ -242,7 +262,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <li>Tiếp tục nhắn tin, gọi điện có phiên dịch với người nước ngoài quen khi đi du lịch hay qua sở thích.</li>
 <li>Kết nối chỉ bằng một nút, không cần trao đổi tài khoản.</li>
 </ul>
-<p class="onegai"><b>Điều chúng tôi mong bạn thử: </b>Hãy dùng cho việc liên lạc hằng ngày, và gửi cho chúng tôi những chỗ dịch sai hoặc khó hiểu qua mục góp ý trong ứng dụng.</p>
+<p class="onegai"><b>Điều chúng tôi mong bạn thử: </b>Giữ ứng dụng trong máy 14 ngày, hãy dùng cho việc liên lạc hằng ngày, và gửi cho chúng tôi những chỗ dịch sai hoặc khó hiểu qua mục góp ý trong ứng dụng.</p>
 <div class="tok"><b>Quyền lợi riêng của Enything: Điểm Beta và Bảng xếp hạng Beta</b><p>Càng dùng nhiều, bạn càng tích được nhiều Điểm Beta và có tên trên Bảng xếp hạng Beta. Những người dẫn đầu sẽ bắt đầu ở hạng cao hơn khi ứng dụng ra mắt chính thức.</p><p class="chui">Không có thưởng bằng tiền. Điểm sẽ được đặt lại khi beta kết thúc.</p></div>
 <div class="sanka">
 <details>
@@ -280,7 +300,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <li>Không còn chuyện “Tuần trước tôi nói rồi mà!”. Sau này vẫn tìm lại được ai nói gì, khi nào, và nghe lại.</li>
 <li>Dùng được cả ở công trường hay khi đang di chuyển. Tắt màn hình vẫn ghi âm, ghi chú sau cuộc gọi cũng được lưu lại.</li>
 </ul>
-<p class="onegai"><b>Điều chúng tôi mong bạn thử: </b>Hãy chạm nút ghi âm một lần trong một cuộc họp. Xong rồi xem bản tóm tắt nhận được, nếu có chỗ khó hiểu, hãy góp ý một câu qua mục “Đề xuất cải tiến” trong ứng dụng.</p>
+<p class="onegai"><b>Điều chúng tôi mong bạn thử: </b>Giữ ứng dụng trong máy 14 ngày, hãy chạm nút ghi âm một lần trong một cuộc họp. Xong rồi xem bản tóm tắt nhận được, nếu có chỗ khó hiểu, hãy góp ý một câu qua mục “Đề xuất cải tiến” trong ứng dụng.</p>
 <div class="sanka"><div class="mada"><span class="fu jb">Sắp mở</span><p>Khi bắt đầu nhận đăng ký, chúng tôi sẽ thông báo trên trang này.</p></div></div>
 <form class="touroku" id="touroku-kotodama" data-basho="kotodama" data-app="kotodama" novalidate>
 <h3>Nhận tin Kotodama qua email</h3>
@@ -307,7 +327,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <li>Muốn xem livestream của người nói ngôn ngữ khác (bình luận được dịch tự động)</li>
 <li>Muốn chơi cùng mọi người (tiệc phiêu lưu — bỏ phiếu và cùng chiến đấu)</li>
 </ul>
-<p class="onegai"><b>Điều chúng tôi mong bạn thử: </b>Xem một livestream, viết một bình luận, và nếu thấy chỗ nào lạ, hãy cho chúng tôi biết bằng nút góp ý trong ứng dụng.</p>
+<p class="onegai"><b>Điều chúng tôi mong bạn thử: </b>Giữ ứng dụng trong máy 14 ngày, xem một livestream, viết một bình luận, và nếu thấy chỗ nào lạ, hãy cho chúng tôi biết bằng nút góp ý trong ứng dụng.</p>
 <div class="tok"><b>Quyền lợi riêng của DOKUDAN: Điểm Beta và Bảng xếp hạng Beta</b><p>Càng chơi nhiều, bạn càng tích được nhiều Điểm Beta và có tên trên Bảng xếp hạng Beta. Những người dẫn đầu sẽ bắt đầu ở hạng cao hơn khi ứng dụng ra mắt chính thức.</p><p class="chui">Chỉ những người đồng ý chia sẻ dữ liệu sử dụng mới nhận được điểm. Không có thưởng bằng tiền. Điểm sẽ được đặt lại khi beta kết thúc.</p></div>
 <div class="sanka">
 <details>

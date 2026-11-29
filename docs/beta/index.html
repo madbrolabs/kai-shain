@@ -137,6 +137,16 @@ br.sp{display:none}
 .touroku .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .sanka+.touroku,.tok+.touroku{margin-top:14px}
 @media (prefers-color-scheme:dark){.touroku .btn{color:#0b1520}.touroku .kekka.ng{color:#ff8a80}}
+/* お願いの一言とまとめて参加の箱（2026-11-29 社長「お願いするような感じで」） */
+.hero-in p.tanomu{font-weight:700;margin-top:10px}
+.matome{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:18px 20px;margin:18px 0 0}
+.matome h3{margin:0 0 6px;font-size:18px;line-height:1.5;color:var(--acc)}
+.matome p{margin:0 0 8px;font-size:15px;line-height:1.75}
+.matome .nara{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.matome .nara .btn{margin:0;padding:8px 18px;font-size:15px}
+.matome .nara.g .btn{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.matome .chui{font-size:13.5px;color:var(--sub);margin:0}
+@media (prefers-color-scheme:dark){.matome .nara:not(.g) .btn{color:#0b1520}}
 </style>
 <!--/gengo_head-->
 </head>
@@ -160,6 +170,7 @@ x.onclick=function(){o.hidden=true;try{localStorage.setItem(K,"0")}catch(e){}};}
 <span class="tag">ベータテスト参加・無料</span>
 <h1>まだ世に出ていない<br>アプリを、<br class="sp">いちばん先に。</h1>
 <p>KAI Lab のアプリは、使う方の声で磨いています。ベータテストに参加すると、出る前のアプリを誰より先に使え、気づいた事がそのまま作りに届きます。参加した方だけの特典もあります。</p>
+<!--tanomu_ue--><p class="tanomu">小さな会社で作っています。数分さわっていただくだけでも、とても助かります。テストにご協力いただけませんか。</p><!--/tanomu_ue-->
 </div>
 </div>
 </header>
@@ -172,6 +183,17 @@ x.onclick=function(){o.hidden=true;try{localStorage.setItem(K,"0")}catch(e){}};}
 <div><i>4</i><b>「一緒に作った人」に名前</b><span>正式に出る時、一緒に作った人の欄に名前を載せます（載せたい方だけ）。</span></div>
 </div>
 <p class="tokuten-ato">特典は全アプリ共通です。参加も特典も無料で、お金のお礼はありません。アプリごとの特典は、下の各アプリの所に書いています。</p>
+<!--matome-->
+<section class="matome" id="matome">
+<h3>まとめて参加していただけると、一番助かります</h3>
+<p>「バベルの集まり」と「縁ythingの集まり」に入っていただくと、受付中のアプリ全部に参加できます。</p>
+<div class="nara g"><a class="btn" href="https://groups.google.com/g/babel-testers" target="_blank" rel="noopener">バベルの集まり</a><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">縁ythingの集まり</a></div>
+<p>集まりに入ったら、アプリごとに「テスターになる」を押して、Google Play から入れてください。</p>
+<div class="nara"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">バベル：テスターになる</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">縁ything：テスターになる</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">独壇場：テスターになる</a></div>
+<p>Google Play では、アプリごとに12人以上の方に14日間続けて参加していただかないと、一般に公開できません。</p>
+<p class="chui">会社や学校のアカウントでは開けない場合があります。個人の Google アカウント（Gmail）でお試しください。</p>
+</section>
+<!--/matome-->
 <!--touroku-->
 <form class="touroku" id="touroku" data-basho="ue" novalidate>
 <h3>ベータの案内をメールで受け取る</h3>
@@ -257,7 +279,7 @@ x.onclick=function(){o.hidden=true;try{localStorage.setItem(K,"0")}catch(e){}};}
 <li>旅先や趣味で知り合った外国の人とも、通訳つきでチャットや通話がそのまま続けられる。</li>
 <li>「LINE 交換しましょう」と言わなくても、ボタン1つで連絡先がつながる。</li>
 </ul>
-<p class="onegai"><b>テスターにお願いしたい事：</b>いつもの連絡に使ってみて、訳がおかしかった所・分かりにくかった所を、アプリの感想から送ってください。</p>
+<p class="onegai"><b>テスターにお願いしたい事：</b>入れたまま14日間、いつもの連絡に使ってみて、訳がおかしかった所・分かりにくかった所を、アプリの感想から送ってください。</p>
 <div class="tok"><b>縁ything だけの特典：ベータポイントとベータランキング</b><p>使うほどベータポイントがたまり、ベータランキングに載ります。上位の方は、正式に出た時に高いランクから始められます。</p><p class="chui">現金のお礼はありません。ベータが終わったら、ポイントはリセットされます。</p></div>
 <div class="sanka">
 <details>
@@ -303,7 +325,7 @@ x.onclick=function(){o.hidden=true;try{localStorage.setItem(K,"0")}catch(e){}};}
 <li>「先週言ったじゃないですか」がなくなる。誰がいつ何を話したか、「聞ける帳」で後から探して聞き直せます。</li>
 <li>現場や移動中の打ち合わせにも。画面を消しても録音は続き、電話の後の記録もそのまま残ります。</li>
 </ul>
-<p class="onegai"><b>テスターにお願いしたい事：</b>会議か打ち合わせで1回、録音ボタンを押してください。終わったら届いた概要書を見て、分かりにくい所があればアプリの「改善要望」から一言ください。</p>
+<p class="onegai"><b>テスターにお願いしたい事：</b>入れたまま14日間、会議か打ち合わせで1回、録音ボタンを押してください。終わったら届いた概要書を見て、分かりにくい所があればアプリの「改善要望」から一言ください。</p>
 <!-- 控え（まだ出さない）：言霊の参加リンク（2026-11-29 どちらも審査待ち・まだ押しても入れない）。
      Android（Play）https://play.google.com/apps/testing/jp.madbro.rokuon ／ iPhone（TestFlight）https://testflight.apple.com/join/b6f8wJzv
      主任から「開けて」と届いたら、上の「準備中」を参加ボタン（①集まり ②テスターになる ③iPhone）に替え、札も直す。外国語版は atsume/beta_kuni.py の表で open=True -->
@@ -339,7 +361,7 @@ x.onclick=function(){o.hidden=true;try{localStorage.setItem(K,"0")}catch(e){}};}
 <li>言葉の違う人の配信を見たい時（コメントが自動で訳される）</li>
 <li>みんなで遊びたい時（冒険パーティー・投票で一緒に戦う）</li>
 </ul>
-<p class="onegai"><b>テスターにお願いしたい事：</b>配信を1回見て、コメントを1つ書いて、変な所があればアプリの感想ボタンから教えてください。</p>
+<p class="onegai"><b>テスターにお願いしたい事：</b>入れたまま14日間、配信を1回見て、コメントを1つ書いて、変な所があればアプリの感想ボタンから教えてください。</p>
 <div class="tok"><b>独壇場だけの特典：ベータポイントとベータランキング</b><p>遊ぶほどベータポイントがたまり、ベータランキングに載ります。上位の方は、正式に出た時に高いランクから始められます。</p><p class="chui">ポイントがもらえるのは、データ協力をしてくださった方だけです。現金のお礼はありません。ベータが終わったら、ポイントはリセットされます。</p></div>
 <div class="sanka">
 <details>

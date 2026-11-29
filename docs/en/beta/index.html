@@ -134,6 +134,16 @@ br.sp{display:none}
 .touroku .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .sanka+.touroku,.tok+.touroku{margin-top:14px}
 @media (prefers-color-scheme:dark){.touroku .btn{color:#0b1520}.touroku .kekka.ng{color:#ff8a80}}
+/* お願いの一言とまとめて参加の箱（2026-11-29 社長「お願いするような感じで」） */
+.hero-in p.tanomu{font-weight:700;margin-top:10px}
+.matome{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:18px 20px;margin:18px 0 0}
+.matome h3{margin:0 0 6px;font-size:18px;line-height:1.5;color:var(--acc)}
+.matome p{margin:0 0 8px;font-size:15px;line-height:1.75}
+.matome .nara{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.matome .nara .btn{margin:0;padding:8px 18px;font-size:15px}
+.matome .nara.g .btn{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.matome .chui{font-size:13.5px;color:var(--sub);margin:0}
+@media (prefers-color-scheme:dark){.matome .nara:not(.g) .btn{color:#0b1520}}
 body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",system-ui,sans-serif}
 
 </style>
@@ -147,6 +157,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <span class="tag">Beta testing · Free</span>
 <h1>Try our new apps<br>before anyone else.</h1>
 <p>We build KAI Lab&#x27;s apps around the people who use them. Join the beta to use our apps before they launch — and everything you notice goes straight to the team. Beta testers also get a few perks.</p>
+<p class="tanomu">We&#x27;re a small company. Even a few minutes of trying our apps would help us a great deal. Would you be kind enough to help us test them?</p>
 </div>
 </div>
 </header>
@@ -159,6 +170,15 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <div><i>4</i><b>Your name in the credits</b><span>When the app launches, we&#x27;ll list you as one of the people who helped build it (only if you want).</span></div>
 </div>
 <p class="tokuten-ato">These perks apply to every app. Joining and the perks are free — there is no cash reward. Each app&#x27;s own perks are listed in its section below.</p>
+<section class="matome" id="matome">
+<h3>It helps us most if you join them all</h3>
+<p>Join the “Babel tester group” and the “Enything tester group”, and you can take part in every app that&#x27;s open for testing.</p>
+<div class="nara g"><a class="btn" href="https://groups.google.com/g/babel-testers" target="_blank" rel="noopener">Babel tester group</a><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Enything tester group</a></div>
+<p>Then tap “Become a tester” for each app and install it from Google Play.</p>
+<div class="nara"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">Babel: Become a tester</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Enything: Become a tester</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">DOKUDAN: Become a tester</a></div>
+<p>On Google Play, an app can&#x27;t be released to the public until at least 12 people have taken part for 14 days in a row.</p>
+<p class="chui">Work or school accounts may not work. Please use a personal Google account (Gmail).</p>
+</section>
 <form class="touroku" id="touroku" data-basho="ue" novalidate>
 <h3>Get beta news by email</h3>
 <p>Apps that aren&#x27;t open yet (Kotodama) and the iPhone versions: we&#x27;ll email you when they open. All you need is an email address.</p>
@@ -242,7 +262,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <li>Keep chatting or calling with people you met while traveling or through a hobby, with translation built in.</li>
 <li>Connect with one button — no need to swap usernames.</li>
 </ul>
-<p class="onegai"><b>What we&#x27;d like you to try: </b>Use it for everyday messages, and send us anything that was mistranslated or confusing through the app&#x27;s feedback.</p>
+<p class="onegai"><b>What we&#x27;d like you to try: </b>Keep the app installed for 14 days. Use it for everyday messages, and send us anything that was mistranslated or confusing through the app&#x27;s feedback.</p>
 <div class="tok"><b>Enything-only perk: Beta Points and Beta Ranking</b><p>The more you use it, the more Beta Points you earn, and you&#x27;ll appear on the Beta Ranking. Top testers start at a higher rank when the app officially launches.</p><p class="chui">There is no cash reward. Points reset when the beta ends.</p></div>
 <div class="sanka">
 <details>
@@ -280,7 +300,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <li>No more “But I told you last week!” Look up who said what and when, and listen again later.</li>
 <li>Works on site and on the go, too. Recording continues with the screen off, and notes after a phone call are kept as well.</li>
 </ul>
-<p class="onegai"><b>What we&#x27;d like you to try: </b>Tap the record button once during a meeting. Afterwards, read the summary you receive, and if anything is unclear, send us a note from “Suggestions” in the app.</p>
+<p class="onegai"><b>What we&#x27;d like you to try: </b>Keep the app installed for 14 days. Tap the record button once during a meeting. Afterwards, read the summary you receive, and if anything is unclear, send us a note from “Suggestions” in the app.</p>
 <div class="sanka"><div class="mada"><span class="fu jb">Coming soon</span><p>We&#x27;ll announce it on this page as soon as sign-ups open.</p></div></div>
 <form class="touroku" id="touroku-kotodama" data-basho="kotodama" data-app="kotodama" novalidate>
 <h3>Get Kotodama news by email</h3>
@@ -307,7 +327,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <li>Want to watch streamers who speak other languages? (Comments are translated automatically.)</li>
 <li>Want to play together? (Adventure parties — vote and battle as a team.)</li>
 </ul>
-<p class="onegai"><b>What we&#x27;d like you to try: </b>Watch one stream, post one comment, and if anything seems off, tell us with the feedback button in the app.</p>
+<p class="onegai"><b>What we&#x27;d like you to try: </b>Keep the app installed for 14 days. Watch one stream, post one comment, and if anything seems off, tell us with the feedback button in the app.</p>
 <div class="tok"><b>DOKUDAN-only perk: Beta Points and Beta Ranking</b><p>The more you play, the more Beta Points you earn, and you&#x27;ll appear on the Beta Ranking. Top testers start at a higher rank when the app officially launches.</p><p class="chui">Points are only for testers who agree to share usage data. There is no cash reward. Points reset when the beta ends.</p></div>
 <div class="sanka">
 <details>
