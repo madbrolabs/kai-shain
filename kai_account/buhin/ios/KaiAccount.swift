@@ -23,6 +23,7 @@
 //   ［入る］ try await kai.hairu(mail: mail, pw: pw)    ［作る］ try await kai.tsukuru(mail: mail, pw: pw)
 //   if !k.hajimeZumi { try await kai.hajimeNoGamen(window: w) }
 //   ［パスワードを忘れた］ try await kai.hiraku(window: w)    ［出る］ await kai.deru()
+//   ［退会］ try await kai.taikai(pw: pw)   （パスワードを打ち直してもらう。違えば KaiDame(err: "chigau")）
 import AuthenticationServices
 import CryptoKit
 import Foundation
@@ -122,10 +123,19 @@ actor KaiAccount {   // actor：更新の札は1回ずつ使う（2つ同時に�
         ["kai_id", "kai_fuda", "koushin", "exp", "hajime_zumi"].forEach(Kagi.kesu)
     }
 
-    private func post(_ michi: String, _ body: [String: Any]) async throws -> [String: Any] {
+    /// 退会：パスワードで本人を確かめ、受け口の台帳からその人を消す（更新の札・アプリとの結びも全部）。端末の札も消す。
+    func taikai(pw: String) async throws {
+        guard let f = await fuda() else { throw KaiDame(err: "fuda_nai") }
+        let r = try await post("/taikai", ["password": pw], fuda: f)
+        guard r["ok"] as? Bool == true else { throw KaiDame(err: r["err"] as? String ?? "okurenai", ato: r["ato"] as? Int ?? 0) }
+        ["kai_id", "kai_fuda", "koushin", "exp", "hajime_zumi"].forEach(Kagi.kesu)
+    }
+
+    private func post(_ michi: String, _ body: [String: Any], fuda f: String? = nil) async throws -> [String: Any] {
         var req = URLRequest(url: URL(string: kaiUrl + michi)!)
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        if let f = f { req.setValue("Bearer " + f, forHTTPHeaderField: "Authorization") }
         req.httpBody = try JSONSerialization.data(withJSONObject: body)
         let (d, _) = try await URLSession.shared.data(for: req)
         return (try JSONSerialization.jsonObject(with: d) as? [String: Any]) ?? [:]

@@ -25,6 +25,7 @@
 - 更新の札は**使うたびに新しい物に替わり、古い物は効かない**。古い物がもう一度来たら（盗まれた印）、**その人の更新の札を全部止める**（`tometa`）。
 - 部品は更新の札を1回ずつ使う（Android は Mutex、iPhone は actor、ブラウザは Web Locks）。同時に2回使うと「使い回し」と見なされて止まるため。
 - **出る**：`POST /kai/deru {koushin}`（か短い札）→ その人の更新の札を全部止める（どの端末も、次はパスワードから。覚えたパスワードを選ぶだけ）。
+- **退会**：`POST /kai/taikai`（短い札＋`{password}`）→ パスワードで本人を確かめ、台帳からその人を消す（メールの印・呼び名などの中身・更新の札・各アプリとの結びを全部）。1つ前の控え（`.1`）からも消す。毎日の控えには最大7日残り、7日で消える。各アプリのサーバーが手元で確かめる短い札は、切れるまで（最大1時間）通ることがあるので、退会の後はアプリ側も手元の札を消す（部品の `taikai` は消す）。
 - パスワードを打つのは、初めてと、新しいスマホに替えた時だけ（パスワード マネージャーが引き継げば選ぶだけ）。
 - 受け口の台帳には更新の札の印（sha256）だけ。使い終えた札の印は、使い回しを見つけるために1週間残す。
 
@@ -66,6 +67,7 @@
 | `POST /kai/hairu` | アプリ・共通の画面 | `{mail, password, app?}` → 同じ。断る時 `chigau`・`matsu`（`ato` 秒）・`renda` |
 | `POST /kai/koushin` | 部品（裏で） | `{koushin, app?}` → 新しい `kai_fuda` と新しい `koushin`。断る時 `koushin`（知らない・切れた・止めた）・`tometa`（使い回しを見つけて全部止めた） |
 | `POST /kai/deru` | アプリ | `{koushin}` か短い札 → その人の更新の札を全部止める |
+| `POST /kai/taikai` | アプリ（短い札） | `{password}` → 退会（台帳からその人・更新の札・アプリとの結びを消す）。断る時 `fuda_nai`・`hito_nai`・`chigau`・`matsu`（`ato` 秒）・`renda` |
 | `POST /kai/mail` | 忘れた時 | `{mail, kotoba}` → 番号をメールで送る。断る時 `mada`（`ato` 秒）・`renda`・`kyou`・`mail`・`okurenai` |
 | `POST /kai/naosu` | 忘れた時 | `{mail, bangou, password, app?}` → 新しいパスワードで札。断る時 `chigau`（`nokori` 回）・`kireta`・`tsukurinaoshi`・`bangou_nai`・`password_mijikai` |
 | `GET /kai/hajime?modori=&kagi=&app=&kotoba=` | アプリ・ブラウザが開く | 共通の画面（6か国語）。済むと `modori#kari=`（`#fuda=` で開いた時は `modori#kai=ok`）へ |
@@ -85,9 +87,9 @@
 
 | 置き場 | 使う所 |
 |---|---|
-| `buhin/android/KaiAccount.kt` | Android：`hairu`／`tsukuru`（Credential Manager に覚えさせる）・`jidou()`（覚えた札 → 更新の札 → 覚えたパスワードの順に、黙って入る）・`fuda()`（裏で取り直す）・`hajimeNoGamen()`・`hiraku()`／`modotta()`（忘れた時）・`deru()` |
-| `buhin/ios/KaiAccount.swift` | iPhone：同じ形（actor）。更新の札はキーチェーン（この端末だけ）。共通の画面は ASWebAuthenticationSession。外の部品なし |
-| `buhin/web/kai_login.html` | ブラウザ：［KAI で入る］→ 共通の画面 → 引換券で札に換える。`kaiFuda()` が裏で取り直す（Web Locks で1回ずつ）。［出る］ |
+| `buhin/android/KaiAccount.kt` | Android：`hairu`／`tsukuru`（Credential Manager に覚えさせる）・`jidou()`（覚えた札 → 更新の札 → 覚えたパスワードの順に、黙って入る）・`fuda()`（裏で取り直す）・`hajimeNoGamen()`・`hiraku()`／`modotta()`（忘れた時）・`deru()`・`taikai(pw)` |
+| `buhin/ios/KaiAccount.swift` | iPhone：同じ形（actor）。更新の札はキーチェーン（この端末だけ）。共通の画面は ASWebAuthenticationSession。`taikai(pw:)`。外の部品なし |
+| `buhin/web/kai_login.html` | ブラウザ：［KAI で入る］→ 共通の画面 → 引換券で札に換える。`kaiFuda()` が裏で取り直す（Web Locks で1回ずつ）。［出る］・［退会する］（パスワードを打ち直す） |
 | `buhin/python/kai_fuda.py`（＋`ed25519_jun.py`） | 各アプリのサーバー：短い札を手元で確かめる。cryptography があればそれを、無ければ添えた ed25519_jun.py を使う |
 
 アプリのサーバー（Python）の例：
@@ -106,13 +108,29 @@ urllib.request.urlopen(urllib.request.Request(KAI_URL + "/watashi/musubu",
 
 ## 設定
 
-内緒の場所 `kai_account/settei.json`（無ければ既定）：`port`（8811）・`fuda_byou`（短い札の秒 3600）・`koushin_hi`（更新の札の日数 730）・`machigai_kai`（5）・`machigai_byou`（900）・`scrypt_n`（2**15）・`modori_ok`・`renda`・`tsukuru_ip_nichi`・`mail_jikan`・`mail_ip_jikan`・`mail_nichi`・`apps`。
+内緒の場所 `kai_account/settei.json`（無ければ既定）：`port`（8811）・`fuda_byou`（短い札の秒 3600）・`koushin_hi`（更新の札の日数 730）・`machigai_kai`（5）・`machigai_byou`（900）・`scrypt_n`（2**15）・`modori_ok`・`renda`・`tsukuru_ip_nichi`・`mail_jikan`・`mail_ip_jikan`・`mail_nichi`・`apps`・`hikae_basho`・`kagi_hikae_basho`・`hikae_sedai`（7）。
 試験だけ：`mail_shiken_fairu`（メールを送らずファイルへ書く）・`beta_shiken_fairu`（ベータの表の代わり）・軽い `scrypt_n`。
+
+## 預かった情報の守り
+
+情報を預かる以上、次の形で守る（2026-11-30 社長「情報を預かる以上、セキュリティ的にはしっかりしてほしい」）。
+
+- **どこに溜まるか**：受け口の PC の内緒の場所 `C:\cl\kai_shain_private\kai_account\` の台帳 `kouza.kai` 1つだけ（各アプリや公開の倉庫には置かない）。
+- **暗号化**：台帳は AES-256-GCM で暗号化して置く（Windows の BCrypt・`kakushi.py`）。1字でも書き換えられたり壊れたりしたら開かない。開けない時は受け口は起きない（空の台帳で上書きしない）。
+- **台帳の鍵**：32バイトの鍵を Windows の DPAPI（このPCのこのユーザー）で包んで `secret/daichou_kagi.dpapi` に別置き。台帳があるのに鍵が無い時は、新しい鍵を作らずに止まる。
+- **平文はディスクに出ない**：書く時は「暗号化した一時ファイル `.tmp` → 1つ前を `.1` に残す → `os.replace`」。一時ファイルも `.1` も暗号化したまま。途中で落ちても前の台帳が残る。前の形（平文の `kouza.json`）があれば、次に書く時に暗号化へ移して平文を消す。
+- **字のままは持たない物**：メール（HMAC の印）・パスワード（scrypt の印）・番号・更新の札（sha256 の印）。台帳を開いても、メールの字やパスワードは出てこない。
+- **フォルダの許し**：`kai_account\`（と中の `secret\`）は hiroy だけが読み書きできる（`icacls /inheritance:r`・2026-11-30）。受け口と門番は hiroy で動く。
+- **記録**（`kai_account.log`）：kai_id と出来事（作った・作り直した・出た・退会した・まちがいが続いた・控えを置いた）だけ。メール・呼び名・パスワード・札・番号は書かない（試験で一通り流して字を調べる）。
+- **毎日の控え**（`hikae.py`・タスク `KAIACCOUNT_hikae`・毎日 4:20・pythonw で窓なし）：台帳と設定をまとめて台帳の鍵で暗号化し、`G:\マイドライブ\新PCへの引継ぎ\KAIアカウント控え\kai_hikae_<日付>.kai` へ。新しい物から7つ残し、古い物は消す。
+- **鍵の控えは別の場所**：DPAPI の包みは別のPCでは開けないので、台帳の鍵と署名の鍵（`kai_sign.json`）の控えを `G:\マイドライブ\新PCへの引継ぎ\_鍵控え_KAIアカウント\KAIアカウント鍵.json` に置く（変わった時だけ書き直す）。**鍵と台帳の控えは必ず別の場所**（同じ場所にしようとすると `hikae.py` が断る）。鍵の控えを人に見せない・送らない。
+- **新しいPCに戻す**：`python -I -X utf8 hikae.py kagi_modosu <鍵の控え>` → `python -I -X utf8 hikae.py modosu <台帳の控え>`（台帳がもうある所へは上書きしない）→ 受け口を起こし直す。
+- **退会**：`/kai/taikai`（上の「入りっぱなし」の節）。
 
 ## 動かす・試す
 
-- 受け口：`pythonw -I -X utf8 kai_account\server.py`（127.0.0.1:8811・窓なし）。門番（mon）の `kai_account_michi.py` が `/kai/tsukuru`・`/kai/hairu`・`/kai/koushin`・`/kai/deru`・`/kai/mail`・`/kai/naosu`・`/kai/kawasu`・`/kai/kagi`・`/kai/watashi`・`/kai/hajime` を中継し、止まっていれば1回起こす。
+- 受け口：`pythonw -I -X utf8 kai_account\server.py`（127.0.0.1:8811・窓なし）。門番（mon）の `kai_account_michi.py` が `/kai/tsukuru`・`/kai/hairu`・`/kai/koushin`・`/kai/deru`・`/kai/taikai`・`/kai/mail`・`/kai/naosu`・`/kai/kawasu`・`/kai/kagi`・`/kai/watashi`・`/kai/hajime` を中継し、止まっていれば1回起こす。
 - 番号のメールは Apps Script の `kai_bangou`（`uketsuke/gas/KaiAccount.js`）。受け口は内緒の場所 `beta_uketsuke/` の鍵で呼ぶ。
-- 内緒の場所 `kai_account/`：`kouza.json`（台帳・書くたびに1つ前を `.1` に残す）・`secret/kai_sign.json`（署名の鍵と印の塩・初めて起きた時に作る）・`kai_account.log`。
-- 試験：`python -I -X utf8 kai_account\shiken.py`（一時のフォルダで動き、終わったら消す。メールは送らない。116 項目）。
+- 内緒の場所 `kai_account/`：`kouza.kai`（暗号化した台帳・書くたびに1つ前を `.1` に残す）・`secret/daichou_kagi.dpapi`（台帳の鍵・DPAPI の包み）・`secret/kai_sign.json`（署名の鍵と印の塩・初めて起きた時に作る）・`kai_account.log`。
+- 試験：`python -I -X utf8 kai_account\shiken.py`（一時のフォルダで動き、終わったら消す。メールは送らない。暗号化・途中で落ちた時・退会・記録・控えと戻し方も含めて 154 項目）。
 - 画面の autocomplete とブラウザの見本は、頭なし Chrome（音なし）で入る・作る・忘れた・見本の裏の取り直し・出るを通して確かめた（2026-11-30）。

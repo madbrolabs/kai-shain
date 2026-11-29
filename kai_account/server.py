@@ -21,6 +21,7 @@ kai_id は受け口が作る中身の無い番号（k_＋16字）。メール1�
   POST /kai/hairu     {mail, password, app?}            → 同じ（違えば chigau・待ちは matsu）
   POST /kai/koushin   {koushin, app?}                   → 新しい短い札と新しい更新の札（人には何も見せずに部品が呼ぶ）
   POST /kai/deru      {koushin} か 札                    → その人の更新の札を全部止める
+  POST /kai/taikai    札＋{password}                     → 退会：台帳からその人を消す（更新の札・アプリとの結びも全部）
   POST /kai/mail      {mail, kotoba}                     → 忘れた時の6桁の番号をメールで送る（アカウントがある時だけ・答えはいつも同じ）
   POST /kai/naosu     {mail, bangou, password}           → 新しいパスワード（更新の札は全部止め、新しい札を返す）
   GET  /kai/hajime?modori=&kagi=&app=&kotoba=           → 共通の1画面（入る／作る／忘れた・初めての人だけ呼び名など）。済むと modori#kari= へ
@@ -30,6 +31,8 @@ kai_id は受け口が作る中身の無い番号（k_＋16字）。メール1�
   （/kai/tsukuru・/kai/hairu・/kai/naosu に koushin:false を付けると更新の札を出さない＝共通の画面の中だけで使う時）
 お金の受け取り先は、今は持たない（還元を始める時に Google アカウントを1回だけ結ぶ欄を足す）。
 メール・パスワード・番号・更新の札は、どれも字のままは残さない（印だけ）。
+台帳（kouza.kai）は AES-256-GCM で暗号化して置く。鍵は DPAPI（このPCのこのユーザー）で包んで secret に別置き（kakushi.py）。
+毎日の控えは hikae.py（暗号化のまま G: へ・7世代。鍵の控えは別のフォルダ）。
 """
 from __future__ import annotations
 
@@ -51,13 +54,16 @@ from pathlib import Path
 KOKO = Path(__file__).resolve().parent
 sys.path.insert(0, str(KOKO))
 import fuda  # noqa: E402
+import kakushi  # noqa: E402
 
 from aiohttp import web  # noqa: E402
 
 NAISHO = Path(os.environ.get("KAI_NAISHO", r"C:\cl\kai_shain_private"))
 OKIBA = NAISHO / "kai_account"
 SETTEI = OKIBA / "settei.json"
-KOUZA = OKIBA / "kouza.json"
+KOUZA = OKIBA / "kouza.kai"                          # 台帳（AES-256-GCM で暗号化・kakushi.py）
+KOUZA_MOTO = OKIBA / "kouza.json"                    # 前の形（平文）。あれば読んで、次に書く時に暗号化へ移して消す
+DAICHOU_KAGI = OKIBA / "secret" / "daichou_kagi.dpapi"  # 台帳の鍵（DPAPI で包む・このPCのこのユーザーだけが開ける）
 HIMITSU = OKIBA / "secret" / "kai_sign.json"
 LOG = OKIBA / "kai_account.log"
 JST = dt.timezone(dt.timedelta(hours=9))
@@ -199,7 +205,12 @@ class Uke:
         self.shio = bytes.fromhex(self.h["shio"])
         self.kagi = [fuda.jwk_of(self.seed)] + [k for k in self.h.get("furui", []) if isinstance(k, dict)]
         self.lock = asyncio.Lock()
-        self.d = rj(KOUZA, None) or {}
+        self.daichou = kakushi.Daichou(KOUZA, DAICHOU_KAGI, KOUZA_MOTO)
+        try:
+            self.d = self.daichou.yomu() or {}   # 開けない時は起きない（空の台帳で上書きしないため）
+        except Exception as e:
+            log(f"台帳を開けないので止まった {type(e).__name__} {e}")
+            raise
         for k in ("hito", "mail", "app_uid", "koushin"):
             self.d.setdefault(k, {})
         self.kazoe = Kazoe()
@@ -217,7 +228,7 @@ class Uke:
         return hmac.new(self.shio, f"bangou:{mh}:{b}".encode(), hashlib.sha256).hexdigest()
 
     def hozon(self) -> None:
-        wj(KOUZA, self.d)
+        self.daichou.kaku(self.d)   # 暗号化した一時ファイル → 1つ前を .1 に → os.replace（平文はディスクに書かない）
 
     def ip(self, req: web.Request) -> str:
         return req.headers.get("Cf-Connecting-IP") or req.headers.get("X-KAI-IP") or (req.remote or "")
@@ -503,6 +514,43 @@ def tsukuru_app(U: Uke | None = None) -> web.Application:
         log(f"{kid} が出た（更新の札 {c} を止めた）")
         return kotae({"ok": True})
 
+    async def taikai(req):
+        """退会：短い札＋パスワードで本人を確かめ、台帳からその人を消す（更新の札・アプリとの結びも全部）。"""
+        if not U.renda_ok(req):
+            return kotae({"ok": False, "err": "renda"}, 429)
+        try:
+            kid = U.fuda_kara(req)
+        except fuda.Dame as e:
+            return kotae({"ok": False, "err": str(e)}, 401)
+        d = await yomu(req)
+        pw = d.get("password") if isinstance(d.get("password"), str) else ""
+        mh = U.d["hito"][kid]["mail_h"]
+        w = U.matsu(mh)
+        if w:
+            return kotae({"ok": False, "err": "matsu", "ato": w}, 429)
+        ok = bool(pw) and await asyncio.to_thread(pw_au, pw[:PW_MAX], U.d["hito"][kid]["pw"])
+        if not ok:
+            U.machigaeta(mh)
+            w = U.matsu(mh)
+            return kotae({"ok": False, "err": "matsu", "ato": w}, 429) if w else kotae({"ok": False, "err": "chigau"}, 401)
+        async with U.lock:
+            h = U.d["hito"].pop(kid, None)
+            if not h:
+                return kotae({"ok": False, "err": "hito_nai"}, 401)
+            if U.d["mail"].get(h["mail_h"]) == kid:
+                del U.d["mail"][h["mail_h"]]
+            musubi = [k for k, v in U.d["app_uid"].items() if v == kid]
+            for k in musubi:
+                del U.d["app_uid"][k]
+            c = U.koushin_tomeru(kid)
+            U.hozon()
+            U.hozon()   # もう一度書いて、1つ前の控え（.1）からも消す
+        for x in (U.machigai, U.bangou, U.okutta):
+            x.pop(mh, None)
+        U.kari = {a: v for a, v in U.kari.items() if v["kai_id"] != kid}
+        log(f"{kid} が退会した（更新の札 {c}・アプリとの結び {len(musubi)} を消した）")
+        return kotae({"ok": True})
+
     async def mail(req):
         """忘れた時の番号をメールで送る。アカウントが無いメールにも同じ答え（あるかどうかを外に見せない）。"""
         if not U.renda_ok(req):
@@ -713,7 +761,7 @@ def tsukuru_app(U: Uke | None = None) -> web.Application:
     async def genki(req):
         return kotae({"ok": True, "hito": len(U.d["hito"]), "mail": "shiken" if U.s.get("mail_shiken_fairu") else "gas"})
 
-    for p, f in (("/kai/tsukuru", tsukuru), ("/kai/hairu", hairu), ("/kai/koushin", koushin), ("/kai/deru", deru),
+    for p, f in (("/kai/tsukuru", tsukuru), ("/kai/hairu", hairu), ("/kai/koushin", koushin), ("/kai/deru", deru), ("/kai/taikai", taikai),
                  ("/kai/mail", mail), ("/kai/naosu", naosu), ("/kai/kawasu", kawasu), ("/kai/hajime/kari", gamen_kari),
                  ("/kai/watashi/musubu", musubu)):
         app.router.add_post(p, f)

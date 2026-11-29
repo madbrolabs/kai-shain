@@ -37,6 +37,7 @@
 //     if (!k.hajimeZumi) kai.hajimeNoGamen()      // 初めての人だけ（呼び名・承認）。戻ると KaiModoriActivity へ #kai=ok
 //     自分のサーバーへは毎回 "Authorization: Bearer " + kai.fuda() を付ける（切れていれば裏で取り直す）
 //   ［パスワードを忘れた］ kai.hiraku()   ［出る］ kai.deru()
+//   ［退会］ kai.taikai(pw)   // パスワードを打ち直してもらう。違えば KaiDame("chigau")。済むと台帳からその人が消える
 //   class KaiModoriActivity : Activity() {
 //     override fun onCreate(b: Bundle?) { super.onCreate(b)
 //       lifecycleScope.launch { KaiAccount(this@KaiModoriActivity, KAI_URL, app = "kotodama").modotta(intent.data); finish() } } }
@@ -171,6 +172,25 @@ class KaiAccount(
     suspend fun deru() {
         val ko = mise.getString("koushin", null)
         try { if (ko != null) post("/deru", JSONObject().put("koushin", ko)) } catch (_: Exception) {}
+        mise.edit().clear().apply()
+        try { cm.clearCredentialState(ClearCredentialStateRequest()) } catch (_: Exception) {}
+    }
+
+    /** 退会：パスワードで本人を確かめ、受け口の台帳からその人を消す（更新の札・アプリとの結びも全部）。端末の札も消す。 */
+    suspend fun taikai(pw: String) {
+        val f = fuda() ?: throw KaiDame("fuda_nai")
+        val r = withContext(Dispatchers.IO) {
+            val c = URL("$kaiUrl/taikai").openConnection() as HttpURLConnection
+            c.requestMethod = "POST"
+            c.doOutput = true
+            c.connectTimeout = 15000
+            c.readTimeout = 30000
+            c.setRequestProperty("Content-Type", "application/json")
+            c.setRequestProperty("Authorization", "Bearer $f")
+            c.outputStream.use { it.write(JSONObject().put("password", pw).toString().toByteArray()) }
+            JSONObject((if (c.responseCode < 400) c.inputStream else c.errorStream).bufferedReader().readText())
+        }
+        if (!r.optBoolean("ok")) throw KaiDame(r.optString("err", "okurenai"), r.optInt("ato", 0))
         mise.edit().clear().apply()
         try { cm.clearCredentialState(ClearCredentialStateRequest()) } catch (_: Exception) {}
     }

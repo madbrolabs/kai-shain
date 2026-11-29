@@ -3,6 +3,7 @@
      忘れた時はメールの番号・初めての人だけ1画面）→ この頁へ #kari=<引換券> で戻る → 引換券と合言葉で、短い札と更新の札に換える。
      あとは入りっぱなし：kaiFuda() が短い札（1時間）を渡し、切れかけたら更新の札で裏で黙って取り直す（タブが幾つあっても1回ずつ）。
      更新の札はこのブラウザだけに置く（localStorage）。使うたびに新しい物に替わり、古い物は効かない。［出る］で全部止まる。
+     ［退会する］はパスワードを打ち直してもらい、受け口の台帳からその人を消す（/kai/taikai）。
      使う時に書き換える所（各アプリの内緒の設定から入れる。公開の頁に受け口の住所をそのまま書かない約束なら、アプリのサーバーから渡す）：
        KAI_URL   受け口の住所（例 https://<受け口の住所>/kai）
      この頁の住所は、受け口の settei.json の modori_ok に入っている所（kailab.co.jp など）に置く。 -->
@@ -23,6 +24,12 @@
 <main>
   <button id="hairu">KAI で入る</button>
   <button id="deru" class="usui" hidden>出る</button>
+  <button id="taikai" class="usui" hidden>退会する</button>
+  <form id="taikai_f" hidden>
+    <p>退会すると、KAI のアカウントと登録した中身が消え、どのアプリからも入れなくなります。確かめのため、パスワードをもう一度入れてください。</p>
+    <input type="password" id="taikai_pw" autocomplete="current-password" required minlength="8" style="font:inherit;padding:12px;border:1px solid #c5cad6;border-radius:10px">
+    <button type="submit">退会する</button>
+  </form>
   <p id="jou"></p>
 </main>
 <script>
@@ -48,6 +55,8 @@ function uketoru(j) {
 function miseru(haitta) {
   document.getElementById('hairu').hidden = haitta;
   document.getElementById('deru').hidden = !haitta;
+  document.getElementById('taikai').hidden = !haitta;
+  if (!haitta) document.getElementById('taikai_f').hidden = true;
   jou(haitta ? '入っています' : '');
 }
 
@@ -87,6 +96,21 @@ document.getElementById('deru').addEventListener('click', async function () {
   try { await fetch(KAI_URL + '/deru', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ koushin: ko }) }); } catch (e) {}
   oku('kai_koushin', null); oku('kai_id', null); fuda = null;
   miseru(false); jou('出ました');
+});
+
+// 退会：パスワードで本人を確かめ、受け口の台帳からその人を消す（更新の札・アプリとの結びも全部）
+document.getElementById('taikai').addEventListener('click', function () { document.getElementById('taikai_f').hidden = false; });
+document.getElementById('taikai_f').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var f = await kaiFuda();
+  if (!f) { jou('もう一度［KAI で入る］から入ってください'); return; }
+  var r = await fetch(KAI_URL + '/taikai', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + f },
+    body: JSON.stringify({ password: document.getElementById('taikai_pw').value }) });
+  var j = await r.json().catch(function () { return {}; });
+  document.getElementById('taikai_pw').value = '';
+  if (!j.ok) { jou(j.err === 'matsu' ? 'まちがいが続いたので、少し待ってください' : 'パスワードが違います'); return; }
+  oku('kai_koushin', null); oku('kai_id', null); fuda = null;
+  miseru(false); jou('退会しました。登録した中身は消えました');
 });
 
 (async function () {
