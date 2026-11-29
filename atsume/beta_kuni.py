@@ -55,7 +55,7 @@ APPS = {
         "group": "https://groups.google.com/g/enishi-testers",   # 言霊・独壇場は enishi/babel の集まりで通る（主任 2026-11-29）
         "play": "https://play.google.com/apps/testing/jp.madbrolab.dokudan", "play_open": True,   # 2026-11-29 10:49 公開（独壇場主任）
         "group_app": "enishi",   # 集まりのボタンの名前は縁ything の物（行き先が enishi-testers なので）
-        "ios": None, "ios_open": False,
+        "ios": "https://testflight.apple.com/join/tHW7aBAE", "ios_open": False,   # Apple のベータ確認待ち 2026-11-29
         "thumb": "img/beta/dokudan_feature.jpg", "atama": "img/beta/dokudan_feature.jpg",
         "photos": ["img/beta/dokudan_g1.jpg", "img/beta/dokudan_g2.jpg", "img/beta/dokudan_g3.jpg"], "gamen": "gamen",
     },
