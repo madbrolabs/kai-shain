@@ -191,6 +191,7 @@ function bu_kanri_(d) {
     return { ok: false, err: 'kagi' };
   }
   if (String(d.cmd || '').indexOf('toi_') === 0) return ta_kanri_(d);   // 合言葉の問い合わせ（Toiawase.js）
+  if (d.cmd === 'kai_bangou') return ka_bangou_(d);                      // KAIアカウントの確かめの番号のメール（KaiAccount.js）
   var sh = bu_sheet_();
   var col = bu_cols_(sh);
   var rows = bu_zenbu_(sh, col);

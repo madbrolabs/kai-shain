@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>KAI</title>
 <style>
-  :root { --bg:#f6f7fb; --card:#fff; --fg:#1d2230; --sub:#5b6273; --ac:#1f5fae; --ac2:#164a8a; --line:#e3e6ee; --err:#b3261e; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0f1218; --card:#181c25; --fg:#e9ecf3; --sub:#a3aabb; --ac:#5b9cff; --ac2:#8fb8ff; --line:#2a3040; --err:#ff8a80; } }
+  :root { --bg:#f6f7fb; --card:#fff; --fg:#1d2230; --sub:#5b6273; --ac:#1f5fae; --ac2:#164a8a; --line:#e3e6ee; --err:#b3261e; --ok:#1e7a3c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1218; --card:#181c25; --fg:#e9ecf3; --sub:#a3aabb; --ac:#5b9cff; --ac2:#8fb8ff; --line:#2a3040; --err:#ff8a80; --ok:#7bd88f; } }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.65 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","PingFang SC","Malgun Gothic",sans-serif; }
   html:lang(en) body, html:lang(es) body, html:lang(vi) body { font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif; }
@@ -17,10 +17,11 @@
   main { max-width:520px; margin:0 auto; padding:22px 16px 56px; }
   .logo { display:inline-block; border:2.5px solid var(--fg); border-radius:999px; padding:2px 18px; font-weight:800; letter-spacing:.12em; }
   .ue { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-  select, input[type=text] { font:inherit; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; width:100%; }
+  select, input[type=text], input[type=email] { font:inherit; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; width:100%; }
+  input.bangou { font-size:1.6em; letter-spacing:.35em; text-align:center; font-variant-numeric:tabular-nums; }
   .ue select { width:auto; padding:6px 8px; font-size:.9em; }
   h1 { font-size:1.35em; line-height:1.35; margin:18px 0 4px; }
-  .lead { color:var(--sub); margin:0 0 6px; }
+  .lead { color:var(--sub); margin:0 0 6px; overflow-wrap:anywhere; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-top:16px; }
   label.na { display:block; font-weight:700; margin:14px 0 6px; }
   label.na:first-child { margin-top:0; }
@@ -28,11 +29,13 @@
   .erabi label { display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer; }
   .erabi input { margin:0; }
   h2 { font-size:1.05em; margin:0 0 8px; }
-  .shou { display:flex; gap:10px; align-items:flex-start; margin:10px 0; cursor:pointer; }
+  .bun { margin:0 0 10px; }
+  .shou { display:flex; gap:10px; align-items:flex-start; margin:10px 0; cursor:pointer; font-weight:700; }
   .shou input { width:22px; height:22px; margin-top:3px; flex:none; }
   .chui { color:var(--sub); font-size:.88em; margin:6px 0 0; }
   button { display:block; width:100%; margin-top:20px; font:inherit; font-size:1.15em; font-weight:700; color:#fff; background:var(--ac); border:0; border-radius:14px; padding:16px 12px; cursor:pointer; }
   button:disabled { opacity:.6; }
+  button.usui { background:none; color:var(--ac); font-size:.95em; font-weight:600; padding:10px; margin-top:8px; }
   .err { color:var(--err); font-weight:700; min-height:1.4em; margin:10px 0 0; }
   .zumi { text-align:center; font-weight:700; font-size:1.15em; padding:28px 8px; }
   [hidden] { display:none !important; }
@@ -47,6 +50,30 @@
       <option value="ko">한국어</option><option value="es" lang="es">Español</option><option value="vi" lang="vi">Tiếng Việt</option>
     </select>
   </div>
+
+  <section id="s_mail" hidden>
+    <h1 data-t="h_mail"></h1>
+    <p class="lead" data-t="l_mail"></p>
+    <div class="card">
+      <label class="na" for="mail" data-t="mail"></label>
+      <input type="email" id="mail" maxlength="254" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
+    </div>
+    <p class="err" id="e_mail" role="alert"></p>
+    <button id="b_mail" data-t="b_mail"></button>
+  </section>
+
+  <section id="s_bangou" hidden>
+    <h1 data-t="h_bangou"></h1>
+    <p class="lead" id="l_bangou"></p>
+    <div class="card">
+      <label class="na" for="bangou" data-t="bangou"></label>
+      <input type="text" id="bangou" class="bangou" maxlength="6" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*">
+    </div>
+    <p class="err" id="e_bangou" role="alert"></p>
+    <button id="b_bangou" data-t="b_bangou"></button>
+    <button id="b_mou" class="usui" data-t="b_mou"></button>
+    <button id="b_kaeru" class="usui" data-t="b_kaeru"></button>
+  </section>
 
   <section id="fom" hidden>
     <h1 data-t="dai"></h1>
@@ -66,8 +93,8 @@
     </div>
     <div class="card">
       <h2 data-t="shou_dai"></h2>
-      <label class="shou"><input type="checkbox" id="ai"><span data-t="ai"></span></label>
-      <label class="shou"><input type="checkbox" id="kangen"><span data-t="kangen"></span></label>
+      <p class="bun" data-t="shou_bun"></p>
+      <label class="shou"><input type="checkbox" id="kyouryoku"><span data-t="kyouryoku"></span></label>
       <p class="chui" data-t="ato"></p>
     </div>
     <p class="err" id="err" role="alert"></p>
@@ -80,59 +107,102 @@
 <script>
 (function () {
   var S = __SETTEI__;
+  // 承認の文（版1・2026-11-30 社長の決めの文。変える時は server.py の DOUI_V を上げる）
   var T = {
-    ja: { dai: 'KAIアカウント　はじめに', lead: 'KAI のアプリで使う呼び名などを、ここで1回だけ決めます。2つ目のアプリからは聞きません。',
+    ja: { h_mail: 'KAI に入る', l_mail: 'メールアドレスを書くと、そこへ6桁の番号が届きます。パスワードはいりません。',
+      mail: 'メールアドレス', b_mail: '番号を送る', h_bangou: '番号を入れる', l_bangou: '{m} へ6桁の番号を送りました。10分のうちに入れてください。',
+      bangou: '6桁の番号', b_bangou: '入る', b_mou: '番号をもう一度送る', b_kaeru: 'メールアドレスを直す',
+      e_mail: 'メールアドレスを確かめてください。', e_mada: 'あと {s} 秒たってから、もう一度送れます。', e_renda: '回数が多すぎます。しばらくしてからどうぞ。',
+      e_kyou: '今日はこれ以上送れません。明日またどうぞ。', e_okurenai: 'メールを送れませんでした。少しして、もう一度どうぞ。',
+      e_chigau: '番号が違います（あと {n} 回）。', e_kireta: '番号の時間が切れました。もう一度送ってください。',
+      e_tsukurinaoshi: '5回まちがえたので、この番号は使えません。もう一度送ってください。', e_bangou_nai: '番号をもう一度送ってください。',
+      e_6: '6桁の数字を入れてください。', okutta: '送りました。',
+      dai: 'KAIアカウント　はじめに', lead: 'KAI のアプリで使う呼び名などを、ここで1回だけ決めます。2つ目のアプリからは聞きません。',
       yobina: '呼び名', yobina_ph: '例：たろう', seibetsu: '性別', s: ['男性', '女性', 'その他', '答えない'], kotoba: 'ふだん使う言葉',
       nendai: '年代（よければ）', n0: '答えない', nd: function (x) { return x === '70' ? '70代以上' : x + '代'; },
-      shou_dai: 'AI の学習と還元について（ここで1回だけ伺います）',
-      ai: '私の声・字・訳を、KAI の AI をよくするために使ってよい。',
-      kangen: 'AI で利益が出た時に、私の分の還元を受け取る。（受け取り先は、還元が始まる時に1回だけ伺います）',
-      ato: 'どちらも、あとから変えられます。', okuru: 'これで始める', zumi: '済みました。アプリへ戻ってください。',
+      shou_dai: '会話の協力について（ここで1回だけ伺います）',
+      shou_bun: '協力を選んだ会話（声と文字）は、名前などを消したうえで、AI づくり・言葉の研究・音楽などの素材をはじめ、さまざまな用途で使える形でお預かりし、必要としている所へ届けます。その収益は協力した方へのお礼に回します。いつでも切れます。',
+      kyouryoku: '協力する', ato: 'あとから変えられます。', okuru: 'これで始める', zumi: '済みました。アプリへ戻ってください。',
       fuda_dame: 'アプリから開き直してください。', e_yobina: '呼び名を入れてください。', e_seibetsu: '性別を選んでください。',
       e_okuru: 'うまく送れませんでした。もう一度押してください。' },
-    en: { dai: 'KAI account — getting started', lead: 'Choose your nickname and a few details once. Other KAI apps will not ask again.',
+    en: { h_mail: 'Sign in to KAI', l_mail: 'Enter your email and we will send you a 6-digit code. No password needed.',
+      mail: 'Email address', b_mail: 'Send code', h_bangou: 'Enter the code', l_bangou: 'We sent a 6-digit code to {m}. Enter it within 10 minutes.',
+      bangou: '6-digit code', b_bangou: 'Sign in', b_mou: 'Send the code again', b_kaeru: 'Change email address',
+      e_mail: 'Please check your email address.', e_mada: 'You can send again in {s} seconds.', e_renda: 'Too many tries. Please wait a while.',
+      e_kyou: 'No more codes can be sent today. Please try again tomorrow.', e_okurenai: 'Could not send the email. Please try again shortly.',
+      e_chigau: 'Wrong code ({n} tries left).', e_kireta: 'The code has expired. Please send a new one.',
+      e_tsukurinaoshi: 'Wrong 5 times, so this code no longer works. Please send a new one.', e_bangou_nai: 'Please send the code again.',
+      e_6: 'Please enter the 6 digits.', okutta: 'Sent.',
+      dai: 'KAI account — getting started', lead: 'Choose your nickname and a few details once. Other KAI apps will not ask again.',
       yobina: 'Nickname', yobina_ph: 'e.g. Taro', seibetsu: 'Gender', s: ['Male', 'Female', 'Other', 'Prefer not to say'], kotoba: 'Your main language',
       nendai: 'Age group (optional)', n0: 'Prefer not to say', nd: function (x) { return x === '70' ? '70s or older' : x + 's'; },
-      shou_dai: 'AI learning and sharing of profits (asked only once, here)',
-      ai: 'KAI may use my voice, text and translations to improve its AI.',
-      kangen: 'When the AI earns a profit, I will receive my share. (We will ask once where to send it when sharing begins.)',
-      ato: 'You can change both later.', okuru: 'Start', zumi: 'All set. Please go back to the app.',
+      shou_dai: 'Contributing your conversations (asked only once, here)',
+      shou_bun: 'If you choose to contribute, your conversations (voice and text) will have names and other details removed and be kept in a form that can be used for many purposes, starting with material for building AI, language research and music, and delivered to those who need them. The revenue goes back to contributors as thanks. You can stop at any time.',
+      kyouryoku: 'I will contribute', ato: 'You can change this later.', okuru: 'Start', zumi: 'All set. Please go back to the app.',
       fuda_dame: 'Please open this again from the app.', e_yobina: 'Please enter a nickname.', e_seibetsu: 'Please choose an option for gender.',
       e_okuru: 'Could not send. Please try again.' },
-    zh: { dai: 'KAI 账号——开始使用', lead: '在这里设置一次昵称等信息，其他 KAI 应用将不再询问。',
+    zh: { h_mail: '登录 KAI', l_mail: '输入邮箱地址后，我们会向该邮箱发送 6 位验证码。无需密码。',
+      mail: '邮箱地址', b_mail: '发送验证码', h_bangou: '输入验证码', l_bangou: '已向 {m} 发送 6 位验证码。请在 10 分钟内输入。',
+      bangou: '6 位验证码', b_bangou: '登录', b_mou: '重新发送验证码', b_kaeru: '修改邮箱地址',
+      e_mail: '请检查邮箱地址。', e_mada: '{s} 秒后可以重新发送。', e_renda: '尝试次数过多，请稍后再试。',
+      e_kyou: '今天无法再发送，请明天再试。', e_okurenai: '邮件发送失败，请稍后再试。',
+      e_chigau: '验证码错误（还可尝试 {n} 次）。', e_kireta: '验证码已过期，请重新发送。',
+      e_tsukurinaoshi: '已错误 5 次，此验证码失效。请重新发送。', e_bangou_nai: '请重新发送验证码。',
+      e_6: '请输入 6 位数字。', okutta: '已发送。',
+      dai: 'KAI 账号——开始使用', lead: '在这里设置一次昵称等信息，其他 KAI 应用将不再询问。',
       yobina: '昵称', yobina_ph: '例：小明', seibetsu: '性别', s: ['男', '女', '其他', '不愿透露'], kotoba: '常用语言',
       nendai: '年龄段（可选）', n0: '不愿透露', nd: function (x) { return x === '70' ? '70岁以上' : x + '多岁'; },
-      shou_dai: '关于 AI 学习与收益回馈（只在这里询问一次）',
-      ai: 'KAI 可以使用我的声音、文字和翻译来改进 AI。',
-      kangen: 'AI 产生收益时，我将领取属于我的回馈。（回馈开始时，我们会询问一次领取方式。）',
-      ato: '两项都可以之后更改。', okuru: '开始', zumi: '已完成。请返回应用。',
+      shou_dai: '关于协助提供对话（只在这里询问一次）',
+      shou_bun: '选择协助的对话（声音和文字）会先删除姓名等信息，再以可用于多种用途的形式保管——包括 AI 开发、语言研究、音乐等素材——并提供给有需要的地方。所得收益将作为谢礼回馈给协助者。您可以随时停止。',
+      kyouryoku: '我愿意协助', ato: '之后可以更改。', okuru: '开始', zumi: '已完成。请返回应用。',
       fuda_dame: '请从应用重新打开。', e_yobina: '请输入昵称。', e_seibetsu: '请选择性别选项。',
       e_okuru: '发送失败，请再试一次。' },
-    ko: { dai: 'KAI 계정 — 시작하기', lead: '닉네임 등을 여기서 한 번만 정합니다. 다른 KAI 앱에서는 다시 묻지 않습니다.',
+    ko: { h_mail: 'KAI에 들어가기', l_mail: '메일 주소를 입력하면 그 주소로 6자리 번호를 보내 드립니다. 비밀번호는 필요 없습니다.',
+      mail: '메일 주소', b_mail: '번호 보내기', h_bangou: '번호 입력', l_bangou: '{m}(으)로 6자리 번호를 보냈습니다. 10분 안에 입력해 주세요.',
+      bangou: '6자리 번호', b_bangou: '들어가기', b_mou: '번호 다시 보내기', b_kaeru: '메일 주소 고치기',
+      e_mail: '메일 주소를 확인해 주세요.', e_mada: '{s}초 후에 다시 보낼 수 있습니다.', e_renda: '시도 횟수가 너무 많습니다. 잠시 후에 다시 해 주세요.',
+      e_kyou: '오늘은 더 보낼 수 없습니다. 내일 다시 해 주세요.', e_okurenai: '메일을 보내지 못했습니다. 잠시 후 다시 해 주세요.',
+      e_chigau: '번호가 다릅니다 (남은 횟수 {n}회).', e_kireta: '번호의 유효 시간이 지났습니다. 다시 보내 주세요.',
+      e_tsukurinaoshi: '5번 틀려서 이 번호는 쓸 수 없습니다. 다시 보내 주세요.', e_bangou_nai: '번호를 다시 보내 주세요.',
+      e_6: '6자리 숫자를 입력해 주세요.', okutta: '보냈습니다.',
+      dai: 'KAI 계정 — 시작하기', lead: '닉네임 등을 여기서 한 번만 정합니다. 다른 KAI 앱에서는 다시 묻지 않습니다.',
       yobina: '닉네임', yobina_ph: '예: 민준', seibetsu: '성별', s: ['남성', '여성', '기타', '답하지 않음'], kotoba: '주로 쓰는 언어',
       nendai: '연령대(선택)', n0: '답하지 않음', nd: function (x) { return x === '70' ? '70대 이상' : x + '대'; },
-      shou_dai: 'AI 학습과 수익 환원에 대해 (여기서 한 번만 묻습니다)',
-      ai: 'KAI가 AI를 개선하기 위해 내 목소리, 글, 번역을 사용해도 됩니다.',
-      kangen: 'AI로 수익이 나면 내 몫의 환원을 받겠습니다. (받을 곳은 환원이 시작될 때 한 번만 묻습니다.)',
-      ato: '둘 다 나중에 바꿀 수 있습니다.', okuru: '시작하기', zumi: '완료되었습니다. 앱으로 돌아가 주세요.',
+      shou_dai: '대화 협력에 대해 (여기서 한 번만 묻습니다)',
+      shou_bun: '협력을 선택한 대화(목소리와 글)는 이름 등을 지운 뒤, AI 개발·언어 연구·음악 등의 소재를 비롯해 다양한 용도로 쓸 수 있는 형태로 맡아 두고, 필요로 하는 곳에 전달합니다. 그 수익은 협력해 주신 분께 감사의 뜻으로 돌려드립니다. 언제든지 끊을 수 있습니다.',
+      kyouryoku: '협력하겠습니다', ato: '나중에 바꿀 수 있습니다.', okuru: '시작하기', zumi: '완료되었습니다. 앱으로 돌아가 주세요.',
       fuda_dame: '앱에서 다시 열어 주세요.', e_yobina: '닉네임을 입력해 주세요.', e_seibetsu: '성별을 선택해 주세요.',
       e_okuru: '보내지 못했습니다. 다시 눌러 주세요.' },
-    es: { dai: 'Cuenta KAI: primeros pasos', lead: 'Elige tu apodo y algunos datos una sola vez. Las demás apps de KAI no volverán a preguntar.',
+    es: { h_mail: 'Entrar en KAI', l_mail: 'Escribe tu correo y te enviaremos un código de 6 cifras. No necesitas contraseña.',
+      mail: 'Correo electrónico', b_mail: 'Enviar código', h_bangou: 'Escribe el código', l_bangou: 'Hemos enviado un código de 6 cifras a {m}. Escríbelo en menos de 10 minutos.',
+      bangou: 'Código de 6 cifras', b_bangou: 'Entrar', b_mou: 'Enviar el código otra vez', b_kaeru: 'Cambiar el correo',
+      e_mail: 'Revisa tu correo electrónico.', e_mada: 'Podrás enviarlo otra vez en {s} segundos.', e_renda: 'Demasiados intentos. Espera un poco.',
+      e_kyou: 'Hoy ya no se pueden enviar más códigos. Inténtalo mañana.', e_okurenai: 'No se pudo enviar el correo. Inténtalo de nuevo en un momento.',
+      e_chigau: 'Código incorrecto (te quedan {n} intentos).', e_kireta: 'El código ha caducado. Pide uno nuevo.',
+      e_tsukurinaoshi: 'Has fallado 5 veces y este código ya no sirve. Pide uno nuevo.', e_bangou_nai: 'Pide el código otra vez.',
+      e_6: 'Escribe las 6 cifras.', okutta: 'Enviado.',
+      dai: 'Cuenta KAI: primeros pasos', lead: 'Elige tu apodo y algunos datos una sola vez. Las demás apps de KAI no volverán a preguntar.',
       yobina: 'Apodo', yobina_ph: 'p. ej. Ana', seibetsu: 'Género', s: ['Hombre', 'Mujer', 'Otro', 'Prefiero no decirlo'], kotoba: 'Tu idioma principal',
       nendai: 'Edad (opcional)', n0: 'Prefiero no decirlo', nd: function (x) { return x === '70' ? '70 o más' : 'De ' + x + ' a ' + (+x + 9); },
-      shou_dai: 'Aprendizaje de la IA y reparto de beneficios (solo se pregunta una vez, aquí)',
-      ai: 'KAI puede usar mi voz, mis textos y traducciones para mejorar su IA.',
-      kangen: 'Cuando la IA genere beneficios, recibiré mi parte. (Te preguntaremos una vez a dónde enviarla cuando empiece el reparto.)',
-      ato: 'Puedes cambiar ambas cosas más tarde.', okuru: 'Empezar', zumi: 'Listo. Vuelve a la app.',
+      shou_dai: 'Colaborar con tus conversaciones (solo se pregunta una vez, aquí)',
+      shou_bun: 'Las conversaciones (voz y texto) de quienes eligen colaborar se guardan, tras eliminar el nombre y otros datos, de forma que puedan usarse para muchos fines —empezando por material para crear IA, investigar el lenguaje y hacer música— y se entregan a quienes las necesitan. Los ingresos vuelven a quienes colaboraron como agradecimiento. Puedes dejarlo en cualquier momento.',
+      kyouryoku: 'Quiero colaborar', ato: 'Puedes cambiarlo más tarde.', okuru: 'Empezar', zumi: 'Listo. Vuelve a la app.',
       fuda_dame: 'Vuelve a abrir esto desde la app.', e_yobina: 'Escribe un apodo.', e_seibetsu: 'Elige una opción de género.',
       e_okuru: 'No se pudo enviar. Inténtalo de nuevo.' },
-    vi: { dai: 'Tài khoản KAI — bắt đầu', lead: 'Chọn biệt danh và vài thông tin một lần tại đây. Các ứng dụng KAI khác sẽ không hỏi lại.',
+    vi: { h_mail: 'Đăng nhập KAI', l_mail: 'Nhập email, chúng tôi sẽ gửi mã 6 chữ số đến đó. Không cần mật khẩu.',
+      mail: 'Địa chỉ email', b_mail: 'Gửi mã', h_bangou: 'Nhập mã', l_bangou: 'Đã gửi mã 6 chữ số đến {m}. Hãy nhập trong vòng 10 phút.',
+      bangou: 'Mã 6 chữ số', b_bangou: 'Đăng nhập', b_mou: 'Gửi lại mã', b_kaeru: 'Sửa địa chỉ email',
+      e_mail: 'Vui lòng kiểm tra địa chỉ email.', e_mada: 'Bạn có thể gửi lại sau {s} giây.', e_renda: 'Thử quá nhiều lần. Vui lòng đợi một lát.',
+      e_kyou: 'Hôm nay không thể gửi thêm. Vui lòng thử lại vào ngày mai.', e_okurenai: 'Không gửi được email. Vui lòng thử lại sau ít phút.',
+      e_chigau: 'Mã không đúng (còn {n} lần).', e_kireta: 'Mã đã hết hạn. Vui lòng gửi lại.',
+      e_tsukurinaoshi: 'Sai 5 lần nên mã này không dùng được nữa. Vui lòng gửi lại.', e_bangou_nai: 'Vui lòng gửi lại mã.',
+      e_6: 'Vui lòng nhập đủ 6 chữ số.', okutta: 'Đã gửi.',
+      dai: 'Tài khoản KAI — bắt đầu', lead: 'Chọn biệt danh và vài thông tin một lần tại đây. Các ứng dụng KAI khác sẽ không hỏi lại.',
       yobina: 'Biệt danh', yobina_ph: 'VD: Minh', seibetsu: 'Giới tính', s: ['Nam', 'Nữ', 'Khác', 'Không muốn trả lời'], kotoba: 'Ngôn ngữ chính',
       nendai: 'Độ tuổi (không bắt buộc)', n0: 'Không muốn trả lời', nd: function (x) { return x === '70' ? 'Từ 70 trở lên' : 'Khoảng ' + x + ' tuổi'; },
-      shou_dai: 'Về việc AI học và chia sẻ lợi nhuận (chỉ hỏi một lần tại đây)',
-      ai: 'KAI được dùng giọng nói, chữ viết và bản dịch của tôi để cải thiện AI.',
-      kangen: 'Khi AI tạo ra lợi nhuận, tôi sẽ nhận phần của mình. (Chúng tôi sẽ hỏi một lần nơi nhận khi bắt đầu chia sẻ.)',
-      ato: 'Bạn có thể thay đổi cả hai sau.', okuru: 'Bắt đầu', zumi: 'Đã xong. Vui lòng quay lại ứng dụng.',
+      shou_dai: 'Về việc hợp tác cuộc trò chuyện (chỉ hỏi một lần tại đây)',
+      shou_bun: 'Cuộc trò chuyện (giọng nói và chữ) của người chọn hợp tác sẽ được xóa tên và các thông tin tương tự, rồi được giữ ở dạng có thể dùng cho nhiều mục đích — trước hết là chất liệu để làm AI, nghiên cứu ngôn ngữ và âm nhạc — và được chuyển đến nơi cần đến. Khoản thu được sẽ dùng để cảm ơn người đã hợp tác. Bạn có thể ngừng bất cứ lúc nào.',
+      kyouryoku: 'Tôi đồng ý hợp tác', ato: 'Bạn có thể thay đổi sau.', okuru: 'Bắt đầu', zumi: 'Đã xong. Vui lòng quay lại ứng dụng.',
       fuda_dame: 'Vui lòng mở lại từ ứng dụng.', e_yobina: 'Vui lòng nhập biệt danh.', e_seibetsu: 'Vui lòng chọn giới tính.',
       e_okuru: 'Không gửi được. Vui lòng thử lại.' }
   };
@@ -140,16 +210,18 @@
   var $ = function (i) { return document.getElementById(i); };
   var nav = String(navigator.language || 'ja').slice(0, 2).toLowerCase();
   var L = T[S.kotoba] ? S.kotoba : (T[nav] ? nav : 'ja');
+  var mail = '', ima = '';
 
   var fuda = '';
   var m = /[#&]fuda=([A-Za-z0-9._-]+)/.exec(location.hash || '');
   if (m) {
     fuda = m[1];
-    try { sessionStorage.setItem('kai_fuda', fuda); } catch (e) {}
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   } else {
     try { fuda = sessionStorage.getItem('kai_fuda') || ''; } catch (e) {}
   }
+  function fuda_oku(f) { fuda = f; try { if (f) sessionStorage.setItem('kai_fuda', f); else sessionStorage.removeItem('kai_fuda'); } catch (e) {} }
+  if (fuda) fuda_oku(fuda);
 
   function nuru() {
     var t = T[L];
@@ -157,6 +229,7 @@
     document.title = t.dai;
     $('gengo').value = L;
     document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t[e.getAttribute('data-t')]; });
+    $('l_bangou').textContent = t.l_bangou.replace('{m}', mail);
     $('yobina').placeholder = t.yobina_ph;
     var sel = (document.querySelector('input[name=sei]:checked') || {}).value;
     $('seibetsu').innerHTML = '';
@@ -172,51 +245,116 @@
     });
     $('nendai').value = nv || '';
   }
-  $('gengo').addEventListener('change', function () { L = this.value; nuru(); });
+  $('gengo').addEventListener('change', function () {
+    L = this.value;
+    ['e_mail', 'e_bangou', 'err'].forEach(function (x) { $(x).textContent = ''; });   // 前の言葉の知らせは消す
+    nuru();
+  });
   nuru();
 
-  function modoru() {
-    try { sessionStorage.removeItem('kai_fuda'); } catch (e) {}
-    $('fom').hidden = true;
-    $('zumi').hidden = false;
-    if (S.modori) location.href = S.modori + (S.modori.indexOf('#') < 0 ? '#kai=ok' : '');
+  function miseru(id) {
+    ['s_mail', 's_bangou', 'fom', 'zumi', 'dame'].forEach(function (x) { $(x).hidden = x !== id; });
+    ima = id;
+    var f = { s_mail: 'mail', s_bangou: 'bangou', fom: 'yobina' }[id];
+    if (f) setTimeout(function () { try { $(f).focus(); } catch (e) {} }, 30);
   }
-  function dame() { $('fom').hidden = true; $('dame').hidden = false; }
-
-  function kiku(houhou, body) {
-    return fetch('/kai/watashi', { method: houhou, headers: { 'Authorization': 'Bearer ' + fuda, 'Content-Type': 'application/json' },
-      body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+  function okuru_json(michi, body, tsuki) {
+    var h = { 'Content-Type': 'application/json' };
+    if (tsuki) h.Authorization = 'Bearer ' + fuda;
+    return fetch(michi, { method: 'POST', headers: h, body: JSON.stringify(body), cache: 'no-store' })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, err: 'okurenai' }; }).then(function (j) { j._s = r.status; return j; }); });
+  }
+  function err_bun(j) {
+    var t = T[L], k = 'e_' + (j.err || 'okurenai');
+    var s = t[k] || t.e_okurenai;
+    return s.replace('{s}', j.ato || 60).replace('{n}', j.nokori || 0);
   }
 
-  if (!fuda) { dame(); return; }
-  kiku('GET').then(function (r) {
-    if (r.status === 401) { dame(); return null; }
-    return r.json();
-  }).then(function (w) {
-    if (!w) return;
-    if (w.hajime_zumi) { modoru(); return; }
-    if (w.yobina) $('yobina').value = w.yobina;
-    $('kotoba').value = w.kotoba || L;
-    if (w.nendai) $('nendai').value = w.nendai;
-    if (w.seibetsu) { var r = document.querySelector('input[name=sei][value=' + w.seibetsu + ']'); if (r) r.checked = true; }
-    $('fom').hidden = false;
-  }).catch(function () { $('fom').hidden = false; });
+  // ── 1. メール ──
+  function mail_okuru(btn, ebox) {
+    var t = T[L];
+    btn.disabled = true; ebox.textContent = '';
+    return okuru_json('/kai/mail', { mail: mail, kotoba: L }).then(function (j) {
+      if (j.ok) { $('bangou').value = ''; $('e_bangou').textContent = ''; miseru('s_bangou'); nuru(); if (ebox === $('e_bangou')) ebox.textContent = t.okutta; return; }
+      ebox.textContent = err_bun(j);
+    }).catch(function () { ebox.textContent = t.e_okurenai; }).then(function () { btn.disabled = false; });
+  }
+  $('b_mail').addEventListener('click', function () {
+    mail = $('mail').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { $('e_mail').textContent = T[L].e_mail; return; }
+    mail_okuru($('b_mail'), $('e_mail'));
+  });
+  $('mail').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('b_mail').click(); });
+  $('b_mou').addEventListener('click', function () { mail_okuru($('b_mou'), $('e_bangou')); });
+  $('b_kaeru').addEventListener('click', function () { miseru('s_mail'); });
 
+  // ── 2. 番号 ──
+  $('bangou').addEventListener('input', function () {
+    var v = this.value.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/\D/g, '').slice(0, 6);
+    if (v !== this.value) this.value = v;
+    if (v.length === 6) $('b_bangou').click();
+  });
+  $('b_bangou').addEventListener('click', function () {
+    var t = T[L], b = $('bangou').value;
+    if (!/^[0-9]{6}$/.test(b)) { $('e_bangou').textContent = t.e_6; return; }
+    if ($('b_bangou').disabled) return;
+    $('b_bangou').disabled = true; $('e_bangou').textContent = '';
+    okuru_json('/kai/hajime/hairu', { mail: mail, bangou: b, app: S.app || '' }).then(function (j) {
+      if (j.ok) { fuda_oku(j.kai_fuda); return watashi(); }
+      $('bangou').value = '';
+      $('e_bangou').textContent = err_bun(j);
+    }).catch(function () { $('e_bangou').textContent = t.e_okurenai; }).then(function () { $('b_bangou').disabled = false; });
+  });
+
+  // ── 3. 初めての人だけ ──
+  function watashi() {
+    return fetch('/kai/watashi', { headers: { 'Authorization': 'Bearer ' + fuda }, cache: 'no-store' }).then(function (r) {
+      if (r.status === 401) { fuda_oku(''); miseru('s_mail'); return null; }
+      return r.json();
+    }).then(function (w) {
+      if (!w) return;
+      if (w.hajime_zumi) return owari();
+      if (w.yobina) $('yobina').value = w.yobina;
+      $('kotoba').value = w.kotoba || L;
+      if (w.nendai) $('nendai').value = w.nendai;
+      if (w.seibetsu) { var r = document.querySelector('input[name=sei][value=' + w.seibetsu + ']'); if (r) r.checked = true; }
+      if (w.shounin) $('kyouryoku').checked = !!w.shounin.kyouryoku;
+      miseru('fom');
+    });
+  }
   $('okuru').addEventListener('click', function () {
     var t = T[L], y = $('yobina').value.trim(), sei = (document.querySelector('input[name=sei]:checked') || {}).value;
     if (!y) { $('err').textContent = t.e_yobina; $('yobina').focus(); return; }
     if (!sei) { $('err').textContent = t.e_seibetsu; return; }
     $('err').textContent = '';
     $('okuru').disabled = true;
-    kiku('POST', { yobina: y, seibetsu: sei, kotoba: $('kotoba').value, nendai: $('nendai').value,
-                   shounin: { ai_gakushuu: $('ai').checked, kangen: $('kangen').checked } })
-      .then(function (r) {
-        if (r.status === 401) { dame(); return; }
-        return r.json().then(function (w) { if (w.ok && w.hajime_zumi) modoru(); else throw 0; });
+    okuru_json('/kai/watashi', { yobina: y, seibetsu: sei, kotoba: $('kotoba').value, nendai: $('nendai').value,
+                                 shounin: { kyouryoku: $('kyouryoku').checked } }, true)
+      .then(function (w) {
+        if (w._s === 401) { fuda_oku(''); miseru('s_mail'); return; }
+        if (w.ok && w.hajime_zumi) return owari();
+        throw 0;
       })
       .catch(function () { $('err').textContent = t.e_okuru; })
       .then(function () { $('okuru').disabled = false; });
   });
+
+  // ── 4. アプリへ戻る ──
+  function owari() {
+    if (S.modori && S.kagi) {
+      return okuru_json('/kai/hajime/kari', { kagi: S.kagi }, true).then(function (j) {
+        if (!j.ok) throw 0;
+        fuda_oku('');
+        miseru('zumi');
+        location.href = S.modori.split('#')[0] + '#kari=' + encodeURIComponent(j.kari);
+      }).catch(function () { miseru('dame'); });
+    }
+    if (S.modori) { fuda_oku(''); miseru('zumi'); location.href = S.modori.split('#')[0] + '#kai=ok'; return; }
+    miseru('zumi');
+  }
+
+  if (fuda) watashi().catch(function () { miseru('s_mail'); });
+  else miseru('s_mail');
 })();
 </script>
 </body>
