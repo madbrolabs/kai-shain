@@ -7,7 +7,7 @@
  */
 
 var SD_NE = 'https://generativelanguage.googleapis.com/v1beta/models/';
-var SD_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];   // 上から順に試す（プロパティ GEMINI_MODEL があればそれを先に）
+var SD_MODELS = ['gemini-3.5-flash', 'gemini-3.5-flash-lite'];   // 上から順に試す（プロパティ GEMINI_MODEL があればそれを先に）
 var SD_Q_MAX = 400;            // 1回に聞ける字数（長すぎる分は切る）
 var SD_HIST_MAX = 6;           // 前の話をいくつまで渡すか
 var SD_HIST_MOJI = 600;        // 前の話1つの字数
@@ -158,4 +158,11 @@ function sd_tsunagu_(base, u) {
 
 function sd_furui_kesu_(p, kyou) {
   p.getKeys().forEach(function (k) { if (k.indexOf('soudan_') === 0 && k < 'soudan_' + kyou) p.deleteProperty(k); });
+}
+
+/** 許可の確かめ用（エディタで1回動かすと「外への呼び出し」の許可の画面が出る）。外へは Google の空の頁を1回見るだけ。 */
+function kyoka_tameshi() {
+  var c = UrlFetchApp.fetch('https://www.google.com/generate_204', { muteHttpExceptions: true }).getResponseCode();
+  console.log('外への呼び出し: ' + c);
+  return c;
 }
