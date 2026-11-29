@@ -17,7 +17,8 @@
   main { max-width:520px; margin:0 auto; padding:22px 16px 56px; }
   .logo { display:inline-block; border:2.5px solid var(--fg); border-radius:999px; padding:2px 18px; font-weight:800; letter-spacing:.12em; }
   .ue { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-  select, input[type=text], input[type=email] { font:inherit; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; width:100%; }
+  select, input[type=text], input[type=email], input[type=password] { font:inherit; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; width:100%; }
+  input[readonly] { color:var(--sub); }
   input.bangou { font-size:1.6em; letter-spacing:.35em; text-align:center; font-variant-numeric:tabular-nums; }
   .ue select { width:auto; padding:6px 8px; font-size:.9em; }
   h1 { font-size:1.35em; line-height:1.35; margin:18px 0 4px; }
@@ -25,6 +26,8 @@
   .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-top:16px; }
   label.na { display:block; font-weight:700; margin:14px 0 6px; }
   label.na:first-child { margin-top:0; }
+  .miseru { display:flex; align-items:center; gap:8px; margin-top:10px; color:var(--sub); font-size:.92em; cursor:pointer; }
+  .miseru input { margin:0; width:18px; height:18px; }
   .erabi { display:flex; flex-wrap:wrap; gap:8px; }
   .erabi label { display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer; }
   .erabi input { margin:0; }
@@ -51,28 +54,77 @@
     </select>
   </div>
 
-  <section id="s_mail" hidden>
-    <h1 data-t="h_mail"></h1>
-    <p class="lead" data-t="l_mail"></p>
-    <div class="card">
-      <label class="na" for="mail" data-t="mail"></label>
-      <input type="email" id="mail" maxlength="254" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
-    </div>
-    <p class="err" id="e_mail" role="alert"></p>
-    <button id="b_mail" data-t="b_mail"></button>
+  <!-- 入る：ブラウザ・スマホがパスワードを覚えて、次から自分で入れてくれる形（username / current-password） -->
+  <section id="s_hairu" hidden>
+    <h1 data-t="h_hairu"></h1>
+    <p class="lead" data-t="l_hairu"></p>
+    <form id="f_hairu" method="post" action="/kai/hajime" novalidate>
+      <div class="card">
+        <label class="na" for="h_mail" data-t="mail"></label>
+        <input type="email" id="h_mail" name="username" maxlength="254" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required>
+        <label class="na" for="h_pw" data-t="pw"></label>
+        <input type="password" id="h_pw" name="password" maxlength="200" autocomplete="current-password" required>
+        <label class="miseru"><input type="checkbox" data-miseru="h_pw"><span data-t="pw_miseru"></span></label>
+      </div>
+      <p class="err" id="e_hairu" role="alert"></p>
+      <button type="submit" id="b_hairu" data-t="b_hairu"></button>
+    </form>
+    <button type="button" class="usui" id="g_tsukuru" data-t="g_tsukuru"></button>
+    <button type="button" class="usui" id="g_wasure" data-t="g_wasure"></button>
   </section>
 
-  <section id="s_bangou" hidden>
-    <h1 data-t="h_bangou"></h1>
-    <p class="lead" id="l_bangou"></p>
-    <div class="card">
-      <label class="na" for="bangou" data-t="bangou"></label>
-      <input type="text" id="bangou" class="bangou" maxlength="6" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*">
-    </div>
-    <p class="err" id="e_bangou" role="alert"></p>
-    <button id="b_bangou" data-t="b_bangou"></button>
-    <button id="b_mou" class="usui" data-t="b_mou"></button>
-    <button id="b_kaeru" class="usui" data-t="b_kaeru"></button>
+  <!-- 作る：新しいパスワード（new-password）。ブラウザが強いパスワードを出してくれる -->
+  <section id="s_tsukuru" hidden>
+    <h1 data-t="h_tsukuru"></h1>
+    <p class="lead" data-t="l_tsukuru"></p>
+    <form id="f_tsukuru" method="post" action="/kai/hajime" novalidate>
+      <div class="card">
+        <label class="na" for="t_mail" data-t="mail"></label>
+        <input type="email" id="t_mail" name="username" maxlength="254" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required>
+        <label class="na" for="t_pw" data-t="pw_atarashii"></label>
+        <input type="password" id="t_pw" name="new-password" minlength="8" maxlength="200" autocomplete="new-password" required>
+        <label class="miseru"><input type="checkbox" data-miseru="t_pw"><span data-t="pw_miseru"></span></label>
+      </div>
+      <p class="err" id="e_tsukuru" role="alert"></p>
+      <button type="submit" id="b_tsukuru" data-t="b_tsukuru"></button>
+    </form>
+    <button type="button" class="usui" id="g_hairu1" data-t="g_hairu"></button>
+  </section>
+
+  <!-- 忘れた時 1：メールへ番号を送る -->
+  <section id="s_wasure" hidden>
+    <h1 data-t="h_wasure"></h1>
+    <p class="lead" data-t="l_wasure"></p>
+    <form id="f_wasure" method="post" action="/kai/hajime" novalidate>
+      <div class="card">
+        <label class="na" for="w_mail" data-t="mail"></label>
+        <input type="email" id="w_mail" name="username" maxlength="254" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required>
+      </div>
+      <p class="err" id="e_wasure" role="alert"></p>
+      <button type="submit" id="b_mail" data-t="b_mail"></button>
+    </form>
+    <button type="button" class="usui" id="g_hairu2" data-t="g_hairu"></button>
+  </section>
+
+  <!-- 忘れた時 2：番号＋新しいパスワード（ブラウザが覚えているパスワードも新しい物に替わる） -->
+  <section id="s_naosu" hidden>
+    <h1 data-t="h_naosu"></h1>
+    <p class="lead" id="l_naosu"></p>
+    <form id="f_naosu" method="post" action="/kai/hajime" novalidate>
+      <div class="card">
+        <label class="na" for="n_mail" data-t="mail"></label>
+        <input type="email" id="n_mail" name="username" autocomplete="username" readonly>
+        <label class="na" for="n_bangou" data-t="bangou"></label>
+        <input type="text" id="n_bangou" name="bangou" class="bangou" maxlength="6" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*">
+        <label class="na" for="n_pw" data-t="pw_atarashii"></label>
+        <input type="password" id="n_pw" name="new-password" minlength="8" maxlength="200" autocomplete="new-password" required>
+        <label class="miseru"><input type="checkbox" data-miseru="n_pw"><span data-t="pw_miseru"></span></label>
+      </div>
+      <p class="err" id="e_naosu" role="alert"></p>
+      <button type="submit" id="b_naosu" data-t="b_naosu"></button>
+    </form>
+    <button type="button" class="usui" id="b_mou" data-t="b_mou"></button>
+    <button type="button" class="usui" id="g_hairu3" data-t="g_hairu"></button>
   </section>
 
   <section id="fom" hidden>
@@ -107,17 +159,114 @@
 <script>
 (function () {
   var S = __SETTEI__;
-  // 承認の文（版1・2026-11-30 社長の決めの文。変える時は server.py の DOUI_V を上げる）
-  var T = {
-    ja: { h_mail: 'KAI に入る', l_mail: 'メールアドレスを書くと、そこへ6桁の番号が届きます。パスワードはいりません。',
-      mail: 'メールアドレス', b_mail: '番号を送る', h_bangou: '番号を入れる', l_bangou: '{m} へ6桁の番号を送りました。10分のうちに入れてください。',
-      bangou: '6桁の番号', b_bangou: '入る', b_mou: '番号をもう一度送る', b_kaeru: 'メールアドレスを直す',
-      e_mail: 'メールアドレスを確かめてください。', e_mada: 'あと {s} 秒たってから、もう一度送れます。', e_renda: '回数が多すぎます。しばらくしてからどうぞ。',
-      e_kyou: '今日はこれ以上送れません。明日またどうぞ。', e_okurenai: 'メールを送れませんでした。少しして、もう一度どうぞ。',
-      e_chigau: '番号が違います（あと {n} 回）。', e_kireta: '番号の時間が切れました。もう一度送ってください。',
+  // 入る・作る・忘れた時の言葉
+  var H = {
+    ja: { h_hairu: 'KAI に入る', l_hairu: 'メールアドレスとパスワードで入ります。ブラウザやスマホに覚えさせておけば、次からはほぼ自動で入れます。',
+      mail: 'メールアドレス', pw: 'パスワード', pw_atarashii: '新しいパスワード（8字以上）', pw_miseru: 'パスワードを見せる',
+      b_hairu: '入る', g_tsukuru: 'はじめての方：アカウントを作る', g_wasure: 'パスワードを忘れた', g_hairu: 'アカウントがある方：入る',
+      h_tsukuru: 'KAIアカウントを作る', l_tsukuru: 'メールアドレスと、8字以上のパスワードを決めます。KAI のどのアプリでも、このアカウントで入れます。',
+      b_tsukuru: '作る', h_wasure: 'パスワードを作り直す', l_wasure: 'メールアドレスを書くと、そこへ6桁の番号が届きます。',
+      b_mail: '番号を送る', h_naosu: '新しいパスワードを決める',
+      l_naosu: '{m} へ6桁の番号を送りました（そのメールのアカウントがある時だけ届きます）。10分のうちに、番号と新しいパスワードを入れてください。',
+      bangou: '6桁の番号', b_naosu: 'このパスワードで入る', b_mou: '番号をもう一度送る', okutta: '送りました。',
+      e_mail: 'メールアドレスを確かめてください。', e_chigau: 'メールアドレスかパスワードが違います。',
+      e_matsu: 'まちがいが続いたので、あと {m} 分たってからどうぞ。（忘れた時は「パスワードを忘れた」から）',
+      e_aru: 'このメールアドレスのアカウントはもうあります。「入る」か「パスワードを忘れた」からどうぞ。',
+      e_password_mijikai: 'パスワードは8字以上にしてください。',
+      e_mada: 'あと {s} 秒たってから、もう一度送れます。', e_renda: '回数が多すぎます。しばらくしてからどうぞ。',
+      e_kyou: '今日はこれ以上送れません。明日またどうぞ。', e_okurenai: 'うまく届きませんでした。少しして、もう一度どうぞ。',
+      eb_chigau: '番号が違います（あと {n} 回）。', e_kireta: '番号の時間が切れました。もう一度送ってください。',
       e_tsukurinaoshi: '5回まちがえたので、この番号は使えません。もう一度送ってください。', e_bangou_nai: '番号をもう一度送ってください。',
-      e_6: '6桁の数字を入れてください。', okutta: '送りました。',
-      dai: 'KAIアカウント　はじめに', lead: 'KAI のアプリで使う呼び名などを、ここで1回だけ決めます。2つ目のアプリからは聞きません。',
+      e_6: '6桁の数字を入れてください。' },
+    en: { h_hairu: 'Sign in to KAI', l_hairu: 'Sign in with your email and password. Let your browser or phone save them, and next time you are signed in almost automatically.',
+      mail: 'Email address', pw: 'Password', pw_atarashii: 'New password (8+ characters)', pw_miseru: 'Show password',
+      b_hairu: 'Sign in', g_tsukuru: 'New here? Create an account', g_wasure: 'Forgot your password?', g_hairu: 'Already have an account? Sign in',
+      h_tsukuru: 'Create a KAI account', l_tsukuru: 'Choose your email and a password of 8 or more characters. You can use this account in every KAI app.',
+      b_tsukuru: 'Create account', h_wasure: 'Reset your password', l_wasure: 'Enter your email and we will send a 6-digit code to it.',
+      b_mail: 'Send code', h_naosu: 'Choose a new password',
+      l_naosu: 'We sent a 6-digit code to {m} (it only arrives if that email has an account). Within 10 minutes, enter the code and your new password.',
+      bangou: '6-digit code', b_naosu: 'Sign in with this password', b_mou: 'Send the code again', okutta: 'Sent.',
+      e_mail: 'Please check your email address.', e_chigau: 'The email or password is wrong.',
+      e_matsu: 'Too many wrong tries. Please wait {m} more minutes. (If you forgot it, use "Forgot your password?")',
+      e_aru: 'An account with this email already exists. Please sign in, or use "Forgot your password?".',
+      e_password_mijikai: 'Please use 8 or more characters for your password.',
+      e_mada: 'You can send again in {s} seconds.', e_renda: 'Too many tries. Please wait a while.',
+      e_kyou: 'No more codes can be sent today. Please try again tomorrow.', e_okurenai: 'Something went wrong. Please try again shortly.',
+      eb_chigau: 'Wrong code ({n} tries left).', e_kireta: 'The code has expired. Please send a new one.',
+      e_tsukurinaoshi: 'Wrong 5 times, so this code no longer works. Please send a new one.', e_bangou_nai: 'Please send the code again.',
+      e_6: 'Please enter the 6 digits.' },
+    zh: { h_hairu: '登录 KAI', l_hairu: '使用邮箱地址和密码登录。让浏览器或手机记住密码后，下次几乎可以自动登录。',
+      mail: '邮箱地址', pw: '密码', pw_atarashii: '新密码（8 个字符以上）', pw_miseru: '显示密码',
+      b_hairu: '登录', g_tsukuru: '第一次使用？创建账号', g_wasure: '忘记密码', g_hairu: '已有账号？登录',
+      h_tsukuru: '创建 KAI 账号', l_tsukuru: '设置邮箱地址和 8 个字符以上的密码。所有 KAI 应用都可以用这个账号登录。',
+      b_tsukuru: '创建', h_wasure: '重新设置密码', l_wasure: '输入邮箱地址后，我们会向该邮箱发送 6 位验证码。',
+      b_mail: '发送验证码', h_naosu: '设置新密码',
+      l_naosu: '已向 {m} 发送 6 位验证码（只有该邮箱有账号时才会收到）。请在 10 分钟内输入验证码和新密码。',
+      bangou: '6 位验证码', b_naosu: '用这个密码登录', b_mou: '重新发送验证码', okutta: '已发送。',
+      e_mail: '请检查邮箱地址。', e_chigau: '邮箱地址或密码不正确。',
+      e_matsu: '错误次数过多，请 {m} 分钟后再试。（忘记密码请点“忘记密码”）',
+      e_aru: '这个邮箱已经有账号了。请登录，或点“忘记密码”。',
+      e_password_mijikai: '密码请设置为 8 个字符以上。',
+      e_mada: '{s} 秒后可以重新发送。', e_renda: '尝试次数过多，请稍后再试。',
+      e_kyou: '今天无法再发送，请明天再试。', e_okurenai: '没有成功，请稍后再试。',
+      eb_chigau: '验证码错误（还可尝试 {n} 次）。', e_kireta: '验证码已过期，请重新发送。',
+      e_tsukurinaoshi: '已错误 5 次，此验证码失效。请重新发送。', e_bangou_nai: '请重新发送验证码。',
+      e_6: '请输入 6 位数字。' },
+    ko: { h_hairu: 'KAI에 들어가기', l_hairu: '메일 주소와 비밀번호로 들어갑니다. 브라우저나 휴대폰에 기억시켜 두면 다음부터는 거의 자동으로 들어갈 수 있습니다.',
+      mail: '메일 주소', pw: '비밀번호', pw_atarashii: '새 비밀번호(8자 이상)', pw_miseru: '비밀번호 보기',
+      b_hairu: '들어가기', g_tsukuru: '처음이신가요? 계정 만들기', g_wasure: '비밀번호를 잊었어요', g_hairu: '계정이 있으신가요? 들어가기',
+      h_tsukuru: 'KAI 계정 만들기', l_tsukuru: '메일 주소와 8자 이상의 비밀번호를 정합니다. KAI의 모든 앱에서 이 계정으로 들어갈 수 있습니다.',
+      b_tsukuru: '만들기', h_wasure: '비밀번호 다시 만들기', l_wasure: '메일 주소를 입력하면 그 주소로 6자리 번호를 보내 드립니다.',
+      b_mail: '번호 보내기', h_naosu: '새 비밀번호 정하기',
+      l_naosu: '{m}(으)로 6자리 번호를 보냈습니다(그 메일의 계정이 있을 때만 도착합니다). 10분 안에 번호와 새 비밀번호를 입력해 주세요.',
+      bangou: '6자리 번호', b_naosu: '이 비밀번호로 들어가기', b_mou: '번호 다시 보내기', okutta: '보냈습니다.',
+      e_mail: '메일 주소를 확인해 주세요.', e_chigau: '메일 주소나 비밀번호가 다릅니다.',
+      e_matsu: '여러 번 틀려서 {m}분 뒤에 다시 해 주세요. (잊으셨다면 「비밀번호를 잊었어요」에서)',
+      e_aru: '이 메일 주소의 계정이 이미 있습니다. 「들어가기」나 「비밀번호를 잊었어요」를 이용해 주세요.',
+      e_password_mijikai: '비밀번호는 8자 이상으로 해 주세요.',
+      e_mada: '{s}초 후에 다시 보낼 수 있습니다.', e_renda: '시도 횟수가 너무 많습니다. 잠시 후에 다시 해 주세요.',
+      e_kyou: '오늘은 더 보낼 수 없습니다. 내일 다시 해 주세요.', e_okurenai: '잘 되지 않았습니다. 잠시 후 다시 해 주세요.',
+      eb_chigau: '번호가 다릅니다 (남은 횟수 {n}회).', e_kireta: '번호의 유효 시간이 지났습니다. 다시 보내 주세요.',
+      e_tsukurinaoshi: '5번 틀려서 이 번호는 쓸 수 없습니다. 다시 보내 주세요.', e_bangou_nai: '번호를 다시 보내 주세요.',
+      e_6: '6자리 숫자를 입력해 주세요.' },
+    es: { h_hairu: 'Entrar en KAI', l_hairu: 'Entra con tu correo y tu contraseña. Si dejas que el navegador o el móvil los guarde, la próxima vez entrarás casi automáticamente.',
+      mail: 'Correo electrónico', pw: 'Contraseña', pw_atarashii: 'Contraseña nueva (8 caracteres o más)', pw_miseru: 'Mostrar contraseña',
+      b_hairu: 'Entrar', g_tsukuru: '¿Eres nuevo? Crear una cuenta', g_wasure: 'He olvidado mi contraseña', g_hairu: '¿Ya tienes cuenta? Entrar',
+      h_tsukuru: 'Crear una cuenta KAI', l_tsukuru: 'Elige tu correo y una contraseña de 8 caracteres o más. Podrás usar esta cuenta en todas las apps de KAI.',
+      b_tsukuru: 'Crear cuenta', h_wasure: 'Restablecer la contraseña', l_wasure: 'Escribe tu correo y te enviaremos un código de 6 cifras.',
+      b_mail: 'Enviar código', h_naosu: 'Elige una contraseña nueva',
+      l_naosu: 'Hemos enviado un código de 6 cifras a {m} (solo llega si ese correo tiene cuenta). En menos de 10 minutos, escribe el código y tu nueva contraseña.',
+      bangou: 'Código de 6 cifras', b_naosu: 'Entrar con esta contraseña', b_mou: 'Enviar el código otra vez', okutta: 'Enviado.',
+      e_mail: 'Revisa tu correo electrónico.', e_chigau: 'El correo o la contraseña no son correctos.',
+      e_matsu: 'Demasiados intentos fallidos. Espera {m} minutos más. (Si la has olvidado, usa «He olvidado mi contraseña»)',
+      e_aru: 'Ya existe una cuenta con este correo. Entra o usa «He olvidado mi contraseña».',
+      e_password_mijikai: 'Usa una contraseña de 8 caracteres o más.',
+      e_mada: 'Podrás enviarlo otra vez en {s} segundos.', e_renda: 'Demasiados intentos. Espera un poco.',
+      e_kyou: 'Hoy ya no se pueden enviar más códigos. Inténtalo mañana.', e_okurenai: 'Algo ha fallado. Inténtalo de nuevo en un momento.',
+      eb_chigau: 'Código incorrecto (te quedan {n} intentos).', e_kireta: 'El código ha caducado. Pide uno nuevo.',
+      e_tsukurinaoshi: 'Has fallado 5 veces y este código ya no sirve. Pide uno nuevo.', e_bangou_nai: 'Pide el código otra vez.',
+      e_6: 'Escribe las 6 cifras.' },
+    vi: { h_hairu: 'Đăng nhập KAI', l_hairu: 'Đăng nhập bằng email và mật khẩu. Nếu để trình duyệt hoặc điện thoại ghi nhớ, lần sau bạn sẽ được đăng nhập gần như tự động.',
+      mail: 'Địa chỉ email', pw: 'Mật khẩu', pw_atarashii: 'Mật khẩu mới (từ 8 ký tự)', pw_miseru: 'Hiện mật khẩu',
+      b_hairu: 'Đăng nhập', g_tsukuru: 'Lần đầu? Tạo tài khoản', g_wasure: 'Quên mật khẩu', g_hairu: 'Đã có tài khoản? Đăng nhập',
+      h_tsukuru: 'Tạo tài khoản KAI', l_tsukuru: 'Chọn email và mật khẩu từ 8 ký tự trở lên. Bạn có thể dùng tài khoản này cho mọi ứng dụng KAI.',
+      b_tsukuru: 'Tạo tài khoản', h_wasure: 'Đặt lại mật khẩu', l_wasure: 'Nhập email, chúng tôi sẽ gửi mã 6 chữ số đến đó.',
+      b_mail: 'Gửi mã', h_naosu: 'Đặt mật khẩu mới',
+      l_naosu: 'Đã gửi mã 6 chữ số đến {m} (chỉ đến nếu email đó có tài khoản). Trong vòng 10 phút, hãy nhập mã và mật khẩu mới.',
+      bangou: 'Mã 6 chữ số', b_naosu: 'Đăng nhập bằng mật khẩu này', b_mou: 'Gửi lại mã', okutta: 'Đã gửi.',
+      e_mail: 'Vui lòng kiểm tra địa chỉ email.', e_chigau: 'Email hoặc mật khẩu không đúng.',
+      e_matsu: 'Sai quá nhiều lần. Vui lòng đợi thêm {m} phút. (Nếu quên, hãy dùng «Quên mật khẩu»)',
+      e_aru: 'Email này đã có tài khoản. Hãy đăng nhập hoặc dùng «Quên mật khẩu».',
+      e_password_mijikai: 'Mật khẩu cần từ 8 ký tự trở lên.',
+      e_mada: 'Bạn có thể gửi lại sau {s} giây.', e_renda: 'Thử quá nhiều lần. Vui lòng đợi một lát.',
+      e_kyou: 'Hôm nay không thể gửi thêm. Vui lòng thử lại vào ngày mai.', e_okurenai: 'Có lỗi xảy ra. Vui lòng thử lại sau ít phút.',
+      eb_chigau: 'Mã không đúng (còn {n} lần).', e_kireta: 'Mã đã hết hạn. Vui lòng gửi lại.',
+      e_tsukurinaoshi: 'Sai 5 lần nên mã này không dùng được nữa. Vui lòng gửi lại.', e_bangou_nai: 'Vui lòng gửi lại mã.',
+      e_6: 'Vui lòng nhập đủ 6 chữ số.' }
+  };
+  // 初めての人だけの1画面と、承認の文（版1・2026-11-30 社長の決めの文。変える時は server.py の DOUI_V を上げる）
+  var T = {
+    ja: { dai: 'KAIアカウント　はじめに', lead: 'KAI のアプリで使う呼び名などを、ここで1回だけ決めます。2つ目のアプリからは聞きません。',
       yobina: '呼び名', yobina_ph: '例：たろう', seibetsu: '性別', s: ['男性', '女性', 'その他', '答えない'], kotoba: 'ふだん使う言葉',
       nendai: '年代（よければ）', n0: '答えない', nd: function (x) { return x === '70' ? '70代以上' : x + '代'; },
       shou_dai: '会話の協力について（ここで1回だけ伺います）',
@@ -125,15 +274,7 @@
       kyouryoku: '協力する', ato: 'あとから変えられます。', okuru: 'これで始める', zumi: '済みました。アプリへ戻ってください。',
       fuda_dame: 'アプリから開き直してください。', e_yobina: '呼び名を入れてください。', e_seibetsu: '性別を選んでください。',
       e_okuru: 'うまく送れませんでした。もう一度押してください。' },
-    en: { h_mail: 'Sign in to KAI', l_mail: 'Enter your email and we will send you a 6-digit code. No password needed.',
-      mail: 'Email address', b_mail: 'Send code', h_bangou: 'Enter the code', l_bangou: 'We sent a 6-digit code to {m}. Enter it within 10 minutes.',
-      bangou: '6-digit code', b_bangou: 'Sign in', b_mou: 'Send the code again', b_kaeru: 'Change email address',
-      e_mail: 'Please check your email address.', e_mada: 'You can send again in {s} seconds.', e_renda: 'Too many tries. Please wait a while.',
-      e_kyou: 'No more codes can be sent today. Please try again tomorrow.', e_okurenai: 'Could not send the email. Please try again shortly.',
-      e_chigau: 'Wrong code ({n} tries left).', e_kireta: 'The code has expired. Please send a new one.',
-      e_tsukurinaoshi: 'Wrong 5 times, so this code no longer works. Please send a new one.', e_bangou_nai: 'Please send the code again.',
-      e_6: 'Please enter the 6 digits.', okutta: 'Sent.',
-      dai: 'KAI account — getting started', lead: 'Choose your nickname and a few details once. Other KAI apps will not ask again.',
+    en: { dai: 'KAI account — getting started', lead: 'Choose your nickname and a few details once. Other KAI apps will not ask again.',
       yobina: 'Nickname', yobina_ph: 'e.g. Taro', seibetsu: 'Gender', s: ['Male', 'Female', 'Other', 'Prefer not to say'], kotoba: 'Your main language',
       nendai: 'Age group (optional)', n0: 'Prefer not to say', nd: function (x) { return x === '70' ? '70s or older' : x + 's'; },
       shou_dai: 'Contributing your conversations (asked only once, here)',
@@ -141,15 +282,7 @@
       kyouryoku: 'I will contribute', ato: 'You can change this later.', okuru: 'Start', zumi: 'All set. Please go back to the app.',
       fuda_dame: 'Please open this again from the app.', e_yobina: 'Please enter a nickname.', e_seibetsu: 'Please choose an option for gender.',
       e_okuru: 'Could not send. Please try again.' },
-    zh: { h_mail: '登录 KAI', l_mail: '输入邮箱地址后，我们会向该邮箱发送 6 位验证码。无需密码。',
-      mail: '邮箱地址', b_mail: '发送验证码', h_bangou: '输入验证码', l_bangou: '已向 {m} 发送 6 位验证码。请在 10 分钟内输入。',
-      bangou: '6 位验证码', b_bangou: '登录', b_mou: '重新发送验证码', b_kaeru: '修改邮箱地址',
-      e_mail: '请检查邮箱地址。', e_mada: '{s} 秒后可以重新发送。', e_renda: '尝试次数过多，请稍后再试。',
-      e_kyou: '今天无法再发送，请明天再试。', e_okurenai: '邮件发送失败，请稍后再试。',
-      e_chigau: '验证码错误（还可尝试 {n} 次）。', e_kireta: '验证码已过期，请重新发送。',
-      e_tsukurinaoshi: '已错误 5 次，此验证码失效。请重新发送。', e_bangou_nai: '请重新发送验证码。',
-      e_6: '请输入 6 位数字。', okutta: '已发送。',
-      dai: 'KAI 账号——开始使用', lead: '在这里设置一次昵称等信息，其他 KAI 应用将不再询问。',
+    zh: { dai: 'KAI 账号——开始使用', lead: '在这里设置一次昵称等信息，其他 KAI 应用将不再询问。',
       yobina: '昵称', yobina_ph: '例：小明', seibetsu: '性别', s: ['男', '女', '其他', '不愿透露'], kotoba: '常用语言',
       nendai: '年龄段（可选）', n0: '不愿透露', nd: function (x) { return x === '70' ? '70岁以上' : x + '多岁'; },
       shou_dai: '关于协助提供对话（只在这里询问一次）',
@@ -157,15 +290,7 @@
       kyouryoku: '我愿意协助', ato: '之后可以更改。', okuru: '开始', zumi: '已完成。请返回应用。',
       fuda_dame: '请从应用重新打开。', e_yobina: '请输入昵称。', e_seibetsu: '请选择性别选项。',
       e_okuru: '发送失败，请再试一次。' },
-    ko: { h_mail: 'KAI에 들어가기', l_mail: '메일 주소를 입력하면 그 주소로 6자리 번호를 보내 드립니다. 비밀번호는 필요 없습니다.',
-      mail: '메일 주소', b_mail: '번호 보내기', h_bangou: '번호 입력', l_bangou: '{m}(으)로 6자리 번호를 보냈습니다. 10분 안에 입력해 주세요.',
-      bangou: '6자리 번호', b_bangou: '들어가기', b_mou: '번호 다시 보내기', b_kaeru: '메일 주소 고치기',
-      e_mail: '메일 주소를 확인해 주세요.', e_mada: '{s}초 후에 다시 보낼 수 있습니다.', e_renda: '시도 횟수가 너무 많습니다. 잠시 후에 다시 해 주세요.',
-      e_kyou: '오늘은 더 보낼 수 없습니다. 내일 다시 해 주세요.', e_okurenai: '메일을 보내지 못했습니다. 잠시 후 다시 해 주세요.',
-      e_chigau: '번호가 다릅니다 (남은 횟수 {n}회).', e_kireta: '번호의 유효 시간이 지났습니다. 다시 보내 주세요.',
-      e_tsukurinaoshi: '5번 틀려서 이 번호는 쓸 수 없습니다. 다시 보내 주세요.', e_bangou_nai: '번호를 다시 보내 주세요.',
-      e_6: '6자리 숫자를 입력해 주세요.', okutta: '보냈습니다.',
-      dai: 'KAI 계정 — 시작하기', lead: '닉네임 등을 여기서 한 번만 정합니다. 다른 KAI 앱에서는 다시 묻지 않습니다.',
+    ko: { dai: 'KAI 계정 — 시작하기', lead: '닉네임 등을 여기서 한 번만 정합니다. 다른 KAI 앱에서는 다시 묻지 않습니다.',
       yobina: '닉네임', yobina_ph: '예: 민준', seibetsu: '성별', s: ['남성', '여성', '기타', '답하지 않음'], kotoba: '주로 쓰는 언어',
       nendai: '연령대(선택)', n0: '답하지 않음', nd: function (x) { return x === '70' ? '70대 이상' : x + '대'; },
       shou_dai: '대화 협력에 대해 (여기서 한 번만 묻습니다)',
@@ -173,15 +298,7 @@
       kyouryoku: '협력하겠습니다', ato: '나중에 바꿀 수 있습니다.', okuru: '시작하기', zumi: '완료되었습니다. 앱으로 돌아가 주세요.',
       fuda_dame: '앱에서 다시 열어 주세요.', e_yobina: '닉네임을 입력해 주세요.', e_seibetsu: '성별을 선택해 주세요.',
       e_okuru: '보내지 못했습니다. 다시 눌러 주세요.' },
-    es: { h_mail: 'Entrar en KAI', l_mail: 'Escribe tu correo y te enviaremos un código de 6 cifras. No necesitas contraseña.',
-      mail: 'Correo electrónico', b_mail: 'Enviar código', h_bangou: 'Escribe el código', l_bangou: 'Hemos enviado un código de 6 cifras a {m}. Escríbelo en menos de 10 minutos.',
-      bangou: 'Código de 6 cifras', b_bangou: 'Entrar', b_mou: 'Enviar el código otra vez', b_kaeru: 'Cambiar el correo',
-      e_mail: 'Revisa tu correo electrónico.', e_mada: 'Podrás enviarlo otra vez en {s} segundos.', e_renda: 'Demasiados intentos. Espera un poco.',
-      e_kyou: 'Hoy ya no se pueden enviar más códigos. Inténtalo mañana.', e_okurenai: 'No se pudo enviar el correo. Inténtalo de nuevo en un momento.',
-      e_chigau: 'Código incorrecto (te quedan {n} intentos).', e_kireta: 'El código ha caducado. Pide uno nuevo.',
-      e_tsukurinaoshi: 'Has fallado 5 veces y este código ya no sirve. Pide uno nuevo.', e_bangou_nai: 'Pide el código otra vez.',
-      e_6: 'Escribe las 6 cifras.', okutta: 'Enviado.',
-      dai: 'Cuenta KAI: primeros pasos', lead: 'Elige tu apodo y algunos datos una sola vez. Las demás apps de KAI no volverán a preguntar.',
+    es: { dai: 'Cuenta KAI: primeros pasos', lead: 'Elige tu apodo y algunos datos una sola vez. Las demás apps de KAI no volverán a preguntar.',
       yobina: 'Apodo', yobina_ph: 'p. ej. Ana', seibetsu: 'Género', s: ['Hombre', 'Mujer', 'Otro', 'Prefiero no decirlo'], kotoba: 'Tu idioma principal',
       nendai: 'Edad (opcional)', n0: 'Prefiero no decirlo', nd: function (x) { return x === '70' ? '70 o más' : 'De ' + x + ' a ' + (+x + 9); },
       shou_dai: 'Colaborar con tus conversaciones (solo se pregunta una vez, aquí)',
@@ -189,15 +306,7 @@
       kyouryoku: 'Quiero colaborar', ato: 'Puedes cambiarlo más tarde.', okuru: 'Empezar', zumi: 'Listo. Vuelve a la app.',
       fuda_dame: 'Vuelve a abrir esto desde la app.', e_yobina: 'Escribe un apodo.', e_seibetsu: 'Elige una opción de género.',
       e_okuru: 'No se pudo enviar. Inténtalo de nuevo.' },
-    vi: { h_mail: 'Đăng nhập KAI', l_mail: 'Nhập email, chúng tôi sẽ gửi mã 6 chữ số đến đó. Không cần mật khẩu.',
-      mail: 'Địa chỉ email', b_mail: 'Gửi mã', h_bangou: 'Nhập mã', l_bangou: 'Đã gửi mã 6 chữ số đến {m}. Hãy nhập trong vòng 10 phút.',
-      bangou: 'Mã 6 chữ số', b_bangou: 'Đăng nhập', b_mou: 'Gửi lại mã', b_kaeru: 'Sửa địa chỉ email',
-      e_mail: 'Vui lòng kiểm tra địa chỉ email.', e_mada: 'Bạn có thể gửi lại sau {s} giây.', e_renda: 'Thử quá nhiều lần. Vui lòng đợi một lát.',
-      e_kyou: 'Hôm nay không thể gửi thêm. Vui lòng thử lại vào ngày mai.', e_okurenai: 'Không gửi được email. Vui lòng thử lại sau ít phút.',
-      e_chigau: 'Mã không đúng (còn {n} lần).', e_kireta: 'Mã đã hết hạn. Vui lòng gửi lại.',
-      e_tsukurinaoshi: 'Sai 5 lần nên mã này không dùng được nữa. Vui lòng gửi lại.', e_bangou_nai: 'Vui lòng gửi lại mã.',
-      e_6: 'Vui lòng nhập đủ 6 chữ số.', okutta: 'Đã gửi.',
-      dai: 'Tài khoản KAI — bắt đầu', lead: 'Chọn biệt danh và vài thông tin một lần tại đây. Các ứng dụng KAI khác sẽ không hỏi lại.',
+    vi: { dai: 'Tài khoản KAI — bắt đầu', lead: 'Chọn biệt danh và vài thông tin một lần tại đây. Các ứng dụng KAI khác sẽ không hỏi lại.',
       yobina: 'Biệt danh', yobina_ph: 'VD: Minh', seibetsu: 'Giới tính', s: ['Nam', 'Nữ', 'Khác', 'Không muốn trả lời'], kotoba: 'Ngôn ngữ chính',
       nendai: 'Độ tuổi (không bắt buộc)', n0: 'Không muốn trả lời', nd: function (x) { return x === '70' ? 'Từ 70 trở lên' : 'Khoảng ' + x + ' tuổi'; },
       shou_dai: 'Về việc hợp tác cuộc trò chuyện (chỉ hỏi một lần tại đây)',
@@ -206,12 +315,17 @@
       fuda_dame: 'Vui lòng mở lại từ ứng dụng.', e_yobina: 'Vui lòng nhập biệt danh.', e_seibetsu: 'Vui lòng chọn giới tính.',
       e_okuru: 'Không gửi được. Vui lòng thử lại.' }
   };
+  Object.keys(T).forEach(function (k) { Object.keys(H[k]).forEach(function (x) { T[k][x] = H[k][x]; }); });
   var SEI = ['otoko', 'onna', 'sonota', 'kotaenai'], NEN = ['', '10', '20', '30', '40', '50', '60', '70'];
+  var GAMEN = ['s_hairu', 's_tsukuru', 's_wasure', 's_naosu', 'fom', 'zumi', 'dame'];
+  var ERR = ['e_hairu', 'e_tsukuru', 'e_wasure', 'e_naosu', 'err'];
+  var PWMIN = S.pw_min || 8;
   var $ = function (i) { return document.getElementById(i); };
   var nav = String(navigator.language || 'ja').slice(0, 2).toLowerCase();
   var L = T[S.kotoba] ? S.kotoba : (T[nav] ? nav : 'ja');
-  var mail = '', ima = '';
+  var mail = '';
 
+  // 画面の中だけで使う短い札（更新の札は画面では持たない。アプリへは引換券で渡す）
   var fuda = '';
   var m = /[#&]fuda=([A-Za-z0-9._-]+)/.exec(location.hash || '');
   if (m) {
@@ -226,10 +340,10 @@
   function nuru() {
     var t = T[L];
     document.documentElement.lang = L;
-    document.title = t.dai;
+    document.title = t.h_hairu;
     $('gengo').value = L;
     document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t[e.getAttribute('data-t')]; });
-    $('l_bangou').textContent = t.l_bangou.replace('{m}', mail);
+    $('l_naosu').textContent = t.l_naosu.replace('{m}', mail);
     $('yobina').placeholder = t.yobina_ph;
     var sel = (document.querySelector('input[name=sei]:checked') || {}).value;
     $('seibetsu').innerHTML = '';
@@ -245,18 +359,24 @@
     });
     $('nendai').value = nv || '';
   }
-  $('gengo').addEventListener('change', function () {
-    L = this.value;
-    ['e_mail', 'e_bangou', 'err'].forEach(function (x) { $(x).textContent = ''; });   // 前の言葉の知らせは消す
-    nuru();
-  });
+  function kesu() { ERR.forEach(function (x) { $(x).textContent = ''; }); }
+  $('gengo').addEventListener('change', function () { L = this.value; kesu(); nuru(); });   // 前の言葉の知らせは消す
   nuru();
 
   function miseru(id) {
-    ['s_mail', 's_bangou', 'fom', 'zumi', 'dame'].forEach(function (x) { $(x).hidden = x !== id; });
-    ima = id;
-    var f = { s_mail: 'mail', s_bangou: 'bangou', fom: 'yobina' }[id];
+    GAMEN.forEach(function (x) { $(x).hidden = x !== id; });
+    kesu();
+    ['h_mail', 't_mail', 'w_mail'].forEach(function (x) { if (!$(x).value && mail) $(x).value = mail; });
+    $('n_mail').value = mail;
+    var f = { s_hairu: $('h_mail').value ? 'h_pw' : 'h_mail', s_tsukuru: $('t_mail').value ? 't_pw' : 't_mail',
+              s_wasure: 'w_mail', s_naosu: 'n_bangou', fom: 'yobina' }[id];
     if (f) setTimeout(function () { try { $(f).focus(); } catch (e) {} }, 30);
+  }
+  document.querySelectorAll('[data-miseru]').forEach(function (c) {
+    c.addEventListener('change', function () { $(c.getAttribute('data-miseru')).type = c.checked ? 'text' : 'password'; });
+  });
+  function kakusu() {   // 送る前にパスワードの欄を伏せ字に戻す（ブラウザが覚えやすいように）
+    document.querySelectorAll('[data-miseru]').forEach(function (c) { c.checked = false; $(c.getAttribute('data-miseru')).type = 'password'; });
   }
   function okuru_json(michi, body, tsuki) {
     var h = { 'Content-Type': 'application/json' };
@@ -264,52 +384,93 @@
     return fetch(michi, { method: 'POST', headers: h, body: JSON.stringify(body), cache: 'no-store' })
       .then(function (r) { return r.json().catch(function () { return { ok: false, err: 'okurenai' }; }).then(function (j) { j._s = r.status; return j; }); });
   }
-  function err_bun(j) {
-    var t = T[L], k = 'e_' + (j.err || 'okurenai');
+  function err_bun(j, bangou) {
+    var t = T[L], k = (bangou && t['eb_' + j.err]) ? 'eb_' + j.err : 'e_' + (j.err || 'okurenai');
     var s = t[k] || t.e_okurenai;
-    return s.replace('{s}', j.ato || 60).replace('{n}', j.nokori || 0);
+    return s.replace('{s}', j.ato || 60).replace('{m}', Math.max(1, Math.ceil((j.ato || 60) / 60))).replace('{n}', j.nokori || 0);
   }
+  function mail_yomu(id) {
+    var v = $(id).value.trim().toLowerCase();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? v : '';
+  }
+  function haitta(j) { fuda_oku(j.kai_fuda); return watashi(); }
 
-  // ── 1. メール ──
+  $('g_tsukuru').addEventListener('click', function () { mail = mail_yomu('h_mail') || mail; miseru('s_tsukuru'); });
+  $('g_wasure').addEventListener('click', function () { mail = mail_yomu('h_mail') || mail; miseru('s_wasure'); });
+  ['g_hairu1', 'g_hairu2', 'g_hairu3'].forEach(function (x) { $(x).addEventListener('click', function () { miseru('s_hairu'); }); });
+
+  // ── 入る ──
+  $('f_hairu').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var t = T[L], b = $('b_hairu'), e = $('e_hairu');
+    mail = mail_yomu('h_mail');
+    if (!mail) { e.textContent = t.e_mail; $('h_mail').focus(); return; }
+    if (!$('h_pw').value) { e.textContent = t.e_chigau; $('h_pw').focus(); return; }
+    if (b.disabled) return;
+    kakusu(); b.disabled = true; e.textContent = '';
+    okuru_json('/kai/hairu', { mail: mail, password: $('h_pw').value, app: S.app || '', koushin: false }).then(function (j) {
+      if (j.ok) return haitta(j);
+      e.textContent = err_bun(j);
+      if (j.err === 'chigau') { $('h_pw').select(); }
+    }).catch(function () { e.textContent = t.e_okurenai; }).then(function () { b.disabled = false; });
+  });
+
+  // ── 作る ──
+  $('f_tsukuru').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var t = T[L], b = $('b_tsukuru'), e = $('e_tsukuru'), pw = $('t_pw').value;
+    mail = mail_yomu('t_mail');
+    if (!mail) { e.textContent = t.e_mail; $('t_mail').focus(); return; }
+    if (pw.length < PWMIN) { e.textContent = t.e_password_mijikai; $('t_pw').focus(); return; }
+    if (b.disabled) return;
+    kakusu(); b.disabled = true; e.textContent = '';
+    okuru_json('/kai/tsukuru', { mail: mail, password: pw, app: S.app || '', kotoba: L, koushin: false }).then(function (j) {
+      if (j.ok) return haitta(j);
+      e.textContent = err_bun(j);
+    }).catch(function () { e.textContent = t.e_okurenai; }).then(function () { b.disabled = false; });
+  });
+
+  // ── 忘れた時 1：番号を送る ──
   function mail_okuru(btn, ebox) {
     var t = T[L];
     btn.disabled = true; ebox.textContent = '';
     return okuru_json('/kai/mail', { mail: mail, kotoba: L }).then(function (j) {
-      if (j.ok) { $('bangou').value = ''; $('e_bangou').textContent = ''; miseru('s_bangou'); nuru(); if (ebox === $('e_bangou')) ebox.textContent = t.okutta; return; }
+      if (j.ok) { $('n_bangou').value = ''; miseru('s_naosu'); nuru(); if (btn === $('b_mou')) $('e_naosu').textContent = t.okutta; return; }
       ebox.textContent = err_bun(j);
     }).catch(function () { ebox.textContent = t.e_okurenai; }).then(function () { btn.disabled = false; });
   }
-  $('b_mail').addEventListener('click', function () {
-    mail = $('mail').value.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { $('e_mail').textContent = T[L].e_mail; return; }
-    mail_okuru($('b_mail'), $('e_mail'));
+  $('f_wasure').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    mail = mail_yomu('w_mail');
+    if (!mail) { $('e_wasure').textContent = T[L].e_mail; return; }
+    mail_okuru($('b_mail'), $('e_wasure'));
   });
-  $('mail').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('b_mail').click(); });
-  $('b_mou').addEventListener('click', function () { mail_okuru($('b_mou'), $('e_bangou')); });
-  $('b_kaeru').addEventListener('click', function () { miseru('s_mail'); });
+  $('b_mou').addEventListener('click', function () { mail_okuru($('b_mou'), $('e_naosu')); });
 
-  // ── 2. 番号 ──
-  $('bangou').addEventListener('input', function () {
+  // ── 忘れた時 2：番号＋新しいパスワード ──
+  $('n_bangou').addEventListener('input', function () {
     var v = this.value.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/\D/g, '').slice(0, 6);
     if (v !== this.value) this.value = v;
-    if (v.length === 6) $('b_bangou').click();
+    if (v.length === 6) { try { $('n_pw').focus(); } catch (e) {} }
   });
-  $('b_bangou').addEventListener('click', function () {
-    var t = T[L], b = $('bangou').value;
-    if (!/^[0-9]{6}$/.test(b)) { $('e_bangou').textContent = t.e_6; return; }
-    if ($('b_bangou').disabled) return;
-    $('b_bangou').disabled = true; $('e_bangou').textContent = '';
-    okuru_json('/kai/hajime/hairu', { mail: mail, bangou: b, app: S.app || '' }).then(function (j) {
-      if (j.ok) { fuda_oku(j.kai_fuda); return watashi(); }
-      $('bangou').value = '';
-      $('e_bangou').textContent = err_bun(j);
-    }).catch(function () { $('e_bangou').textContent = t.e_okurenai; }).then(function () { $('b_bangou').disabled = false; });
+  $('f_naosu').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var t = T[L], b = $('b_naosu'), e = $('e_naosu'), bg = $('n_bangou').value, pw = $('n_pw').value;
+    if (!/^[0-9]{6}$/.test(bg)) { e.textContent = t.e_6; $('n_bangou').focus(); return; }
+    if (pw.length < PWMIN) { e.textContent = t.e_password_mijikai; $('n_pw').focus(); return; }
+    if (b.disabled) return;
+    kakusu(); b.disabled = true; e.textContent = '';
+    okuru_json('/kai/naosu', { mail: mail, bangou: bg, password: pw, app: S.app || '', koushin: false }).then(function (j) {
+      if (j.ok) return haitta(j);
+      if (j.err !== 'password_mijikai') $('n_bangou').value = '';
+      e.textContent = err_bun(j, true);
+    }).catch(function () { e.textContent = t.e_okurenai; }).then(function () { b.disabled = false; });
   });
 
-  // ── 3. 初めての人だけ ──
+  // ── 初めての人だけ ──
   function watashi() {
     return fetch('/kai/watashi', { headers: { 'Authorization': 'Bearer ' + fuda }, cache: 'no-store' }).then(function (r) {
-      if (r.status === 401) { fuda_oku(''); miseru('s_mail'); return null; }
+      if (r.status === 401) { fuda_oku(''); miseru('s_hairu'); return null; }
       return r.json();
     }).then(function (w) {
       if (!w) return;
@@ -331,7 +492,7 @@
     okuru_json('/kai/watashi', { yobina: y, seibetsu: sei, kotoba: $('kotoba').value, nendai: $('nendai').value,
                                  shounin: { kyouryoku: $('kyouryoku').checked } }, true)
       .then(function (w) {
-        if (w._s === 401) { fuda_oku(''); miseru('s_mail'); return; }
+        if (w._s === 401) { fuda_oku(''); miseru('s_hairu'); return; }
         if (w.ok && w.hajime_zumi) return owari();
         throw 0;
       })
@@ -339,7 +500,7 @@
       .then(function () { $('okuru').disabled = false; });
   });
 
-  // ── 4. アプリへ戻る ──
+  // ── アプリへ戻る ──
   function owari() {
     if (S.modori && S.kagi) {
       return okuru_json('/kai/hajime/kari', { kagi: S.kagi }, true).then(function (j) {
@@ -353,8 +514,8 @@
     miseru('zumi');
   }
 
-  if (fuda) watashi().catch(function () { miseru('s_mail'); });
-  else miseru('s_mail');
+  if (fuda) watashi().catch(function () { miseru('s_hairu'); });
+  else miseru('s_hairu');
 })();
 </script>
 </body>

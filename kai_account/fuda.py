@@ -1,7 +1,8 @@
 """KAI の札（署名つき・長持ち）を作る・確かめる所。
 
-入り方は「メールに届く6桁の番号」（server.py）。札の署名は EdDSA（ed25519_jun.py・標準の部品だけ）。
-（2026-11-30 00:40 社長の決めで、Google・Apple の印を確かめる作りはやめた。Google は還元の受け取りの時に1回だけ結ぶ＝今は作らない）
+入り方はメール＋パスワード（server.py）。札の署名は EdDSA（ed25519_jun.py・標準の部品だけ）。
+この札は短い札（既定1時間）。切れたら端末だけが持つ更新の札で裏で取り直す（server.py の /kai/koushin）。
+（2026-11-30 社長の決めで、Google・Apple の印を確かめる作りはやめた。Google は還元の受け取りの時に1回だけ結ぶ＝今は作らない）
 """
 from __future__ import annotations
 
@@ -51,10 +52,11 @@ def kid_of(pub: bytes) -> str:
     return "kai-" + hashlib.sha256(pub).hexdigest()[:12]
 
 
-def kai_fuda_tsukuru(seed: bytes, kai_id: str, hi: int, ima: float | None = None) -> tuple[str, int]:
+def kai_fuda_tsukuru(seed: bytes, kai_id: str, byou: int, ima: float | None = None) -> tuple[str, int]:
+    """短い札を作る（byou 秒もつ）。"""
     pub = ed.koukai_kagi(seed)
     ima = int(time.time() if ima is None else ima)
-    exp = ima + hi * 86400
+    exp = ima + int(byou)
     atama = {"alg": "EdDSA", "typ": "JWT", "kid": kid_of(pub)}
     naka = {"iss": KAI_ISS, "aud": KAI_AUD, "sub": kai_id, "iat": ima, "exp": exp, "v": 1}
     h = b64u(json.dumps(atama, separators=(",", ":")).encode())

@@ -1,6 +1,8 @@
 <!doctype html>
-<!-- KAIアカウントの入口（ブラウザ）の見本：［KAI で入る］→ KAI の共通の画面（メール → 6桁の番号 → 初めての人だけ1画面）→
-     この頁へ #kari=<引換券> で戻る → 引換券と合言葉で KAI の札に換える。画面は Android・iPhone と同じ物。パスワードは無い。
+<!-- KAIアカウントの入口（ブラウザ）の見本：［KAI で入る］→ KAI の共通の画面（メール＋パスワード。ブラウザが覚えて次から自動で入れる・
+     忘れた時はメールの番号・初めての人だけ1画面）→ この頁へ #kari=<引換券> で戻る → 引換券と合言葉で、短い札と更新の札に換える。
+     あとは入りっぱなし：kaiFuda() が短い札（1時間）を渡し、切れかけたら更新の札で裏で黙って取り直す（タブが幾つあっても1回ずつ）。
+     更新の札はこのブラウザだけに置く（localStorage）。使うたびに新しい物に替わり、古い物は効かない。［出る］で全部止まる。
      使う時に書き換える所（各アプリの内緒の設定から入れる。公開の頁に受け口の住所をそのまま書かない約束なら、アプリのサーバーから渡す）：
        KAI_URL   受け口の住所（例 https://<受け口の住所>/kai）
      この頁の住所は、受け口の settei.json の modori_ok に入っている所（kailab.co.jp など）に置く。 -->
@@ -13,12 +15,14 @@
   body { margin:0; font:17px/1.6 system-ui,sans-serif; display:flex; justify-content:center; padding:40px 16px; }
   main { max-width:360px; width:100%; display:flex; flex-direction:column; gap:14px; align-items:stretch; }
   button { font:inherit; font-weight:700; padding:14px; border:0; border-radius:12px; background:#1f5fae; color:#fff; cursor:pointer; }
+  button.usui { background:none; color:#1f5fae; }
   #jou { color:#5b6273; min-height:1.5em; }
 </style>
 </head>
 <body>
 <main>
   <button id="hairu">KAI で入る</button>
+  <button id="deru" class="usui" hidden>出る</button>
   <p id="jou"></p>
 </main>
 <script>
@@ -31,6 +35,41 @@ async function sha256hex(s) {
   return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
 }
 var jou = function (s) { document.getElementById('jou').textContent = s; };
+var yomu = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+var oku = function (k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+var fuda = null, exp = 0;   // 短い札は頁の中だけ（閉じたら更新の札から取り直す）
+
+function uketoru(j) {
+  fuda = j.kai_fuda; exp = j.exp;
+  if (j.koushin) oku('kai_koushin', j.koushin);
+  oku('kai_id', j.kai_id);
+  miseru(true);
+}
+function miseru(haitta) {
+  document.getElementById('hairu').hidden = haitta;
+  document.getElementById('deru').hidden = !haitta;
+  jou(haitta ? '入っています' : '');
+}
+
+// 今使える短い札。切れかけなら更新の札で取り直す（タブ同士で同時に使わないよう Web Locks で1回ずつ）。効かなければ null。
+async function kaiFuda() {
+  if (fuda && exp - 60 > Date.now() / 1000) return fuda;
+  var tori = async function () {
+    if (fuda && exp - 60 > Date.now() / 1000) return fuda;
+    var ko = yomu('kai_koushin');
+    if (!ko) return null;
+    var r;
+    try {
+      r = await fetch(KAI_URL + '/koushin', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ koushin: ko, app: APP }) });
+    } catch (e) { return null; }   // 圏外：更新の札は消さない
+    var j = await r.json().catch(function () { return {}; });
+    if (!j.ok) { oku('kai_koushin', null); fuda = null; miseru(false); return null; }   // 止められた → ［KAI で入る］から（ブラウザが覚えていれば選ぶだけ）
+    uketoru(j);
+    return fuda;
+  };
+  return navigator.locks ? navigator.locks.request('kai_koushin', tori) : tori();
+}
 
 // 共通の画面を開く。合言葉はこの頁（sessionStorage）だけに置き、画面へは sha256 だけを渡す
 document.getElementById('hairu').addEventListener('click', async function () {
@@ -42,21 +81,30 @@ document.getElementById('hairu').addEventListener('click', async function () {
     + '&app=' + APP + '&kotoba=' + encodeURIComponent((navigator.language || 'ja').slice(0, 2));
 });
 
-// 戻ってきた時：引換券と合言葉で KAI の札に換える
+// 出る：受け口でその人の更新の札を全部止める
+document.getElementById('deru').addEventListener('click', async function () {
+  var ko = yomu('kai_koushin');
+  try { await fetch(KAI_URL + '/deru', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ koushin: ko }) }); } catch (e) {}
+  oku('kai_koushin', null); oku('kai_id', null); fuda = null;
+  miseru(false); jou('出ました');
+});
+
 (async function () {
   var m = /[#&]kari=([^&]+)/.exec(location.hash || '');
-  if (!m) { if (localStorage.getItem('kai_fuda')) jou('入っています'); return; }
-  history.replaceState(null, '', location.pathname + location.search);   // 引換券を住所から消す
-  var himitsu = sessionStorage.getItem('kai_himitsu');
-  sessionStorage.removeItem('kai_himitsu');
-  if (!himitsu) { jou('もう一度［KAI で入る］を押してください'); return; }
-  var r = await fetch(KAI_URL + '/kawasu', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ kari: decodeURIComponent(m[1]), himitsu: himitsu }) });
-  var j = await r.json();
-  if (!j.ok) { jou('入れませんでした（' + j.err + '）'); return; }
-  try { localStorage.setItem('kai_fuda', j.kai_fuda); } catch (e) {}
-  jou('入りました');
-  // j.kai_fuda を自分のサーバーへ Authorization: Bearer で送り、サーバー側で確かめて uid と結ぶ（README の「アプリのサーバー」）
+  if (m) {   // 共通の画面から戻ってきた時：引換券と合言葉で札に換える
+    history.replaceState(null, '', location.pathname + location.search);   // 引換券を住所から消す
+    var himitsu = sessionStorage.getItem('kai_himitsu');
+    sessionStorage.removeItem('kai_himitsu');
+    if (!himitsu) { jou('もう一度［KAI で入る］を押してください'); return; }
+    var r = await fetch(KAI_URL + '/kawasu', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kari: decodeURIComponent(m[1]), himitsu: himitsu }) });
+    var j = await r.json();
+    if (!j.ok) { jou('入れませんでした（' + j.err + '）'); return; }
+    uketoru(j);
+  } else if (await kaiFuda()) {   // 前に入っていれば、何も打たずに続ける
+    miseru(true);
+  }
+  // 自分のサーバーへは毎回 'Authorization: Bearer ' + await kaiFuda() を付ける（サーバー側で確かめて uid と結ぶ・README の「アプリのサーバー」）
 })();
 </script>
 </body>

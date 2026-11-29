@@ -1,75 +1,182 @@
-// KAIアカウントの入口（iPhone・Swift）。KAI の共通の画面（メール → 6桁の番号 → 初めての人だけ1画面）を
-// ASWebAuthenticationSession で開き、戻ってきた引換券を KAI の札に換える。画面は Android・ブラウザと同じ物。パスワードは無い。
+// KAIアカウントの入口（iPhone・Swift）。メール＋パスワードで入り、あとは入りっぱなし。外の部品は要らない。
 //
-// 足す物：URL Types に戻る口の scheme（例 jp.madbro.rokuon）。外の部品は要らない。
+//  ・入る／作るは、アプリの自分の画面で。欄に textContentType を付けると、iPhone の「パスワード」（iCloud キーチェーン）が
+//    入れてくれ、入った後に「保存しますか」を出す（作る時は強いパスワードも出す）。
+//      メール：.username　入るパスワード：.password　作る・作り直すパスワード：.newPassword
+//    サイト（kailab.co.jp）と同じパスワードを出させるには、Associated Domains に webcredentials:<住所> を足し、
+//    その住所の /.well-known/apple-app-site-association に webcredentials.apps（チームID.バンドルID）を置く。
+//  ・入りっぱなし：短い札（1時間）＋更新の札（キーチェーンだけに置く・使うたびに新しい物に替わる）。fuda() が裏で黙って取り直す。
+//    パスワードを打つのは、初めてと、新しいスマホに替えた時だけ（iCloud キーチェーンが引き継げばそれも選ぶだけ）。
+//  ・初めての人だけ（呼び名・承認）は、共通の画面 /kai/hajime を ASWebAuthenticationSession で開く（hajimeNoGamen）。
+//  ・パスワードを忘れた時は、共通の画面を開く（hiraku）→ メールの番号 → 新しいパスワード → 引換券で戻る。
+//
+// 足す物：URL Types に戻る口の scheme（例 jp.madbro.rokuon）。
 // 決めて入れる物（各アプリの内緒の設定。公開の倉庫には書かない）：
 //   kaiUrl … 受け口の住所（例 "https://<受け口の住所>/kai"）
 //   modori … 戻る口（例 "jp.madbro.rokuon://kai"）。受け口の settei.json の modori_ok に "jp.madbro." が入っていれば戻れる
 //
-// 使い方：
+// 使い方（SwiftUI）：
+//   TextField("メールアドレス", text: $mail).textContentType(.username).keyboardType(.emailAddress).textInputAutocapitalization(.never)
+//   SecureField("パスワード", text: $pw).textContentType(.password)          // 作る画面は .newPassword
 //   let kai = KaiAccount(kaiUrl: KAI_URL, app: "kotodama", modori: "jp.madbro.rokuon://kai")
-//   kai.hiraku(window: view.window!) { kekka in ... }   // ［KAI で入る］ボタンから
+//   if let f = try await kai.fuda() { 入っている（自分のサーバーへ "Bearer " + f） } else { 入る画面を出す }
+//   ［入る］ try await kai.hairu(mail: mail, pw: pw)    ［作る］ try await kai.tsukuru(mail: mail, pw: pw)
+//   if !k.hajimeZumi { try await kai.hajimeNoGamen(window: w) }
+//   ［パスワードを忘れた］ try await kai.hiraku(window: w)    ［出る］ await kai.deru()
 import AuthenticationServices
 import CryptoKit
 import Foundation
+import Security
 import UIKit
 
-final class KaiAccount: NSObject, ASWebAuthenticationPresentationContextProviding {
+struct KaiDame: Error { let err: String; var ato: Int = 0 }
+
+actor KaiAccount {   // actor：更新の札は1回ずつ使う（2つ同時に使うと「使い回し」と見なされて全部止まる）
     struct Kekka { let kaiId: String; let kaiFuda: String; let hajimeZumi: Bool }
 
     let kaiUrl: String, app: String, modori: String
-    private weak var window: UIWindow?
-    private var web: ASWebAuthenticationSession?
+    private let kotoba: String = {
+        let l = Locale.current.language.languageCode?.identifier ?? "en"
+        return ["ja", "en", "zh", "ko", "es", "vi"].contains(l) ? l : "en"
+    }()
 
     init(kaiUrl: String, app: String, modori: String) { self.kaiUrl = kaiUrl; self.app = app; self.modori = modori }
 
-    /// 覚えている札（Keychain に置き換えてよい）。札は長持ち（1年）。
-    var oboeteiru: String? { UserDefaults.standard.string(forKey: "kai_fuda") }
+    // ── 入る・作る ──
+    func hairu(mail: String, pw: String) async throws -> Kekka {
+        try oku(await post("/hairu", ["mail": mail, "password": pw, "app": app]))
+    }
 
-    /// 共通の画面を開く。合言葉（himitsu）は端末の中だけに置き、画面へは sha256 だけを渡す。
-    func hiraku(window: UIWindow, owari: @escaping (Result<Kekka, Error>) -> Void) {
-        self.window = window
+    func tsukuru(mail: String, pw: String) async throws -> Kekka {
+        try oku(await post("/tsukuru", ["mail": mail, "password": pw, "app": app, "kotoba": kotoba]))
+    }
+
+    /// 今使える短い札。切れかけなら更新の札で黙って取り直す。更新の札も効かなければ nil（パスワードからやり直す）。
+    func fuda() async -> String? {
+        if let f = Kagi.yomu("kai_fuda"), let e = Double(Kagi.yomu("exp") ?? ""), e - 60 > Date().timeIntervalSince1970 { return f }
+        guard let ko = Kagi.yomu("koushin") else { return nil }
+        guard let r = try? await post("/koushin", ["koushin": ko, "app": app]) else { return nil }   // 圏外：札は消さない
+        guard (try? oku(r)) != nil else {   // 止められた・切れた → 次はパスワードから（iPhone が覚えていれば選ぶだけ）
+            ["kai_fuda", "koushin", "exp"].forEach(Kagi.kesu); return nil
+        }
+        return Kagi.yomu("kai_fuda")
+    }
+
+    var hajimeZumi: Bool { Kagi.yomu("hajime_zumi") == "1" }
+
+    @discardableResult
+    private func oku(_ r: [String: Any]) throws -> Kekka {
+        guard r["ok"] as? Bool == true, let id = r["kai_id"] as? String, let f = r["kai_fuda"] as? String else {
+            throw KaiDame(err: r["err"] as? String ?? "okurenai", ato: r["ato"] as? Int ?? 0)
+        }
+        let z = r["hajime_zumi"] as? Bool ?? false
+        Kagi.oku("kai_id", id); Kagi.oku("kai_fuda", f); Kagi.oku("exp", String(r["exp"] as? Int ?? 0)); Kagi.oku("hajime_zumi", z ? "1" : "0")
+        if let ko = r["koushin"] as? String { Kagi.oku("koushin", ko) }
+        return Kekka(kaiId: id, kaiFuda: f, hajimeZumi: z)
+    }
+
+    // ── 共通の画面 ──
+    /// 初めての人だけ：呼び名・承認を1回。済むと modori#kai=ok へ戻る。
+    func hajimeNoGamen(window: UIWindow) async throws {
+        guard let f = await fuda() else { throw KaiDame(err: "fuda_nai") }
+        var u = URLComponents(string: kaiUrl + "/hajime")!
+        u.queryItems = [URLQueryItem(name: "modori", value: modori), URLQueryItem(name: "kotoba", value: kotoba), URLQueryItem(name: "app", value: app)]
+        u.fragment = "fuda=" + f
+        let back = try await akeru(u.url!, window: window)
+        if back.fragment?.contains("kai=ok") == true { Kagi.oku("hajime_zumi", "1") }
+    }
+
+    /// パスワードを忘れた時（アプリに自分の画面が無い時も）：共通の画面 → メールの番号 → 新しいパスワード → 引換券で札に換える。
+    func hiraku(window: UIWindow) async throws -> Kekka {
         var b = [UInt8](repeating: 0, count: 32)
         _ = SecRandomCopyBytes(kSecRandomDefault, b.count, &b)
         let himitsu = Data(b).base64EncodedString().replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
         let kagi = SHA256.hash(data: Data(himitsu.utf8)).map { String(format: "%02x", $0) }.joined()
-        let l = Locale.current.language.languageCode?.identifier ?? "en"
         var u = URLComponents(string: kaiUrl + "/hajime")!
-        u.queryItems = [URLQueryItem(name: "modori", value: modori),
-                        URLQueryItem(name: "kotoba", value: ["ja", "en", "zh", "ko", "es", "vi"].contains(l) ? l : "en"),
+        u.queryItems = [URLQueryItem(name: "modori", value: modori), URLQueryItem(name: "kotoba", value: kotoba),
                         URLQueryItem(name: "kagi", value: kagi), URLQueryItem(name: "app", value: app)]
-        web = ASWebAuthenticationSession(url: u.url!, callbackURLScheme: URL(string: modori)?.scheme) { url, e in
-            guard let f = url?.fragment, let kari = f.split(separator: "&").first(where: { $0.hasPrefix("kari=") })?.dropFirst(5) else {
-                owari(.failure(e ?? KaiErr("引換券が無い（画面を閉じた）"))); return
-            }
-            self.kawasu(kari: String(kari).removingPercentEncoding ?? String(kari), himitsu: himitsu, owari: owari)
+        let back = try await akeru(u.url!, window: window)
+        guard let kari = back.fragment?.split(separator: "&").first(where: { $0.hasPrefix("kari=") })?.dropFirst(5) else {
+            throw KaiDame(err: "kari_nai")   // 画面を閉じた
         }
-        web?.presentationContextProvider = self
-        web?.prefersEphemeralWebBrowserSession = true
-        web?.start()
+        return try oku(await post("/kawasu", ["kari": String(kari).removingPercentEncoding ?? String(kari), "himitsu": himitsu]))
     }
 
-    /// 引換券と合言葉で KAI の札に換える。
-    private func kawasu(kari: String, himitsu: String, owari: @escaping (Result<Kekka, Error>) -> Void) {
-        var req = URLRequest(url: URL(string: kaiUrl + "/kawasu")!)
+    private func akeru(_ url: URL, window: UIWindow) async throws -> URL {
+        try await Mado.akeru(url, scheme: URL(string: modori)?.scheme, window: window)
+    }
+
+    // ── わたし・出る ──
+    func watashi() async throws -> [String: Any] {
+        guard let f = await fuda() else { throw KaiDame(err: "fuda_nai") }
+        var req = URLRequest(url: URL(string: kaiUrl + "/watashi")!)
+        req.setValue("Bearer " + f, forHTTPHeaderField: "Authorization")
+        let (d, _) = try await URLSession.shared.data(for: req)
+        return (try JSONSerialization.jsonObject(with: d) as? [String: Any]) ?? [:]
+    }
+
+    /// 出る：受け口でその人の更新の札を全部止め、端末の札も消す。
+    func deru() async {
+        if let ko = Kagi.yomu("koushin") { _ = try? await post("/deru", ["koushin": ko]) }
+        ["kai_id", "kai_fuda", "koushin", "exp", "hajime_zumi"].forEach(Kagi.kesu)
+    }
+
+    private func post(_ michi: String, _ body: [String: Any]) async throws -> [String: Any] {
+        var req = URLRequest(url: URL(string: kaiUrl + michi)!)
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        req.httpBody = try? JSONSerialization.data(withJSONObject: ["kari": kari, "himitsu": himitsu])
-        URLSession.shared.dataTask(with: req) { d, _, e in
-            guard let d = d, let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any], j["ok"] as? Bool == true,
-                  let id = j["kai_id"] as? String, let f = j["kai_fuda"] as? String else {
-                DispatchQueue.main.async { owari(.failure(e ?? KaiErr("KAI に入れない"))) }; return
-            }
-            UserDefaults.standard.set(f, forKey: "kai_fuda")
-            let k = Kekka(kaiId: id, kaiFuda: f, hajimeZumi: j["hajime_zumi"] as? Bool ?? false)
-            DispatchQueue.main.async { owari(.success(k)) }
-        }.resume()
+        req.httpBody = try JSONSerialization.data(withJSONObject: body)
+        let (d, _) = try await URLSession.shared.data(for: req)
+        return (try JSONSerialization.jsonObject(with: d) as? [String: Any]) ?? [:]
     }
-
-    func deru() { UserDefaults.standard.removeObject(forKey: "kai_fuda") }
-
-    func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor { window ?? ASPresentationAnchor() }
 }
 
-struct KaiErr: Error { let s: String; init(_ s: String) { self.s = s } }
+/// ASWebAuthenticationSession を開いて、戻り先の URL を待つ。
+@MainActor
+private final class Mado: NSObject, ASWebAuthenticationPresentationContextProviding {
+    static var ima: Mado?      // 開いている間だけ持っておく
+    let window: UIWindow
+    var s: ASWebAuthenticationSession?
+    init(window: UIWindow) { self.window = window }
+    nonisolated func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
+        MainActor.assumeIsolated { window }
+    }
+    static func akeru(_ url: URL, scheme: String?, window: UIWindow) async throws -> URL {
+        try await withCheckedThrowingContinuation { c in
+            let m = Mado(window: window)
+            let s = ASWebAuthenticationSession(url: url, callbackURLScheme: scheme) { u, e in
+                Task { @MainActor in Mado.ima = nil }
+                if let u = u { c.resume(returning: u) } else { c.resume(throwing: e ?? KaiDame(err: "tojita")) }
+            }
+            s.presentationContextProvider = m
+            s.prefersEphemeralWebBrowserSession = false   // Safari の覚えたパスワードを共通の画面でも使えるように
+            m.s = s
+            ima = m
+            s.start()
+        }
+    }
+}
+
+/// キーチェーン（この端末だけ・iCloud へは送らない）。
+enum Kagi {
+    private static func q(_ k: String) -> [String: Any] {
+        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "kai_account", kSecAttrAccount as String: k]
+    }
+    static func oku(_ k: String, _ v: String) {
+        SecItemDelete(q(k) as CFDictionary)
+        var a = q(k)
+        a[kSecValueData as String] = Data(v.utf8)
+        a[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        SecItemAdd(a as CFDictionary, nil)
+    }
+    static func yomu(_ k: String) -> String? {
+        var a = q(k)
+        a[kSecReturnData as String] = true
+        a[kSecMatchLimit as String] = kSecMatchLimitOne
+        var r: AnyObject?
+        guard SecItemCopyMatching(a as CFDictionary, &r) == errSecSuccess, let d = r as? Data else { return nil }
+        return String(data: d, encoding: .utf8)
+    }
+    static func kesu(_ k: String) { SecItemDelete(q(k) as CFDictionary) }
+}

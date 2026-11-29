@@ -1,9 +1,11 @@
-"""KAIアカウントの受け口の試験（メールの6桁の番号で入る道を、本物と同じに通す）。
+"""KAIアカウントの受け口の試験（メール＋パスワード・入りっぱなし・忘れた時の番号を、本物と同じに通す）。
 
 使い方: python -I -X utf8 shiken.py
   ・内緒の場所は使わない（一時のフォルダに作って、終わったら消す）。
   ・メールは送らない（設定 mail_shiken_fairu のファイルに書かれた番号を読む）。ベータの表も作り物（ファイル）を読む。
+  ・パスワードの印（scrypt）は試験だけ軽くする（本物は n=2**15）。
   ・門番のアドオン（mon/kai_account_michi.py）を通しても同じに動くかも見る。
+  ・画面の autocomplete がブラウザで本当に効くかは、頭なし Chrome の見本（README「動かす・試す」）で別に見る。
 """
 from __future__ import annotations
 
@@ -32,6 +34,7 @@ import server  # noqa: E402
 
 KEKKA: list[tuple[bool, str]] = []
 MAILS = TMP / "mails.jsonl"
+PW1, PW2, PW3 = "kai-pass-1234", "atarashii-pw-5678", "mou-hitotsu-9012"
 
 
 def mite(ok: bool, na: str) -> None:
@@ -48,9 +51,13 @@ def todoita(mail: str) -> dict | None:
     return l[-1] if l else None
 
 
+def mails_kazu() -> int:
+    return len(MAILS.read_text(encoding="utf-8").splitlines()) if MAILS.exists() else 0
+
+
 async def hontai() -> None:
     (TMP / "beta.json").write_text(json.dumps({"beta@example.com": {"apps": ["kotodama", "enishi"], "kikai": ["android"], "l": "en", "tameshi": False}}))
-    settei = {"port": 0, "renda": 1000, "mail_jikan": 1000, "mail_ip_jikan": 1000,
+    settei = {"port": 0, "renda": 1000, "mail_jikan": 1000, "mail_ip_jikan": 1000, "tsukuru_ip_nichi": 1000, "scrypt_n": 2 ** 10,
               "beta_shiken_fairu": str(TMP / "beta.json"), "mail_shiken_fairu": str(MAILS)}
     (TMP / "kai_account").mkdir(parents=True, exist_ok=True)
     (TMP / "kai_account" / "settei.json").write_text(json.dumps(settei))
@@ -90,92 +97,187 @@ async def hontai() -> None:
             if mh in U.okutta:
                 U.okutta[mh] -= byou
 
-        async def hairu(mail: str, app: str = "", base=B):
+        async def hairu(mail: str, pw: str, app: str = "", base=B):
+            return await post("/kai/hairu", {"mail": mail, "password": pw, "app": app}, base=base)
+
+        async def bangou_dasu(mail: str, base=B) -> str:
             mae_ni(mail)
             st, r = await post("/kai/mail", {"mail": mail, "kotoba": "ja"}, base=base)
             assert st == 200, r
-            return await post("/kai/hairu", {"mail": mail, "bangou": todoita(mail)["bangou"], "app": app}, base=base)
+            return todoita(mail)["bangou"]
 
         # 1 公開の鍵
         st, k, hd = await get("/kai/kagi")
         mite(st == 200 and len(k["keys"]) == 1 and k["keys"][0]["crv"] == "Ed25519" and "d" not in k["keys"][0], "公開の鍵（/kai/kagi）は Ed25519 が1つ・内緒の部分は出ない")
 
-        # 2 番号を送る
-        st, r = await post("/kai/mail", {"mail": "  Beta@Example.com ", "kotoba": "vi"})
-        t = todoita("beta@example.com")
-        mite(st == 200 and r["ok"] and r["byou"] == 600 and t and len(t["bangou"]) == 6 and t["bangou"].isdigit() and t["kotoba"] == "vi",
-             "メールを書くと、そのメールへ6桁の番号が届く（大文字・空白は直す・言葉も渡る）")
+        # 2 作る
+        st, r = await post("/kai/tsukuru", {"mail": "  Beta@Example.com ", "password": PW1, "app": "kotodama"})
+        kid1, tok1, ko1 = r.get("kai_id", ""), r.get("kai_fuda", ""), r.get("koushin", "")
+        mite(st == 200 and r["ok"] and kid1.startswith("k_") and len(kid1) == 18 and r["atarashii"] and not r["hajime_zumi"]
+             and tok1 and ko1.startswith("kak1."), "メール＋パスワードで作ると kai_id・短い札・更新の札が返る（大文字・空白は直す）")
+        mite((r.get("beta") or {}).get("shoki_tester") is True and r["beta"]["apps"] == ["kotodama", "enishi"], "ベータの表にいるメールなら、初期テスターの印と参加したアプリを引き継ぐ")
+        st, r = await post("/kai/tsukuru", {"mail": "BETA@example.com", "password": PW3})
+        mite(st == 409 and r["err"] == "aru", "同じメールで2つ目は作れない（大文字でも同じメール）")
+        st, r = await post("/kai/tsukuru", {"mail": "short@example.com", "password": "1234567"})
+        mite(st == 400 and r["err"] == "password_mijikai" and r["min"] == 8, "パスワードは8字以上（7字は断る）")
+        st, r = await post("/kai/tsukuru", {"mail": "short@example.com", "password": 12345678})
+        mite(st == 400 and r["err"] == "password_mijikai", "パスワードが字でなければ断る")
         for bad in ("", "abc", "a@b", "a b@example.com", "x" * 250 + "@example.com", "<x>@example.com"):
-            st, r = await post("/kai/mail", {"mail": bad})
-            mite(st == 400 and r["err"] == "mail", f"メールの形でなければ送らない（{bad[:20]!r}）")
+            st, r = await post("/kai/tsukuru", {"mail": bad, "password": PW1})
+            mite(st == 400 and r["err"] == "mail", f"メールの形でなければ作らない（{bad[:20]!r}）")
+        st, r = await post("/kai/tsukuru", {"mail": "other@example.com", "password": PW1})
+        kid2, tok2 = r["kai_id"], r["kai_fuda"]
+        mite(st == 200 and kid2 != kid1 and not r.get("beta"), "別のメールは別の人（ベータの表に無ければ印も無い）")
+        st, r = await post("/kai/tsukuru", {"mail": "gamen@example.com", "password": PW1, "koushin": False})
+        mite(st == 200 and "koushin" not in r and r["kai_fuda"], "koushin:false なら更新の札は出さない（共通の画面の中で使う時）")
+
+        # 3 入る
+        st, r = await hairu("beta@example.com", PW1, app="kotodama")
+        mite(st == 200 and r["kai_id"] == kid1 and not r["atarashii"] and r["koushin"].startswith("kak1.") and r["koushin"] != ko1,
+             "正しいパスワードで入ると、同じ kai_id と新しい札が返る")
+        st, r = await hairu("beta@example.com", "chigau-pass")
+        mite(st == 401 and r["err"] == "chigau", "パスワードが違えば入れない")
+        st, r2 = await hairu("nobody@example.com", PW1)
+        mite(st == 401 and r2 == r, "無いメールでも同じ答え（アカウントがあるかを外に見せない）")
+        st, r = await post("/kai/hairu", {"mail": "beta@example.com"})
+        mite(st == 401 and r["err"] == "chigau", "パスワード無しでは入れない")
+
+        # 4 別のアプリから入っても同じ kai_id
+        st, r = await hairu("Beta@Example.com", PW1, app="enishi")
+        mite(st == 200 and r["kai_id"] == kid1, "別のアプリ（enishi）から入っても同じ kai_id")
+
+        # 5 まちがいが続いたら待ち
+        await post("/kai/tsukuru", {"mail": "matsu@example.com", "password": PW1})
+        U.machigai.clear()
+        l = []
+        for _ in range(5):
+            st, r = await hairu("matsu@example.com", "warui-pass-0")
+            l.append((st, r["err"]))
+        mite(l[:4] == [(401, "chigau")] * 4 and l[4][0] == 429 and l[4][1] == "matsu", f"5回まちがえたら待ち（{l}）")
+        st, r = await hairu("matsu@example.com", PW1)
+        mite(st == 429 and r["err"] == "matsu" and 850 <= r["ato"] <= 901, f"待ちの間は正しいパスワードでも入れない（あと {r.get('ato')} 秒＝15分）")
+        st, r = await hairu("other@example.com", PW1)
+        mite(st == 200, "待ちはそのメールだけ（ほかの人は入れる）")
+        U.machigai[U.mail_h("matsu@example.com")][1] = time.time() - 1
+        st, r = await hairu("matsu@example.com", PW1)
+        mite(st == 200, "待ちが明けたら入れる")
+        for _ in range(5):
+            st, r = await hairu("nobody2@example.com", "x" * 8)
+        mite(st == 429 and r["err"] == "matsu", "無いメールも同じに待たせる（あるかを外に見せない）")
+
+        # 6 入りっぱなし：短い札が切れても、更新の札で黙って続く
+        p = json.loads(fuda.b64u_d(tok1.split(".")[1]))
+        mite(p["exp"] - p["iat"] == 3600, "短い札は1時間（既定）")
+        old, _ = fuda.kai_fuda_tsukuru(U.seed, kid1, 3600, ima=time.time() - 7200)
+        st, r, _ = await get("/kai/watashi", tok=old)
+        mite(st == 401 and r["err"] == "kireta", "切れた短い札では中身を見せない")
+        st, r = await post("/kai/koushin", {"koushin": ko1})
+        ko1b, tok1b = r.get("koushin", ""), r.get("kai_fuda", "")
+        mite(st == 200 and r["kai_id"] == kid1 and ko1b.startswith("kak1.") and ko1b != ko1, "更新の札を出すと、新しい短い札と新しい更新の札が返る")
+        st, r, _ = await get("/kai/watashi", tok=tok1b)
+        mite(st == 200 and r["kai_id"] == kid1, "新しい短い札でそのまま続けられる（パスワードは打たない）")
+        x = U.d["koushin"][hashlib.sha256(ko1b.encode()).hexdigest()]
+        mite(x["exp"] - time.time() > 729 * 86400, "更新の札は使うたびに延びる（最後に使ってから2年）")
+        st, r = await post("/kai/koushin", {"koushin": "kak1.dekitarame"})
+        mite(st == 401 and r["err"] == "koushin", "知らない更新の札は断る")
+
+        # 7 使い回し：古い更新の札がもう一度来たら、その人の更新の札を全部止める
+        st, r = await hairu("beta@example.com", PW1)
+        ko_betsu = r["koushin"]                         # 別の端末の分
+        st, r = await post("/kai/koushin", {"koushin": ko1})   # 使い終えた札をもう一度
+        mite(st == 401 and r["err"] == "tometa", "使い終えた更新の札がもう一度来たら断る（盗まれた印）")
+        st1, _ = await post("/kai/koushin", {"koushin": ko1b})
+        st2, _ = await post("/kai/koushin", {"koushin": ko_betsu})
+        mite(st1 == 401 and st2 == 401, "その時は、その人の更新の札を全部止める（ほかの端末の分も）")
+        st, r = await hairu("other@example.com", PW1)
+        st, r = await post("/kai/koushin", {"koushin": r["koushin"]})
+        mite(st == 200, "ほかの人の更新の札は止まらない")
+        st, r, _ = await get("/kai/watashi", tok=tok1b)
+        mite(st == 200, "短い札は、切れるまでの短い間だけ使える（手元で確かめるため）")
+
+        # 8 出る
+        st, r = await hairu("beta@example.com", PW1)
+        koA, tokA = r["koushin"], r["kai_fuda"]
+        st, r = await hairu("beta@example.com", PW1)
+        koB = r["koushin"]
+        st, r = await post("/kai/deru", {"koushin": koA})
+        mite(st == 200 and r["ok"], "出る（/kai/deru）")
+        stA, _ = await post("/kai/koushin", {"koushin": koA})
+        stB, _ = await post("/kai/koushin", {"koushin": koB})
+        mite(stA == 401 and stB == 401, "出ると、その人の更新の札は全部効かない（次はパスワードから）")
+        st, r = await hairu("beta@example.com", PW1)
+        koC = r["koushin"]
+        st, r = await post("/kai/deru", {}, tok=tokA)
+        st2, _ = await post("/kai/koushin", {"koushin": koC})
+        mite(st == 200 and st2 == 401, "短い札だけでも出られる")
+        st, r = await post("/kai/deru", {"koushin": "kak1.nai"})
+        mite(st == 401, "札も更新の札も無ければ断る")
+
+        # 9 忘れた時：メールの番号 → 新しいパスワード
+        n0 = mails_kazu()
+        st, r = await post("/kai/mail", {"mail": "nobody@example.com", "kotoba": "en"})
+        mite(st == 200 and r["ok"] and mails_kazu() == n0, "無いメールには送らないが、答えは同じ（あるかを外に見せない）")
+        st, r = await post("/kai/mail", {"mail": " BETA@example.com ", "kotoba": "vi"})
+        t = todoita("beta@example.com")
+        mite(st == 200 and r["byou"] == 600 and t and len(t["bangou"]) == 6 and t["bangou"].isdigit() and t["kotoba"] == "vi",
+             "あるメールには6桁の番号が届く（言葉も渡る）")
         st, r = await post("/kai/mail", {"mail": "beta@example.com"})
         mite(st == 429 and r["err"] == "mada" and 1 <= r["ato"] <= 60, f"同じメールへの送りは1分に1回まで（あと {r.get('ato')} 秒）")
-        mite(len(MAILS.read_text(encoding="utf-8").splitlines()) == 1, "断った時はメールを送らない")
-
-        # 3 番号で入る（ベータの表にいる人）
         b1 = t["bangou"]
-        st, r = await post("/kai/hairu", {"mail": "beta@example.com", "bangou": b1, "app": "kotodama"})
-        kid1, tok1 = r.get("kai_id", ""), r.get("kai_fuda", "")
-        mite(st == 200 and r["ok"] and kid1.startswith("k_") and len(kid1) == 18 and r["atarashii"] and not r["hajime_zumi"], "番号を入れると kai_id と KAI の札が返る（パスワードは無い）")
-        mite((r.get("beta") or {}).get("shoki_tester") is True and r["beta"]["apps"] == ["kotodama", "enishi"], "ベータの表にいるメールなら、初期テスターの印と参加したアプリを引き継ぐ")
-        st, r = await post("/kai/hairu", {"mail": "beta@example.com", "bangou": b1})
+        st, r = await hairu("beta@example.com", PW1)
+        ko_mae = r["koushin"]
+        warui = f"{(int(b1) + 1) % 1000000:06d}"
+        st, r = await post("/kai/naosu", {"mail": "beta@example.com", "bangou": warui, "password": PW2})
+        mite(st == 401 and r["err"] == "chigau" and r["nokori"] == 4, "番号が違えば断り、残りの回数を返す")
+        st, r = await post("/kai/naosu", {"mail": "beta@example.com", "bangou": b1, "password": "short"})
+        mite(st == 400 and r["err"] == "password_mijikai", "新しいパスワードも8字以上")
+        st, r = await post("/kai/naosu", {"mail": "beta@example.com", "bangou": b1, "password": PW2})
+        mite(st == 200 and r["kai_id"] == kid1 and r["koushin"].startswith("kak1."), "正しい番号＋新しいパスワードで作り直せて、そのまま入れる")
+        ko_ato = r["koushin"]
+        st, r = await hairu("beta@example.com", PW1)
+        mite(st == 401, "作り直した後は、前のパスワードでは入れない")
+        st, r = await hairu("beta@example.com", PW2)
+        mite(st == 200 and r["kai_id"] == kid1, "新しいパスワードで入れる（kai_id は同じ）")
+        st, _ = await post("/kai/koushin", {"koushin": ko_mae})
+        st2, _ = await post("/kai/koushin", {"koushin": ko_ato})
+        mite(st == 401 and st2 == 200, "作り直すと前の更新の札は全部止まる（作り直しで出た札は使える）")
+        st, r = await post("/kai/naosu", {"mail": "beta@example.com", "bangou": b1, "password": PW3})
         mite(st == 401 and r["err"] == "bangou_nai", "同じ番号は2回使えない（1回きり）")
-
-        # 4 もう一度入る → 同じ kai_id
-        st, r = await hairu("BETA@example.com")
-        mite(st == 200 and r["kai_id"] == kid1 and not r["atarashii"], "同じメールなら、何回入っても同じ kai_id")
-        st, r = await hairu("other@example.com")
-        kid2, tok2 = r["kai_id"], r["kai_fuda"]
-        mite(st == 200 and kid2 != kid1 and r["atarashii"] and not r.get("beta"), "別のメールは別の人（ベータの表に無ければ印も無い）")
-
-        # 5 まちがい5回で作り直し
-        mae_ni("five@example.com")
-        await post("/kai/mail", {"mail": "five@example.com"})
-        ok_b = todoita("five@example.com")["bangou"]
+        # 番号のまちがい5回・時間切れ
+        ok_b = await bangou_dasu("other@example.com")
         warui = f"{(int(ok_b) + 1) % 1000000:06d}"
         noko = []
-        for i in range(4):
-            st, r = await post("/kai/hairu", {"mail": "five@example.com", "bangou": warui})
-            noko.append((st, r["err"], r.get("nokori")))
-        mite(noko == [(401, "chigau", 4), (401, "chigau", 3), (401, "chigau", 2), (401, "chigau", 1)], f"番号が違うと断り、残りの回数を返す（{noko}）")
-        st, r = await post("/kai/hairu", {"mail": "five@example.com", "bangou": warui})
-        mite(st == 401 and r["err"] == "tsukurinaoshi", "5回まちがえたら、その番号は使えない（作り直し）")
-        st, r = await post("/kai/hairu", {"mail": "five@example.com", "bangou": ok_b})
-        mite(st == 401 and r["err"] == "bangou_nai", "5回まちがえた後は、正しい番号でも入れない")
-        st, r = await post("/kai/hairu", {"mail": "five@example.com", "bangou": "12a456"})
-        mite(st == 401, "数字6つでなければ通さない")
-
-        # 6 10分で切れる
-        mae_ni("toki@example.com")
-        await post("/kai/mail", {"mail": "toki@example.com"})
-        U.bangou[U.mail_h("toki@example.com")]["exp"] = time.time() - 1
-        st, r = await post("/kai/hairu", {"mail": "toki@example.com", "bangou": todoita("toki@example.com")["bangou"]})
+        for _ in range(4):
+            st, r = await post("/kai/naosu", {"mail": "other@example.com", "bangou": warui, "password": PW2})
+            noko.append(r.get("nokori"))
+        st, r = await post("/kai/naosu", {"mail": "other@example.com", "bangou": warui, "password": PW2})
+        mite(noko == [4, 3, 2, 1] and r["err"] == "tsukurinaoshi", "番号を5回まちがえたら、その番号は使えない")
+        st, r = await post("/kai/naosu", {"mail": "other@example.com", "bangou": ok_b, "password": PW2})
+        mite(st == 401 and r["err"] == "bangou_nai", "5回まちがえた後は、正しい番号でも作り直せない")
+        ok_b = await bangou_dasu("other@example.com")
+        U.bangou[U.mail_h("other@example.com")]["exp"] = time.time() - 1
+        st, r = await post("/kai/naosu", {"mail": "other@example.com", "bangou": ok_b, "password": PW2})
         mite(st == 401 and r["err"] == "kireta", "10分たった番号は使えない")
+        # 待ちの間でも、番号で作り直せば入れる
+        for _ in range(5):
+            await hairu("matsu@example.com", "warui-pass-0")
+        ok_b = await bangou_dasu("matsu@example.com")
+        st, r = await post("/kai/naosu", {"mail": "matsu@example.com", "bangou": ok_b, "password": PW2})
+        st2, _ = await hairu("matsu@example.com", PW2)
+        mite(st == 200 and st2 == 200, "待ちの間でも、メールの番号で作り直せば入れる（待ちも消える）")
 
-        # 7 送り直すと前の番号は使えない
-        mae_ni("naoshi@example.com")
-        await post("/kai/mail", {"mail": "naoshi@example.com"})
-        mae_b = todoita("naoshi@example.com")["bangou"]
-        mae_ni("naoshi@example.com")
-        st, _ = await post("/kai/mail", {"mail": "naoshi@example.com"})
-        ato_b = todoita("naoshi@example.com")["bangou"]
-        if mae_b != ato_b:
-            st, r = await post("/kai/hairu", {"mail": "naoshi@example.com", "bangou": mae_b})
-            mite(st == 401, "送り直したら、前の番号は使えない")
-        else:
-            mite(True, "送り直したら、前の番号は使えない（同じ番号が出たので見られず）")
-        st, r = await post("/kai/hairu", {"mail": "naoshi@example.com", "bangou": ato_b})
-        mite(st == 200, "送り直した新しい番号で入れる")
-
-        # 8 わたし・承認
+        # 10 わたし・承認
+        st, r = await hairu("beta@example.com", PW2)
+        tok1 = r["kai_fuda"]
         st, r, _ = await get("/kai/watashi")
         mite(st == 401, "札なしでは中身を見せない")
         bad = tok1[:-4] + ("AAAA" if not tok1.endswith("AAAA") else "BBBB")
         st, r, _ = await get("/kai/watashi", tok=bad)
         mite(st == 401, "書き換えた札では見せない")
         st, r, _ = await get("/kai/watashi", tok=tok1)
-        mite(st == 200 and r["kai_id"] == kid1 and r["kotoba"] == "en" and "mail_h" not in r and "mail" not in r,
-             "札があれば中身を返す（言葉はベータの登録から・メールは出さない）")
+        mite(st == 200 and r["kai_id"] == kid1 and r["kotoba"] == "en" and "mail_h" not in r and "mail" not in r and "pw" not in r,
+             "札があれば中身を返す（言葉はベータの登録から・メールとパスワードの印は出さない）")
+        mite("kotodama" in r["hiraita"] and "enishi" in r["hiraita"], "開いたアプリが残る")
         st, r = await post("/kai/watashi", {"seibetsu": "x", "kotoba": "fr", "shounin": {"kyouryoku": "hai"}}, tok=tok1)
         mite(st == 400 and set(r["mondai"]) == {"seibetsu", "kotoba", "shounin"}, "決まった選び以外は断る")
         st, r = await post("/kai/watashi", {"yobina": "  たろう<b>  ", "seibetsu": "otoko", "kotoba": "ja", "nendai": "30"}, tok=tok1)
@@ -186,14 +288,14 @@ async def hontai() -> None:
              "承認は『協力する／しない』を版1（doui_v=1）と日時つきで残す")
         st, r = await post("/kai/watashi", {"yobina": "はな", "seibetsu": "kotaenai", "shounin": {"kyouryoku": False}}, tok=tok2)
         mite(st == 200 and r["hajime_zumi"] and r["shounin"]["kyouryoku"] is False, "協力しない人も、選んだことを残して始められる")
-        st, r = await hairu("beta@example.com", app="enishi")
+        st, r = await hairu("beta@example.com", PW2, app="enishi")
         mite(st == 200 and r["hajime_zumi"], "2つ目のアプリからは『初めての画面』が要らない（hajime_zumi）")
         U.d["hito"][kid2]["shounin"]["doui_v"] = 0
         st, r, _ = await get("/kai/watashi", tok=tok2)
         mite(not r["hajime_zumi"], "承認の文の版が上がったら、もう一度聞く")
         U.d["hito"][kid2]["shounin"]["doui_v"] = 1
 
-        # 9 共通の画面 → 引換券 → アプリが札に換える
+        # 11 共通の画面 → 引換券 → アプリが札（短い札＋更新の札）に換える
         himitsu = secrets.token_urlsafe(32)
         kagi_h = hashlib.sha256(himitsu.encode()).hexdigest()
         st, r = await post("/kai/hajime/kari", {"kagi": kagi_h})
@@ -209,16 +311,17 @@ async def hontai() -> None:
         mite(st == 401 and r["err"] == "kari", "まちがえた引換券は、その場で使えなくなる")
         st, r = await post("/kai/hajime/kari", {"kagi": kagi_h}, tok=tok1)
         st, r = await post("/kai/kawasu", {"kari": r["kari"], "himitsu": himitsu})
-        mite(st == 200 and r["kai_id"] == kid1 and r["kai_fuda"] and r["hajime_zumi"], "引換券と合言葉で KAI の札に換えられる")
+        mite(st == 200 and r["kai_id"] == kid1 and r["kai_fuda"] and r["hajime_zumi"] and r["koushin"].startswith("kak1."),
+             "引換券と合言葉で、短い札と更新の札に換えられる")
+        st, r = await post("/kai/koushin", {"koushin": r["koushin"]})
+        mite(st == 200 and r["kai_id"] == kid1, "引換券でもらった更新の札でも続けられる")
         st, r = await post("/kai/hajime/kari", {"kagi": kagi_h}, tok=tok1)
         k3 = r["kari"]
         U.kari[hashlib.sha256(k3.encode()).hexdigest()]["exp"] = time.time() - 1
         st, r = await post("/kai/kawasu", {"kari": k3, "himitsu": himitsu})
         mite(st == 401, "時間が過ぎた引換券は使えない")
-        st, r = await post("/kai/hajime/hairu", {"mail": "beta@example.com", "bangou": "000000"})
-        mite(st == 401 and r["err"] in ("bangou_nai", "chigau"), "画面の入り口（/kai/hajime/hairu）も番号を確かめる")
 
-        # 10 アプリの uid と結ぶ
+        # 12 アプリの uid と結ぶ
         U.s["apps"] = {"kotodama": {"kagi_h": hashlib.sha256(b"app-key-1").hexdigest()}}
         st, r = await post("/kai/watashi/musubu", {"app": "kotodama", "uid": "beta-abcd1234"}, tok=tok1)
         mite(st == 403, "アプリの鍵なしでは結べない")
@@ -232,9 +335,9 @@ async def hontai() -> None:
         st, r, _ = await get("/kai/watashi/dare?app=kotodama&uid=beta-abcd1234", hdr=H)
         mite(st == 200 and r["kai_id"] == kid1, "アプリの鍵で、uid から kai_id を引ける")
         st, r, _ = await get("/kai/watashi", tok=tok1)
-        mite(r["apps"] == {"kotodama": "beta-abcd1234"} and "kotodama" in r["hiraita"] and "enishi" in r["hiraita"], "わたしの中身に、結んだアプリの uid と開いたアプリが出る")
+        mite(r["apps"] == {"kotodama": "beta-abcd1234"}, "わたしの中身に、結んだアプリの uid が出る")
 
-        # 11 各アプリのサーバーの部品で確かめる
+        # 13 各アプリのサーバーの部品で確かめる
         import kai_fuda
         kf = kai_fuda.KaiFuda(B + "/kai/kagi")
         mite(await asyncio.to_thread(kf.tashikameru, tok1) == kid1, "アプリのサーバー用の部品（buhin/python/kai_fuda.py）で札を確かめられる")
@@ -243,12 +346,11 @@ async def hontai() -> None:
             mite(False, "部品は書き換えた札を通さない")
         except kai_fuda.KaiFudaDame:
             mite(True, "部品は書き換えた札を通さない")
-        old, _ = fuda.kai_fuda_tsukuru(U.seed, kid1, 1, ima=time.time() - 3 * 86400)
         try:
             await asyncio.to_thread(kf.tashikameru, old)
             mite(False, "部品は期限切れの札を通さない")
         except kai_fuda.KaiFudaDame as e:
-            mite(str(e) == "kireta", "部品は期限切れの札を通さない")
+            mite(str(e) == "kireta", "部品は期限切れの札を通さない（部品は更新の札で取り直す）")
         forged, _ = fuda.kai_fuda_tsukuru(secrets.token_bytes(32), kid1, 30)
         try:
             await asyncio.to_thread(kf.tashikameru, forged)
@@ -256,68 +358,85 @@ async def hontai() -> None:
         except kai_fuda.KaiFudaDame:
             mite(True, "部品は別の鍵で作った札を通さない")
         mite((KOKO / "ed25519_jun.py").read_bytes() == (KOKO / "buhin" / "python" / "ed25519_jun.py").read_bytes(), "部品に添えた ed25519_jun.py は本体と同じ中身")
-        p = json.loads(fuda.b64u_d(tok1.split(".")[1]))
-        mite(p["exp"] - p["iat"] >= 300 * 86400, "KAI の札は長持ち（既定 365日）")
 
-        # 12 共通の画面
+        # 14 共通の画面
         kg = "a" * 64
         st, h, hd = await get(f"/kai/hajime?modori=jp.madbro.rokuon%3A%2Fkai&kotoba=vi&kagi={kg}&app=rokuon")
         mite(st == 200 and '"modori": "jp.madbro.rokuon:/kai"' in h and '"kotoba": "vi"' in h and f'"kagi": "{kg}"' in h and '"app": "rokuon"' in h
              and "frame-ancestors 'none'" in hd.get("Content-Security-Policy", ""),
              "共通の画面：決めた戻り先・言葉・kagi・アプリの名前が入る・よその枠に入れない")
         for bad_m in ("https://evil.example/", "https://kailab.co.jp.evil.example/", "javascript:alert(1)", "http://localhost.evil.example/"):
-            st, h, hd = await get("/kai/hajime?modori=" + bad_m)
-            mite('"modori": ""' in h, f"知らない戻り先は使わない（{bad_m}）")
-        st, h, hd = await get("/kai/hajime?modori=%22%3C/script%3E&kagi=%3Cx")
-        mite("</script><" not in h.replace("</script>\n</body>", "") and '"kagi": ""' in h, "戻り先や kagi に字を混ぜても頁が壊れない")
+            st, h2, _ = await get("/kai/hajime?modori=" + bad_m)
+            mite('"modori": ""' in h2, f"知らない戻り先は使わない（{bad_m}）")
+        st, h2, _ = await get("/kai/hajime?modori=%22%3C/script%3E&kagi=%3Cx")
+        mite("</script><" not in h2.replace("</script>\n</body>", "") and '"kagi": ""' in h2, "戻り先や kagi に字を混ぜても頁が壊れない")
         mite(all(f"{l}: {{" in h for l in ("ja", "en", "zh", "ko", "es", "vi")), "共通の画面は6か国語")
         bun = "協力を選んだ会話（声と文字）は、名前などを消したうえで、AI づくり・言葉の研究・音楽などの素材をはじめ、さまざまな用途で使える形でお預かりし、必要としている所へ届けます。その収益は協力した方へのお礼に回します。いつでも切れます"
         mite(bun in h, "承認の文は、決まった文のまま（版1）")
-        mite(all(w not in h for w in ("Google", "appleid", "id_token", "type=\"password\"")), "画面に Google・Apple の入り方・パスワードの欄は無い")
+        mite(h.count('autocomplete="username"') == 4 and h.count('autocomplete="current-password"') == 1 and h.count('autocomplete="new-password"') == 2
+             and 'autocomplete="one-time-code"' in h, "画面の欄：メール＝username・入る＝current-password・作る／作り直す＝new-password・番号＝one-time-code")
+        mite(all(w not in h for w in ("appleid", "id_token", "accounts.google")), "画面に Google・Apple の入り方は無い")
+        mite("koushin: false" in h and "localStorage" not in h, "画面は更新の札を持たない（アプリへは引換券で渡す）")
 
-        # 13 しまってある物
+        # 15 しまってある物
         raw_k = (TMP / "kai_account" / "kouza.json").read_text(encoding="utf-8")
-        mite("@example.com" not in raw_k.lower() and "kai_fuda" not in raw_k, "台帳（kouza.json）にメールの字そのものと札は残さない")
+        mite("@example.com" not in raw_k.lower() and "kai_fuda" not in raw_k and "eyJ" not in raw_k, "台帳（kouza.json）にメールの字そのものと札は残さない")
+        mite(all(p_ not in raw_k for p_ in (PW1, PW2, PW3)) and '"k": "scrypt"' in raw_k, "台帳にパスワードは残さない（scrypt の印だけ）")
+        mite("kak1." not in raw_k, "台帳に更新の札そのものは残さない（印だけ）")
         mite(all(b not in raw_k for b in (b1, ok_b)), "台帳に番号は残さない")
+        s1 = U.d["hito"][kid1]["pw"]["s"]
+        s2 = U.d["hito"][kid2]["pw"]["s"]
+        mite(s1 != s2 and len(s1) == 32, "パスワードの印は人ごとに別の塩")
         mite(not any(len(v["h"]) != 64 or "bangou" in v for v in U.bangou.values()), "手元の番号も印（ハッシュ）だけで持つ")
         U2 = server.Uke()
-        mite(U2.d["hito"][kid1]["yobina"] == "たろうb" and U2.seed == U.seed, "起こし直しても中身と署名の鍵は同じ")
+        mite(U2.d["hito"][kid1]["yobina"] == "たろうb" and U2.seed == U.seed and U2.d["koushin"] == U.d["koushin"], "起こし直しても中身・署名の鍵・更新の札の台帳は同じ")
         lg = (TMP / "kai_account" / "kai_account.log").read_text(encoding="utf-8").lower()
-        mite("@example.com" not in lg and b1 not in lg, "ログにもメールと番号を書かない")
+        mite("@example.com" not in lg and b1 not in lg and PW1 not in lg and "kak1." not in lg, "ログにメール・番号・パスワード・更新の札を書かない")
+        mite(server.KITEI["scrypt_n"] == 2 ** 15 and server.KITEI["machigai_kai"] == 5 and server.KITEI["machigai_byou"] == 900
+             and server.KITEI["fuda_byou"] == 3600 and server.KITEI["koushin_hi"] == 730, "本物の既定：scrypt n=2**15・5回で15分・短い札1時間・更新の札2年")
 
-        # 14 連打よけ・1日の上限
+        # 16 連打よけ・上限
         U.s["renda"] = 2
         U.kazoe.d.clear()
         codes = []
         for _ in range(3):
-            st, r = await post("/kai/hairu", {"mail": "x@example.com", "bangou": "123456"})
+            st, r = await hairu("x@example.com", "12345678")
             codes.append(st)
-        mite(codes[-1] == 429, "同じ所からの連打は止める")
+        mite(codes[-1] == 429 and r["err"] == "renda", "同じ所からの連打は止める")
         U.s["renda"] = 1000
+        U.s["tsukuru_ip_nichi"] = 1
+        U.kazoe.d.clear()
+        st1, _ = await post("/kai/tsukuru", {"mail": "ip1@example.com", "password": PW1})
+        st2, r = await post("/kai/tsukuru", {"mail": "ip2@example.com", "password": PW1})
+        mite(st1 == 200 and st2 == 429, "同じ所から1日に作れる数に上限がある")
+        U.s["tsukuru_ip_nichi"] = 1000
         U.s["mail_jikan"] = 2
         U.kazoe.d.clear()
         cs2 = []
         for _ in range(3):
-            mae_ni("many@example.com")
-            st, r = await post("/kai/mail", {"mail": "many@example.com"})
+            mae_ni("other@example.com")
+            st, r = await post("/kai/mail", {"mail": "other@example.com"})
             cs2.append(st)
         mite(cs2 == [200, 200, 429], "同じメールへの1時間の上限を超えたら送らない")
         U.s["mail_jikan"] = 1000
         U.s["mail_nichi"] = U.nichi[1]
-        st, r = await post("/kai/mail", {"mail": "kyou@example.com"})
+        mae_ni("matsu@example.com")
+        st, r = await post("/kai/mail", {"mail": "matsu@example.com"})
         mite(st == 429 and r["err"] == "kyou", "1日の上限を超えたら送らない")
         U.s["mail_nichi"] = 300
 
-        # 15 メールが送れない時
+        # 17 メールが送れない時
         U.s["mail_shiken_fairu"] = str(TMP / "nai" / "mails.jsonl")   # 書けない所
+        mae_ni("ip1@example.com")
         try:
-            st, r = await post("/kai/mail", {"mail": "fail@example.com"})
+            st, r = await post("/kai/mail", {"mail": "ip1@example.com"})
         except Exception:
             st, r = 0, {}
         U.s["mail_shiken_fairu"] = str(MAILS)
-        mite(st == 503 and r.get("err") == "okurenai" and U.mail_h("fail@example.com") not in U.bangou and U.mail_h("fail@example.com") not in U.okutta, "メールが送れない時は番号を残さない（すぐ送り直せる）")
+        mh = U.mail_h("ip1@example.com")
+        mite(st == 503 and r.get("err") == "okurenai" and mh not in U.bangou and mh not in U.okutta, "メールが送れない時は番号を残さない（すぐ送り直せる）")
 
-        # 16 門番のアドオンを通す
+        # 18 門番のアドオンを通す
         import kai_account_michi as michi
         michi.port = lambda: port
         ma = web.Application()
@@ -328,14 +447,23 @@ async def hontai() -> None:
         MB = f"http://127.0.0.1:{mr.addresses[0][1]}"
         st, k2, _ = await get("/kai/kagi", base=MB)
         mite(st == 200 and k2 == k, "門番の道（/kai/kagi）から同じ公開の鍵が取れる")
+        st, r = await post("/kai/tsukuru", {"mail": "mon@example.com", "password": PW1}, base=MB)
+        mite(st == 200 and r["koushin"], "門番の道から作れる（/kai/tsukuru）")
+        st, r = await hairu("mon@example.com", PW1, base=MB)
+        mite(st == 200 and r["koushin"], "門番の道から入れる（/kai/hairu）")
+        st, r = await post("/kai/koushin", {"koushin": r["koushin"]}, base=MB)
+        mite(st == 200 and r["koushin"], "門番の道から続けられる（/kai/koushin）")
+        b = await bangou_dasu("mon@example.com", base=MB)
+        st, r = await post("/kai/naosu", {"mail": "mon@example.com", "bangou": b, "password": PW2}, base=MB)
+        mite(st == 200, "門番の道から作り直せる（/kai/mail・/kai/naosu）")
+        st, r = await post("/kai/deru", {"koushin": r["koushin"]}, base=MB)
+        mite(st == 200, "門番の道から出られる（/kai/deru）")
         st, r, _ = await get("/kai/watashi", tok=tok1, base=MB)
         mite(st == 200 and r["kai_id"] == kid1, "門番の道を通しても札で中身が見られる")
-        st, r = await hairu("beta@example.com", base=MB)
-        mite(st == 200 and r["kai_id"] == kid1, "門番の道から、番号を送って入れる（/kai/mail・/kai/hairu）")
         st, r = await post("/kai/hajime/kari", {"kagi": kagi_h}, tok=tok1, base=MB)
         st, r = await post("/kai/kawasu", {"kari": r["kari"], "himitsu": himitsu}, base=MB)
         mite(st == 200 and r["kai_id"] == kid1, "門番の道から引換券を換えられる（/kai/kawasu）")
-        async with cs.options(MB + "/kai/mail", headers={"Origin": "https://kailab.co.jp", "Access-Control-Request-Method": "POST"}) as rr:
+        async with cs.options(MB + "/kai/koushin", headers={"Origin": "https://kailab.co.jp", "Access-Control-Request-Method": "POST"}) as rr:
             mite(rr.status == 204 and rr.headers.get("Access-Control-Allow-Origin") == "*", "ブラウザのアプリから呼べる（CORS）")
         await mr.cleanup()
         michi.port = lambda: 1   # 受け口が居ない時

@@ -6,25 +6,30 @@
   「じゃあ、あれかな、とりあえずさ、その会員アカウントで、登録させて、お金を受け取るときに Google アカウントで登録してもらう感じにするかね。」
   「様々な用途で使えるっていうふうにしといて、使用許諾を取っといた方が逆に二石二鳥なんじゃねえの？」
 
-入り方：メールを書く → そのメールに6桁の番号が届く（会社の Google の Apps Script から・送り主 KAI Lab・6言葉）→ 番号を入れると入れる。
-        パスワードは無い。番号は10分で切れる・5回まちがえたら作り直し・同じメールへの送りは1分に1回まで。
-kai_id は受け口が作る中身の無い番号（k_＋16字）。確かめたメール1つに kai_id 1つ。
+入り方：ID＝メール＋パスワード（8字以上）。パスワードは scrypt（塩つき）の印だけを残す。5回まちがえたら15分待ち。同じメールで2つ目は作れない。
+        ブラウザ・アプリにパスワードを覚えさせて、次からはほぼ自動で入る。
+        忘れた時だけ、メールに届く6桁の番号（会社の Google の Apps Script から・送り主 KAI Lab・6言葉）→ 新しいパスワード。
+入りっぱなし：短い札（Ed25519・既定1時間・各アプリのサーバーが手元で確かめる）＋長持ちの更新の札（端末だけが持つ）。
+        更新の札は使うたびに新しい物に替わり、古い物は効かない。古い物がもう一度来たら（盗まれた印）その人の更新の札を全部止める。
+        使うたびに期限が延び、使わなくても2年は残る。「出る」とパスワードの作り直しで、その人の更新の札を全部止める。
+kai_id は受け口が作る中身の無い番号（k_＋16字）。メール1つに kai_id 1つ。
 
 動かし方: pythonw -I -X utf8 server.py                    （127.0.0.1 の口で聞く・窓は出さない。門番 mon の /kai/… から中継される）
           python  -I -X utf8 server.py app_kagi <アプリ>   （アプリのサーバー用の鍵を作り、内緒の場所の secret に置く。値は画面に出さない）
 外の道（門番が中継）：
-  POST /kai/mail      {mail, kotoba}               → 番号をメールで送る
-  POST /kai/hairu     {mail, bangou, app?}         → {kai_fuda, kai_id, exp, atarashii, hajime_zumi, beta}（アプリが自分の画面で入る時）
-  GET  /kai/hajime?modori=&kotoba=&kagi=           → 共通の1画面（メール→番号→初めての人だけ呼び名・性別・言葉・承認）。
-                                                      済むと modori#kari=<1回きりの引換券> へ戻る（kagi＝アプリの合言葉の sha256）
-  POST /kai/kawasu    {kari, himitsu}              → 引換券と合言葉で KAI の札（引換券を横取りされても、合言葉が無ければ使えない）
-  GET  /kai/kagi      KAI の札を確かめる公開の鍵（JWKS・Ed25519）。アプリのサーバーは手元で確かめる
-  GET  /kai/watashi   （札）呼び名・性別・言葉・年代・承認・ベータの印・結んだアプリ
-  POST /kai/watashi   （札）{yobina, seibetsu, kotoba, nendai, shounin:{kyouryoku}}
-  POST /kai/watashi/musubu （札＋アプリの鍵）{app, uid} … そのアプリの今の uid を kai_id に結ぶ（アプリのサーバーが呼ぶ）
-  GET  /kai/watashi/dare?app=&uid= （アプリの鍵）その uid に結ばれた kai_id
+  POST /kai/tsukuru   {mail, password, app?, kotoba?}   → {kai_fuda, koushin, kai_id, exp, atarashii, hajime_zumi, beta}
+  POST /kai/hairu     {mail, password, app?}            → 同じ（違えば chigau・待ちは matsu）
+  POST /kai/koushin   {koushin, app?}                   → 新しい短い札と新しい更新の札（人には何も見せずに部品が呼ぶ）
+  POST /kai/deru      {koushin} か 札                    → その人の更新の札を全部止める
+  POST /kai/mail      {mail, kotoba}                     → 忘れた時の6桁の番号をメールで送る（アカウントがある時だけ・答えはいつも同じ）
+  POST /kai/naosu     {mail, bangou, password}           → 新しいパスワード（更新の札は全部止め、新しい札を返す）
+  GET  /kai/hajime?modori=&kagi=&app=&kotoba=           → 共通の1画面（入る／作る／忘れた・初めての人だけ呼び名など）。済むと modori#kari= へ
+  POST /kai/kawasu    {kari, himitsu}                    → 引換券と合言葉で札（短い札＋更新の札）
+  GET  /kai/kagi      KAI の札を確かめる公開の鍵（JWKS・Ed25519）
+  GET/POST /kai/watashi（札）・POST /kai/watashi/musubu（札＋アプリの鍵）・GET /kai/watashi/dare（アプリの鍵）
+  （/kai/tsukuru・/kai/hairu・/kai/naosu に koushin:false を付けると更新の札を出さない＝共通の画面の中だけで使う時）
 お金の受け取り先は、今は持たない（還元を始める時に Google アカウントを1回だけ結ぶ欄を足す）。
-メールは字のままは残さない（確かめた印＝塩つきハッシュだけ）。番号も残さない（受け口の手元に、印だけを10分）。
+メール・パスワード・番号・更新の札は、どれも字のままは残さない（印だけ）。
 """
 from __future__ import annotations
 
@@ -64,23 +69,30 @@ NENDAI = ["", "10", "20", "30", "40", "50", "60", "70"]
 APP_NA = re.compile(r"^[a-z][a-z0-9_-]{1,30}$")
 MAIL_OK = re.compile(r"^[a-z0-9][a-z0-9._%+'-]*@[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,}$")
 
-BANGOU_BYOU = 600        # 番号は10分で切れる
+PW_MIN, PW_MAX = 8, 200
+BANGOU_BYOU = 600        # 忘れた時の番号は10分で切れる
 BANGOU_MACHIGAI = 5      # 5回まちがえたら作り直し
 OKURI_KANKAKU = 60       # 同じメールへの送りは1分に1回まで
 KARI_BYOU = 180          # 引換券は3分
+TSUKATTA_BYOU = 7 * 86400  # 使い終えた更新の札の印は、使い回しを見つけるために1週間残す
 
 KITEI = {
     "port": 8811,
-    "fuda_hi": 365,                  # KAI の札の長持ち（日）
+    "fuda_byou": 3600,               # 短い札の長さ（秒）
+    "koushin_hi": 730,               # 更新の札：最後に使ってから何日残すか（使うたびに延びる）
+    "machigai_kai": 5,               # パスワードを何回まちがえたら待たせるか
+    "machigai_byou": 900,            # 待ち（秒）
+    "scrypt_n": 2 ** 15,             # パスワードの印の重さ（試験だけ軽くする）
     "modori_ok": ["https://kailab.co.jp/", "https://shain.kailab.co.jp/", "jp.madbro.", "jp.madbrolab.",
                   "http://localhost:", "http://127.0.0.1:"],
-    "beta": True,                    # 初めて入った時にベータの受付の表を見る
+    "beta": True,                    # 作った時・入った時にベータの受付の表を見る（見られたら以後は見ない）
     "beta_shiken_fairu": "",         # 試験の時だけ：表の代わりに読む JSON（{mail: {apps, ...}}）
     "mail_shiken_fairu": "",         # 試験の時だけ：メールを送らずに、このファイルへ1行ずつ書く
     "apps": {},                      # {アプリ: {"kagi_h": 鍵の sha256}}（server.py app_kagi で作る）
-    "renda": 30,                     # 同じ所（IP）から 10分に何回まで（番号の送り・入る）
-    "mail_ip_jikan": 10,             # 同じ所（IP）から 1時間に何通まで番号を送るか
+    "renda": 30,                     # 同じ所（IP）から 10分に何回まで（入る・作る・番号・作り直し）
+    "tsukuru_ip_nichi": 20,          # 同じ所（IP）から 1日に何人まで作れるか
     "mail_jikan": 5,                 # 同じメールへ 1時間に何通まで
+    "mail_ip_jikan": 10,             # 同じ所（IP）から 1時間に何通まで
     "mail_nichi": 300,               # 全体で 1日に何通まで
 }
 
@@ -135,6 +147,31 @@ def mail_seiri(m) -> str:
     return m if 6 <= len(m) <= 254 and MAIL_OK.match(m) else ""
 
 
+def pw_ok(p) -> str:
+    p = p if isinstance(p, str) else ""
+    return p if PW_MIN <= len(p) <= PW_MAX else ""
+
+
+def pw_in(pw: str, n: int) -> dict:
+    """パスワードの印（scrypt・塩つき）。パスワードそのものは残さない。"""
+    shio = secrets.token_bytes(16)
+    h = hashlib.scrypt(pw.encode("utf-8"), salt=shio, n=n, r=8, p=1, maxmem=128 * 1024 * 1024, dklen=32)
+    return {"k": "scrypt", "n": n, "r": 8, "p": 1, "s": shio.hex(), "h": h.hex()}
+
+
+def pw_au(pw: str, x: dict) -> bool:
+    try:
+        h = hashlib.scrypt(pw.encode("utf-8"), salt=bytes.fromhex(x["s"]), n=int(x["n"]), r=int(x["r"]), p=int(x["p"]),
+                           maxmem=128 * 1024 * 1024, dklen=32)
+        return hmac.compare_digest(h.hex(), str(x["h"]))
+    except Exception:
+        return False
+
+
+def sha(s: str) -> str:
+    return hashlib.sha256(s.encode()).hexdigest()
+
+
 class Kazoe:
     """決まった時間の中で何回あったかを数える（覚えるのは手元だけ）。"""
 
@@ -150,7 +187,7 @@ class Kazoe:
         l.append(ima)
         self.d[k] = l
         if len(self.d) > 20000:
-            self.d = {a: b for a, b in self.d.items() if b and ima - b[-1] < 3600}
+            self.d = {a: b for a, b in self.d.items() if b and ima - b[-1] < 86400}
         return True
 
 
@@ -162,11 +199,14 @@ class Uke:
         self.shio = bytes.fromhex(self.h["shio"])
         self.kagi = [fuda.jwk_of(self.seed)] + [k for k in self.h.get("furui", []) if isinstance(k, dict)]
         self.lock = asyncio.Lock()
-        self.d = rj(KOUZA, None) or {"hito": {}, "mail": {}, "app_uid": {}}
+        self.d = rj(KOUZA, None) or {}
+        for k in ("hito", "mail", "app_uid", "koushin"):
+            self.d.setdefault(k, {})
         self.kazoe = Kazoe()
-        self.bangou: dict[str, dict] = {}   # メールの印 → {h: 番号の印, exp, machigai}
+        self.machigai: dict[str, list] = {}  # メールの印 → [まちがい回数, 待ちが明ける時]
+        self.bangou: dict[str, dict] = {}   # メールの印 → {h: 番号の印, exp, machigai}（忘れた時）
+        self.okutta: dict[str, float] = {}  # メールの印 → 最後に番号を送った時
         self.kari: dict[str, dict] = {}     # 引換券の印 → {kai_id, kagi, exp}
-        self.okutta: dict[str, float] = {}  # メールの印 → 最後に番号を送った時（使い終わっても1分は送らない）
         self.nichi = ["", 0]
 
     # ── 印 ──
@@ -182,65 +222,58 @@ class Uke:
     def ip(self, req: web.Request) -> str:
         return req.headers.get("Cf-Connecting-IP") or req.headers.get("X-KAI-IP") or (req.remote or "")
 
-    # ── 番号のメール ──
+    # ── 外（Apps Script）──
+    def gas(self, d: dict, byou: int) -> dict | None:
+        uke = NAISHO / "beta_uketsuke"
+        try:
+            u = "https://script.google.com/macros/s/" + (uke / "deploy_id.txt").read_text().strip() + "/exec"
+            key = json.loads((uke / "himitsu.json").read_text(encoding="utf-8"))["kanri_key"]
+            body = json.dumps(dict(d, a="kanri", key=key)).encode("utf-8")
+            return json.loads(urllib.request.urlopen(urllib.request.Request(u, data=body, headers={"Content-Type": "text/plain"}),
+                                                     timeout=byou).read().decode("utf-8"))
+        except Exception as e:
+            log(f"Apps Script に届かない {d.get('cmd')} {type(e).__name__}")
+            return None
+
     def mail_okuru(self, mail: str, bangou: str, kotoba: str) -> str:
-        """番号をメールで送る。戻り＝"" なら送れた、それ以外は理由。"""
+        """忘れた時の番号をメールで送る。戻り＝"" なら送れた、それ以外は理由。"""
         f = self.s.get("mail_shiken_fairu")
         if f:
             with open(f, "a", encoding="utf-8") as fp:
                 fp.write(json.dumps({"mail": mail, "bangou": bangou, "kotoba": kotoba}) + "\n")
             return ""
-        uke = NAISHO / "beta_uketsuke"
-        try:
-            u = "https://script.google.com/macros/s/" + (uke / "deploy_id.txt").read_text().strip() + "/exec"
-            key = json.loads((uke / "himitsu.json").read_text(encoding="utf-8"))["kanri_key"]
-            body = json.dumps({"a": "kanri", "key": key, "cmd": "kai_bangou", "mail": mail, "bangou": bangou, "kotoba": kotoba}).encode()
-            r = json.loads(urllib.request.urlopen(urllib.request.Request(u, data=body, headers={"Content-Type": "text/plain"}),
-                                                  timeout=60).read().decode("utf-8"))
-            return "" if r.get("ok") else str(r.get("err") or "okurenai")
-        except Exception as e:
-            log(f"番号のメールを送れない {type(e).__name__}")
-            return "okurenai"
+        r = self.gas({"cmd": "kai_bangou", "mail": mail, "bangou": bangou, "kotoba": kotoba}, 60)
+        return "okurenai" if r is None else ("" if r.get("ok") else str(r.get("err") or "okurenai"))
 
-    # ── ベータの印 ──
     def beta_sagasu(self, mail: str) -> dict | None:
         """ベータの受付の表にそのメールがあれば {aru, apps, kikai, l, tameshi}。見られなければ None（次に入った時にやり直す）。"""
         f = self.s.get("beta_shiken_fairu")
         if f:
             x = rj(Path(f), {}).get(mail)
             return dict(x, aru=True) if x else {"aru": False}
-        uke = NAISHO / "beta_uketsuke"
-        try:
-            u = "https://script.google.com/macros/s/" + (uke / "deploy_id.txt").read_text().strip() + "/exec"
-            key = json.loads((uke / "himitsu.json").read_text(encoding="utf-8"))["kanri_key"]
-            body = json.dumps({"a": "kanri", "key": key, "cmd": "kai_sagasu", "mail": mail}).encode("utf-8")
-            r = json.loads(urllib.request.urlopen(urllib.request.Request(u, data=body, headers={"Content-Type": "text/plain"}),
-                                                  timeout=30).read().decode("utf-8"))
-            return r if r.get("ok") else None
-        except Exception as e:
-            log(f"ベータの表を見られない {type(e).__name__}")
-            return None
+        r = self.gas({"cmd": "kai_sagasu", "mail": mail}, 30)
+        return r if r and r.get("ok") else None
 
     # ── 人 ──
-    def hito_tsukuru(self, mh: str, app: str) -> tuple[str, bool]:
-        """確かめたメールの人を kai_id に。戻り＝(kai_id, 新しく作ったか)。ロックの中で呼ぶ。"""
+    def hito_tsukuru(self, mh: str, pw_shirushi: dict, app: str, kotoba: str) -> str:
+        """ロックの中で呼ぶ。"""
         d = self.d
-        kid = d["mail"].get(mh)
-        atarashii = False
-        if kid not in d["hito"]:
+        kid = "k_" + base64.b32encode(secrets.token_bytes(10)).decode().lower()
+        while kid in d["hito"]:
             kid = "k_" + base64.b32encode(secrets.token_bytes(10)).decode().lower()
-            while kid in d["hito"]:
-                kid = "k_" + base64.b32encode(secrets.token_bytes(10)).decode().lower()
-            d["hito"][kid] = {"tsukutta": ima_iso(), "mail_h": mh, "yobina": "", "seibetsu": "", "kotoba": "", "nendai": "",
-                              "shounin": None, "beta": None, "beta_mita": False, "apps": {}, "hiraita": []}
-            d["mail"][mh] = kid
-            atarashii = True
-            log(f"{kid} を作った")
-        h = d["hito"][kid]
+        d["hito"][kid] = {"tsukutta": ima_iso(), "mail_h": mh, "pw": pw_shirushi,
+                          "yobina": "", "seibetsu": "", "kotoba": kotoba if kotoba in KOTOBA else "", "nendai": "",
+                          "shounin": None, "beta": None, "beta_mita": False, "apps": {}, "hiraita": []}
+        d["mail"][mh] = kid
+        self.hiraku(kid, app)
+        log(f"{kid} を作った")
+        return kid
+
+    def hiraku(self, kid: str, app: str) -> None:
+        h = self.d["hito"][kid]
         if app and APP_NA.match(app) and app not in h["hiraita"]:
             h["hiraita"].append(app)
         h["saigo"] = ima_iso()
-        return kid, atarashii
 
     async def beta_tsunagu(self, kid: str, mail: str) -> None:
         h = self.d["hito"][kid]
@@ -269,6 +302,7 @@ class Uke:
         h = self.d["hito"][kid]
         return bool(h["yobina"] and h["shounin"] and h["shounin"].get("doui_v") == DOUI_V)
 
+    # ── 札 ──
     def fuda_kara(self, req: web.Request) -> str:
         a = req.headers.get("Authorization", "")
         if not a.startswith("Bearer "):
@@ -278,10 +312,37 @@ class Uke:
             raise fuda.Dame("hito_nai")
         return kid
 
+    def koushin_dasu(self, kid: str, fam: str = "") -> str:
+        """新しい更新の札を作る（ロックの中で呼ぶ）。台帳には印だけ。"""
+        t = "kak1." + secrets.token_urlsafe(32)
+        self.d["koushin"][sha(t)] = {"kai_id": kid, "fam": fam or secrets.token_hex(8), "tsukatta": False,
+                                     "exp": int(time.time()) + int(self.s["koushin_hi"]) * 86400, "hiduke": ima_iso()}
+        return t
+
+    def koushin_tomeru(self, kid: str) -> int:
+        """その人の更新の札を全部止める（ロックの中で呼ぶ）。"""
+        ks = [k for k, v in self.d["koushin"].items() if v["kai_id"] == kid]
+        for k in ks:
+            del self.d["koushin"][k]
+        return len(ks)
+
+    def koushin_soji(self) -> None:
+        ima = time.time()
+        self.d["koushin"] = {k: v for k, v in self.d["koushin"].items() if v["exp"] > ima}
+
+    def fuda_dasu(self, kid: str, atarashii: bool, koushin: str | None) -> dict:
+        tok, exp = fuda.kai_fuda_tsukuru(self.seed, kid, int(self.s["fuda_byou"]))
+        m = self.mise(kid)
+        r = {"ok": True, "kai_fuda": tok, "kai_id": kid, "exp": exp, "atarashii": atarashii,
+             "hajime_zumi": m["hajime_zumi"], "beta": m["beta"]}
+        if koushin:
+            r["koushin"] = koushin
+        return r
+
     def app_kara(self, req: web.Request, app: str) -> bool:
         k = req.headers.get("X-KAI-App-Kagi", "")
         c = (self.s.get("apps") or {}).get(app) or {}
-        return bool(k and c.get("kagi_h")) and hmac.compare_digest(hashlib.sha256(k.encode()).hexdigest(), c["kagi_h"])
+        return bool(k and c.get("kagi_h")) and hmac.compare_digest(sha(k), c["kagi_h"])
 
     def renda_ok(self, req: web.Request) -> bool:
         return self.kazoe.ok("ip:" + self.ip(req), int(self.s.get("renda", 30)), 600)
@@ -291,11 +352,20 @@ class Uke:
             return False
         return any(u.startswith(p) for p in self.s.get("modori_ok", []))
 
-    def fuda_dasu(self, kid: str, atarashii: bool) -> dict:
-        tok, exp = fuda.kai_fuda_tsukuru(self.seed, kid, int(self.s.get("fuda_hi", 365)))
-        m = self.mise(kid)
-        return {"ok": True, "kai_fuda": tok, "kai_id": kid, "exp": exp, "atarashii": atarashii,
-                "hajime_zumi": m["hajime_zumi"], "beta": m["beta"]}
+    # ── パスワードのまちがいの待ち ──
+    def matsu(self, mh: str) -> int:
+        x = self.machigai.get(mh)
+        return max(1, int(x[1] - time.time()) + 1) if x and x[1] > time.time() else 0
+
+    def machigaeta(self, mh: str) -> None:
+        x = self.machigai.setdefault(mh, [0, 0])
+        x[0] += 1
+        if x[0] >= int(self.s["machigai_kai"]):
+            self.machigai[mh] = [0, time.time() + int(self.s["machigai_byou"])]
+            log("パスワードのまちがいが続いたので待たせた")
+        if len(self.machigai) > 20000:
+            ima = time.time()
+            self.machigai = {a: v for a, v in self.machigai.items() if v[1] > ima or v[0]}
 
 
 def kotae(d: dict, status: int = 200) -> web.Response:
@@ -314,7 +384,7 @@ async def cors(req, handler):
         except web.HTTPException as e:
             e.headers["Access-Control-Allow-Origin"] = "*"
             raise
-    # 札は Authorization で運ぶ（クッキーは使わない）ので、どの頁から呼ばれても横取りにはならない
+    # 札は Authorization か本文で運ぶ（クッキーは使わない）ので、どの頁から呼ばれても横取りにはならない
     r.headers["Access-Control-Allow-Origin"] = "*"
     r.headers["Access-Control-Allow-Headers"] = "Authorization, Content-Type, X-KAI-App-Kagi"
     r.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
@@ -334,9 +404,107 @@ def tsukuru_app(U: Uke | None = None) -> web.Application:
     U = U or Uke()
     app = web.Application(client_max_size=64 * 1024, middlewares=[cors])
     app["U"] = U
+    n = lambda: int(U.s["scrypt_n"])  # noqa: E731
+    dami = pw_in("kai-dami-no-pasuwado", n())   # 無いメールでも同じだけ時間をかける（あるかどうかを外に見せない）
+
+    def koushin_iru(d: dict) -> bool:
+        return d.get("koushin") is not False     # 共通の画面は false（画面の中だけで使う短い札だけ）
+
+    async def tsukuru(req):
+        if not U.renda_ok(req):
+            return kotae({"ok": False, "err": "renda"}, 429)
+        d = await yomu(req)
+        m, pw = mail_seiri(d.get("mail")), pw_ok(d.get("password"))
+        if not m:
+            return kotae({"ok": False, "err": "mail"}, 400)
+        if not pw:
+            return kotae({"ok": False, "err": "password_mijikai", "min": PW_MIN}, 400)
+        mh = U.mail_h(m)
+        if mh in U.d["mail"]:
+            return kotae({"ok": False, "err": "aru"}, 409)
+        if not U.kazoe.ok("tsukuru:" + U.ip(req), int(U.s.get("tsukuru_ip_nichi", 20)), 86400):
+            return kotae({"ok": False, "err": "renda"}, 429)
+        shirushi = await asyncio.to_thread(pw_in, pw, n())
+        async with U.lock:
+            if mh in U.d["mail"]:
+                return kotae({"ok": False, "err": "aru"}, 409)
+            kid = U.hito_tsukuru(mh, shirushi, str(d.get("app", "")), str(d.get("kotoba", "")))
+            k = U.koushin_dasu(kid) if koushin_iru(d) else None
+            U.hozon()
+        await U.beta_tsunagu(kid, m)
+        return kotae(U.fuda_dasu(kid, True, k))
+
+    async def hairu(req):
+        if not U.renda_ok(req):
+            return kotae({"ok": False, "err": "renda"}, 429)
+        d = await yomu(req)
+        m = mail_seiri(d.get("mail"))
+        pw = d.get("password") if isinstance(d.get("password"), str) else ""
+        if not m or not pw:
+            return kotae({"ok": False, "err": "chigau"}, 401)
+        mh = U.mail_h(m)
+        w = U.matsu(mh)
+        if w:
+            return kotae({"ok": False, "err": "matsu", "ato": w}, 429)
+        kid = U.d["mail"].get(mh)
+        x = U.d["hito"].get(kid, {}).get("pw") if kid else None
+        ok = await asyncio.to_thread(pw_au, pw[:PW_MAX], x or dami)
+        if not (kid and x and ok):
+            U.machigaeta(mh)
+            w = U.matsu(mh)
+            return kotae({"ok": False, "err": "matsu", "ato": w}, 429) if w else kotae({"ok": False, "err": "chigau"}, 401)
+        U.machigai.pop(mh, None)
+        async with U.lock:
+            U.hiraku(kid, str(d.get("app", "")))
+            k = U.koushin_dasu(kid) if koushin_iru(d) else None
+            U.hozon()
+        await U.beta_tsunagu(kid, m)
+        return kotae(U.fuda_dasu(kid, False, k))
+
+    async def koushin(req):
+        """更新の札 → 新しい短い札と新しい更新の札。古い更新の札は効かなくなる。使い回しが来たらその人の分を全部止める。"""
+        d = await yomu(req)
+        t = str(d.get("koushin", ""))
+        if not t.startswith("kak1.") or len(t) > 100:
+            return kotae({"ok": False, "err": "koushin"}, 401)
+        async with U.lock:
+            x = U.d["koushin"].get(sha(t))
+            if not x or x["exp"] < time.time() or x["kai_id"] not in U.d["hito"]:
+                return kotae({"ok": False, "err": "koushin"}, 401)
+            if x["tsukatta"]:
+                c = U.koushin_tomeru(x["kai_id"])
+                U.hozon()
+                log(f"{x['kai_id']} の使い終えた更新の札がもう一度来たので、更新の札を全部止めた（{c}）")
+                return kotae({"ok": False, "err": "tometa"}, 401)
+            x["tsukatta"] = True
+            x["exp"] = int(time.time()) + TSUKATTA_BYOU
+            kid = x["kai_id"]
+            k = U.koushin_dasu(kid, x["fam"])
+            U.hiraku(kid, str(d.get("app", "")))
+            U.koushin_soji()
+            U.hozon()
+        return kotae(U.fuda_dasu(kid, False, k))
+
+    async def deru(req):
+        """出る：その人の更新の札を全部止める（どの端末も、次はパスワードから）。"""
+        d = await yomu(req)
+        t = str(d.get("koushin", ""))
+        x = U.d["koushin"].get(sha(t)) if t.startswith("kak1.") else None
+        if x:
+            kid = x["kai_id"]
+        else:
+            try:
+                kid = U.fuda_kara(req)
+            except fuda.Dame:
+                return kotae({"ok": False, "err": "fuda_nai"}, 401)
+        async with U.lock:
+            c = U.koushin_tomeru(kid)
+            U.hozon()
+        log(f"{kid} が出た（更新の札 {c} を止めた）")
+        return kotae({"ok": True})
 
     async def mail(req):
-        """番号をメールで送る。"""
+        """忘れた時の番号をメールで送る。アカウントが無いメールにも同じ答え（あるかどうかを外に見せない）。"""
         if not U.renda_ok(req):
             return kotae({"ok": False, "err": "renda"}, 429)
         d = await yomu(req)
@@ -353,14 +521,20 @@ def tsukuru_app(U: Uke | None = None) -> web.Application:
         if not U.kazoe.ok("mail:" + mh, int(U.s.get("mail_jikan", 5)), 3600) or \
                 not U.kazoe.ok("mip:" + U.ip(req), int(U.s.get("mail_ip_jikan", 10)), 3600):
             return kotae({"ok": False, "err": "renda"}, 429)
+        U.okutta[mh] = ima
+        if len(U.okutta) > 5000:
+            U.okutta = {a: v for a, v in U.okutta.items() if ima - v < OKURI_KANKAKU}
+            U.bangou = {a: v for a, v in U.bangou.items() if v["exp"] > ima}
+        if mh not in U.d["mail"]:
+            return kotae({"ok": True, "byou": BANGOU_BYOU})
         kyou = dt.datetime.now(JST).strftime("%Y%m%d")
         if U.nichi[0] != kyou:
             U.nichi = [kyou, 0]
         if U.nichi[1] >= int(U.s.get("mail_nichi", 300)):
+            U.okutta.pop(mh, None)
             return kotae({"ok": False, "err": "kyou"}, 429)
         b = f"{secrets.randbelow(1000000):06d}"
         U.bangou[mh] = {"h": U.bangou_h(mh, b), "exp": ima + BANGOU_BYOU, "machigai": 0}
-        U.okutta[mh] = ima
         try:
             err = await asyncio.to_thread(U.mail_okuru, m, b, k)
         except Exception as e:
@@ -372,94 +546,78 @@ def tsukuru_app(U: Uke | None = None) -> web.Application:
             U.okutta.pop(mh, None)
             return kotae({"ok": False, "err": err}, 503 if err in ("okurenai", "google") else 429)
         U.nichi[1] += 1
-        if len(U.bangou) > 5000:
-            U.bangou = {a: v for a, v in U.bangou.items() if v["exp"] > ima}
-            U.okutta = {a: v for a, v in U.okutta.items() if ima - v < OKURI_KANKAKU}
         return kotae({"ok": True, "byou": BANGOU_BYOU})
 
-    def bangou_miru(m: str, b: str) -> str:
-        """番号を確かめる。戻り＝"" なら通った、それ以外は理由。"""
+    async def naosu(req):
+        """忘れた時：メールの番号＋新しいパスワード → 更新の札は全部止め、新しい札を出す。"""
+        if not U.renda_ok(req):
+            return kotae({"ok": False, "err": "renda"}, 429)
+        d = await yomu(req)
+        m, pw = mail_seiri(d.get("mail")), pw_ok(d.get("password"))
+        if not m:
+            return kotae({"ok": False, "err": "mail"}, 400)
+        if not pw:
+            return kotae({"ok": False, "err": "password_mijikai", "min": PW_MIN}, 400)
         mh = U.mail_h(m)
+        b = str(d.get("bangou", "")).strip()
         x = U.bangou.get(mh)
         if not x:
-            return "bangou_nai"
+            return kotae({"ok": False, "err": "bangou_nai"}, 401)
         if x["exp"] < time.time():
             U.bangou.pop(mh, None)
-            return "kireta"
+            return kotae({"ok": False, "err": "kireta"}, 401)
         if not re.fullmatch(r"[0-9]{6}", b) or not hmac.compare_digest(U.bangou_h(mh, b), x["h"]):
             x["machigai"] += 1
             if x["machigai"] >= BANGOU_MACHIGAI:
                 U.bangou.pop(mh, None)
-                return "tsukurinaoshi"
-            return "chigau"
-        U.bangou.pop(mh, None)   # 1回きり
-        return ""
-
-    async def hairu_naka(d: dict, req) -> tuple[str, bool, str]:
-        m = mail_seiri(d.get("mail"))
-        if not m:
-            return "", False, "mail"
-        err = bangou_miru(m, str(d.get("bangou", "")).strip())
-        if err:
-            return "", False, err
+                return kotae({"ok": False, "err": "tsukurinaoshi"}, 401)
+            return kotae({"ok": False, "err": "chigau", "nokori": BANGOU_MACHIGAI - x["machigai"]}, 401)
+        U.bangou.pop(mh, None)
+        kid = U.d["mail"].get(mh)
+        if kid not in U.d["hito"]:
+            return kotae({"ok": False, "err": "bangou_nai"}, 401)
+        shirushi = await asyncio.to_thread(pw_in, pw, n())
         async with U.lock:
-            kid, atarashii = U.hito_tsukuru(U.mail_h(m), str(d.get("app", "")))
+            U.d["hito"][kid]["pw"] = shirushi
+            c = U.koushin_tomeru(kid)
+            U.machigai.pop(mh, None)
+            U.hiraku(kid, str(d.get("app", "")))
+            k = U.koushin_dasu(kid) if koushin_iru(d) else None
             U.hozon()
+        log(f"{kid} のパスワードを作り直した（更新の札 {c} を止めた）")
         await U.beta_tsunagu(kid, m)
-        return kid, atarashii, ""
-
-    async def hairu(req):
-        """アプリが自分の画面で入る時：メールと番号 → KAI の札。"""
-        if not U.renda_ok(req):
-            return kotae({"ok": False, "err": "renda"}, 429)
-        d = await yomu(req)
-        kid, atarashii, err = await hairu_naka(d, req)
-        if err:
-            return kotae({"ok": False, "err": err, "nokori": nokori(d)}, 400 if err == "mail" else 401)
-        return kotae(U.fuda_dasu(kid, atarashii))
-
-    def nokori(d: dict) -> int:
-        m = mail_seiri(d.get("mail"))
-        x = U.bangou.get(U.mail_h(m)) if m else None
-        return BANGOU_MACHIGAI - x["machigai"] if x else 0
-
-    async def gamen_hairu(req):
-        """共通の画面から：メールと番号 → 札（画面の中だけで使う）。引換券は画面が済んだ時に /kai/gamen/kari で作る。"""
-        if not U.renda_ok(req):
-            return kotae({"ok": False, "err": "renda"}, 429)
-        d = await yomu(req)
-        kid, atarashii, err = await hairu_naka(d, req)
-        if err:
-            return kotae({"ok": False, "err": err, "nokori": nokori(d)}, 400 if err == "mail" else 401)
-        return kotae(U.fuda_dasu(kid, atarashii))
+        return kotae(U.fuda_dasu(kid, False, k))
 
     async def gamen_kari(req):
-        """共通の画面が済んだ時：札（画面が持っている）と kagi → 1回きりの引換券。"""
+        """共通の画面が済んだ時：短い札（画面が持っている）と kagi → 1回きりの引換券。"""
         try:
             kid = U.fuda_kara(req)
         except fuda.Dame as e:
             return kotae({"ok": False, "err": str(e)}, 401)
         d = await yomu(req)
-        kagi = str(d.get("kagi", ""))
-        if not re.fullmatch(r"[0-9a-f]{64}", kagi):
+        kg = str(d.get("kagi", ""))
+        if not re.fullmatch(r"[0-9a-f]{64}", kg):
             return kotae({"ok": False, "err": "kagi"}, 400)
         kari = secrets.token_urlsafe(24)
         ima = time.time()
         U.kari = {a: v for a, v in U.kari.items() if v["exp"] > ima}
-        U.kari[hashlib.sha256(kari.encode()).hexdigest()] = {"kai_id": kid, "kagi": kagi, "exp": ima + KARI_BYOU}
+        U.kari[sha(kari)] = {"kai_id": kid, "kagi": kg, "exp": ima + KARI_BYOU}
         return kotae({"ok": True, "kari": kari})
 
     async def kawasu(req):
-        """アプリ：引換券＋合言葉 → KAI の札。"""
+        """アプリ：引換券＋合言葉 → 短い札と更新の札。"""
         if not U.renda_ok(req):
             return kotae({"ok": False, "err": "renda"}, 429)
         d = await yomu(req)
-        x = U.kari.pop(hashlib.sha256(str(d.get("kari", "")).encode()).hexdigest(), None)
-        if not x or x["exp"] < time.time():
+        x = U.kari.pop(sha(str(d.get("kari", ""))), None)
+        if not x or x["exp"] < time.time() or x["kai_id"] not in U.d["hito"]:
             return kotae({"ok": False, "err": "kari"}, 401)
-        if not hmac.compare_digest(hashlib.sha256(str(d.get("himitsu", "")).encode()).hexdigest(), x["kagi"]):
+        if not hmac.compare_digest(sha(str(d.get("himitsu", ""))), x["kagi"]):
             return kotae({"ok": False, "err": "himitsu"}, 401)
-        return kotae(U.fuda_dasu(x["kai_id"], False))
+        async with U.lock:
+            k = U.koushin_dasu(x["kai_id"])
+            U.hozon()
+        return kotae(U.fuda_dasu(x["kai_id"], False, k))
 
     async def kagi(req):
         r = kotae({"keys": U.kagi})
@@ -542,31 +700,30 @@ def tsukuru_app(U: Uke | None = None) -> web.Application:
         kg = kg if re.fullmatch(r"[0-9a-f]{64}", kg) else ""
         a = req.query.get("app", "")
         a = a if APP_NA.match(a) else ""
-        h = hajime_html.replace("__SETTEI__", json.dumps({"modori": m, "kotoba": k, "kagi": kg, "app": a, "doui_v": DOUI_V}).replace("<", "\\u003c"))
+        h = hajime_html.replace("__SETTEI__", json.dumps({"modori": m, "kotoba": k, "kagi": kg, "app": a, "doui_v": DOUI_V,
+                                                          "pw_min": PW_MIN}).replace("<", "\\u003c"))
         r = web.Response(text=h, content_type="text/html")
         r.headers["Cache-Control"] = "no-store"
         r.headers["X-Frame-Options"] = "DENY"
         r.headers["Referrer-Policy"] = "no-referrer"
         r.headers["Content-Security-Policy"] = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
-                                                "connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+                                                "connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
         return r
 
     async def genki(req):
         return kotae({"ok": True, "hito": len(U.d["hito"]), "mail": "shiken" if U.s.get("mail_shiken_fairu") else "gas"})
 
-    app.router.add_post("/kai/mail", mail)
-    app.router.add_post("/kai/hairu", hairu)
+    for p, f in (("/kai/tsukuru", tsukuru), ("/kai/hairu", hairu), ("/kai/koushin", koushin), ("/kai/deru", deru),
+                 ("/kai/mail", mail), ("/kai/naosu", naosu), ("/kai/kawasu", kawasu), ("/kai/hajime/kari", gamen_kari),
+                 ("/kai/watashi/musubu", musubu)):
+        app.router.add_post(p, f)
     app.router.add_get("/kai/hairu/genki", genki)
-    app.router.add_post("/kai/kawasu", kawasu)
     app.router.add_get("/kai/kagi", kagi)
     app.router.add_route("GET", "/kai/watashi", watashi)
     app.router.add_route("POST", "/kai/watashi", watashi)
-    app.router.add_post("/kai/watashi/musubu", musubu)
     app.router.add_get("/kai/watashi/dare", dare)
     app.router.add_get("/kai/hajime", hajime)
     app.router.add_get("/kai/hajime/", hajime)
-    app.router.add_post("/kai/hajime/hairu", gamen_hairu)
-    app.router.add_post("/kai/hajime/kari", gamen_kari)
     return app
 
 
@@ -575,7 +732,7 @@ def app_kagi(na: str) -> None:
         sys.exit("アプリの名前は小文字の英字で（例 kotodama）")
     k = "kak_" + secrets.token_urlsafe(32)
     s = rj(SETTEI, {})
-    s.setdefault("apps", {})[na] = {"kagi_h": hashlib.sha256(k.encode()).hexdigest(), "tsukutta": ima_iso()}
+    s.setdefault("apps", {})[na] = {"kagi_h": sha(k), "tsukutta": ima_iso()}
     wj(SETTEI, s)
     p = OKIBA / "secret" / f"app_kagi_{na}.txt"
     p.write_text(k, encoding="utf-8")

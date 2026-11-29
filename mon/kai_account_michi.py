@@ -1,6 +1,6 @@
 """門番（mon.py）のアドオン：KAIアカウントの受け口（kai_account/server.py）への道。
 
-/kai/mail・/kai/hairu・/kai/kawasu・/kai/kagi・/kai/watashi・/kai/hajime（とその下）だけを、127.0.0.1 の受け口へそのまま渡す。
+/kai/tsukuru・/kai/hairu・/kai/koushin・/kai/deru・/kai/mail・/kai/naosu・/kai/kawasu・/kai/kagi・/kai/watashi・/kai/hajime（とその下）だけを、127.0.0.1 の受け口へそのまま渡す。
 社員ページの ID の入口（kai.py の /kai/・/kai/api/…）とは道が重ならない。kai.py より先に付ける。
 受け口が止まっていたら、ここから1回起こす（pythonw・窓なし・30秒に1回まで）。起きなければ 503。
 口の番号＝内緒の場所/kai_account/settei.json の port（無ければ 8811）。
@@ -69,6 +69,6 @@ async def watasu(req: web.Request) -> web.StreamResponse:
 
 
 def tsukeru(app: web.Application) -> None:
-    for p in ("/kai/mail", "/kai/kawasu", "/kai/hairu", "/kai/hairu/{x:.*}", "/kai/kagi", "/kai/watashi", "/kai/watashi/{x:.*}",
+    for p in ("/kai/tsukuru", "/kai/koushin", "/kai/deru", "/kai/naosu", "/kai/mail", "/kai/kawasu", "/kai/hairu", "/kai/hairu/{x:.*}", "/kai/kagi", "/kai/watashi", "/kai/watashi/{x:.*}",
               "/kai/hajime", "/kai/hajime/{x:.*}"):
         app.router.add_route("*", p, watasu)
