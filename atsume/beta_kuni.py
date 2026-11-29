@@ -190,7 +190,8 @@ def soudan_ue_html(S):
         return ""
     E = lambda x: html.escape(x, quote=True)
     return (f'<p class="soudan-ue"><button type="button" class="btn" data-soudan>{E(S["btn"])}</button>'
-            f'<a class="hj" href="hajimete/">{E(S["hajimete"])} →</a></p>')
+            + (f'<a class="btn" href="../../koe/?lang=en">{E(S["koe"])}</a>' if S.get("koe") else "")   # 声と音楽の応募（2026-11-30 社長「ボタンを押したらすぐそこのページに行けるように」・英語の頁だけ）
+            + f'<a class="hj" href="hajimete/">{E(S["hajimete"])} →</a></p>')
 
 
 def soudan_hako_html(S):
