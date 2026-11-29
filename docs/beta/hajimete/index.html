@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>はじめての方へ｜KAI Lab ベータテストの参加のしかた</title>
+<meta name="description" content="KAI Lab のベータテストに、はじめて参加する方のための手順。押す所を画面の写真で案内します。">
+<link rel="canonical" href="https://kailab.co.jp/beta/hajimete/">
+<link rel="alternate" hreflang="ja" href="https://kailab.co.jp/beta/hajimete/">
+<link rel="alternate" hreflang="en" href="https://kailab.co.jp/en/beta/hajimete/">
+<link rel="icon" href="../../img/kai_logo_s.png">
+<link rel="stylesheet" href="../../seihin.css">
+<!-- このファイルは atsume/beta_kuni.py が atsume/beta_kotoba/ja.json の "hajimete" から作った物。手で直さない。 -->
+<style>
+nav a.toi{background:#fff;color:#0d2843;border-color:#fff;font-weight:700}
+nav a.logo{border:0;padding:0;backdrop-filter:none}
+html{scroll-behavior:smooth}
+section[id],#toiawase,#shitsumon{scroll-margin-top:12px}
+.lead{font-size:16px;margin:0 0 14px}
+/* 共通の特典の帯 */
+.tokuten{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:-36px 0 0;position:relative;z-index:2}
+.tokuten div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 10px 28px rgba(13,40,67,.10)}
+.tokuten b{display:block;font-size:16px;line-height:1.5;margin:0 0 4px}
+.tokuten span{display:block;color:var(--sub);font-size:14px;line-height:1.65}
+.tokuten i{font-style:normal;display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:14px;margin:0 0 6px}
+@media (prefers-color-scheme:dark){.tokuten i{color:#0b1520}}
+br.sp{display:none}
+@media (max-width:560px){br.sp{display:inline}.tokuten{gap:8px}.tokuten div{display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:12px 14px}.tokuten i{grid-row:span 2;margin:0}.tokuten b{font-size:15.5px;margin:0}.tokuten span{font-size:13.5px}}
+.tokuten-ato{font-size:14px;color:var(--sub);margin:10px 0 0}
+/* アプリの札（押すと節へ） */
+.fuda{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fuda a{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.fuda a:hover,.fuda a:focus-visible{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2),0 12px 30px rgba(27,111,120,.22);outline:none}
+.fuda img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.fuda .u{padding:12px 16px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.fuda b{font-size:17px;line-height:1.4}
+.fuda small{color:var(--sub);font-size:13.5px;line-height:1.6}
+.fuda .yaji{margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:700;color:var(--acc)}
+/* 札（受付中・準備中） */
+.fu{display:inline-block;font-size:12.5px;border-radius:99px;padding:1px 12px;font-weight:700;line-height:1.8;margin:0 6px 4px 0}
+.fu.ok{background:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){.fu.ok{color:#0b1520}}
+.fu.jb{background:var(--acc2);color:var(--acc)}
+/* アプリの節 */
+.app{border-top:1px solid var(--line);padding-top:8px;margin-top:56px}
+.app h2{margin-top:28px}
+.app .hitokoto{font-size:19px;font-weight:700;line-height:1.6;margin:6px 0 16px}
+.shashin{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:0 0 22px}
+.shashin figure{margin:0}
+.shashin img{border-radius:14px;aspect-ratio:16/10;object-fit:cover;width:100%;box-shadow:0 8px 22px rgba(13,40,67,.12)}
+.shashin figcaption{font-size:13px;color:var(--sub);margin:6px 2px 0;line-height:1.6}
+.shashin figcaption b{display:block;color:var(--ink);font-size:14px}
+/* アプリの画面写真（切らずにそのまま見せる） */
+.shashin.gamen{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));max-width:820px}
+.shashin.gamen img{aspect-ratio:auto;object-fit:contain;border:1px solid var(--line);background:#fff}
+.shashin.gamen.hiroi{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));max-width:640px}
+.atama{margin:0 0 14px}
+.atama img{border-radius:14px;width:100%;max-width:820px;box-shadow:0 8px 22px rgba(13,40,67,.12)}
+.hito.ben li b{display:block;font-size:15.5px}
+.hito.ben li span{display:block;color:var(--sub);font-size:14px;line-height:1.7;margin-top:2px}
+.app h3{font-size:17px;margin:20px 0 10px}
+.onegai{border-left:4px solid var(--acc);background:var(--card);border-radius:0 14px 14px 0;padding:12px 18px;font-size:15px;margin:18px 0 0}
+.onegai b{color:var(--acc)}
+.tok{background:var(--acc2);border-radius:14px;padding:14px 18px;font-size:15px;margin:14px 0 0}
+.tok b{display:block;color:var(--acc);margin:0 0 4px}
+.tok p{margin:0 0 6px}
+.tok p:last-child{margin:0}
+.tok .chui{font-size:13.5px;color:var(--sub)}
+/* 参加のボタン（押すと手順が開く） */
+.sanka{margin:20px 0 0}
+.sanka details{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sanka summary{list-style:none;cursor:pointer;display:block;background:var(--acc);color:#fff;text-align:center;font-weight:800;font-size:17px;padding:14px 18px}
+.sanka summary::-webkit-details-marker{display:none}
+.sanka summary::after{content:"　▼";font-size:13px}
+.sanka details[open] summary::after{content:"　▲"}
+@media (prefers-color-scheme:dark){.sanka summary{color:#0b1520}}
+.sanka .te{padding:16px 18px 18px}
+.sanka ol{margin:0;padding-left:1.4em}
+.sanka li{margin:0 0 14px}
+.sanka li b{display:block}
+.sanka li span{display:block;color:var(--sub);font-size:14px;line-height:1.65}
+.sanka .btn{margin:8px 8px 0 0;padding:8px 20px;font-size:15px}
+@media (prefers-color-scheme:dark){.sanka .btn:not(.s){color:#0b1520}}
+.sanka .chui{font-size:13.5px;color:var(--sub);margin:4px 0 0}
+.sanka .mada{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:16px 18px;text-align:center}
+.sanka .mada p{margin:6px 0 0;font-size:14px;color:var(--sub)}
+.yoko{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+/* よくある質問 */
+.qa details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 16px;font-size:15.5px}
+.qa details p{margin:0;padding:0 16px 14px;font-size:15px;color:var(--sub)}
+.toibox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.toibox p{margin:0 0 10px;font-size:15px}
+@media (prefers-color-scheme:dark){.toibox .btn{color:#0b1520}}
+
+.hj{max-width:720px;margin:0 auto;padding:0 16px 40px}
+.hj-atama{background:#0d2843;color:#fff}
+.hj-atama .w{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+.hj-atama img{height:30px;display:block}
+.hj-atama .hj-sp{flex:1}
+.hj-atama a.hj-g{flex:none;width:auto;color:#fff;font-size:14px;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:2px 12px;text-decoration:none}
+.hj h1{font-size:clamp(24px,5vw,32px);line-height:1.4;margin:22px 0 8px}
+.hj .lead{color:var(--sub);margin:0 0 16px;line-height:1.8}
+.hj-kiri{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 16px}
+.hj-kiri b{display:block;font-size:14px;margin:0 0 8px}
+.hj-kiri .narabi{display:flex;flex-wrap:wrap;gap:8px}
+.hj-kiri button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 16px;cursor:pointer}
+.hj-kiri button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.hj-kiri small{display:block;color:var(--sub);font-size:12.5px;margin-top:8px;line-height:1.6}
+.hj-step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;margin:0 0 16px}
+.hj-step h2{font-size:20px;line-height:1.5;margin:4px 0 10px}
+.hj-step p{line-height:1.85;margin:0 0 10px}
+.hj-kazu{display:inline-block;background:var(--acc2);color:var(--acc);font-weight:700;font-size:13px;border-radius:99px;padding:2px 12px}
+.hj-btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.hj-btns .btn{margin:0;font:inherit;font-weight:700;font-size:15.5px;padding:10px 20px;border:0;cursor:pointer}
+.hj-btns .btn.s{border:1px solid var(--acc)}
+.hj-e{margin:10px 0 14px}
+.hj-e img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.hj-e.sp img{max-width:340px}
+.hj-e figcaption{font-size:14px;color:var(--sub);line-height:1.7;margin-top:6px}
+.hj-svg{display:block;width:100%;max-width:340px;height:auto}
+.hj-nai{font-size:13.5px;color:var(--sub);background:var(--bg);border-radius:10px;padding:8px 12px}
+.hj-qr{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:14px;padding:12px;margin:8px 0 12px}
+.hj-qr img{flex:none;background:#fff;border-radius:8px}
+.hj-qr p{margin:4px 0 0;font-size:14px}
+.hj-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.hj-nav .btn{margin:0;font:inherit;font-weight:700;font-size:16px;padding:11px 24px;border:0;cursor:pointer}
+.hj-nav .btn.s{border:1px solid var(--acc)}
+.hj-owari{text-align:center;margin:20px 0 0}
+@media (prefers-color-scheme:dark){.hj-btns .btn:not(.s),.hj-nav .btn:not(.s),.hj-kiri button[aria-pressed=true]{color:#0b1520}.hj-e img{border-color:#243649}}
+
+body{font-family:system-ui,sans-serif}
+</style>
+</head>
+<body>
+<header class="hj-atama"><div class="w"><a href="../../"><img src="../../img/kai_logo_shiro_s.png" alt="KAI"></a><span class="hj-sp"></span><a class="hj-g" href="../../en/beta/hajimete/" lang="en">English</a></div></header>
+<main class="hj">
+<h1>はじめての方へ</h1>
+<p class="lead">ベータテストに参加するのがはじめての方へ。押す所を、画面の写真に赤い枠と番号で示しています。1つずつ「できたら次へ」で進んでください。</p>
+<div class="hj-kiri" id="hj-kiri"><b>お使いの機械</b><div class="narabi"><button type="button" data-kiri="android">Android スマホ</button><button type="button" data-kiri="iphone">iPhone</button><button type="button" data-kiri="pc">パソコン</button></div><small>開いた機械に合わせて選んでいます。違っていたら押して切り替えてください。</small></div>
+<section class="hj-step" data-k="android" data-n="1">
+<div class="hj-kazu">1 / 5</div>
+<h2>まず、個人の Gmail で入っているか確かめます</h2>
+<p>参加には、個人の Google アカウント（○○○@gmail.com）が要ります。会社や学校のアカウントだと、集まりやテスターの頁が開けない事がよくあります。</p><p>確かめ方：スマホで「Play ストア」を開き、右上の丸いアイコンを押すと、入っているアドレスが出ます。@gmail.com で終わっていれば大丈夫です。</p>
+<figure class="hj-e"><svg class="hj-svg" viewBox="0 0 320 196" role="img" aria-label="個人の Gmail / 会社・学校のアカウント" font-family="system-ui,-apple-system,Segoe UI,Hiragino Sans,Meiryo,sans-serif"><g transform="translate(0 0)"><rect x="2" y="2" width="316" height="86" rx="14" fill="#fff" stroke="#1e8e3e" stroke-width="3"/><circle cx="44" cy="45" r="22" fill="#1e8e3e"/><text x="44" y="53" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">✓</text><text x="80" y="38" font-size="17" font-weight="700" fill="#14202e">個人の Gmail</text><text x="80" y="62" font-size="14" fill="#5a6573">○○○@gmail.com</text><text x="306" y="80" text-anchor="end" font-size="12.5" font-weight="700" fill="#1e8e3e">参加できます</text></g><g transform="translate(0 104)"><rect x="2" y="2" width="316" height="86" rx="14" fill="#fff" stroke="#c5221f" stroke-width="3"/><circle cx="44" cy="45" r="22" fill="#c5221f"/><text x="44" y="53" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">✕</text><text x="80" y="38" font-size="17" font-weight="700" fill="#14202e">会社・学校のアカウント</text><text x="80" y="62" font-size="14" fill="#5a6573">○○○@会社.co.jp など</text><text x="306" y="80" text-anchor="end" font-size="12.5" font-weight="700" fill="#c5221f">開けない事が多い</text></g></svg></figure>
+<div class="hj-nav"><span></span><button type="button" class="btn" data-hj="1">できたら次へ</button></div>
+</section>
+<section class="hj-step" data-k="android" data-n="2">
+<div class="hj-kazu">2 / 5</div>
+<h2>「縁ythingの集まり」に入ります</h2>
+<p>下のボタンを押すと、Google グループの頁が開きます。「グループに参加」を押してください。これ1つで、受付中のアプリ全部に参加できます。</p>
+<div class="hj-btns"><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">縁ythingの集まりを開く</a></div><figure class="hj-e sp"><img src="../../img/beta/hajimete/group_ja_sp.jpg" alt="Google グループの頁（ログインしていない時）" loading="lazy"><figcaption>この画面が出たら、まだ Google にログインしていません。右上の「ログイン」（1）を押して、Gmail で入ってください。入ると「グループに参加」のボタンが出ます。</figcaption></figure><figure class="hj-e sp"><img src="../../img/beta/hajimete/login_ja_sp.jpg" alt="Google のログインの画面" loading="lazy"><figcaption>ここに Gmail のアドレスを入れて「次へ」（1）。Gmail を持っていない時は「アカウントを作成」（2）から無料で作れます。</figcaption></figure>
+<div class="hj-nav"><button type="button" class="btn s" data-hj="-1">戻る</button><button type="button" class="btn" data-hj="1">できたら次へ</button></div>
+</section>
+<section class="hj-step" data-k="android" data-n="3">
+<div class="hj-kazu">3 / 5</div>
+<h2>アプリごとに「テスターになる」を押します</h2>
+<p>下のボタンを1つずつ押すと、Google Play のテスターの頁が開きます。青い「テスターになる」のボタンを押してください。</p>
+<div class="hj-btns"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">バベル：テスターになる</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">縁ything：テスターになる</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">独壇場：テスターになる</a></div><figure class="hj-e sp"><img src="../../img/beta/hajimete/matome_ja_sp.jpg" alt="ベータの頁の「まとめて参加」の箱" loading="lazy"><figcaption>ベータの頁の「まとめて参加」の箱にも、同じボタンがあります（1：集まり、2：テスターになる）。</figcaption></figure>
+<div class="hj-nav"><button type="button" class="btn s" data-hj="-1">戻る</button><button type="button" class="btn" data-hj="1">できたら次へ</button></div>
+</section>
+<section class="hj-step" data-k="android" data-n="4">
+<div class="hj-kazu">4 / 5</div>
+<h2>Google Play から入れます</h2>
+<p>「テスターになりました」と出たら、その下の「Google Play からダウンロード」を押し、Play ストアで「インストール」を押します。</p><p>Play ストアにまだ出てこない時は、少し（数分〜数時間）待ってから、もう一度開いてください。</p>
+<p class="hj-nai">（ここはログインした後の画面のため、写真を準備中です）</p>
+<div class="hj-nav"><button type="button" class="btn s" data-hj="-1">戻る</button><button type="button" class="btn" data-hj="1">できたら次へ</button></div>
+</section>
+<section class="hj-step" data-k="android" data-n="5">
+<div class="hj-kazu">5 / 5</div>
+<h2>これで完了です。ありがとうございます</h2>
+<p>入れたまま14日間、ときどき使ってみてください。気づいた事は、アプリの感想の所から送れます。</p><p>Google Play では、アプリごとに12人以上の方に14日間続けて参加していただかないと、一般に公開できません。ご協力に心から感謝します。</p>
+<div class="hj-btns"><a class="btn s" href="../">ベータの頁へ戻る</a><button type="button" class="btn s" data-soudan>よくわからない方はこちら</button></div>
+<div class="hj-nav"><button type="button" class="btn s" data-hj="-1">戻る</button></div>
+</section>
+<section class="hj-step" data-k="iphone" data-n="1">
+<div class="hj-kazu">1 / 1</div>
+<h2>iPhone 版は、いま準備中です</h2>
+<p>縁ything・言霊・独壇場の iPhone 版は、Apple の確認を待っています。始まったらメールでお知らせしますので、よろしければ登録してください。</p><p>バベルは、iPhone でもブラウザ版が使えます。</p><p>Android のスマホかパソコンがあれば、今すぐ参加できます。上の切り替えで選んでください。</p>
+<div class="hj-btns"><a class="btn" href="../#touroku">始まったらメールで知らせてもらう</a><a class="btn s" href="../../tsuuyaku.html">バベルのブラウザ版の案内</a><button type="button" class="btn s" data-soudan>よくわからない方はこちら</button></div>
+
+</section>
+<section class="hj-step" data-k="pc" data-n="1">
+<div class="hj-kazu">1 / 5</div>
+<h2>まず、個人の Gmail で入っているか確かめます</h2>
+<p>参加には、個人の Google アカウント（○○○@gmail.com）が要ります。会社や学校のアカウントだと、集まりやテスターの頁が開けない事がよくあります。</p><p>確かめ方：パソコンのブラウザで Google の頁を開き、右上の丸いアイコンを押すと、入っているアドレスが出ます。@gmail.com で終わっていれば大丈夫です。</p>
+<figure class="hj-e"><svg class="hj-svg" viewBox="0 0 320 196" role="img" aria-label="個人の Gmail / 会社・学校のアカウント" font-family="system-ui,-apple-system,Segoe UI,Hiragino Sans,Meiryo,sans-serif"><g transform="translate(0 0)"><rect x="2" y="2" width="316" height="86" rx="14" fill="#fff" stroke="#1e8e3e" stroke-width="3"/><circle cx="44" cy="45" r="22" fill="#1e8e3e"/><text x="44" y="53" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">✓</text><text x="80" y="38" font-size="17" font-weight="700" fill="#14202e">個人の Gmail</text><text x="80" y="62" font-size="14" fill="#5a6573">○○○@gmail.com</text><text x="306" y="80" text-anchor="end" font-size="12.5" font-weight="700" fill="#1e8e3e">参加できます</text></g><g transform="translate(0 104)"><rect x="2" y="2" width="316" height="86" rx="14" fill="#fff" stroke="#c5221f" stroke-width="3"/><circle cx="44" cy="45" r="22" fill="#c5221f"/><text x="44" y="53" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">✕</text><text x="80" y="38" font-size="17" font-weight="700" fill="#14202e">会社・学校のアカウント</text><text x="80" y="62" font-size="14" fill="#5a6573">○○○@会社.co.jp など</text><text x="306" y="80" text-anchor="end" font-size="12.5" font-weight="700" fill="#c5221f">開けない事が多い</text></g></svg></figure>
+<div class="hj-nav"><span></span><button type="button" class="btn" data-hj="1">できたら次へ</button></div>
+</section>
+<section class="hj-step" data-k="pc" data-n="2">
+<div class="hj-kazu">2 / 5</div>
+<h2>「縁ythingの集まり」に入ります</h2>
+<p>下のボタンを押すと、Google グループの頁が開きます。「グループに参加」を押してください。これ1つで、受付中のアプリ全部に参加できます。</p>
+<div class="hj-btns"><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">縁ythingの集まりを開く</a></div><figure class="hj-e pc"><img src="../../img/beta/hajimete/group_ja_pc.jpg" alt="Google グループの頁（ログインしていない時）" loading="lazy"><figcaption>この画面が出たら、まだ Google にログインしていません。右上の「ログイン」（1）を押して、Gmail で入ってください。入ると「グループに参加」のボタンが出ます。</figcaption></figure><figure class="hj-e pc"><img src="../../img/beta/hajimete/login_ja_pc.jpg" alt="Google のログインの画面" loading="lazy"><figcaption>ここに Gmail のアドレスを入れて「次へ」（1）。Gmail を持っていない時は「アカウントを作成」（2）から無料で作れます。</figcaption></figure>
+<div class="hj-nav"><button type="button" class="btn s" data-hj="-1">戻る</button><button type="button" class="btn" data-hj="1">できたら次へ</button></div>
+</section>
+<section class="hj-step" data-k="pc" data-n="3">
+<div class="hj-kazu">3 / 5</div>
+<h2>アプリごとに「テスターになる」を押します</h2>
+<p>下のボタンを1つずつ押すと、Google Play のテスターの頁が開きます。青い「テスターになる」のボタンを押してください。</p>
+<div class="hj-btns"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">バベル：テスターになる</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">縁ything：テスターになる</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">独壇場：テスターになる</a></div><figure class="hj-e pc"><img src="../../img/beta/hajimete/matome_ja_pc.jpg" alt="ベータの頁の「まとめて参加」の箱" loading="lazy"><figcaption>ベータの頁の「まとめて参加」の箱にも、同じボタンがあります（1：集まり、2：テスターになる）。</figcaption></figure>
+<div class="hj-nav"><button type="button" class="btn s" data-hj="-1">戻る</button><button type="button" class="btn" data-hj="1">できたら次へ</button></div>
+</section>
+<section class="hj-step" data-k="pc" data-n="4">
+<div class="hj-kazu">4 / 5</div>
+<h2>パソコンから、自分のスマホへ入れます</h2>
+<p>「テスターになりました」と出たら、「Google Play からダウンロード」を押します。Google Play の頁で「インストール」を押し、入れたいスマホを選ぶと、そのスマホに自動で入ります。</p><p>スマホも、同じ Gmail で入っている必要があります。</p>
+<p class="hj-nai">（ここはログインした後の画面のため、写真を準備中です）</p><div class="hj-qr"><img src="../../img/beta/hajimete/qr_ja.svg" alt="QR" width="132" height="132"><div><b>スマホで続けたい時は</b><p>このQRをスマホのカメラで読むと、スマホ用の手順が開きます。</p></div></div>
+<div class="hj-nav"><button type="button" class="btn s" data-hj="-1">戻る</button><button type="button" class="btn" data-hj="1">できたら次へ</button></div>
+</section>
+<section class="hj-step" data-k="pc" data-n="5">
+<div class="hj-kazu">5 / 5</div>
+<h2>これで完了です。ありがとうございます</h2>
+<p>入れたまま14日間、ときどき使ってみてください。気づいた事は、アプリの感想の所から送れます。</p><p>Google Play では、アプリごとに12人以上の方に14日間続けて参加していただかないと、一般に公開できません。ご協力に心から感謝します。</p>
+<div class="hj-btns"><a class="btn s" href="../">ベータの頁へ戻る</a><button type="button" class="btn s" data-soudan>よくわからない方はこちら</button></div>
+<div class="hj-nav"><button type="button" class="btn s" data-hj="-1">戻る</button></div>
+</section>
+<div class="hj-owari"><a class="btn s" href="../">ベータの頁へ戻る</a></div>
+</main>
+<script>(function(){
+var q=new URLSearchParams(location.search),ua=navigator.userAgent||"",k=q.get("k");
+if(["android","iphone","pc"].indexOf(k)<0){k=/Android/i.test(ua)?"android":(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))?"iphone":"pc"}
+var S=[].slice.call(document.querySelectorAll(".hj-step")),B=[].slice.call(document.querySelectorAll("[data-kiri]")),n=1;
+function hyouji(){S.forEach(function(s){s.hidden=!(s.getAttribute("data-k")===k&&+s.getAttribute("data-n")===n)});
+B.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-kiri")===k?"true":"false")});}
+B.forEach(function(b){b.onclick=function(){k=b.getAttribute("data-kiri");n=1;hyouji();try{history.replaceState(null,"","?k="+k)}catch(e){}}});
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-hj]");if(!t)return;
+n+= +t.getAttribute("data-hj");hyouji();var o=document.getElementById("hj-kiri");window.scrollTo({top:o.getBoundingClientRect().top+window.scrollY-8,behavior:"smooth"});});
+hyouji();})();</script>
+<script>window.KAI_SOUDAN={"u": "https://script.google.com/macros/s/AKfycbxDemGmkMc4uKcHaYLR9QHZP7GHcy1IEz_yUH-LypskwWq98hThxnSij5tvX0KrkuzWGA/exec", "l": "ja", "m": {"title": "KAI Lab ベータの相談の窓口", "hello": "こんにちは。KAI Lab のベータの案内係です（AI がお答えします）。参加のしかたや、アプリの事など、分からない所を気軽に書いてください。", "chips": ["何から始めればいいですか？", "iPhone でも参加できますか？", "お金はかかりますか？", "会社のアカウントでも大丈夫？"], "ph": "聞きたい事を書いてください", "send": "送る", "close": "閉じる", "wait": "考えています…", "err": "うまくつながりませんでした。少し待ってからもう一度お試しください。解決しない時は partners@kai-lab.jp へメールでご連絡ください。", "junbi": "ごめんなさい、この窓口は準備中です。お困りの事は partners@kai-lab.jp へメールでご連絡ください。手順は「はじめての方へ」の頁でも見られます。", "many": "続けてたくさん送られたため、少し休ませてください。しばらくしてからもう一度お試しください。", "kyou": "今日はたくさんのご相談をいただき、受付を締めました。明日もう一度お試しいただくか、partners@kai-lab.jp へメールでご連絡ください。", "note": "AI がお答えします。間違える事もあります。パスワードなど大事な事は書かないでください。"}};</script><script src="../../beta/soudan.js" defer></script>
+</body>
+</html>

@@ -6,6 +6,7 @@
  * 公開の口（ベータの頁から呼ぶ）
  *   POST {a:"touroku", mail, apps[], kikai[], l, basho, hp, t, cid}  … 登録（同じアドレスは1行にまとめ、選んだ物を足す）
  *   POST {a:"tomeru", t:札}                                           … 止める（確かめのメールのリンクから）
+ *   POST {a:"soudan", l, q, hist[], cid, hp, t}                       … 相談の窓口（AI が答える・Soudan.js）
  * 管理の口（鍵 BU_KANRI_KEY が要る。鍵は Himitsu.js＝公開の倉庫に入れない）
  *   POST {a:"kanri", key, cmd:"joutai"|"erabu"|"okuru"|"tameshi"|"kesu_tameshi", ...}
  *
@@ -35,6 +36,7 @@ function doPost(e) {
   try {
     if (d.a === 'touroku') return bu_json_(bu_touroku_(d));
     if (d.a === 'tomeru') return bu_json_(bu_tomeru_(d));
+    if (d.a === 'soudan') return bu_json_(bu_soudan_(d));   // 相談の窓口（Soudan.js）
     if (d.a === 'kanri') return bu_json_(bu_kanri_(d));
   } catch (err) {
     console.error(err && err.stack || err);

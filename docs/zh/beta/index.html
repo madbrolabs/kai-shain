@@ -148,6 +148,15 @@ br.sp{display:none}
 .mezasu p{margin:0;font-size:15px;line-height:1.85}
 @media (prefers-color-scheme:dark){.mezasu{border-left-color:var(--acc)}}
 @media (prefers-color-scheme:dark){.matome .nara:not(.g) .btn{color:#0b1520}}
+/* 「よくわからない方はこちら」と「はじめての方へ」（2026-11-29 社長「応答窓口」「導入ページ」） */
+.soudan-ue{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px!important;max-width:none!important}
+.soudan-ue .btn{margin:0;border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer;background:#fff;color:#0d2843;padding:11px 22px}
+.soudan-ue a.hj{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.matome .soudan-hako{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border-top:1px dashed var(--line);padding-top:12px;margin:4px 0 10px}
+.matome .soudan-hako span{flex-basis:100%;font-size:14.5px;color:var(--sub)}
+.matome .soudan-hako .btn{margin:0;border:0;font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:8px 18px}
+.matome .soudan-hako a.hj{color:var(--acc);font-weight:700}
+@media (prefers-color-scheme:dark){.matome .soudan-hako .btn{color:#0b1520}}
 body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
 
 </style>
@@ -402,5 +411,6 @@ else if(j.err==="mail"){say("err_mail","ng")}else if(j.err==="app"){say("err_app
 else if(j.err==="konzatsu"||j.err==="renda"){say("err_many","ng")}else{say("err","ng")}
 }).catch(function(){say("err","ng")}).then(function(){setTimeout(function(){b.disabled=false},2500)});
 });});})();</script>
+
 </body>
 </html>

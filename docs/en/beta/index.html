@@ -148,6 +148,15 @@ br.sp{display:none}
 .mezasu p{margin:0;font-size:15px;line-height:1.85}
 @media (prefers-color-scheme:dark){.mezasu{border-left-color:var(--acc)}}
 @media (prefers-color-scheme:dark){.matome .nara:not(.g) .btn{color:#0b1520}}
+/* 「よくわからない方はこちら」と「はじめての方へ」（2026-11-29 社長「応答窓口」「導入ページ」） */
+.soudan-ue{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px!important;max-width:none!important}
+.soudan-ue .btn{margin:0;border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer;background:#fff;color:#0d2843;padding:11px 22px}
+.soudan-ue a.hj{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.matome .soudan-hako{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border-top:1px dashed var(--line);padding-top:12px;margin:4px 0 10px}
+.matome .soudan-hako span{flex-basis:100%;font-size:14.5px;color:var(--sub)}
+.matome .soudan-hako .btn{margin:0;border:0;font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:8px 18px}
+.matome .soudan-hako a.hj{color:var(--acc);font-weight:700}
+@media (prefers-color-scheme:dark){.matome .soudan-hako .btn{color:#0b1520}}
 body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",system-ui,sans-serif}
 
 </style>
@@ -161,7 +170,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <span class="tag">Beta testing · Free</span>
 <h1>Try our new apps<br>before anyone else.</h1>
 <p>We build KAI Lab&#x27;s apps around the people who use them. Join the beta to use our apps before they launch — and everything you notice goes straight to the team. Beta testers also get a few perks.</p>
-<p class="tanomu">We&#x27;re a small company. Even a few minutes of trying our apps would help us a great deal. Would you be kind enough to help us test them?</p>
+<p class="tanomu">We&#x27;re a small company. Even a few minutes of trying our apps would help us a great deal. Would you be kind enough to help us test them?</p><p class="soudan-ue"><button type="button" class="btn" data-soudan>Not sure how? Ask us here</button><a class="hj" href="hajimete/">First time? See the steps with pictures →</a></p>
 </div>
 </div>
 </header>
@@ -185,6 +194,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <p>Then tap “Become a tester” for each app and install it from Google Play.</p>
 <div class="nara"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">Babel: Become a tester</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Enything: Become a tester</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">DOKUDAN: Become a tester</a></div>
 <p>On Google Play, an app can&#x27;t be released to the public until at least 12 people have taken part for 14 days in a row.</p>
+<p class="soudan-hako"><span>If anything is unclear, feel free to ask.</span><button type="button" class="btn" data-soudan>Not sure how? Ask us here</button><a class="hj" href="hajimete/">First time? See the steps with pictures →</a></p>
 <p class="chui">Work or school accounts may not work. Please use a personal Google account (Gmail).</p>
 </section>
 <form class="touroku" id="touroku" data-basho="ue" novalidate>
@@ -402,5 +412,6 @@ else if(j.err==="mail"){say("err_mail","ng")}else if(j.err==="app"){say("err_app
 else if(j.err==="konzatsu"||j.err==="renda"){say("err_many","ng")}else{say("err","ng")}
 }).catch(function(){say("err","ng")}).then(function(){setTimeout(function(){b.disabled=false},2500)});
 });});})();</script>
+<script>window.KAI_SOUDAN={"u": "https://script.google.com/macros/s/AKfycbxDemGmkMc4uKcHaYLR9QHZP7GHcy1IEz_yUH-LypskwWq98hThxnSij5tvX0KrkuzWGA/exec", "l": "en", "m": {"title": "KAI Lab beta help desk", "hello": "Hello! I'm the KAI Lab beta guide (answers come from AI). Ask me anything about how to join or about the apps.", "chips": ["Where do I start?", "Can I join on iPhone?", "Does it cost anything?", "Can I use my work account?"], "ph": "Type your question", "send": "Send", "close": "Close", "wait": "Thinking…", "err": "We couldn't connect. Please wait a moment and try again. If it still doesn't work, please email partners@kai-lab.jp.", "junbi": "Sorry, this help desk isn't open yet. Please email partners@kai-lab.jp if you need help. You can also see the steps on the “First time?” page.", "many": "You've sent a lot of messages in a row. Please wait a little and try again.", "kyou": "We've received a lot of questions today and have closed for the day. Please try again tomorrow, or email partners@kai-lab.jp.", "note": "Answers come from AI and may contain mistakes. Please don't write passwords or other sensitive details."}};</script><script src="../../beta/soudan.js" defer></script>
 </body>
 </html>

@@ -102,7 +102,16 @@ TOUROKU_CSS = """/* メールの登録の欄（atsume/beta_kuni.py が書く） 
 .mezasu h3{margin:0 0 8px;font-size:18px;line-height:1.5;color:var(--ink)}
 .mezasu p{margin:0;font-size:15px;line-height:1.85}
 @media (prefers-color-scheme:dark){.mezasu{border-left-color:var(--acc)}}
-@media (prefers-color-scheme:dark){.matome .nara:not(.g) .btn{color:#0b1520}}"""
+@media (prefers-color-scheme:dark){.matome .nara:not(.g) .btn{color:#0b1520}}
+/* 「よくわからない方はこちら」と「はじめての方へ」（2026-11-29 社長「応答窓口」「導入ページ」） */
+.soudan-ue{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px!important;max-width:none!important}
+.soudan-ue .btn{margin:0;border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer;background:#fff;color:#0d2843;padding:11px 22px}
+.soudan-ue a.hj{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.matome .soudan-hako{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border-top:1px dashed var(--line);padding-top:12px;margin:4px 0 10px}
+.matome .soudan-hako span{flex-basis:100%;font-size:14.5px;color:var(--sub)}
+.matome .soudan-hako .btn{margin:0;border:0;font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:8px 18px}
+.matome .soudan-hako a.hj{color:var(--acc);font-weight:700}
+@media (prefers-color-scheme:dark){.matome .soudan-hako .btn{color:#0b1520}}"""
 
 GENGO_CSS = """/* 言葉の切り替え（atsume/beta_kuni.py が書く） */
 .gengo{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:12px 0 0;font-size:12.5px;line-height:1.7}
@@ -173,7 +182,34 @@ def mezasu_html(X):
     return f'<section class="mezasu" id="mezasu">\n<h3>{E(X["h"])}</h3>\n<p>{E(X["p"])}</p>\n</section>\n'
 
 
-def matome_html(M, names, btn_tester, chui):
+def soudan_ue_html(S):
+    """頁の上（お願いの一言の下）の「よくわからない方はこちら」と「はじめての方へ」。S＝json の "soudan"（無い言葉は出さない）。"""
+    if not S:
+        return ""
+    E = lambda x: html.escape(x, quote=True)
+    return (f'<p class="soudan-ue"><button type="button" class="btn" data-soudan>{E(S["btn"])}</button>'
+            f'<a class="hj" href="hajimete/">{E(S["hajimete"])} →</a></p>')
+
+
+def soudan_hako_html(S):
+    """まとめて参加の箱の中の相談の一行。"""
+    if not S:
+        return ""
+    E = lambda x: html.escape(x, quote=True)
+    return (f'<p class="soudan-hako"><span>{E(S["hako"])}</span><button type="button" class="btn" data-soudan>{E(S["btn_s"])}</button>'
+            f'<a class="hj" href="hajimete/">{E(S["hajimete"])} →</a></p>\n')
+
+
+def soudan_js_html(S, l, src):
+    """相談の窓を動かす（docs/beta/soudan.js）。src＝その頁から soudan.js への住所。"""
+    if not S:
+        return ""
+    cfg = {"u": UKETSUKE_URL, "l": l, "m": {k: S[k] for k in ("title", "hello", "chips", "ph", "send", "close", "wait", "err", "junbi", "many", "kyou", "note")}}
+    return (f'<script>window.KAI_SOUDAN={json.dumps(cfg, ensure_ascii=False)};</script>'
+            f'<script src="{src}" defer></script>')
+
+
+def matome_html(M, names, btn_tester, chui, S=None):
     """まとめて参加の箱。APPS の play_open が True の物だけ、集まりと「テスターになる」を並べる。"""
     hiraki = [k for k in JUN_APP if APPS[k]["play_open"]]
     if not hiraki:
@@ -191,6 +227,7 @@ def matome_html(M, names, btn_tester, chui):
             f'<p>{E(M["p2"].replace("{btn}", btn_tester))}</p>\n'
             f'<div class="nara">{t_btn}</div>\n'
             f'<p>{E(M["wake"])}</p>\n'
+            + soudan_hako_html(S) +
             f'<p class="chui">{E(chui)}</p>\n'
             '</section>')
 
@@ -331,6 +368,177 @@ if(j.ok){$("k").textContent=m.t_ok;b.hidden=true;$("p").hidden=true}else{$("k").
         print("書いた", out.relative_to(ROOT))
 
 
+HJ_IMG = "img/beta/hajimete"   # 写真の置き場（docs の下）。名前＝<種類>_<言葉>_<sp|pc>.jpg（atsume/hajimete_shashin.py が撮る）
+HJ_LANGS = {"ja": "beta/hajimete/", "en": "en/beta/hajimete/"}   # 作る言葉と置き場（ほかの言葉は json に "hajimete" を足せば増やせる）
+
+
+def gmail_svg(H):
+    """1画面目の「個人の Gmail か」を確かめる絵（字は言葉ごと）。"""
+    E = lambda x: html.escape(x, quote=True)
+    def card(y, ok):
+        c, mark = ("#1e8e3e", "✓") if ok else ("#c5221f", "✕")
+        h, sub, m = (H["svg_ok"], H["svg_ok_sub"], H["svg_ok_mark"]) if ok else (H["svg_ng"], H["svg_ng_sub"], H["svg_ng_mark"])
+        return (f'<g transform="translate(0 {y})"><rect x="2" y="2" width="316" height="86" rx="14" fill="#fff" stroke="{c}" stroke-width="3"/>'
+                f'<circle cx="44" cy="45" r="22" fill="{c}"/><text x="44" y="53" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">{mark}</text>'
+                f'<text x="80" y="38" font-size="17" font-weight="700" fill="#14202e">{E(h)}</text>'
+                f'<text x="80" y="62" font-size="14" fill="#5a6573">{E(sub)}</text>'
+                f'<text x="306" y="80" text-anchor="end" font-size="12.5" font-weight="700" fill="{c}">{E(m)}</text></g>')
+    return ('<svg class="hj-svg" viewBox="0 0 320 196" role="img" aria-label="' + E(H["svg_ok"] + " / " + H["svg_ng"]) + '" '
+            'font-family="system-ui,-apple-system,Segoe UI,Hiragino Sans,Meiryo,sans-serif">' + card(0, True) + card(104, False) + "</svg>")
+
+
+def hajimete_page(l, T, style):
+    """「はじめての方へ」の頁。1つずつ「できたら次へ」。開いた機械（Android／iPhone／パソコン）で中身を変え、手でも切り替えられる。"""
+    H, S = T["hajimete"], T.get("soudan")
+    E = lambda x: html.escape(x, quote=True)
+    root = "../" * (HJ_LANGS[l].count("/"))
+    beta = "../"
+    names = T["touroku"]["p_mada_app"]
+    hiraki = [k for k in JUN_APP if APPS[k]["play_open"]]
+    mada_ios = [names[k] for k in JUN_APP if not APPS[k]["ios_open"] and k != "babel"]
+
+    def btns(keys):
+        out = []
+        for b in keys:
+            if b == "group":
+                out.append(f'<a class="btn" href="{APPS["enishi"]["group"]}" target="_blank" rel="noopener">{E(H["b_group"])}</a>')
+            elif b == "testers":
+                out += [f'<a class="btn" href="{APPS[k]["play"]}" target="_blank" rel="noopener">{E(H["b_tester"].replace("{app}", names[k]))}</a>' for k in hiraki]
+            elif b == "beta":
+                out.append(f'<a class="btn s" href="{beta}">{E(H["b_beta"])}</a>')
+            elif b == "touroku":
+                out.append(f'<a class="btn" href="{beta}#touroku">{E(H["b_touroku"])}</a>')
+            elif b == "babel":
+                out.append(f'<a class="btn s" href="{root}tsuuyaku.html">{E(H["b_babel"])}</a>')
+            elif b == "soudan" and S:
+                out.append(f'<button type="button" class="btn s" data-soudan>{E(S["btn_s"])}</button>')
+        return f'<div class="hj-btns">{"".join(out)}</div>' if out else ""
+
+    def e_html(keys, kikai):
+        out = []
+        for k in keys:
+            if k == "svg":
+                out.append(f'<figure class="hj-e">{gmail_svg(H)}</figure>')
+            elif k == "nai":
+                out.append(f'<p class="hj-nai">{E(H["nai_e"])}</p>')
+            else:
+                sz = "pc" if kikai == "pc" else "sp"
+                f = f"{HJ_IMG}/{k}_{l}_{sz}.jpg"
+                if not (DOCS / f).exists():
+                    out.append(f'<p class="hj-nai">{E(H["nai_e"])}</p>')
+                    continue
+                out.append(f'<figure class="hj-e {sz}"><img src="{root}{f}" alt="{E(H["e_alt"][k])}" loading="lazy">'
+                           f'<figcaption>{E(H["cap"][k])}</figcaption></figure>')
+        return "".join(out)
+
+    secs = []
+    for kikai in ("android", "iphone", "pc"):
+        steps = H["steps"][kikai]
+        for i, st in enumerate(steps, 1):
+            ps = "".join(f"<p>{E(p.replace('{mada}', H['mada_sep'].join(mada_ios)))}</p>" for p in st["p"])
+            qr = ""
+            if st.get("qr"):
+                qr = (f'<div class="hj-qr"><img src="{root}{HJ_IMG}/qr_{l}.svg" alt="QR" width="132" height="132">'
+                      f'<div><b>{E(H["qr_h"])}</b><p>{E(H["qr_p"])}</p></div></div>')
+            nav = ""
+            if len(steps) > 1:
+                nav = ('<div class="hj-nav">'
+                       + (f'<button type="button" class="btn s" data-hj="-1">{E(H["back"])}</button>' if i > 1 else "<span></span>")
+                       + (f'<button type="button" class="btn" data-hj="1">{E(H["next"])}</button>' if i < len(steps) else "")
+                       + "</div>")
+            secs.append(f'<section class="hj-step" data-k="{kikai}" data-n="{i}">\n'
+                        f'<div class="hj-kazu">{E(H["step"].replace("{n}", str(i)).replace("{all}", str(len(steps))))}</div>\n'
+                        f'<h2>{E(st["h"])}</h2>\n{ps}\n{btns(st.get("b", []))}{e_html(st.get("e", []), kikai)}{qr}\n{nav}\n</section>')
+    kiri = "".join(f'<button type="button" data-kiri="{k}">{E(H["k"][k])}</button>' for k in ("android", "iphone", "pc"))
+    other = "en" if l == "ja" else "ja"
+    css = """
+.hj{max-width:720px;margin:0 auto;padding:0 16px 40px}
+.hj-atama{background:#0d2843;color:#fff}
+.hj-atama .w{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+.hj-atama img{height:30px;display:block}
+.hj-atama .hj-sp{flex:1}
+.hj-atama a.hj-g{flex:none;width:auto;color:#fff;font-size:14px;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:2px 12px;text-decoration:none}
+.hj h1{font-size:clamp(24px,5vw,32px);line-height:1.4;margin:22px 0 8px}
+.hj .lead{color:var(--sub);margin:0 0 16px;line-height:1.8}
+.hj-kiri{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 16px}
+.hj-kiri b{display:block;font-size:14px;margin:0 0 8px}
+.hj-kiri .narabi{display:flex;flex-wrap:wrap;gap:8px}
+.hj-kiri button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 16px;cursor:pointer}
+.hj-kiri button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.hj-kiri small{display:block;color:var(--sub);font-size:12.5px;margin-top:8px;line-height:1.6}
+.hj-step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;margin:0 0 16px}
+.hj-step h2{font-size:20px;line-height:1.5;margin:4px 0 10px}
+.hj-step p{line-height:1.85;margin:0 0 10px}
+.hj-kazu{display:inline-block;background:var(--acc2);color:var(--acc);font-weight:700;font-size:13px;border-radius:99px;padding:2px 12px}
+.hj-btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.hj-btns .btn{margin:0;font:inherit;font-weight:700;font-size:15.5px;padding:10px 20px;border:0;cursor:pointer}
+.hj-btns .btn.s{border:1px solid var(--acc)}
+.hj-e{margin:10px 0 14px}
+.hj-e img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.hj-e.sp img{max-width:340px}
+.hj-e figcaption{font-size:14px;color:var(--sub);line-height:1.7;margin-top:6px}
+.hj-svg{display:block;width:100%;max-width:340px;height:auto}
+.hj-nai{font-size:13.5px;color:var(--sub);background:var(--bg);border-radius:10px;padding:8px 12px}
+.hj-qr{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:14px;padding:12px;margin:8px 0 12px}
+.hj-qr img{flex:none;background:#fff;border-radius:8px}
+.hj-qr p{margin:4px 0 0;font-size:14px}
+.hj-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.hj-nav .btn{margin:0;font:inherit;font-weight:700;font-size:16px;padding:11px 24px;border:0;cursor:pointer}
+.hj-nav .btn.s{border:1px solid var(--acc)}
+.hj-owari{text-align:center;margin:20px 0 0}
+@media (prefers-color-scheme:dark){.hj-btns .btn:not(.s),.hj-nav .btn:not(.s),.hj-kiri button[aria-pressed=true]{color:#0b1520}.hj-e img{border-color:#243649}}
+"""
+    js = """(function(){
+var q=new URLSearchParams(location.search),ua=navigator.userAgent||"",k=q.get("k");
+if(["android","iphone","pc"].indexOf(k)<0){k=/Android/i.test(ua)?"android":(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))?"iphone":"pc"}
+var S=[].slice.call(document.querySelectorAll(".hj-step")),B=[].slice.call(document.querySelectorAll("[data-kiri]")),n=1;
+function hyouji(){S.forEach(function(s){s.hidden=!(s.getAttribute("data-k")===k&&+s.getAttribute("data-n")===n)});
+B.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-kiri")===k?"true":"false")});}
+B.forEach(function(b){b.onclick=function(){k=b.getAttribute("data-kiri");n=1;hyouji();try{history.replaceState(null,"","?k="+k)}catch(e){}}});
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-hj]");if(!t)return;
+n+= +t.getAttribute("data-hj");hyouji();var o=document.getElementById("hj-kiri");window.scrollTo({top:o.getBoundingClientRect().top+window.scrollY-8,behavior:"smooth"});});
+hyouji();})();"""
+    page = f"""<!doctype html>
+<html lang="{T.get("html_lang", l)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(H["title"])}</title>
+<meta name="description" content="{E(H["desc"])}">
+<link rel="canonical" href="{SITE}{HJ_LANGS[l]}">
+<link rel="alternate" hreflang="{l}" href="{SITE}{HJ_LANGS[l]}">
+<link rel="alternate" hreflang="{other}" href="{SITE}{HJ_LANGS[other]}">
+<link rel="icon" href="{root}img/kai_logo_s.png">
+<link rel="stylesheet" href="{root}seihin.css">
+<!-- このファイルは atsume/beta_kuni.py が atsume/beta_kotoba/{l}.json の "hajimete" から作った物。手で直さない。 -->
+<style>
+{style}
+{css}
+body{{font-family:{T.get("font", "system-ui,sans-serif")}}}
+</style>
+</head>
+<body>
+<header class="hj-atama"><div class="w"><a href="{root}"><img src="{root}img/kai_logo_shiro_s.png" alt="KAI"></a><span class="hj-sp"></span><a class="hj-g" href="{root}{HJ_LANGS[other]}" lang="{other}">{E(H["gengo"])}</a></div></header>
+<main class="hj">
+<h1>{E(H["h1"])}</h1>
+<p class="lead">{E(H["lead"])}</p>
+<div class="hj-kiri" id="hj-kiri"><b>{E(H["kikai_label"])}</b><div class="narabi">{kiri}</div><small>{E(H["kikai_note"])}</small></div>
+{chr(10).join(secs)}
+<div class="hj-owari"><a class="btn s" href="{beta}">{E(H["b_beta"])}</a></div>
+</main>
+<script>{js}</script>
+{soudan_js_html(S, l, root + "beta/soudan.js")}
+</body>
+</html>
+"""
+    out = DOCS / HJ_LANGS[l] / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    data = page.replace("\n", "\r\n").encode("utf-8")
+    if not out.exists() or out.read_bytes() != data:
+        out.write_bytes(data)
+        print("書いた", out.relative_to(ROOT))
+
+
 def oki(s, mae, ato, naka):
     """印の間を入れ替える。無ければ False。"""
     pat = re.compile(re.escape(mae) + r".*?" + re.escape(ato), re.S)
@@ -348,14 +556,15 @@ def nihongo_ni_kaku(langs, kotoba, ja_t, ja_all):
     # メールの登録の欄：特典の下・各アプリの節の終わり・頁の終わりの動かす係
     M = ja_all["matome"]
     for mae, ato, naka in [
-            ("<!--tanomu_ue-->", "<!--/tanomu_ue-->", '<p class="tanomu">' + html.escape(ja_all["onegai_ue"]) + "</p>"),
-            ("<!--matome-->", "<!--/matome-->", "\n" + mezasu_html(ja_all["mezasu"]) + matome_html(M, ja_t["p_mada_app"], M["btn"], M["chui"]) + "\n")]:
+            ("<!--tanomu_ue-->", "<!--/tanomu_ue-->", '<p class="tanomu">' + html.escape(ja_all["onegai_ue"]) + "</p>" + soudan_ue_html(ja_all.get("soudan"))),
+            ("<!--matome-->", "<!--/matome-->", "\n" + mezasu_html(ja_all["mezasu"]) + matome_html(M, ja_t["p_mada_app"], M["btn"], M["chui"], ja_all.get("soudan")) + "\n")]:
         s, ok = oki(s, mae, ato, naka)
         if not ok:
             sys.exit("日本語の頁に印が無い: " + mae)
     for mae, ato, naka, ikari, mae_ni in [("<!--touroku-->", "<!--/touroku-->", "\n" + touroku_form(ja_t, "ue") + "\n", None, None)] + [
             (f"<!--touroku_{k}-->", f"<!--/touroku_{k}-->", "\n" + touroku_form(ja_t, k, k) + "\n", None, k) for k in JUN_APP] + [
-            ("<!--touroku_js-->", "<!--/touroku_js-->", touroku_js(ja_t, "ja"), "</body>", None)]:
+            ("<!--touroku_js-->", "<!--/touroku_js-->", touroku_js(ja_t, "ja"), "</body>", None),
+            ("<!--soudan_js-->", "<!--/soudan_js-->", soudan_js_html(ja_all.get("soudan"), "ja", "soudan.js"), "</body>", None)]:
         s, ok = oki(s, mae, ato, naka)
         if ok:
             continue
@@ -503,7 +712,7 @@ body{{font-family:{T["font"]}}}
 <span class="tag">{e(T["tag"])}</span>
 <h1>{T["h1"]}</h1>
 <p>{e(T["hero_p"])}</p>
-<p class="tanomu">{e(T["onegai_ue"])}</p>
+<p class="tanomu">{e(T["onegai_ue"])}</p>{soudan_ue_html(T.get("soudan"))}
 </div>
 </div>
 </header>
@@ -513,7 +722,7 @@ body{{font-family:{T["font"]}}}
 {perks}
 </div>
 <p class="tokuten-ato">{e(T["perks_note"])}</p>
-{mezasu_html(T["mezasu"])}{matome_html(T["matome"], t["p_mada_app"], T["join"]["btn_tester"], T["join"]["chui_work"])}
+{mezasu_html(T["mezasu"])}{matome_html(T["matome"], t["p_mada_app"], T["join"]["btn_tester"], T["join"]["chui_work"], T.get("soudan"))}
 {touroku_form(t, "ue")}
 
 <h2><small>APPS</small>{e(T["apps_h"])}</h2>
@@ -544,6 +753,7 @@ body{{font-family:{T["font"]}}}
 <footer>© KAI Lab<span class="toi1">{e(T["footer_contact"])} <a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></span></footer>
 </main>
 {touroku_js(t, l)}
+{soudan_js_html(T.get("soudan"), l, "../../beta/soudan.js")}
 </body>
 </html>
 """
@@ -571,6 +781,12 @@ def main():
     nihongo_ni_kaku(langs, kotoba, touroku["ja"], json.loads((KOTOBA / "ja.json").read_text(encoding="utf-8")))
     gas_kotoba(touroku)
     teishi_page(touroku, style)
+    for l in HJ_LANGS:
+        T = kotoba.get(l) or json.loads((KOTOBA / f"{l}.json").read_text(encoding="utf-8"))
+        if "hajimete" in T:
+            if "touroku" not in T:
+                T = {**T, "touroku": touroku[l]}
+            hajimete_page(l, T, style)
     print("言葉:", " ".join(langs))
 
 
