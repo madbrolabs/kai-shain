@@ -49,9 +49,8 @@ function bu_toiawase_(d) {
     var sh = ta_sheet_();
     var at = sh.getLastRow() + 1;
     var now = new Date();
-    sh.getRange(at, 1, 1, TA_HEAD.length).setNumberFormat('@')
-      .setValues([['', namae, mail, id, hito, '受付', '', '', ''].map(bu_moji_)]);
-    sh.getRange(at, 1).setNumberFormat('yyyy-mm-dd hh:mm:ss').setValue(now);
+    sh.getRange(at, 1, 1, TA_HEAD.length).setNumberFormat('@')   // 日時は日本の時刻の字で置く（表の時刻の決まりに左右されない）
+      .setValues([[ta_jikoku_(now), namae, mail, id, hito, '受付', '', '', ''].map(bu_moji_)]);
   } finally {
     lock.releaseLock();
   }
@@ -68,7 +67,7 @@ function ta_kanri_(d) {
     v.forEach(function (x, i) {
       var j = String(x[5]);
       if (j !== '受付' && j !== '決裁待ち') return;
-      out.push({ r: i + 2, nichiji: x[0] instanceof Date ? Utilities.formatDate(x[0], 'Asia/Tokyo', 'yyyy-MM-dd HH:mm') : String(x[0]),
+      out.push({ r: i + 2, nichiji: x[0] instanceof Date ? ta_jikoku_(x[0]) : String(x[0]),
                  namae: String(x[1]), mail: String(x[2]), id: String(x[3]), hito: String(x[4]), joutai: j, kessai: String(x[6]) });
     });
     return { ok: true, gyou: out };
@@ -97,7 +96,7 @@ function ta_kanri_(d) {
     p.setProperty(k, String(n + 1));
     var now = new Date();
     sh.getRange(r, 6).setValue('送った');
-    sh.getRange(r, 9).setNumberFormat('yyyy-mm-dd hh:mm:ss').setValue(now);
+    sh.getRange(r, 9).setNumberFormat('@').setValue(ta_jikoku_(now));
     return { ok: true };
   }
   return { ok: false, err: 'cmd' };
@@ -112,6 +111,10 @@ function ta_sheet_() {
     sh.setFrozenRows(1);
   }
   return sh;
+}
+
+function ta_jikoku_(d) {
+  return Utilities.formatDate(d, 'Asia/Tokyo', 'yyyy-MM-dd HH:mm:ss');
 }
 
 function ta_moji_(s, max) {
