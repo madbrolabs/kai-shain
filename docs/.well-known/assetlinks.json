@@ -35,5 +35,17 @@
         "8A:3D:04:31:1D:25:15:0C:ED:F9:43:D4:05:B6:4A:91:21:38:2B:30:08:EE:BE:BF:95:A8:37:E9:6E:98:E7:64"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "jp.madbro.rokuon",
+      "sha256_cert_fingerprints": [
+        "AB:12:B5:E0:E2:BD:27:8D:E3:59:F4:9B:37:93:34:57:47:70:77:B4:25:B2:7C:E0:2D:6B:D0:F2:99:78:9D:77"
+      ]
+    }
   }
 ]
