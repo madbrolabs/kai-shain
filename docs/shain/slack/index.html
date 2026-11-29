@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Slack の入れ方｜KAI Lab 社員ページ</title>
+<script>
+/* ★会社の Slack に入るための招待のリンク。総務部が用意したら、ここ1か所に貼るだけで頁の全部に出ます（空のままなら「準備中」と出ます）。 */
+var SLACK_SANKA = "";
+</script>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1f24;--sub:#6a6f78;--line:#e3dfd6;--acc:#1f6f5c;--acc2:#e8f2ee;--sl:#4a154b;--sl2:#f4ecf5;--warn:#9a4b16;--warn2:#fbefe5}
+@media (prefers-color-scheme:dark){:root{--bg:#15171b;--card:#1e2127;--ink:#e9eaec;--sub:#9aa0aa;--line:#30343c;--acc:#5cc3a6;--acc2:#1d322c;--sl:#d9a6db;--sl2:#2c1f2d;--warn:#f0a66c;--warn2:#3a281b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px}
+header b{font-size:17px;letter-spacing:.04em}
+header .sp{flex:1}
+header a.modoru{font-size:14px;color:var(--acc);text-decoration:none;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:26px;line-height:1.4;margin:10px 0 8px}
+.oshirase{background:var(--sl2);border:2px solid var(--sl);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.oshirase b{display:block;font-size:19px;color:var(--sl);line-height:1.45}
+.oshirase p{margin:6px 0 0}
+.kiki{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 18px}
+.kiki .l{font-size:14px;font-weight:700;margin-bottom:6px}
+.kiki .bt{display:flex;flex-wrap:wrap;gap:8px}
+.kiki button{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 14px}
+.kiki button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.kiki .s{font-size:13px;color:var(--sub);margin-top:6px}
+section.dan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px}
+section.dan h2{font-size:20px;line-height:1.45;margin:0 0 8px;display:flex;gap:10px;align-items:flex-start}
+section.dan h2 i{flex:none;font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-size:16px;line-height:30px;text-align:center;margin-top:2px}
+section.dan p{margin:6px 0}
+ol.te{margin:6px 0 10px;padding-left:1.4em}
+ol.te li{margin:4px 0}
+.btn{display:inline-block;margin:6px 0 10px;padding:12px 18px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;line-height:1.4;max-width:100%}
+.btn.s{background:var(--card);color:var(--acc);border:2px solid var(--acc)}
+figure{margin:10px 0 4px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+figure.sp img{max-width:340px}
+figcaption{font-size:13px;color:var(--sub);margin-top:4px}
+.junbi{background:var(--warn2);color:var(--warn);border-radius:12px;padding:12px 14px;font-weight:700}
+.chui{font-size:14px;color:var(--sub)}
+[data-k][hidden]{display:none}
+@media (max-width:420px){h1{font-size:23px}section.dan{padding:16px 14px}}
+</style>
+</head>
+<body>
+<header><a href="https://kailab.co.jp/" style="display:flex"><img src="../../img/kai_logo_s.png" alt="KAI" style="height:30px;width:auto"></a><b>社員ページ</b><span class="sp"></span><a class="modoru" id="modoru" href="../">← 社員ページへ</a></header>
+<main>
+<div class="oshirase"><b>会社の連絡ツールに Slack を採用しました</b>
+<p>これからは、人間の社員どうしの連絡は Slack で行います。AI（Claude）にも、Slack の中から仕事を頼めるようになります。</p></div>
+
+<h1>Slack の入れ方</h1>
+<p>3つの手順で終わります。①アプリを入れる　②会社の Slack に入る　③名前と写真を入れて、あいさつ。</p>
+
+<div class="kiki"><div class="l">お使いの機械</div>
+<div class="bt"><button type="button" data-kiri="win">Windows のパソコン</button><button type="button" data-kiri="mac">Mac</button><button type="button" data-kiri="iphone">iPhone</button><button type="button" data-kiri="android">Android のスマホ</button></div>
+<div class="s">この頁を開いた機械に合わせて選んであります。違う時は押して切り替えてください。パソコンとスマホの両方に入れると便利です。</div></div>
+
+<section class="dan"><h2><i>1</i><span>アプリを入れる</span></h2>
+<div data-k="win">
+<p>Slack の公式の頁から入れます（無料）。</p>
+<a class="btn" href="https://slack.com/intl/ja-jp/downloads/windows" target="_blank" rel="noopener">公式のダウンロードの頁を開く</a>
+<ol class="te"><li>開いた頁の「ダウンロード（64 ビット）」を押します。</li><li>ダウンロードしたファイルを開くと、Slack が入ります。</li></ol>
+<figure><img src="../../img/shain/slack/pc_win.jpg" alt="Slack の公式のダウンロードの頁（Windows）" width="1100" height="481" loading="lazy"><figcaption>赤い枠（1）の「ダウンロード（64 ビット）」を押します。その下の「Microsoft Store からダウンロードする」からでも入れられます。</figcaption></figure>
+</div>
+<div data-k="mac" hidden>
+<p>Slack の公式の頁から入れます（無料）。</p>
+<a class="btn" href="https://slack.com/intl/ja-jp/downloads/mac" target="_blank" rel="noopener">公式のダウンロードの頁を開く</a>
+<ol class="te"><li>開いた頁の「ダウンロード」を押します。</li><li>ダウンロードしたファイルを開き、出てくる案内のとおりに進めます。</li></ol>
+<figure><img src="../../img/shain/slack/pc_mac.jpg" alt="Slack の公式のダウンロードの頁（Mac）" width="1100" height="481" loading="lazy"><figcaption>赤い枠（1）の「ダウンロード」を押します。その下の「Mac App Store からダウンロードする」からでも入れられます。</figcaption></figure>
+</div>
+<div data-k="iphone" hidden>
+<p>App Store の Slack の頁から入れます（無料）。</p>
+<a class="btn" href="https://apps.apple.com/jp/app/slack/id618783545" target="_blank" rel="noopener">App Store の Slack を開く</a>
+<ol class="te"><li>上のボタンを押すと、App Store の Slack の頁が開きます。</li><li>作り手が「Slack Technologies, Inc.」なのを確かめて、入れます。</li></ol>
+<figure class="sp"><img src="../../img/shain/slack/sp_iphone.jpg" alt="App Store の Slack の頁" width="680" height="1104" loading="lazy"><figcaption>この頁が開きます（App Store で「Slack」とさがしても出ます）。</figcaption></figure>
+</div>
+<div data-k="android" hidden>
+<p>Google Play の Slack の頁から入れます（無料）。</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.Slack" target="_blank" rel="noopener">Google Play の Slack を開く</a>
+<ol class="te"><li>上のボタンを押すと、Google Play の Slack の頁が開きます。</li><li>作り手が「SLACK TECHNOLOGIES L.L.C.」なのを確かめて、「インストール」を押します。</li></ol>
+<figure class="sp"><img src="../../img/shain/slack/sp_android.jpg" alt="Google Play の Slack の頁" width="680" height="1104" loading="lazy"><figcaption>赤い枠（1）の「インストール」を押します（Google Play で「Slack」とさがしても出ます）。</figcaption></figure>
+</div>
+</section>
+
+<section class="dan"><h2><i>2</i><span>会社の Slack に入る</span></h2>
+<p>会社の Slack には、招待のリンクから入ります。リンクを押して、案内のとおりに進めてください。</p>
+<div id="sanka"></div>
+<p class="chui">入る時のメールアドレスは、社員ページの ID とは別です。ふだん使うメールアドレスで大丈夫です。</p>
+</section>
+
+<section class="dan"><h2><i>3</i><span>入ったら、最初にすること</span></h2>
+<ol class="te">
+<li><b>名前と写真を入れる。</b>Slack の「プロフィール」に、みんなが分かる名前と顔の写真（または似顔絵）を入れてください。だれの書き込みかが一目で分かります。</li>
+<li><b>最初の部屋に、一言あいさつ。</b>会社の Slack に入ると、最初からみんなが入っている部屋があります。そこに「〇〇です。よろしくお願いします」と一言どうぞ。</li>
+</ol>
+<p class="chui">わからない事は、社員ページの「💬 チャット部屋」か、総務部に聞いてください。</p>
+</section>
+</main>
+<script>
+(function(){
+  var ua=navigator.userAgent||"",k="win";
+  if(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))k="iphone";
+  else if(/Android/.test(ua))k="android";
+  else if(/Macintosh|Mac OS X/.test(ua))k="mac";
+  var m=location.search.match(/[?&]k=(win|mac|iphone|android)/);if(m)k=m[1];
+  function erabu(x){
+    document.querySelectorAll("[data-k]").forEach(function(d){d.hidden=d.dataset.k!==x});
+    document.querySelectorAll("[data-kiri]").forEach(function(b){b.classList.toggle("on",b.dataset.kiri===x);b.setAttribute("aria-pressed",b.dataset.kiri===x)});
+  }
+  document.querySelectorAll("[data-kiri]").forEach(function(b){b.onclick=function(){erabu(b.dataset.kiri)}});
+  erabu(k);
+  var s=document.getElementById("sanka"),u=String(SLACK_SANKA||"");
+  if(/^https:\/\//.test(u)){var a=document.createElement("a");a.className="btn";a.href=u;a.target="_blank";a.rel="noopener";a.textContent="会社の Slack に入る（招待のリンク）";s.appendChild(a)}
+  else{s.className="junbi";s.textContent="（仮・準備中）招待のリンクは、総務部が用意したらここに出ます。"}
+  // 社員ページ（ID の入口）から来た時は、そこへ戻す
+  try{var r=new URL(document.referrer);if(/^shain\./.test(r.hostname))document.getElementById("modoru").href=r.origin+"/kai/shain/"}catch(e){}
+})();
+</script>
+</body>
+</html>
