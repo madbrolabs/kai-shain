@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lần đầu tham gia? Cách tham gia beta của KAI Lab</title>
+<meta name="description" content="Hướng dẫn từng bước cho người lần đầu tham gia beta của KAI Lab, kèm ảnh chụp màn hình chỉ rõ chỗ cần bấm.">
+<link rel="canonical" href="https://kailab.co.jp/vi/beta/hajimete/">
+<link rel="alternate" hreflang="vi" href="https://kailab.co.jp/vi/beta/hajimete/">
+<link rel="alternate" hreflang="ja" href="https://kailab.co.jp/beta/hajimete/">
+<link rel="icon" href="../../../img/kai_logo_s.png">
+<link rel="stylesheet" href="../../../seihin.css">
+<!-- このファイルは atsume/beta_kuni.py が atsume/beta_kotoba/vi.json の "hajimete" から作った物。手で直さない。 -->
+<style>
+nav a.toi{background:#fff;color:#0d2843;border-color:#fff;font-weight:700}
+nav a.logo{border:0;padding:0;backdrop-filter:none}
+html{scroll-behavior:smooth}
+section[id],#toiawase,#shitsumon{scroll-margin-top:12px}
+.lead{font-size:16px;margin:0 0 14px}
+/* 共通の特典の帯 */
+.tokuten{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:-36px 0 0;position:relative;z-index:2}
+.tokuten div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 10px 28px rgba(13,40,67,.10)}
+.tokuten b{display:block;font-size:16px;line-height:1.5;margin:0 0 4px}
+.tokuten span{display:block;color:var(--sub);font-size:14px;line-height:1.65}
+.tokuten i{font-style:normal;display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:14px;margin:0 0 6px}
+@media (prefers-color-scheme:dark){.tokuten i{color:#0b1520}}
+br.sp{display:none}
+@media (max-width:560px){br.sp{display:inline}.tokuten{gap:8px}.tokuten div{display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:12px 14px}.tokuten i{grid-row:span 2;margin:0}.tokuten b{font-size:15.5px;margin:0}.tokuten span{font-size:13.5px}}
+.tokuten-ato{font-size:14px;color:var(--sub);margin:10px 0 0}
+/* アプリの札（押すと節へ） */
+.fuda{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fuda a{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.fuda a:hover,.fuda a:focus-visible{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2),0 12px 30px rgba(27,111,120,.22);outline:none}
+.fuda img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.fuda .u{padding:12px 16px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.fuda b{font-size:17px;line-height:1.4}
+.fuda small{color:var(--sub);font-size:13.5px;line-height:1.6}
+.fuda .yaji{margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:700;color:var(--acc)}
+/* 札（受付中・準備中） */
+.fu{display:inline-block;font-size:12.5px;border-radius:99px;padding:1px 12px;font-weight:700;line-height:1.8;margin:0 6px 4px 0}
+.fu.ok{background:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){.fu.ok{color:#0b1520}}
+.fu.jb{background:var(--acc2);color:var(--acc)}
+/* アプリの節 */
+.app{border-top:1px solid var(--line);padding-top:8px;margin-top:56px}
+.app h2{margin-top:28px}
+.app .hitokoto{font-size:19px;font-weight:700;line-height:1.6;margin:6px 0 16px}
+.shashin{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:0 0 22px}
+.shashin figure{margin:0}
+.shashin img{border-radius:14px;aspect-ratio:16/10;object-fit:cover;width:100%;box-shadow:0 8px 22px rgba(13,40,67,.12)}
+.shashin figcaption{font-size:13px;color:var(--sub);margin:6px 2px 0;line-height:1.6}
+.shashin figcaption b{display:block;color:var(--ink);font-size:14px}
+/* アプリの画面写真（切らずにそのまま見せる） */
+.shashin.gamen{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));max-width:820px}
+.shashin.gamen img{aspect-ratio:auto;object-fit:contain;border:1px solid var(--line);background:#fff}
+.shashin.gamen.hiroi{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));max-width:640px}
+.atama{margin:0 0 14px}
+.atama img{border-radius:14px;width:100%;max-width:820px;box-shadow:0 8px 22px rgba(13,40,67,.12)}
+.hito.ben li b{display:block;font-size:15.5px}
+.hito.ben li span{display:block;color:var(--sub);font-size:14px;line-height:1.7;margin-top:2px}
+.app h3{font-size:17px;margin:20px 0 10px}
+.onegai{border-left:4px solid var(--acc);background:var(--card);border-radius:0 14px 14px 0;padding:12px 18px;font-size:15px;margin:18px 0 0}
+.onegai b{color:var(--acc)}
+.tok{background:var(--acc2);border-radius:14px;padding:14px 18px;font-size:15px;margin:14px 0 0}
+.tok b{display:block;color:var(--acc);margin:0 0 4px}
+.tok p{margin:0 0 6px}
+.tok p:last-child{margin:0}
+.tok .chui{font-size:13.5px;color:var(--sub)}
+/* 参加のボタン（押すと手順が開く） */
+.sanka{margin:20px 0 0}
+.sanka details{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sanka summary{list-style:none;cursor:pointer;display:block;background:var(--acc);color:#fff;text-align:center;font-weight:800;font-size:17px;padding:14px 18px}
+.sanka summary::-webkit-details-marker{display:none}
+.sanka summary::after{content:"　▼";font-size:13px}
+.sanka details[open] summary::after{content:"　▲"}
+@media (prefers-color-scheme:dark){.sanka summary{color:#0b1520}}
+.sanka .te{padding:16px 18px 18px}
+.sanka ol{margin:0;padding-left:1.4em}
+.sanka li{margin:0 0 14px}
+.sanka li b{display:block}
+.sanka li span{display:block;color:var(--sub);font-size:14px;line-height:1.65}
+.sanka .btn{margin:8px 8px 0 0;padding:8px 20px;font-size:15px}
+@media (prefers-color-scheme:dark){.sanka .btn:not(.s){color:#0b1520}}
+.sanka .chui{font-size:13.5px;color:var(--sub);margin:4px 0 0}
+.sanka .mada{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:16px 18px;text-align:center}
+.sanka .mada p{margin:6px 0 0;font-size:14px;color:var(--sub)}
+.yoko{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+/* よくある質問 */
+.qa details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 16px;font-size:15.5px}
+.qa details p{margin:0;padding:0 16px 14px;font-size:15px;color:var(--sub)}
+.toibox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.toibox p{margin:0 0 10px;font-size:15px}
+@media (prefers-color-scheme:dark){.toibox .btn{color:#0b1520}}
+
+.hj{max-width:720px;margin:0 auto;padding:0 16px 40px}
+.hj-atama{background:#0d2843;color:#fff}
+.hj-atama .w{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+.hj-atama img{height:30px;display:block}
+.hj-atama .hj-sp{flex:1}
+.hj-atama a.hj-g{flex:none;width:auto;color:#fff;font-size:14px;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:2px 12px;text-decoration:none}
+.hj h1{font-size:clamp(24px,5vw,32px);line-height:1.4;margin:22px 0 8px}
+.hj .lead{color:var(--sub);margin:0 0 16px;line-height:1.8}
+.hj-kiri{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 16px}
+.hj-kiri b{display:block;font-size:14px;margin:0 0 8px}
+.hj-kiri .narabi{display:flex;flex-wrap:wrap;gap:8px}
+.hj-kiri button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 16px;cursor:pointer}
+.hj-kiri button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.hj-kiri small{display:block;color:var(--sub);font-size:12.5px;margin-top:8px;line-height:1.6}
+.hj-step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;margin:0 0 16px}
+.hj-step h2{font-size:20px;line-height:1.5;margin:4px 0 10px}
+.hj-step p{line-height:1.85;margin:0 0 10px}
+.hj-kazu{display:inline-block;background:var(--acc2);color:var(--acc);font-weight:700;font-size:13px;border-radius:99px;padding:2px 12px}
+.hj-btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.hj-btns .btn{margin:0;font:inherit;font-weight:700;font-size:15.5px;padding:10px 20px;border:0;cursor:pointer}
+.hj-btns .btn.s{border:1px solid var(--acc)}
+.hj-e{margin:10px 0 14px}
+.hj-e img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.hj-e.sp img{max-width:340px}
+.hj-e figcaption{font-size:14px;color:var(--sub);line-height:1.7;margin-top:6px}
+.hj-svg{display:block;width:100%;max-width:340px;height:auto}
+.hj-nai{font-size:13.5px;color:var(--sub);background:var(--bg);border-radius:10px;padding:8px 12px}
+.hj-qr{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:14px;padding:12px;margin:8px 0 12px}
+.hj-qr img{flex:none;background:#fff;border-radius:8px}
+.hj-qr p{margin:4px 0 0;font-size:14px}
+.hj-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.hj-nav .btn{margin:0;font:inherit;font-weight:700;font-size:16px;padding:11px 24px;border:0;cursor:pointer}
+.hj-nav .btn.s{border:1px solid var(--acc)}
+.hj-owari{text-align:center;margin:20px 0 0}
+@media (prefers-color-scheme:dark){.hj-btns .btn:not(.s),.hj-nav .btn:not(.s),.hj-kiri button[aria-pressed=true]{color:#0b1520}.hj-e img{border-color:#243649}}
+
+body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",system-ui,sans-serif}
+</style>
+</head>
+<body>
+<header class="hj-atama"><div class="w"><a href="../../../"><img src="../../../img/kai_logo_shiro_s.png" alt="KAI"></a><span class="hj-sp"></span><a class="hj-g" href="../../../beta/hajimete/" lang="ja">日本語</a></div></header>
+<main class="hj">
+<h1>Lần đầu tham gia beta?</h1>
+<p class="lead">Đây là các ứng dụng do KAI Lab, một công ty nhỏ ở Osaka, phát triển tại Nhật Bản. Trang này hướng dẫn bạn từng bước. Khung đỏ và số trên ảnh chụp màn hình cho biết chỗ cần bấm. Hãy làm lần lượt từng bước và bấm “Xong, tiếp theo” khi đã làm xong.</p>
+<div class="hj-kiri" id="hj-kiri"><b>Thiết bị của bạn</b><div class="narabi"><button type="button" data-kiri="android">Điện thoại Android</button><button type="button" data-kiri="iphone">iPhone</button><button type="button" data-kiri="pc">Máy tính</button></div><small>Chúng tôi đã chọn theo thiết bị bạn dùng để mở trang. Nếu chưa đúng, hãy bấm để đổi.</small></div>
+<section class="hj-step" data-k="android" data-n="1">
+<div class="hj-kazu">1 / 5</div>
+<h2>Trước tiên, kiểm tra bạn đang đăng nhập bằng Gmail cá nhân</h2>
+<p>Để tham gia, bạn cần một tài khoản Google cá nhân (ten@gmail.com). Với tài khoản công ty hoặc trường học, trang nhóm và trang người thử nghiệm thường không mở được.</p><p>Cách kiểm tra: mở “Cửa hàng Play” trên điện thoại và bấm vào biểu tượng tròn ở góc trên bên phải, địa chỉ đang đăng nhập sẽ hiện ra. Nếu kết thúc bằng @gmail.com là được.</p>
+<figure class="hj-e"><svg class="hj-svg" viewBox="0 0 320 196" role="img" aria-label="Gmail cá nhân / Tài khoản công ty, trường học" font-family="system-ui,-apple-system,Segoe UI,Hiragino Sans,Meiryo,sans-serif"><g transform="translate(0 0)"><rect x="2" y="2" width="316" height="86" rx="14" fill="#fff" stroke="#1e8e3e" stroke-width="3"/><circle cx="44" cy="45" r="22" fill="#1e8e3e"/><text x="44" y="53" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">✓</text><text x="80" y="38" font-size="17" font-weight="700" fill="#14202e">Gmail cá nhân</text><text x="80" y="62" font-size="14" fill="#5a6573">ten@gmail.com</text><text x="306" y="80" text-anchor="end" font-size="12.5" font-weight="700" fill="#1e8e3e">Tham gia được</text></g><g transform="translate(0 104)"><rect x="2" y="2" width="316" height="86" rx="14" fill="#fff" stroke="#c5221f" stroke-width="3"/><circle cx="44" cy="45" r="22" fill="#c5221f"/><text x="44" y="53" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">✕</text><text x="80" y="38" font-size="17" font-weight="700" fill="#14202e">Tài khoản công ty, trường học</text><text x="80" y="62" font-size="14" fill="#5a6573">ten@congty.com, v.v.</text><text x="306" y="80" text-anchor="end" font-size="12.5" font-weight="700" fill="#c5221f">Thường không mở được</text></g></svg></figure>
+<div class="hj-nav"><span></span><button type="button" class="btn" data-hj="1">Xong, tiếp theo</button></div>
+</section>
+<section class="hj-step" data-k="android" data-n="2">
+<div class="hj-kazu">2 / 5</div>
+<h2>Tham gia “Nhóm thử nghiệm Enything”</h2>
+<p>Bấm nút bên dưới để mở trang Google Groups, rồi bấm “Tham gia nhóm”. Chỉ cần nhóm này là bạn có thể tham gia tất cả các ứng dụng đang mở.</p>
+<div class="hj-btns"><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Mở nhóm thử nghiệm Enything</a></div><figure class="hj-e sp"><img src="../../../img/beta/hajimete/group_en_sp.jpg" alt="Trang Google Groups (khi chưa đăng nhập)" loading="lazy"><figcaption>Nếu thấy màn hình này, bạn chưa đăng nhập Google. Bấm “Đăng nhập” ở góc trên bên phải (1) và đăng nhập bằng Gmail. Sau đó nút “Tham gia nhóm” sẽ hiện ra.</figcaption></figure><figure class="hj-e sp"><img src="../../../img/beta/hajimete/login_en_sp.jpg" alt="Màn hình đăng nhập Google" loading="lazy"><figcaption>Nhập địa chỉ Gmail ở đây và bấm “Tiếp theo” (1). Chưa có Gmail? Bạn có thể tạo miễn phí bằng “Tạo tài khoản” (2).</figcaption></figure>
+<div class="hj-nav"><button type="button" class="btn s" data-hj="-1">Quay lại</button><button type="button" class="btn" data-hj="1">Xong, tiếp theo</button></div>
+</section>
+<section class="hj-step" data-k="android" data-n="3">
+<div class="hj-kazu">3 / 5</div>
+<h2>Bấm “Trở thành người thử nghiệm” cho từng ứng dụng</h2>
+<p>Lần lượt bấm từng nút bên dưới, mỗi nút sẽ mở trang người thử nghiệm của Google Play. Hãy bấm nút màu xanh “Trở thành người thử nghiệm”.</p>
+<div class="hj-btns"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">Babel: Trở thành người thử nghiệm</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Enything: Trở thành người thử nghiệm</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">DOKUDAN: Trở thành người thử nghiệm</a></div><figure class="hj-e sp"><img src="../../../img/beta/hajimete/matome_en_sp.jpg" alt="Ô “Tham gia tất cả” trên trang beta" loading="lazy"><figcaption>Ô “Tham gia tất cả” trên trang beta cũng có các nút giống vậy (1: nhóm, 2: trở thành người thử nghiệm).</figcaption></figure>
+<div class="hj-nav"><button type="button" class="btn s" data-hj="-1">Quay lại</button><button type="button" class="btn" data-hj="1">Xong, tiếp theo</button></div>
+</section>
+<section class="hj-step" data-k="android" data-n="4">
+<div class="hj-kazu">4 / 5</div>
+<h2>Cài từ Google Play</h2>
+<p>Khi thấy “Bạn đã là người thử nghiệm”, bấm “Tải xuống trên Google Play” bên dưới, rồi bấm “Cài đặt” trong Cửa hàng Play.</p><p>Nếu ứng dụng chưa hiện trong Cửa hàng Play, vui lòng đợi một chút (vài phút đến vài giờ) rồi mở lại.</p>
+<p class="hj-nai">(Màn hình này chỉ hiện sau khi đăng nhập nên ảnh đang được chuẩn bị.)</p>
+<div class="hj-nav"><button type="button" class="btn s" data-hj="-1">Quay lại</button><button type="button" class="btn" data-hj="1">Xong, tiếp theo</button></div>
+</section>
+<section class="hj-step" data-k="android" data-n="5">
+<div class="hj-kazu">5 / 5</div>
+<h2>Vậy là xong. Xin cảm ơn bạn</h2>
+<p>Hãy giữ ứng dụng trong máy 14 ngày và thỉnh thoảng dùng thử. Những điều bạn nhận thấy có thể gửi cho chúng tôi qua mục góp ý trong ứng dụng.</p><p>Trên Google Play, mỗi ứng dụng cần ít nhất 12 người tham gia liên tục 14 ngày thì mới được phát hành công khai. Chúng tôi chân thành cảm ơn sự giúp đỡ của bạn.</p>
+<div class="hj-btns"><a class="btn s" href="../">Quay lại trang beta</a><button type="button" class="btn s" data-soudan>Chưa rõ? Hỏi tại đây</button></div>
+<div class="hj-nav"><button type="button" class="btn s" data-hj="-1">Quay lại</button></div>
+</section>
+<section class="hj-step" data-k="iphone" data-n="1">
+<div class="hj-kazu">1 / 1</div>
+<h2>Bản iPhone đang được chuẩn bị</h2>
+<p>Bản iPhone của Enything, Kotodama, DOKUDAN đang chờ Apple xét duyệt. Nếu bạn muốn, hãy đăng ký để chúng tôi báo qua email khi sẵn sàng.</p><p>Babel đã có thể dùng trên iPhone dưới dạng bản trình duyệt.</p><p>Nếu bạn có điện thoại Android hoặc máy tính, bạn có thể tham gia ngay bây giờ. Hãy chọn bằng nút chuyển ở trên.</p>
+<div class="hj-btns"><a class="btn" href="../#touroku">Báo cho tôi qua email khi bắt đầu</a><a class="btn s" href="../../../tsuuyaku.html">Về bản trình duyệt của Babel</a><button type="button" class="btn s" data-soudan>Chưa rõ? Hỏi tại đây</button></div>
+
+</section>
+<section class="hj-step" data-k="pc" data-n="1">
+<div class="hj-kazu">1 / 5</div>
+<h2>Trước tiên, kiểm tra bạn đang đăng nhập bằng Gmail cá nhân</h2>
+<p>Để tham gia, bạn cần một tài khoản Google cá nhân (ten@gmail.com). Với tài khoản công ty hoặc trường học, trang nhóm và trang người thử nghiệm thường không mở được.</p><p>Cách kiểm tra: mở một trang Google trên trình duyệt máy tính và nhấp vào biểu tượng tròn ở góc trên bên phải, địa chỉ đang đăng nhập sẽ hiện ra. Nếu kết thúc bằng @gmail.com là được.</p>
+<figure class="hj-e"><svg class="hj-svg" viewBox="0 0 320 196" role="img" aria-label="Gmail cá nhân / Tài khoản công ty, trường học" font-family="system-ui,-apple-system,Segoe UI,Hiragino Sans,Meiryo,sans-serif"><g transform="translate(0 0)"><rect x="2" y="2" width="316" height="86" rx="14" fill="#fff" stroke="#1e8e3e" stroke-width="3"/><circle cx="44" cy="45" r="22" fill="#1e8e3e"/><text x="44" y="53" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">✓</text><text x="80" y="38" font-size="17" font-weight="700" fill="#14202e">Gmail cá nhân</text><text x="80" y="62" font-size="14" fill="#5a6573">ten@gmail.com</text><text x="306" y="80" text-anchor="end" font-size="12.5" font-weight="700" fill="#1e8e3e">Tham gia được</text></g><g transform="translate(0 104)"><rect x="2" y="2" width="316" height="86" rx="14" fill="#fff" stroke="#c5221f" stroke-width="3"/><circle cx="44" cy="45" r="22" fill="#c5221f"/><text x="44" y="53" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">✕</text><text x="80" y="38" font-size="17" font-weight="700" fill="#14202e">Tài khoản công ty, trường học</text><text x="80" y="62" font-size="14" fill="#5a6573">ten@congty.com, v.v.</text><text x="306" y="80" text-anchor="end" font-size="12.5" font-weight="700" fill="#c5221f">Thường không mở được</text></g></svg></figure>
+<div class="hj-nav"><span></span><button type="button" class="btn" data-hj="1">Xong, tiếp theo</button></div>
+</section>
+<section class="hj-step" data-k="pc" data-n="2">
+<div class="hj-kazu">2 / 5</div>
+<h2>Tham gia “Nhóm thử nghiệm Enything”</h2>
+<p>Nhấp nút bên dưới để mở trang Google Groups, rồi nhấp “Tham gia nhóm”. Chỉ cần nhóm này là bạn có thể tham gia tất cả các ứng dụng đang mở.</p>
+<div class="hj-btns"><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Mở nhóm thử nghiệm Enything</a></div><figure class="hj-e pc"><img src="../../../img/beta/hajimete/group_en_pc.jpg" alt="Trang Google Groups (khi chưa đăng nhập)" loading="lazy"><figcaption>Nếu thấy màn hình này, bạn chưa đăng nhập Google. Bấm “Đăng nhập” ở góc trên bên phải (1) và đăng nhập bằng Gmail. Sau đó nút “Tham gia nhóm” sẽ hiện ra.</figcaption></figure><figure class="hj-e pc"><img src="../../../img/beta/hajimete/login_en_pc.jpg" alt="Màn hình đăng nhập Google" loading="lazy"><figcaption>Nhập địa chỉ Gmail ở đây và bấm “Tiếp theo” (1). Chưa có Gmail? Bạn có thể tạo miễn phí bằng “Tạo tài khoản” (2).</figcaption></figure>
+<div class="hj-nav"><button type="button" class="btn s" data-hj="-1">Quay lại</button><button type="button" class="btn" data-hj="1">Xong, tiếp theo</button></div>
+</section>
+<section class="hj-step" data-k="pc" data-n="3">
+<div class="hj-kazu">3 / 5</div>
+<h2>Nhấp “Trở thành người thử nghiệm” cho từng ứng dụng</h2>
+<p>Lần lượt nhấp từng nút bên dưới, mỗi nút sẽ mở trang người thử nghiệm của Google Play. Hãy nhấp nút màu xanh “Trở thành người thử nghiệm”.</p>
+<div class="hj-btns"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">Babel: Trở thành người thử nghiệm</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Enything: Trở thành người thử nghiệm</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">DOKUDAN: Trở thành người thử nghiệm</a></div><figure class="hj-e pc"><img src="../../../img/beta/hajimete/matome_en_pc.jpg" alt="Ô “Tham gia tất cả” trên trang beta" loading="lazy"><figcaption>Ô “Tham gia tất cả” trên trang beta cũng có các nút giống vậy (1: nhóm, 2: trở thành người thử nghiệm).</figcaption></figure>
+<div class="hj-nav"><button type="button" class="btn s" data-hj="-1">Quay lại</button><button type="button" class="btn" data-hj="1">Xong, tiếp theo</button></div>
+</section>
+<section class="hj-step" data-k="pc" data-n="4">
+<div class="hj-kazu">4 / 5</div>
+<h2>Cài vào điện thoại của bạn từ máy tính</h2>
+<p>Khi thấy “Bạn đã là người thử nghiệm”, nhấp “Tải xuống trên Google Play”. Trên trang Google Play, nhấp “Cài đặt” và chọn điện thoại muốn cài, ứng dụng sẽ tự động được cài vào điện thoại đó.</p><p>Điện thoại cũng cần đăng nhập bằng cùng tài khoản Gmail.</p>
+<p class="hj-nai">(Màn hình này chỉ hiện sau khi đăng nhập nên ảnh đang được chuẩn bị.)</p><div class="hj-qr"><img src="../../../img/beta/hajimete/qr_vi.svg" alt="QR" width="132" height="132"><div><b>Muốn làm tiếp trên điện thoại?</b><p>Quét mã QR này bằng camera điện thoại để mở các bước dành cho điện thoại.</p></div></div>
+<div class="hj-nav"><button type="button" class="btn s" data-hj="-1">Quay lại</button><button type="button" class="btn" data-hj="1">Xong, tiếp theo</button></div>
+</section>
+<section class="hj-step" data-k="pc" data-n="5">
+<div class="hj-kazu">5 / 5</div>
+<h2>Vậy là xong. Xin cảm ơn bạn</h2>
+<p>Hãy giữ ứng dụng trong máy 14 ngày và thỉnh thoảng dùng thử. Những điều bạn nhận thấy có thể gửi cho chúng tôi qua mục góp ý trong ứng dụng.</p><p>Trên Google Play, mỗi ứng dụng cần ít nhất 12 người tham gia liên tục 14 ngày thì mới được phát hành công khai. Chúng tôi chân thành cảm ơn sự giúp đỡ của bạn.</p>
+<div class="hj-btns"><a class="btn s" href="../">Quay lại trang beta</a><button type="button" class="btn s" data-soudan>Chưa rõ? Hỏi tại đây</button></div>
+<div class="hj-nav"><button type="button" class="btn s" data-hj="-1">Quay lại</button></div>
+</section>
+<div class="hj-owari"><a class="btn s" href="../">Quay lại trang beta</a></div>
+</main>
+<script>(function(){
+var q=new URLSearchParams(location.search),ua=navigator.userAgent||"",k=q.get("k");
+if(["android","iphone","pc"].indexOf(k)<0){k=/Android/i.test(ua)?"android":(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))?"iphone":"pc"}
+var S=[].slice.call(document.querySelectorAll(".hj-step")),B=[].slice.call(document.querySelectorAll("[data-kiri]")),n=1;
+function hyouji(){S.forEach(function(s){s.hidden=!(s.getAttribute("data-k")===k&&+s.getAttribute("data-n")===n)});
+B.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-kiri")===k?"true":"false")});}
+B.forEach(function(b){b.onclick=function(){k=b.getAttribute("data-kiri");n=1;hyouji();try{history.replaceState(null,"","?k="+k)}catch(e){}}});
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-hj]");if(!t)return;
+n+= +t.getAttribute("data-hj");hyouji();var o=document.getElementById("hj-kiri");window.scrollTo({top:o.getBoundingClientRect().top+window.scrollY-8,behavior:"smooth"});});
+hyouji();})();</script>
+<script>window.KAI_SOUDAN={"u": "https://script.google.com/macros/s/AKfycbxDemGmkMc4uKcHaYLR9QHZP7GHcy1IEz_yUH-LypskwWq98hThxnSij5tvX0KrkuzWGA/exec", "l": "vi", "m": {"title": "Bàn hỗ trợ beta của KAI Lab", "hello": "Xin chào! Tôi là người hướng dẫn beta của KAI Lab (câu trả lời do AI đưa ra). KAI Lab là một công ty nhỏ ở Osaka, phát triển ứng dụng tại Nhật Bản. Bạn cứ thoải mái hỏi về cách tham gia hay về các ứng dụng nhé.", "chips": ["Tôi nên bắt đầu từ đâu?", "iPhone có tham gia được không?", "Có mất phí không?", "Dùng tài khoản công ty được không?"], "ph": "Nhập câu hỏi của bạn", "send": "Gửi", "close": "Đóng", "wait": "Đang suy nghĩ…", "err": "Không kết nối được. Vui lòng đợi một chút rồi thử lại. Nếu vẫn không được, xin gửi email tới partners@kai-lab.jp.", "junbi": "Rất xin lỗi, bàn hỗ trợ này đang được chuẩn bị. Nếu cần giúp, xin gửi email tới partners@kai-lab.jp. Bạn cũng có thể xem các bước ở trang “Lần đầu tham gia?”.", "many": "Bạn đã gửi nhiều tin liên tiếp. Vui lòng đợi một chút rồi thử lại.", "kyou": "Hôm nay chúng tôi đã nhận rất nhiều câu hỏi và đã tạm ngừng tiếp nhận. Vui lòng thử lại vào ngày mai hoặc gửi email tới partners@kai-lab.jp.", "note": "Câu trả lời do AI đưa ra và có thể có sai sót. Xin đừng ghi mật khẩu hay các thông tin quan trọng."}};</script><script src="../../../beta/soudan.js" defer></script>
+</body>
+</html>

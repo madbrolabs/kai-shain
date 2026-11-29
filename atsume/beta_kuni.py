@@ -369,7 +369,7 @@ if(j.ok){$("k").textContent=m.t_ok;b.hidden=true;$("p").hidden=true}else{$("k").
 
 
 HJ_IMG = "img/beta/hajimete"   # 写真の置き場（docs の下）。名前＝<種類>_<言葉>_<sp|pc>.jpg（atsume/hajimete_shashin.py が撮る）
-HJ_LANGS = {"ja": "beta/hajimete/", "en": "en/beta/hajimete/"}   # 作る言葉と置き場（ほかの言葉は json に "hajimete" を足せば増やせる）
+HJ_LANGS = {"ja": "beta/hajimete/", "en": "en/beta/hajimete/", "zh": "zh/beta/hajimete/", "ko": "ko/beta/hajimete/", "es": "es/beta/hajimete/", "vi": "vi/beta/hajimete/"}   # 作る言葉と置き場（ほかの言葉は json に "hajimete" を足せば増やせる）
 
 
 def gmail_svg(H):
@@ -424,6 +424,8 @@ def hajimete_page(l, T, style):
             else:
                 sz = "pc" if kikai == "pc" else "sp"
                 f = f"{HJ_IMG}/{k}_{l}_{sz}.jpg"
+                if not (DOCS / f).exists():   # その言葉の写真が無ければ英語の写真を使い回す
+                    f = f"{HJ_IMG}/{k}_en_{sz}.jpg"
                 if not (DOCS / f).exists():
                     out.append(f'<p class="hj-nai">{E(H["nai_e"])}</p>')
                     continue

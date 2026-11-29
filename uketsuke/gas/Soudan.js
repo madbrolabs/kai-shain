@@ -113,7 +113,7 @@ function sd_chishiki_(l) {
   if (mae) return mae;
   var pages = [
     ['ベータの頁', BU_SITE + (l === 'ja' ? 'beta/' : l + '/beta/')],
-    ['はじめての方へ', BU_SITE + (l === 'ja' ? 'beta/hajimete/' : 'en/beta/hajimete/')]
+    ['はじめての方へ', BU_SITE + (l === 'ja' ? 'beta/hajimete/' : l + '/beta/hajimete/')]
   ];
   var out = pages.map(function (pg) {
     try {
