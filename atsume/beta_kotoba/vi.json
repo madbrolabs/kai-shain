@@ -14,7 +14,7 @@
   "h1": "Ứng dụng chưa ra mắt,<br>dùng thử trước tiên.",
   "hero_p": "Ứng dụng của KAI Lab được hoàn thiện nhờ ý kiến của chính người dùng. Khi tham gia beta, bạn được dùng ứng dụng trước khi ra mắt, và mọi điều bạn nhận thấy sẽ đến thẳng đội ngũ phát triển. Người tham gia còn có quyền lợi riêng.",
   "onegai_ue": "Chúng tôi là một công ty nhỏ. Chỉ cần bạn dùng thử vài phút cũng đã giúp chúng tôi rất nhiều. Bạn có thể giúp chúng tôi thử nghiệm được không ạ?",
-  "matome": {"h": "Tham gia tất cả cùng lúc là giúp chúng tôi nhiều nhất", "p": "Khi tham gia {groups}, bạn có thể tham gia tất cả các ứng dụng đang mở.", "g": "“Nhóm thử nghiệm {app}”", "and": " và ", "gbtn": "Nhóm thử nghiệm {app}", "p2": "Sau đó, hãy bấm “{btn}” cho từng ứng dụng và cài từ Google Play.", "bfmt": "{app}: {btn}", "wake": "Trên Google Play, mỗi ứng dụng cần ít nhất 12 người tham gia liên tục 14 ngày thì mới được phát hành công khai."},
+  "matome": {"h": "Tham gia tất cả cùng lúc là giúp chúng tôi nhiều nhất", "p": "Chỉ cần tham gia {groups} là bạn có thể tham gia tất cả các ứng dụng đang mở.", "g": "“Nhóm thử nghiệm {app}”", "and": " và ", "gbtn": "Nhóm thử nghiệm {app}", "p2": "Sau đó, hãy bấm “{btn}” cho từng ứng dụng và cài từ Google Play.", "bfmt": "{app}: {btn}", "wake": "Trên Google Play, mỗi ứng dụng cần ít nhất 12 người tham gia liên tục 14 ngày thì mới được phát hành công khai."},
   "perks_label": "Quyền lợi cho người thử nghiệm (mọi ứng dụng)",
   "perks": [
     ["Huy hiệu “Người thử nghiệm đầu tiên”", "Huy hiệu bên cạnh tên bạn, vẫn giữ nguyên sau khi ra mắt chính thức."],

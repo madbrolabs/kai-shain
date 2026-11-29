@@ -14,7 +14,7 @@
   "h1": "Prueba nuestras apps<br>antes que nadie.",
   "hero_p": "En KAI Lab mejoramos nuestras apps escuchando a quienes las usan. Si te unes a la beta, podrás usarlas antes del lanzamiento, y todo lo que nos cuentes llegará directo al equipo. Además, los testers tienen ventajas.",
   "onegai_ue": "Somos una empresa pequeña. Aunque solo pruebes nuestras apps unos minutos, nos ayudarías muchísimo. ¿Nos harías el favor de ayudarnos con las pruebas?",
-  "matome": {"h": "Lo que más nos ayuda: que te unas a todas", "p": "Si te unes a {groups}, podrás participar en todas las apps abiertas.", "g": "«Grupo de testers de {app}»", "and": " y ", "gbtn": "Grupo de testers de {app}", "p2": "Después, toca «{btn}» en cada app e instálala desde Google Play.", "bfmt": "{app}: {btn}", "wake": "En Google Play, una app no puede publicarse para todos hasta que al menos 12 personas participen durante 14 días seguidos."},
+  "matome": {"h": "Lo que más nos ayuda: que te unas a todas", "p": "Con unirte solo al {groups}, podrás participar en todas las apps abiertas.", "g": "«Grupo de testers de {app}»", "and": " y ", "gbtn": "Grupo de testers de {app}", "p2": "Después, toca «{btn}» en cada app e instálala desde Google Play.", "bfmt": "{app}: {btn}", "wake": "En Google Play, una app no puede publicarse para todos hasta que al menos 12 personas participen durante 14 días seguidos."},
   "perks_label": "Ventajas para los testers (todas las apps)",
   "perks": [
     ["Insignia de “Tester pionero”", "Una insignia junto a tu nombre que se queda incluso tras el lanzamiento oficial."],

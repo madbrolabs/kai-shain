@@ -96,7 +96,7 @@ TOUROKU_CSS = """/* メールの登録の欄（atsume/beta_kuni.py が書く） 
 .matome p{margin:0 0 8px;font-size:15px;line-height:1.75}
 .matome .nara{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
 .matome .nara .btn{margin:0;padding:8px 18px;font-size:15px}
-.matome .nara.g .btn{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.matome .nara.g .btn{background:transparent;color:var(--acc);border:2px solid var(--acc);padding:12px 28px;font-size:17px;font-weight:700}
 .matome .chui{font-size:13.5px;color:var(--sub);margin:0}
 @media (prefers-color-scheme:dark){.matome .nara:not(.g) .btn{color:#0b1520}}"""
 
@@ -169,12 +169,8 @@ def matome_html(M, names, btn_tester, chui):
     if not hiraki:
         return ""
     E = lambda x: html.escape(x, quote=True)
-    gs = []
-    for k in hiraki:
-        url = APPS[k]["group"]
-        if url not in [u for u, _ in gs]:
-            nushi = next(j for j in JUN_APP if APPS[j]["group"] == url)   # 集まりの名前はその集まりの元のアプリ
-            gs.append((url, names[nushi]))
+    # 集まりは縁ything の物（enishi-testers）1つだけ。受付中のアプリはどれもここから参加できると各主任が確かめ済み（2026-11-29）
+    gs = [(APPS["enishi"]["group"], names["enishi"])]
     groups = M["and"].join(M["g"].replace("{app}", n) for _, n in gs)
     g_btn = "".join(f'<a class="btn" href="{u}" target="_blank" rel="noopener">{E(M["gbtn"].replace("{app}", n))}</a>' for u, n in gs)
     t_btn = "".join(f'<a class="btn" href="{APPS[k]["play"]}" target="_blank" rel="noopener">{E(M["bfmt"].replace("{app}", names[k]).replace("{btn}", btn_tester))}</a>' for k in hiraki)
