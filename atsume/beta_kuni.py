@@ -657,6 +657,8 @@ def tsukuru(l, T, langs, style):
             apk = (f'\n<div class="apk-michi"><p>{e(ka["lead"])}</p><a class="btn s" href="../../{A["apk"]}">{e(ka["btn"])}</a>'
                    f'<p class="chui">{e(ka["te"])}</p></div>') if ka else ""   # Play が使えない人向けの、apk を直接入れる道
             st = f'<p class="hajime">{e(C["start_note"])}</p>\n' if C.get("start_note") else ""   # 入れた後の始め方（②の後の一行）
+            if C.get("data_note"):   # 入れた後に入れてほしい設定のスイッチ（字はアプリの字の表のまま）
+                st += f'<p class="hajime">{e(C["data_note"])}</p>\n'
             join = (f'<div class="sanka">\n<details>\n<summary>{e(J["summary"].replace("{app}", C["short"]))}</summary>\n<div class="te">\n<ol>\n'
                     + "\n".join(steps) + f'\n</ol>\n{st}<p class="chui">{chui}</p>{apk}\n</div>\n</details>\n</div>')
         else:
