@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>声と音楽の応募 | KAI Lab</title>
+<title>CM づくりの応募（監督・音楽・声優） | KAI Lab</title>
 <meta name="description" content="KAI Lab は、あなたの声と音楽を募集しています。プロ・アマ問わず、我こそはという方、お気軽にどうぞ。スマホでその場で録って送れます。">
-<meta property="og:title" content="あなたの声と音楽を、募集しています。| KAI Lab">
+<meta property="og:title" content="この CM を、一緒に作りませんか。| KAI Lab">
 <meta property="og:description" content="プロ・アマ問わず、我こそはという方、お気軽にどうぞ。スマホでその場で録って送れます。">
 <meta property="og:image" content="https://kailab.co.jp/img/hero.jpg">
 <link rel="icon" href="../img/kai_logo_s.png">
@@ -63,6 +63,7 @@ audio{width:100%;margin:12px 0 0}
 .sumi .big{font-size:22px}
 .sumi .ban{display:inline-block;margin:8px 0 16px;font-variant-numeric:tabular-nums;background:var(--acc2);color:var(--acc);border-radius:99px;padding:2px 14px;font-weight:700}
 [hidden]{display:none!important}
+footer .nanori{display:block;font-weight:700;color:var(--ink);margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -70,9 +71,9 @@ audio{width:100%;margin:12px 0 0}
 <div class="w">
 <nav><a href="../" style="border:0;padding:0;backdrop-filter:none"><img src="../img/kai_logo_shiro_s.png" alt="KAI"></a><span class="sp"></span><a id="lang" href="?lang=en">English</a><a class="kt" href="../" data-k="top">トップへ</a></nav>
 <div class="hero-in">
-<span class="tag">VOICE &amp; MUSIC</span>
-<h1 data-k="h1">あなたの声と音楽を、募集しています。</h1>
-<p data-k="lead">プロ・アマ問わず、我こそはという方、お気軽にどうぞ。</p>
+<span class="tag">DIRECTOR · MUSIC · VOICE</span>
+<h1 data-k="h1">この CM を、一緒に作りませんか。</h1>
+<p data-k="lead">監督・音楽・声優を募集しています。あなたの声と音楽を、募集しています。プロ・アマ問わず、我こそはという方、お気軽にどうぞ。</p>
 </div>
 </div>
 </header>
@@ -83,20 +84,30 @@ audio{width:100%;margin:12px 0 0}
 <h2><small>ENTRY</small><span data-k="h2">応募する</span></h2>
 <p data-k="erabu" style="margin:0 0 12px">まず、送るものを選んでください。</p>
 <div class="bo" role="group">
-<button type="button" data-s="koe" aria-pressed="true"><b data-k="s_koe">声</b><span data-k="s_koe2">ナレーター・男の子・英語のお姉さん など。その場で録って送れます。</span></button>
+<button type="button" data-s="kantoku" aria-pressed="true"><b data-k="s_kantoku">監督</b><span data-k="s_kantoku2">この CM を、まるごと作り直してくださる方。過去の作品のリンクを添えてどうぞ。</span></button>
 <button type="button" data-s="ongaku" aria-pressed="false"><b data-k="s_ongaku">音楽</b><span data-k="s_ongaku2">CM の後ろに流す曲。ファイルか、聞ける所のリンクで。</span></button>
+<button type="button" data-s="koe" aria-pressed="false"><b data-k="s_koe">声優</b><span data-k="s_koe2">ナレーター・男の子・英語のお姉さん など。その場で録って送れます。</span></button>
 <button type="button" data-s="amb" aria-pressed="false"><b data-k="s_amb">縁ything 公式アンバサダー</b><span data-k="s_amb2">縁ything（言葉の壁をこえて話せるアプリ）を、いっしょに広めてくれる方。</span></button>
 </div>
 
 <form id="f" novalidate>
+<!-- 監督：過去の作品のリンク（いくつでも）・ファイルは任意 -->
+<div class="dan2" data-nomi="kantoku">
+<h3 data-k="h_kantoku">1. 過去の作品</h3>
+<p class="se" data-k="kantoku_se">YouTube などのリンクを貼ってください。いくつでも足せます。</p>
+<div id="links"><label class="ra"><span data-k="link_k">作品のリンク</span><input type="url" name="link_k" inputmode="url" placeholder="https://"></label></div>
+<button type="button" class="b1 s" id="link_tasu" data-k="link_tasu">＋ リンクをもう1つ</button>
+<p class="mata"><label><span data-k="file_k">ファイルも送る</span><input type="file" id="file3" accept="video/mp4,video/quicktime,audio/*,.mp4,.mov,.mp3,.m4a,.wav"></label> <span data-k="file_k2">（なくても可・mp4・mov・音のファイル、20MB まで）</span><span class="fn" id="fn3"></span></p>
+</div>
+
 <!-- 声：台詞を選んで録る -->
-<div class="dan2" data-nomi="koe">
+<div class="dan2" data-nomi="koe" hidden>
 <h3 data-k="h_serifu">1. 読んでほしい台詞を選ぶ</h3>
 <p class="se" data-k="serifu_se">どれか1つを選び、下の台本を見ながら録ってください。好きに話したい方は「自由に」をどうぞ。</p>
 <div class="sf" id="sf"></div>
 </div>
 
-<div class="dan2" data-nomi="koe amb">
+<div class="dan2" data-nomi="koe amb" hidden>
 <h3 data-k="h_rok">2. 録る（または、手元のファイルを選ぶ）</h3>
 <p class="se" data-nomi="amb" data-k="amb_koe">声も送れます（なくても大丈夫です）。</p>
 <div class="daihon" id="daihon" data-nomi="koe"><small data-k="daihon">台本</small><p id="daihon_t"></p></div>
@@ -148,7 +159,7 @@ audio{width:100%;margin:12px 0 0}
 </div>
 
 <div class="mark" style="margin-top:56px"><img class="l" src="../img/kai_logo.png" alt="KAI" style="width:min(200px,50vw)"></div>
-<footer>© KAI Lab<span class="toi1"><a href="../" data-k="top2">KAI Lab のトップ</a></span><span class="toi1"><span data-k="toi">お問い合わせ：</span><a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></span></footer>
+<footer><span class="nanori" data-k="nanori">大阪の、声と言の葉の小さな会社　KAI Lab</span>© KAI Lab<span class="toi1"><a href="../" data-k="top2">KAI Lab のトップ</a></span><span class="toi1"><span data-k="toi">お問い合わせ：</span><a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></span></footer>
 </main>
 <script>
 (function(){
@@ -162,16 +173,18 @@ var SERIFU=[
  {k:"free",ja:"自由に（台詞なしで好きに）",en:"Free (say anything you like)",t:[]}
 ];
 var EN={
- top:"Top",h1:"We're looking for your voice and your music.",lead:"Professional or amateur, if you think you've got it, just send it in.",
+ top:"Top",h1:"Make this commercial with us.",lead:"We're looking for a director, music, and voice actors. Professional or amateur, if you think you've got it, just send it in.",nanori:"A small voice-and-words company in Osaka \u2014 KAI Lab",
  orei:"We're still a small company just getting started, so we can't offer payment right now. Instead, when we someday make a full-scale commercial, we'll entrust it to you as well.",
  h2:"Apply",erabu:"First, choose what you'd like to send.",
- s_koe:"Voice",s_koe2:"Narrator, young man, English-speaking woman, and more. Record it right here.",
+ s_kantoku:"Director",s_kantoku2:"Someone to remake this commercial from scratch. Please include links to your past work.",
+ s_koe:"Voice actor",s_koe2:"Narrator, young man, English-speaking woman, and more. Record it right here.",
  s_ongaku:"Music",s_ongaku2:"Background music for our commercials. Send a file or a link.",
  s_amb:"Enything official ambassador",s_amb2:"Help us spread the word about Enything, the app that lets people talk across languages.",
  h_serifu:"1. Choose a line to read",serifu_se:"Pick one and record while reading the script below. Prefer to speak freely? Choose “Free”.",
  h_rok:"2. Record (or choose a file)",amb_koe:"You can send your voice too (optional).",daihon:"SCRIPT",
  rec:"● Record",stop:"■ Stop",again:"Record again",file:"Choose an audio file",file2:" (mp3, m4a, wav, up to 20MB)",
  h_ongaku:"1. Send your music",ongaku_se:"Either an audio file or a link where we can listen (YouTube, SoundCloud, etc.) is fine.",
+ h_kantoku:"1. Your past work",kantoku_se:"Paste links (YouTube, etc.). You can add as many as you like.",link_k:"Link to your work",link_tasu:"+ Add another link",file_k:"Send a file too",file_k2:" (optional; mp4, mov, or audio, up to 20MB)",e_link_k:"Please add at least one link to your past work.",
  link:"Link to listen",nini:"optional",h_amb:"1. Social media (if any)",link_amb:"Link to your social media or work",
  h_anata:"About you",namae:"Name (a stage name is fine)",mail:"Email for contact",hito:"A few words",hito_ph:"Introduce yourself, tell us your goals, anything you like",
  okuru:"Send",chu1:"We'll use your email only to contact you about this entry.",chu2:"If we'd like to use your voice or music, we'll contact you by email first.",chu3:"Professional or amateur, any age, any experience. Feel free to apply as many times as you like.",
@@ -191,7 +204,7 @@ var EN={
 var JA={ban:"受付番号 ",free_t:"台詞はありません。お名前・自己紹介・好きな一言など、自由にどうぞ。",
  okuri:"送っています…大きいファイルは1分ほどかかります。この頁を開いたままお待ちください。",okuri2:"送っています… ",
  e_shurui:"送るものを選んでください。",e_namae:"お名前を入れてください。",e_mail:"メールアドレスを確かめてください。",
- e_link:"リンクは https:// から入れてください。",e_fairu:"声を録るか、ファイルを選んでください。",e_fairu_on:"ファイルを選ぶか、リンクを入れてください。",
+ e_link:"リンクは https:// から入れてください。",e_link_k:"過去の作品のリンクを1つ以上入れてください。",e_fairu:"声を録るか、ファイルを選んでください。",e_fairu_on:"ファイルを選ぶか、リンクを入れてください。",
  e_kata:"このファイルの形は受け付けられません。mp3・m4a・wav でお願いします。",e_ookii:"ファイルが 20MB をこえています。短くしてお送りください。",
  e_renda:"続けてたくさん送られました。少し時間をおいてから、もう一度お試しください。",e_konzatsu:"混み合っています。少し待ってから、もう一度お試しください。",
  e_kyou:"今日はたくさんのご応募をいただき、受付を締めました。明日もう一度お試しください。",
@@ -208,7 +221,7 @@ if(en){
  $$("[data-kp]").forEach(function(e){var v=EN[e.getAttribute("data-kp")];if(v!=null)e.placeholder=v});
  var lg=$("#lang");lg.textContent="日本語";lg.href="./";
 }
-var shurui="koe", serifu="en_kataribe", oto=null, otoNa="", t0=Date.now(), cid="";
+var shurui="kantoku", serifu="en_kataribe", oto=null, otoNa="", t0=Date.now(), cid="";
 try{cid=localStorage.getItem("kai_koe_cid")||"";if(!cid){cid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("kai_koe_cid",cid)}}catch(e){cid=Math.random().toString(36).slice(2)}
 // 台詞
 var sf=$("#sf");
@@ -230,7 +243,7 @@ function erabu(s){shurui=s;
  $$("[data-nomi]").forEach(function(e){e.hidden=e.getAttribute("data-nomi").split(" ").indexOf(s)<0});
  $("#msg").textContent="";}
 $$(".bo button").forEach(function(b){b.addEventListener("click",function(){erabu(b.getAttribute("data-s"))})});
-erabu("koe");
+erabu("kantoku");
 // 録る
 var mr=null, kakera=[], tm=null, sec=0, st=null;
 function katachi(){if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return "";
@@ -257,11 +270,13 @@ $("#stop").addEventListener("click",function(){if(mr&&mr.state!=="inactive")mr.s
 $("#again").addEventListener("click",function(){oto=null;$("#kiku").hidden=true;$("#again").hidden=true;$("#rec").hidden=false;$("#toki").textContent="";$("#rec").click()});
 function fairuErabu(inp,fnSel){inp.addEventListener("change",function(){var f=inp.files&&inp.files[0];if(!f)return;msg("");
  if(f.size>MAX){msg(T.e_ookii,1);inp.value="";return}
- if(!/\.(mp3|m4a|mp4|aac|wav|webm|ogg)$/i.test(f.name)&&!/^audio\//.test(f.type)){msg(T.e_kata,1);inp.value="";return}
+ if(!/\.(mp3|m4a|mp4|mov|aac|wav|webm|ogg)$/i.test(f.name)&&!/^(audio|video)\//.test(f.type)){msg(T.e_kata,1);inp.value="";return}
  if(inp.id==="file"){setOto(f,f.name);$("#rec").hidden=true;$("#again").hidden=false;$("#stop").hidden=true}
+ else if(inp.id==="file3"){oto3=f;$(fnSel).textContent=f.name}
  else{oto2=f;$(fnSel).textContent=f.name}})}
-var oto2=null;
-fairuErabu($("#file"),"#fn");fairuErabu($("#file2"),"#fn2");
+var oto2=null, oto3=null;
+fairuErabu($("#file"),"#fn");fairuErabu($("#file2"),"#fn2");fairuErabu($("#file3"),"#fn3");
+$("#link_tasu").addEventListener("click",function(){var b=$("#links");if(b.children.length>=8)return;var lb=b.children[0].cloneNode(true);var sp=lb.querySelector("span");lb.removeChild(sp);lb.querySelector("input").value="";lb.style.marginTop="-6px";b.appendChild(lb);lb.querySelector("input").focus()});
 // 送る
 function msg(s,err){var m=$("#msg");m.textContent=s;m.className="msg"+(err?" err":"")}
 function b64(blob){return new Promise(function(ok,ng){var r=new FileReader();r.onload=function(){var s=String(r.result);ok(s.slice(s.indexOf(",")+1))};r.onerror=ng;r.readAsDataURL(blob)})}
@@ -269,11 +284,12 @@ function post(o){return fetch(U,{method:"POST",body:JSON.stringify(o)}).then(fun
 var f=$("#f");
 f.addEventListener("submit",function(ev){ev.preventDefault();
  var namae=f.namae.value.trim(),mail=f.mail.value.trim(),hito=f.hito.value.trim();
- var link=(shurui==="ongaku"?f.link.value:shurui==="amb"?f.link_amb.value:"").trim();
- var blob=shurui==="ongaku"?oto2:oto, na=shurui==="ongaku"?(oto2&&oto2.name):otoNa;
+ var link=(shurui==="ongaku"?f.link.value:shurui==="amb"?f.link_amb.value:shurui==="kantoku"?Array.prototype.map.call(document.querySelectorAll("#links input"),function(x){return x.value.trim()}).filter(String).join("\n"):"").trim();
+ var blob=shurui==="ongaku"?oto2:shurui==="kantoku"?oto3:oto, na=shurui==="ongaku"?(oto2&&oto2.name):shurui==="kantoku"?(oto3&&oto3.name):otoNa;
  if(shurui==="koe"&&!blob)return msg(T.e_fairu,1);
  if(shurui==="ongaku"&&!blob&&!link)return msg(T.e_fairu_on,1);
- if(link&&!/^https:\/\/\S+$/i.test(link))return msg(T.e_link,1);
+ if(shurui==="kantoku"&&!link)return msg(T.e_link_k,1);
+ if(link&&!link.split("\n").every(function(x){return /^https:\/\/\S+$/i.test(x)}))return msg(T.e_link,1);
  if(!namae)return msg(T.e_namae,1);
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))return msg(T.e_mail,1);
  if(blob&&blob.size>MAX)return msg(T.e_ookii,1);

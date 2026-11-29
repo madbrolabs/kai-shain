@@ -762,7 +762,7 @@ body{{font-family:{T["font"]}}}
 </section>
 
 <div class="owari"><a class="btn s" href="../../">{e(T["back_home"])}</a></div>
-<footer>© KAI Lab<span class="toi1">{e(T["footer_contact"])} <a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></span></footer>
+<footer>{('<span class="toi1" style="font-weight:700;margin:0 0 4px">' + e(T["nanori"]) + "</span>") if T.get("nanori") else ""}© KAI Lab<span class="toi1">{e(T["footer_contact"])} <a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></span></footer>
 </main>
 {touroku_js(t, l)}
 {soudan_js_html(T.get("soudan"), l, "../../beta/soudan.js")}

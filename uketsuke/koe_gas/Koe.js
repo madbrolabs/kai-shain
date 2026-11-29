@@ -7,7 +7,7 @@
  * 届いた物：ドライブのフォルダ「KAI 声と音楽の応募」（初めて届いた時に作る・人には共有しない）と、その中の表「応募の一覧」に1行。
  *
  * 公開の口（頁から呼ぶ・本文は text/plain の JSON）
- *   {a:"oubo", shurui:"koe"|"ongaku"|"amb", namae, mail, hito, serifu, link, l, cid, hp, t,
+ *   {a:"oubo", shurui:"kantoku"|"ongaku"|"koe"|"amb", namae, mail, hito, serifu, link（改行で複数・監督は過去の作品）, l, cid, hp, t,
  *    fairu:{na, kata, b64}?}                       … 1回で送る（ファイルは 20MB まで）
  *   {a:"hajime", …上と同じ…, fairu:{na, kata, ookisa}} → {ok, id}   … 分けて送る時の始め（ドライブに置き場を取る）
  *   {a:"kakera", id, i, b64}                        … 分けた1つ（4MB ずつ・順番に）
@@ -20,7 +20,7 @@
 var KO_HEAD = ['日時', '受付番号', '種類', '名前', 'メール', 'ひと言', '台詞', 'ファイル', '聞ける所のリンク', '言葉', '状態'];
 var KO_FOLDER = 'KAI 声と音楽の応募';
 var KO_SHEET = '応募の一覧';
-var KO_SHURUI = { koe: '声', ongaku: '音楽', amb: '縁ything 公式アンバサダー' };
+var KO_SHURUI = { kantoku: '監督', ongaku: '音楽', koe: '声優', amb: '縁ything 公式アンバサダー' };   // 2026-11-30 社長の決め：募集は監督・音楽・声優（＋アンバサダー）
 var KO_SERIFU = ['', 'free', 'en_kataribe', 'en_otoko', 'en_onesan', 'babel_kataribe'];
 var KO_MAX = 20 * 1024 * 1024 + 512 * 1024;   // 20MB（少しの余り）
 var KO_DRIVE_ERR = '';
@@ -32,7 +32,7 @@ var KO_ZENTAI_MAX = 30;    // 全体で 10分に何回まで
 var KO_NICHI_MAX = 120;    // 全体で 1日に何件まで
 var KO_KATA = {            // 受ける音の種類 → 拡張子
   'audio/mpeg': 'mp3', 'audio/mp3': 'mp3', 'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/m4a': 'm4a', 'audio/aac': 'm4a',
-  'video/mp4': 'm4a', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/wave': 'wav', 'audio/vnd.wave': 'wav',
+  'video/mp4': 'mp4', 'video/quicktime': 'mov', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/wave': 'wav', 'audio/vnd.wave': 'wav',
   'audio/webm': 'webm', 'video/webm': 'webm', 'audio/ogg': 'ogg'
 };
 
@@ -78,14 +78,17 @@ function ko_kakunin_(d) {
   if (!ko_mail_ok_(mail)) return { err: 'mail' };
   var hito = ko_moji_(d.hito, 1000);
   var serifu = KO_SERIFU.indexOf(String(d.serifu || '')) >= 0 ? String(d.serifu || '') : '';
-  var link = String(d.link || '').trim().slice(0, 400);
-  if (link && !/^https:\/\/[^\s"<>]+$/i.test(link)) return { err: 'link' };
+  var links = String(d.link || '').split(/\s+/).filter(String);
+  if (links.length > 8) return { err: 'link' };
+  for (var li = 0; li < links.length; li++) if (links[li].length > 400 || !/^https:\/\/[^\s"<>]+$/i.test(links[li])) return { err: 'link' };
+  var link = links.join('\n');
   var l = String(d.l) === 'en' ? 'en' : 'ja';
   var cid = String(d.cid || '').replace(/[^a-z0-9]/gi, '').slice(0, 40);
   if (!cid) return { err: 'renda' };
   var f = d.fairu || null;
   if (shurui === 'koe' && !f) return { err: 'fairu' };
   if (shurui === 'ongaku' && !f && !link) return { err: 'fairu' };
+  if (shurui === 'kantoku' && !link) return { err: 'link' };   // 監督は過去の作品のリンクが要る（ファイルは任意）
   if (f) {
     var kata = String(f.kata || '').toLowerCase().split(';')[0].trim();
     var ext = KO_KATA[kata] || ko_ext_na_(f.na);
@@ -104,7 +107,7 @@ function ko_kakunin_(d) {
   if (n >= KO_NICHI_MAX) return { err: 'kyou' };
   p.setProperty(nk, String(n + 1));
   p.getKeys().forEach(function (k) { if (k.indexOf('oubo_') === 0 && k < nk) p.deleteProperty(k); });
-  return { kakunin: { shurui: shurui, namae: namae, mail: mail, hito: hito, serifu: serifu, link: link, l: l, f: f } };
+  return { kakunin: { shurui: shurui, namae: namae, mail: mail, hito: hito, serifu: serifu, link: link, l: l, f: f, dare: ko_hash_(mail) + ',' + ko_hash_('c' + cid) } };
 }
 
 function ko_oubo_(d) {
@@ -124,6 +127,7 @@ function ko_oubo_(d) {
     url = JSON.parse(r1.getContentText()).webViewLink || '';
   }
   ko_gyou_(now, ban, v, url, '受付');
+  ko_shirase_(v, ban);
   return { ok: true, ban: ban };
 }
 
@@ -183,7 +187,25 @@ function ko_owari_(d) {
   if (!u.url || u.okuru !== u.v.f.ookisa) return { ok: false, err: 'mada' };
   c.remove('ku' + id);
   ko_gyou_(new Date(u.at), u.ban, u.v, u.url, '受付');
+  ko_shirase_(u.v, u.ban);
   return { ok: true, ban: u.ban };
+}
+
+/** 届いた知らせ：メールを送る許可を持つベータ受付の Apps Script に「知らせて」と頼む（ここに送る許可を足すと社長の押し直しが要るため）。
+ *  宛先・まとめ方（同じ人が 30分の内に続けた分は1通）はあちら（uketsuke/gas/KoeShirase.js）。だめでも応募は受けたままにする。 */
+function ko_shirase_(v, ban) {
+  if (typeof KOE_SHIRASE_URL !== 'string' || typeof KOE_SHIRASE_KEY !== 'string') return;
+  try {
+    var sid = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+    var r = UrlFetchApp.fetch(KOE_SHIRASE_URL, {
+      method: 'post', contentType: 'text/plain', muteHttpExceptions: true, followRedirects: true,
+      payload: JSON.stringify({ a: 'koe_shirase', key: KOE_SHIRASE_KEY, shurui: KO_SHURUI[v.shurui], namae: v.namae, ban: ban, dare: v.dare || '',
+                                hyou: sid ? 'https://docs.google.com/spreadsheets/d/' + sid + '/edit' : '' })
+    });
+    if (r.getResponseCode() !== 200) console.warn('shirase ' + r.getResponseCode());
+  } catch (err) {
+    console.warn('shirase ' + err);
+  }
 }
 
 // ───────── 管理 ─────────
@@ -302,6 +324,7 @@ function ko_oto_ka_(b, ext) {
   var x0 = b[0] & 255, x1 = b[1] & 255;
   if (ext === 'mp3') return s(0, 3) === 'ID3' || (x0 === 0xff && (x1 & 0xe0) === 0xe0);
   if (ext === 'm4a') return s(4, 4) === 'ftyp' || (x0 === 0xff && (x1 & 0xf6) === 0xf0);   // mp4 の箱か、ADTS の AAC
+  if (ext === 'mp4' || ext === 'mov') return s(4, 4) === 'ftyp' || s(4, 4) === 'moov' || s(4, 4) === 'wide';   // 監督の作品（動画）
   if (ext === 'wav') return s(0, 4) === 'RIFF' && s(8, 4) === 'WAVE';
   if (ext === 'webm') return x0 === 0x1a && x1 === 0x45 && (b[2] & 255) === 0xdf && (b[3] & 255) === 0xa3;
   if (ext === 'ogg') return s(0, 4) === 'OggS';
@@ -309,13 +332,13 @@ function ko_oto_ka_(b, ext) {
 }
 
 function ko_ext_na_(na) {
-  var m = String(na || '').toLowerCase().match(/\.(mp3|m4a|mp4|aac|wav|webm|ogg)$/);
+  var m = String(na || '').toLowerCase().match(/\.(mp3|m4a|mp4|mov|aac|wav|webm|ogg)$/);
   if (!m) return '';
-  return { mp4: 'm4a', aac: 'm4a' }[m[1]] || m[1];
+  return { aac: 'm4a' }[m[1]] || m[1];
 }
 
 function ko_mime_(ext) {
-  return { mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', webm: 'audio/webm', ogg: 'audio/ogg' }[ext] || 'application/octet-stream';
+  return { mp3: 'audio/mpeg', m4a: 'audio/mp4', mp4: 'video/mp4', mov: 'video/quicktime', wav: 'audio/wav', webm: 'audio/webm', ogg: 'audio/ogg' }[ext] || 'application/octet-stream';
 }
 
 function ko_fairu_na_(now, ban, v) {

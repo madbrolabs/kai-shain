@@ -39,6 +39,7 @@ function doPost(e) {
     if (d.a === 'tomeru') return bu_json_(bu_tomeru_(d));
     if (d.a === 'soudan') return bu_json_(bu_soudan_(d));   // 相談の窓口（Soudan.js）
     if (d.a === 'toiawase') return bu_json_(bu_toiawase_(d));   // 合言葉の問い合わせ（Toiawase.js）
+    if (d.a === 'koe_shirase') return bu_json_(bu_koe_shirase_(d));   // 声と音楽の応募が届いた知らせ（KoeShirase.js）
     if (d.a === 'kanri') return bu_json_(bu_kanri_(d));
   } catch (err) {
     console.error(err && err.stack || err);
