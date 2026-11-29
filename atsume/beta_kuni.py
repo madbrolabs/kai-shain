@@ -184,13 +184,14 @@ def mezasu_html(X):
     return f'<section class="mezasu" id="mezasu">\n<h3>{E(X["h"])}</h3>\n<p>{E(X["p"])}</p>\n</section>\n'
 
 
-def soudan_ue_html(S):
+def soudan_ue_html(S, l="ja"):
     """頁の上（お願いの一言の下）の「よくわからない方はこちら」と「はじめての方へ」。S＝json の "soudan"（無い言葉は出さない）。"""
     if not S:
         return ""
     E = lambda x: html.escape(x, quote=True)
     return (f'<p class="soudan-ue"><button type="button" class="btn" data-soudan>{E(S["btn"])}</button>'
             + (f'<a class="btn" href="../../koe/?lang=en">{E(S["koe"])}</a>' if S.get("koe") else "")   # 声と音楽の応募（2026-11-30 社長「ボタンを押したらすぐそこのページに行けるように」・英語の頁だけ）
+            + (f'<a class="btn" href="{"../fuguai/" if l == "ja" else "../../fuguai/?lang=en"}">{E(S["fuguai"])}</a>' if S.get("fuguai") else "")   # 不具合の報告（2026-11-30 社長「ベータテストしてもらうやんか。バグ報告窓口ってあるんか？」・全部の言葉の頁・日本語以外は英語の頁へ）
             + f'<a class="hj" href="hajimete/">{E(S["hajimete"])} →</a></p>')
 
 
@@ -562,7 +563,7 @@ def nihongo_ni_kaku(langs, kotoba, ja_t, ja_all):
     # メールの登録の欄：特典の下・各アプリの節の終わり・頁の終わりの動かす係
     M = ja_all["matome"]
     for mae, ato, naka in [
-            ("<!--tanomu_ue-->", "<!--/tanomu_ue-->", '<p class="tanomu">' + html.escape(ja_all["onegai_ue"]) + "</p>" + soudan_ue_html(ja_all.get("soudan"))),
+            ("<!--tanomu_ue-->", "<!--/tanomu_ue-->", '<p class="tanomu">' + html.escape(ja_all["onegai_ue"]) + "</p>" + soudan_ue_html(ja_all.get("soudan"), "ja")),
             ("<!--matome-->", "<!--/matome-->", "\n" + mezasu_html(ja_all["mezasu"]) + matome_html(M, ja_t["p_mada_app"], M["btn"], M["chui"], ja_all.get("soudan")) + "\n")]:
         s, ok = oki(s, mae, ato, naka)
         if not ok:
@@ -724,7 +725,7 @@ body{{font-family:{T["font"]}}}
 <span class="tag">{e(T["tag"])}</span>
 <h1>{T["h1"]}</h1>
 <p>{e(T["hero_p"])}</p>
-<p class="tanomu">{e(T["onegai_ue"])}</p>{soudan_ue_html(T.get("soudan"))}
+<p class="tanomu">{e(T["onegai_ue"])}</p>{soudan_ue_html(T.get("soudan"), l)}
 </div>
 </div>
 </header>

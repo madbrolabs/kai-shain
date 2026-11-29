@@ -40,7 +40,8 @@ def ukeguchi(sid: str) -> dict | None:
             o = json.loads(f.read_text(encoding="utf-8"))
         except Exception:
             continue
-        if o.get("sessionId") != sid or not o.get("messagingSocketPath"):
+        # 主任名簿にはデスクトップの部屋番号（local_…＝hostSessionId）が載っている部屋もある（2026-11-30 合言葉・不具合の窓口が nemuri になっていた）
+        if sid not in (o.get("sessionId"), o.get("hostSessionId")) or not o.get("messagingSocketPath"):
             continue
         if not isinstance(o.get("pid"), int) or not _ikiteru(o["pid"]):  # 札の pid が壊れていれば使わない
             continue
@@ -69,7 +70,7 @@ def todokeru(sid: str, honbun: str, kara: str = FROM) -> tuple[str, str]:
     gyou = ""
     if tok:
         gyou += json.dumps({"type": "auth", "token": tok}) + "\n"
-    gyou += json.dumps({"type": "user", "message": {"content": honbun}, "from": kara, "session_id": sid,
+    gyou += json.dumps({"type": "user", "message": {"content": honbun}, "from": kara, "session_id": u.get("sessionId") or sid,
                         "msg_id": str(uuid.uuid4()), "priority": "next"}, ensure_ascii=False) + "\n"
     data = gyou.encode("utf-8")
     last = ""

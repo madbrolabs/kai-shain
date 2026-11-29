@@ -14,6 +14,7 @@
  *   {a:"owari", id}                                 … 分けて送り終わった（表に1行）
  * 管理の口（鍵 KOE_KANRI_KEY が要る・Himitsu.js＝公開の倉庫に入れない）
  *   {a:"kanri", key, cmd:"joutai"|"kesu", ban}      … 数を見る／受付番号の行とファイルを消す（試しの行を消す用）
+ * 不具合の報告（a が fu_ で始まる物）は Fuguai.js（同じ許可のまま同居）。
  * 外から呼ばせない関数は名前を _ で終える。
  */
 
@@ -45,6 +46,7 @@ function doPost(e) {
     if (d.a === 'kakera') return ko_json_(ko_kakera_(d));
     if (d.a === 'owari') return ko_json_(ko_owari_(d));
     if (d.a === 'kanri') return ko_json_(ko_kanri_(d));
+    if (String(d.a || '').indexOf('fu_') === 0) return ko_json_(fu_post_(d));   // 不具合の報告（Fuguai.js）
   } catch (err) {
     console.error(err && err.stack || err);
     return ko_json_({ ok: false, err: 'naibu' });
@@ -199,7 +201,7 @@ function ko_shirase_(v, ban) {
     var sid = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
     var r = UrlFetchApp.fetch(KOE_SHIRASE_URL, {
       method: 'post', contentType: 'text/plain', muteHttpExceptions: true, followRedirects: true,
-      payload: JSON.stringify({ a: 'koe_shirase', key: KOE_SHIRASE_KEY, shurui: KO_SHURUI[v.shurui], namae: v.namae, ban: ban, dare: v.dare || '',
+      payload: JSON.stringify({ a: 'koe_shirase', key: KOE_SHIRASE_KEY, shurui: KO_SHURUI[v.shurui], namae: v.namae, ban: ban, dare: v.dare || '', henshin: v.mail || '',
                                 hyou: sid ? 'https://docs.google.com/spreadsheets/d/' + sid + '/edit' : '' })
     });
     if (r.getResponseCode() !== 200) console.warn('shirase ' + r.getResponseCode());

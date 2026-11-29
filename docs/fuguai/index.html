@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不具合の報告 | KAI Lab</title>
+<meta name="description" content="KAI Lab のソフト（縁ything・バベル・言霊・独壇場・弁天・超議事録・KAIアカウント）の不具合は、こちらからお知らせください。写真や画面の録画も送れます。">
+<meta property="og:title" content="不具合の報告 | KAI Lab">
+<meta property="og:description" content="おかしな動きを見つけたら、こちらからお知らせください。写真や画面の録画も送れます。">
+<meta property="og:image" content="https://kailab.co.jp/img/hero.jpg">
+<link rel="icon" href="../img/kai_logo_s.png">
+<link rel="stylesheet" href="../seihin.css">
+<style>
+.hero{background-image:url(../img/hero.jpg)}
+nav a.kt{background:#fff;color:#0d2843;border-color:#fff;font-weight:700}
+.hero-in{padding:min(10vw,80px) 0}
+.dan2{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
+.dan2 h3{margin:0 0 10px;font-size:18px}
+.dan2 .se{color:var(--sub);font-size:14px;margin:0 0 12px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.sw label{display:block;border:1px solid var(--line);border-radius:14px;padding:11px 12px 11px 38px;position:relative;cursor:pointer;font-size:15px;font-weight:700}
+.sw input{position:absolute;left:12px;top:15px;accent-color:var(--acc)}
+.sw label:has(input:checked){border-color:var(--acc);background:var(--acc2)}
+.ra{display:block;margin:0 0 14px;font-size:15px;font-weight:700}
+.ra input,.ra textarea{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ra textarea{min-height:140px;resize:vertical}
+.ra em{font-style:normal;font-weight:400;color:var(--sub);font-size:13px;margin-left:6px}
+.ra.hissu span::after{content:" *";color:#c62f3a}
+.ni{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media (max-width:520px){.ni{grid-template-columns:1fr}}
+.ni .ra input{font-size:15px}
+.b1{font:inherit;font-weight:700;border:0;border-radius:99px;padding:11px 24px;cursor:pointer;background:var(--acc);color:#fff}
+.b1.s{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.b1:disabled{opacity:.5;cursor:default}
+@media (prefers-color-scheme:dark){.b1{color:#0b1520}.b1.s{color:var(--acc)}}
+.fl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.fl li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;word-break:break-all}
+.fl img,.fl video{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none;background:#0d2843}
+.fl span{flex:1;min-width:0}
+.fl button{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:99px;padding:4px 12px;cursor:pointer;flex:none}
+.erabu input{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.okuru{text-align:center;margin:22px 0 0}
+.okuru .b1{font-size:18px;padding:14px 44px}
+.msg{min-height:1.6em;margin:12px 0 0;font-size:15px;text-align:center}
+.msg.err{color:#c62f3a}
+.chu{color:var(--sub);font-size:13px;line-height:1.7;margin:18px 0 0}
+.chu li{margin:0 0 4px}
+.sumi{text-align:center;padding:28px 20px}
+.sumi .big{font-size:22px}
+.sumi .ban{display:inline-block;margin:8px 0 16px;font-variant-numeric:tabular-nums;background:var(--acc2);color:var(--acc);border-radius:99px;padding:2px 14px;font-weight:700}
+[hidden]{display:none!important}
+footer .nanori{display:block;font-weight:700;color:var(--ink);margin-bottom:4px}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="w">
+<nav><a href="../" style="border:0;padding:0;backdrop-filter:none"><img src="../img/kai_logo_shiro_s.png" alt="KAI"></a><span class="sp"></span><a id="lang" href="?lang=en">English</a><a class="kt" href="../" data-k="top">トップへ</a></nav>
+<div class="hero-in">
+<span class="tag">BUG REPORT</span>
+<h1 data-k="h1">不具合の報告</h1>
+<p data-k="lead">おかしな動きを見つけたら、こちらからお知らせください。担当の者がすぐに見て、直します。</p>
+</div>
+</div>
+</header>
+<main class="w">
+
+<form id="f" novalidate>
+<div class="dan2">
+<h3 data-k="h_soft">1. どのソフトですか</h3>
+<div class="sw" id="sw"></div>
+</div>
+
+<div class="dan2">
+<h3 data-k="h_nani">2. 何をしたら、何が起きましたか</h3>
+<label class="ra hissu"><span data-k="nani">起きたこと</span><textarea name="nani" maxlength="3000" data-kp="nani_ph" placeholder="例：ログインのボタンを押したら、画面が真っ白になって動かなくなりました。"></textarea></label>
+<div class="ni">
+<label class="ra"><span data-k="itsu">いつ頃</span><em data-k="nini">なくても可</em><input type="text" name="itsu" maxlength="60" data-kp="itsu_ph" placeholder="例：今日の夜9時ごろ"></label>
+<label class="ra"><span data-k="ver">アプリの版</span><em data-k="wakareba">分かれば</em><input type="text" name="ver" maxlength="40" placeholder="例：1.2.0"></label>
+</div>
+</div>
+
+<div class="dan2">
+<h3 data-k="h_fairu">3. 写真・画面の録画</h3>
+<p class="se" data-k="fairu_se">あると、とても助かります（なくても大丈夫です）。画像か動画（mp4・mov）を 3つまで、1つ 20MB まで。</p>
+<label class="b1 s erabu"><span data-k="fairu_erabu">＋ 写真・録画を選ぶ</span><input type="file" id="file" accept="image/*,video/mp4,video/quicktime,video/webm,.heic,.mov,.mp4" multiple></label>
+<ul class="fl" id="fl"></ul>
+</div>
+
+<div class="dan2">
+<h3 data-k="h_kishu">4. お使いの機械</h3>
+<p class="se" data-k="kishu_se">自動で入れました。違っていたら直してください。</p>
+<div class="ni">
+<label class="ra"><span data-k="os">機種・OS</span><input type="text" name="os" maxlength="80"></label>
+<label class="ra"><span data-k="browser">ブラウザ</span><input type="text" name="browser" maxlength="80"></label>
+<label class="ra"><span data-k="gamen">画面の大きさ</span><input type="text" name="gamen" maxlength="40"></label>
+<label class="ra"><span data-k="kotoba">言葉</span><input type="text" name="kotoba" maxlength="40"></label>
+</div>
+</div>
+
+<div class="dan2">
+<h3 data-k="h_mail">5. 返事が欲しい方だけ</h3>
+<label class="ra" style="margin:0"><span data-k="mail">連絡先のメール</span><em data-k="nini">なくても可</em><input type="email" name="mail" maxlength="254" autocomplete="email" inputmode="email"></label>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
+</div>
+
+<div class="okuru"><button type="submit" class="b1" id="okuru" data-k="okuru">この内容で送る</button></div>
+<p class="msg" id="msg" role="status"></p>
+<ul class="chu">
+<li data-k="chu1">送っていただいた内容は、不具合を直すためだけに使います。</li>
+<li data-k="chu2">写真や録画に、パスワードなど人に見せたくない物が写っていないか、送る前にご確認ください。</li>
+<li data-k="chu3">メールを書いた方には、直った時などにご連絡することがあります。</li>
+</ul>
+</form>
+
+<div class="dan2 sumi" id="sumi" hidden>
+<p class="big" data-k="sumi">受け取りました。ありがとうございます！</p>
+<p style="margin:0" data-k="sumi2">担当の者が確かめて、直していきます。</p>
+<span class="ban" id="ban"></span><br>
+<button type="button" class="b1 s" id="mou" data-k="mou">もう1つ送る</button>
+</div>
+
+<div class="mark" style="margin-top:56px"><img class="l" src="../img/kai_logo.png" alt="KAI" style="width:min(200px,50vw)"></div>
+<footer><span class="nanori" data-k="nanori">大阪の、声と言の葉の小さな会社　KAI Lab</span>© KAI Lab<span class="toi1"><a href="../" data-k="top2">KAI Lab のトップ</a></span><span class="toi1"><span data-k="toi">お問い合わせ：</span><a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></span></footer>
+</main>
+<script>
+(function(){
+var U="https://script.google.com/macros/s/AKfycbxZZiC4G52Q4K47AMjWBpLf-L9aSz2B5EU5XOB_8VrP5C89b3O-MxUjdhTyxo_9EuQD/exec";
+var MAX=20*1024*1024, KAKERA=4*1024*1024, KAZU=3;
+var SOFT=[["enything","縁ything","Enything"],["babel","バベル","Babel"],["kotodama","言霊","Kotodama"],["dokudan","独壇場","Dokudan"],["benten","弁天","Benten"],["gijiroku","超議事録","Chogijiroku"],["kai_account","KAIアカウント","KAI Account"],["site","このサイト","This website"],["sonota","その他","Other"]];
+var EN={top:"Top",h1:"Report a bug",lead:"Found something not working right? Let us know here. Our team will look into it and fix it.",
+ h_soft:"1. Which app?",h_nani:"2. What did you do, and what happened?",nani:"What happened",nani_ph:"e.g. I pressed the login button and the screen went blank.",
+ itsu:"When",itsu_ph:"e.g. around 9 pm today",ver:"App version",wakareba:"if you know",nini:"optional",
+ h_fairu:"3. Screenshots or screen recordings",fairu_se:"Very helpful, but optional. Up to 3 images or videos (mp4, mov), 20MB each.",fairu_erabu:"+ Choose photos / videos",
+ h_kishu:"4. Your device",kishu_se:"Filled in automatically. Please correct it if it's wrong.",os:"Device / OS",browser:"Browser",gamen:"Screen size",kotoba:"Language",
+ h_mail:"5. Only if you'd like a reply",mail:"Your email",okuru:"Send report",
+ chu1:"We only use what you send to fix the problem.",chu2:"Please make sure no passwords or private information appear in your screenshots or videos.",chu3:"If you leave your email, we may contact you, for example when it's fixed.",
+ sumi:"Received. Thank you!",sumi2:"Our team will check it and work on a fix.",mou:"Send another",nanori:"A small voice-and-words company in Osaka — KAI Lab",top2:"KAI Lab home",toi:"Contact: ",
+ ban:"Ticket ",okuri:"Sending…",okuri2:"Sending… ",kesu:"Remove",
+ e:"Couldn't send. Please wait a moment and try again.",e_soft:"Please choose the app.",e_nani:"Please describe what happened.",e_mail:"Please check your email address.",
+ e_ookii:"Each file must be 20MB or less.",e_kata:"Only images or videos (mp4, mov) can be sent.",e_kazu:"Up to 3 files.",e_renda:"Too many reports in a short time. Please wait a while.",
+ e_konzatsu:"We're busy right now. Please try again in a few minutes.",e_kyou:"We've received too many reports today. Please try again tomorrow."};
+var JA={ban:"受付番号 ",okuri:"送っています…",okuri2:"送っています… ",kesu:"外す",
+ e:"送れませんでした。少し待って、もう一度お試しください。",e_soft:"どのソフトか選んでください。",e_nani:"起きたことを書いてください。",e_mail:"メールアドレスをご確認ください。",
+ e_ookii:"1つ 20MB までです。",e_kata:"送れるのは画像か動画（mp4・mov）です。",e_kazu:"3つまでです。",e_renda:"続けて送られています。しばらく待ってからお試しください。",
+ e_konzatsu:"ただいま混みあっています。数分おいてお試しください。",e_kyou:"今日はたくさん届いたため、受付を止めています。明日お試しください。"};
+var en=/[?&]lang=en\b/.test(location.search), L=en?"en":"ja", T=en?EN:JA;
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+if(en){
+ document.documentElement.lang="en";document.title="Report a bug | KAI Lab";
+ $$("[data-k]").forEach(function(e){var v=EN[e.getAttribute("data-k")];if(v!=null)e.textContent=v});
+ $$("[data-kp]").forEach(function(e){var v=EN[e.getAttribute("data-kp")];if(v!=null)e.placeholder=v});
+ var lg=$("#lang");lg.textContent="日本語";var q0=(location.search.match(/[?&]soft=([a-z_]+)/)||[])[1];lg.href="./"+(q0?"?soft="+q0:"");
+}else{var q1=(location.search.match(/[?&]soft=([a-z_]+)/)||[])[1];if(q1)$("#lang").href="?lang=en&soft="+q1}
+var t0=Date.now(), cid="";
+try{cid=localStorage.getItem("kai_koe_cid")||"";if(!cid){cid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("kai_koe_cid",cid)}}catch(e){cid=Math.random().toString(36).slice(2)}
+// ソフト（?soft= で初めから選ぶ）
+var hajime=(location.search.match(/[?&]soft=([a-z_]+)/)||[])[1]||"";
+var sw=$("#sw");
+SOFT.forEach(function(s){var lb=document.createElement("label");var r=document.createElement("input");r.type="radio";r.name="soft";r.value=s[0];if(s[0]===hajime)r.checked=true;
+ lb.appendChild(r);lb.appendChild(document.createTextNode(en?s[2]:s[1]));sw.appendChild(lb)});
+// 機械を自動で
+function kishu(){var u=navigator.userAgent||"",os="",br="",m;
+ if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)){m=u.match(/OS (\d+)[_.](\d+)/);os=(/iPad/.test(u)||/Macintosh/.test(u)?"iPad":"iPhone")+(m?" iOS "+m[1]+"."+m[2]:"")}
+ else if(/Android/.test(u)){m=u.match(/Android ([\d.]+);?\s*([^;)]*)/);os="Android"+(m?" "+m[1]+(m[2]&&!/^(K|wv)$/.test(m[2].trim())?"・"+m[2].replace(/ Build.*/,"").trim():""):"")}
+ else if(/Windows NT/.test(u))os="Windows"+(/Windows NT 10/.test(u)?" 10/11":"");
+ else if(/Mac OS X/.test(u)){m=u.match(/Mac OS X ([\d_]+)/);os="Mac"+(m?" "+m[1].replace(/_/g,"."):"")}
+ else if(/CrOS/.test(u))os="ChromeOS";else if(/Linux/.test(u))os="Linux";
+ if(/Line\//.test(u))br="LINE";else if(/Edg\//.test(u))br="Edge "+u.match(/Edg\/(\d+)/)[1];else if(/OPR\//.test(u))br="Opera";
+ else if(/SamsungBrowser\/(\d+)/.test(u))br="Samsung "+u.match(/SamsungBrowser\/(\d+)/)[1];else if(/CriOS\/(\d+)/.test(u))br="Chrome "+u.match(/CriOS\/(\d+)/)[1];
+ else if(/FxiOS\/(\d+)/.test(u))br="Firefox "+u.match(/FxiOS\/(\d+)/)[1];else if(/Firefox\/(\d+)/.test(u))br="Firefox "+u.match(/Firefox\/(\d+)/)[1];
+ else if(/Chrome\/(\d+)/.test(u))br="Chrome "+u.match(/Chrome\/(\d+)/)[1];else if(/Version\/([\d.]+).*Safari/.test(u))br="Safari "+u.match(/Version\/([\d.]+)/)[1];
+ var f=$("#f");f.os.value=os;f.browser.value=br;
+ f.gamen.value=(window.screen?screen.width+"×"+screen.height:"")+"（"+window.innerWidth+"×"+window.innerHeight+"）";
+ f.kotoba.value=(navigator.languages&&navigator.languages.slice(0,3).join(", "))||navigator.language||""}
+kishu();
+// 写真・録画
+var fairu=[];
+function fl(){var u=$("#fl");u.textContent="";fairu.forEach(function(x,i){var li=document.createElement("li");var e;
+ if(/^image\//.test(x.type)&&!/heic|heif/.test(x.type)){e=document.createElement("img");e.alt="";e.src=URL.createObjectURL(x)}
+ else if(/^video\//.test(x.type)){e=document.createElement("video");e.muted=true;e.src=URL.createObjectURL(x)}
+ else{e=document.createElement("img");e.alt=""}
+ var s=document.createElement("span");s.textContent=x.name+"（"+(x.size/1048576).toFixed(1)+"MB）";
+ var b=document.createElement("button");b.type="button";b.textContent=T.kesu;b.onclick=function(){fairu.splice(i,1);fl()};
+ li.appendChild(e);li.appendChild(s);li.appendChild(b);u.appendChild(li)})}
+function ok_kata(x){return /^image\//.test(x.type)||/^video\/(mp4|quicktime|webm)/.test(x.type)||/\.(jpe?g|png|webp|heic|heif|gif|mp4|mov|webm)$/i.test(x.name)}
+$("#file").addEventListener("change",function(){var fs=Array.prototype.slice.call(this.files||[]);this.value="";msg("");
+ for(var i=0;i<fs.length;i++){if(fairu.length>=KAZU){msg(T.e_kazu,1);break}if(fs[i].size>MAX){msg(T.e_ookii,1);continue}if(!ok_kata(fs[i])){msg(T.e_kata,1);continue}fairu.push(fs[i])}fl()});
+// 送る
+function msg(s,err){var m=$("#msg");m.textContent=s;m.className="msg"+(err?" err":"")}
+function b64(blob){return new Promise(function(ok,ng){var r=new FileReader();r.onload=function(){var s=String(r.result);ok(s.slice(s.indexOf(",")+1))};r.onerror=ng;r.readAsDataURL(blob)})}
+function post(o){return fetch(U,{method:"POST",body:JSON.stringify(o)}).then(function(r){return r.json()})}
+var f=$("#f");
+f.addEventListener("submit",function(ev){ev.preventDefault();
+ var soft=(f.querySelector("input[name=soft]:checked")||{}).value||"",nani=f.nani.value.trim(),mail=f.mail.value.trim();
+ if(!soft)return msg(T.e_soft,1);
+ if(nani.length<2)return msg(T.e_nani,1);
+ if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))return msg(T.e_mail,1);
+ var o={a:"fu_hajime",soft:soft,ver:f.ver.value.trim(),nani:nani,itsu:f.itsu.value.trim(),mail:mail,l:L,hp:f.hp.value,t:Date.now()-t0,cid:cid,
+  kishu:{os:f.os.value.trim(),browser:f.browser.value.trim(),gamen:f.gamen.value.trim(),kotoba:f.kotoba.value.trim(),ua:(navigator.userAgent||"").slice(0,300)},
+  fairu:fairu.map(function(x){return {na:x.name,kata:(x.type||"").split(";")[0],ookisa:x.size}})};
+ var btn=$("#okuru");btn.disabled=true;msg(T.okuri);
+ var zen=fairu.reduce(function(a,x){return a+x.size},0)||1,okutta=0;
+ post(o).then(function(r){if(!r.ok||r.damari||!r.id)return r;var id=r.id,n=r.kakera||KAKERA,j=0,i=0;
+  function tsugi(){
+   if(j>=fairu.length)return post({a:"fu_owari",id:id});
+   var x=fairu[j];
+   if(i*n>=x.size){j++;i=0;return tsugi()}
+   msg(T.okuri2+Math.round(okutta*100/zen)+"%");
+   var c=x.slice(i*n,Math.min(x.size,(i+1)*n));
+   return b64(c).then(function(s){return post({a:"fu_kakera",id:id,j:j,i:i,b64:s})}).then(function(k){if(!k.ok)return k;okutta+=c.size;i++;return tsugi()})}
+  return tsugi()})
+ .then(function(r){btn.disabled=false;
+  if(r&&r.ok){f.hidden=true;$("#sumi").hidden=false;$("#ban").textContent=r.ban?T.ban+r.ban:"";$("#ban").hidden=!r.ban;msg("");window.scrollTo(0,$("#sumi").offsetTop-20);return}
+  msg(T["e_"+(r&&r.err)]||T.e,1)})
+ .catch(function(){btn.disabled=false;msg(T.e,1)});
+});
+$("#mou").addEventListener("click",function(){var s=(f.querySelector("input[name=soft]:checked")||{}).value;f.reset();fairu=[];fl();kishu();
+ if(s)f.querySelector("input[value="+s+"]").checked=true;t0=Date.now();f.hidden=false;$("#sumi").hidden=true});
+})();
+</script>
+</body>
+</html>

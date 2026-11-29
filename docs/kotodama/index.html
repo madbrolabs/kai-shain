@@ -69,6 +69,7 @@
     <a class="btn" href="../beta/#kotodama" data-en="Back to the beta page">ベータの頁へ</a>
   </section>
 
+  <p style="text-align:center;margin:28px 0 0"><a class="btn" id="fuguai" href="../fuguai/?soft=kotodama" data-en="Report a bug">🛠 不具合の報告</a></p>
   <p class="chui" style="margin-top:28px"><a href="../beta/#kotodama" data-en="Back to the beta page">← ベータの頁へ戻る</a></p>
 </main>
 <script src="../babel/qrcode.js"></script>
@@ -80,6 +81,7 @@
     document.documentElement.lang = 'en';
     document.title = 'Kotodama Engine (Android) download';
     document.querySelectorAll('[data-en]').forEach(function (e) { e.textContent = e.getAttribute('data-en'); });
+    document.getElementById('fuguai').href = '../fuguai/?soft=kotodama&lang=en';
   }
   var ua = navigator.userAgent || '';
   var android = /Android/i.test(ua);
