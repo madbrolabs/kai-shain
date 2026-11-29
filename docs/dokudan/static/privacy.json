@@ -1,7 +1,7 @@
 {
  "ja": {
   "title": "プライバシーポリシー",
-  "ban": "版 1.1（2026年11月29日）",
+  "ban": "版 1.2（2026年11月30日）",
   "mae": "独壇場（DOKUDAN）は、KAI Lab Japan が作る配信の場です。縁ything（エニシ）の印で入ります。ここでは、独壇場が集める物・使い方・消し方を、やさしい言葉で書きます。",
   "sections": [
    {
@@ -20,9 +20,10 @@
    {
     "h": "提供は、ご本人が押した時だけ",
     "li": [
-     "コメントの字・配信の声と字幕・投票を、会社のデータづくりに使うのは、ご本人が画面で中身を見て「提供する」を押した時だけです。",
-     "押さなくても、見る・参加することは出来ます（お礼のポイントが付かないだけです）。",
-     "提供したデータからは、名前や番号を機械で伏せます。"
+     "協力を選んだ会話（声と文字）は、名前などを消したうえで、AI づくり・言葉の研究・音楽などの素材をはじめ、さまざまな用途で使える形でお預かりし、必要としている所へ届けます。その収益は、協力した方へのお礼（ポイント）に回します。",
+     "協力するのは、ご本人が画面で中身（コメントの字・配信の声と字幕・投票・素材広場に「全部」で出した音）を見て「承認する」を押した時だけです。承認は最初の1回だけで、説明の中身を変えた時だけ、もう一度お見せします。",
+     "押さなくても、見ることは出来ます（参加とお礼のポイントは、押した人だけです）。協力は、いつでも切れます。",
+     "名前や番号は、機械で伏せてから使います。"
     ]
    },
    {
@@ -95,7 +96,7 @@
  },
  "en": {
   "title": "Privacy Policy",
-  "ban": "Version 1.1 (November 29, 2026)",
+  "ban": "Version 1.2 (November 30, 2026)",
   "mae": "DOKUDAN is a live streaming space made by KAI Lab Japan. You sign in with your Enything (Enishi) account. This page explains, in plain words, what DOKUDAN collects, how it is used, and how to delete it.",
   "sections": [
    {
@@ -114,9 +115,10 @@
    {
     "h": "Contributing data only when you tap",
     "li": [
-     "Your comment text, stream voice and captions, and votes are used for our data work only after you see the list on screen and tap \"Contribute\".",
-     "You can still watch and join without tapping (you just do not get the thank-you points).",
-     "Names and numbers are masked by machine in contributed data."
+     "If you choose to cooperate, your conversations (voice and text) have names and other details removed, and are kept in a form that can be used for many purposes — including building AI, language research, and material for music — and delivered to those who need them. The proceeds go back to the people who cooperated as thank-you points.",
+     "We use them only after you see the list on screen (comment text, stream voice and captions, votes, and sounds you put in the Sound Plaza as \"All\") and tap \"Approve\". You approve only once; we show the explanation again only when its content changes.",
+     "You can still watch without tapping (joining in and thank-you points are only for people who approve). You can turn cooperation off any time.",
+     "Names and numbers are masked by machine before use."
     ]
    },
    {
