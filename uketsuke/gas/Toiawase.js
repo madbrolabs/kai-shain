@@ -4,8 +4,8 @@
  *
  * 公開の口（社員ページの入口から呼ぶ）
  *   POST {a:"toiawase", namae, mail, id, hito, cid, hp, t}  … 表「合言葉の問い合わせ」に1行足すだけ（ここではメールを送らない）
- * 管理の口（鍵 BU_KANRI_KEY が要る・社長の PC の見張り atsume/toiawase_mihari.py が呼ぶ）
- *   {cmd:"toi_list"}                         … まだ済んでいない行（状態＝受付・決裁待ち）
+ * 管理の口（鍵 BU_KANRI_KEY が要る・社長の PC の見張り atsume/toiawase_mihari.py が呼ぶ・2026-11-30 決裁ボタン廃止で総務部へ送る形）
+ *   {cmd:"toi_list"}                         … まだ済んでいない行（状態＝受付・決裁待ち・総務部へ）
  *   {cmd:"toi_kaku", r, mail, joutai, kessai, memo} … 行の状態を書く
  *   {cmd:"toi_okuru", r, mail, kenmei, honbun} … その行のアドレスへメールを送り「送った」と書く（本文は表に残さない）
  * ID・合言葉の値は表に書かない（メールの本文にだけ入る）。
@@ -66,7 +66,7 @@ function ta_kanri_(d) {
     var out = [];
     v.forEach(function (x, i) {
       var j = String(x[5]);
-      if (j !== '受付' && j !== '決裁待ち') return;
+      if (j !== '受付' && j !== '決裁待ち' && j !== '総務部へ') return;   // 総務部へ＝社長の答え待ち（主任が --ok などで答える）
       out.push({ r: i + 2, nichiji: x[0] instanceof Date ? ta_jikoku_(x[0]) : String(x[0]),
                  namae: String(x[1]), mail: String(x[2]), id: String(x[3]), hito: String(x[4]), joutai: j, kessai: String(x[6]) });
     });
