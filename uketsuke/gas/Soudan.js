@@ -8,6 +8,8 @@
 
 var SD_NE = 'https://generativelanguage.googleapis.com/v1beta/models/';
 var SD_MODELS = ['gemini-3.5-flash', 'gemini-3.5-flash-lite'];   // 上から順に試す（プロパティ GEMINI_MODEL があればそれを先に）
+// モデルごとの考える量の設定（lite は thinkingBudget:0 を 400 で断るので thinkingLevel。知らないモデルには付けない）
+var SD_KANGAE = { 'gemini-3.5-flash': { thinkingBudget: 0 }, 'gemini-3.5-flash-lite': { thinkingLevel: 'low' } };
 var SD_Q_MAX = 400;            // 1回に聞ける字数（長すぎる分は切る）
 var SD_HIST_MAX = 6;           // 前の話をいくつまで渡すか
 var SD_HIST_MOJI = 600;        // 前の話1つの字数
@@ -48,7 +50,7 @@ function bu_soudan_(d) {
   var req = {
     systemInstruction: { parts: [{ text: sd_oshie_(l) }] },
     contents: contents,
-    generationConfig: { temperature: 0.3, maxOutputTokens: 700, thinkingConfig: { thinkingBudget: 0 } }
+    generationConfig: { temperature: 0.3, maxOutputTokens: 700 }
   };
   var kotae = sd_yobu_(kagi, req);
   if (!kotae) return { ok: false, err: 'ai' };
@@ -66,9 +68,12 @@ function sd_yobu_(kagi, req) {
   var mae = PropertiesService.getScriptProperties().getProperty('GEMINI_MODEL');
   var models = (mae ? [mae] : []).concat(SD_MODELS.filter(function (m) { return m !== mae; }));
   for (var i = 0; i < models.length; i++) {
+    var gc = JSON.parse(JSON.stringify(req.generationConfig || {}));
+    if (SD_KANGAE[models[i]]) gc.thinkingConfig = SD_KANGAE[models[i]];
+    var body = { systemInstruction: req.systemInstruction, contents: req.contents, generationConfig: gc };
     var r = UrlFetchApp.fetch(SD_NE + models[i] + ':generateContent', {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-      headers: { 'x-goog-api-key': kagi }, payload: JSON.stringify(req)
+      headers: { 'x-goog-api-key': kagi }, payload: JSON.stringify(body)
     });
     var code = r.getResponseCode();
     if (code >= 200 && code < 300) {
