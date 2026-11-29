@@ -1,0 +1,39 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "jp.madbrolab.enything",
+      "sha256_cert_fingerprints": [
+        "39:9F:C3:11:74:46:47:0E:B5:F2:B5:D3:53:8E:70:F5:2D:BE:FD:30:35:B7:55:57:B2:65:23:7A:B0:7D:C1:A2",
+        "78:E7:71:3E:EB:66:37:93:C0:5F:73:91:AC:34:6F:72:58:16:7A:B1:66:0D:64:3C:7D:1C:E7:5E:89:BF:AB:09"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "jp.madbro.ribaberu",
+      "sha256_cert_fingerprints": [
+        "48:E5:25:2B:C1:C9:3A:26:F7:86:1E:9A:11:6D:7E:FD:69:34:56:F4:CB:0D:0E:60:2C:8F:B7:13:B4:A6:97:45"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "jp.madbro.ribaberu.koushiki",
+      "sha256_cert_fingerprints": [
+        "8A:3D:04:31:1D:25:15:0C:ED:F9:43:D4:05:B6:4A:91:21:38:2B:30:08:EE:BE:BF:95:A8:37:E9:6E:98:E7:64"
+      ]
+    }
+  }
+]
