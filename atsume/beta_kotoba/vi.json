@@ -122,6 +122,7 @@
       "ask": "Hãy chạm nút ghi âm một lần trong một cuộc họp. Xong rồi xem bản tóm tắt nhận được, nếu có chỗ khó hiểu, hãy góp ý một câu qua mục “Đề xuất cải tiến” trong ứng dụng."
     },
     "dokudan": {
+      "join_note": "DOKUDAN dùng chung nhóm thử nghiệm của Enything. Nếu bạn đã tham gia nhóm Enything hoặc Babel, hãy bỏ qua ① và làm ②.",
       "small": "DOKUDAN",
       "name": "DOKUDAN",
       "short": "DOKUDAN",

@@ -123,6 +123,7 @@
       "ask": "회의나 미팅에서 한 번 녹음 버튼을 눌러 주세요. 끝나면 도착한 요약을 보고, 알기 어려운 곳이 있으면 앱의 ‘개선 요청’으로 한마디 남겨 주세요."
     },
     "dokudan": {
+      "join_note": "DOKUDAN은 Enything 테스터 그룹을 함께 씁니다. 이미 Enything 또는 Babel 그룹에 가입했다면 ①은 건너뛰고 ②로 가세요.",
       "small": "DOKUDAN",
       "name": "DOKUDAN (독단장)",
       "short": "DOKUDAN",

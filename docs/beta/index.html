@@ -192,7 +192,7 @@ x.onclick=function(){o.hidden=true;try{localStorage.setItem(K,"0")}catch(e){}};}
 <a href="#babel"><img src="../img/p/tsuuyaku_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">ベータ参加受付中</span></div><b>バベル（Babel）</b><small>話した言葉が、相手の言葉で同時に出る通訳アプリ。</small><span class="yaji">見る ↓</span></div></a>
 <a href="#enishi"><img src="../img/beta/enishi_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">ベータ参加受付中</span></div><b>縁ything（エニシ）</b><small>翻訳つきの LINE みたいな連絡アプリ。</small><span class="yaji">見る ↓</span></div></a>
 <a href="#kotodama"><img src="../img/beta/kotodama_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu jb">準備中・近日ひらきます</span></div><b>言霊（録音君）</b><small>会議や現場の声を録る、超議事録の録音アプリ。</small><span class="yaji">見る ↓</span></div></a>
-<a href="#dokudan"><img src="../img/beta/dokudan_feature.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu jb">準備中・近日ひらきます</span></div><b>独壇場（DOKUDAN）</b><small>ウケた一言が、金になる。配信と大喜利で遊べる場所。</small><span class="yaji">見る ↓</span></div></a>
+<a href="#dokudan"><img src="../img/beta/dokudan_feature.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">ベータ参加受付中</span></div><b>独壇場（DOKUDAN）</b><small>ウケた一言が、金になる。配信と大喜利で遊べる場所。</small><span class="yaji">見る ↓</span></div></a>
 </div>
 
 <!-- ───── バベル ───── -->
@@ -325,7 +325,7 @@ x.onclick=function(){o.hidden=true;try{localStorage.setItem(K,"0")}catch(e){}};}
 <!-- ───── 独壇場 ───── -->
 <section class="app" id="dokudan">
 <h2><small>DOKUDAN</small>独壇場（DOKUDAN）</h2>
-<div class="yoko"><span class="fu jb">参加の受付は準備中・近日ひらきます</span><span class="fu jb">iPhone 版は準備中</span></div>
+<div class="yoko"><span class="fu ok">ベータ参加受付中（Android）</span><span class="fu jb">iPhone 版は準備中</span></div>
 <p class="hitokoto">ウケた一言が、金になる。<br>配信と大喜利、切り抜きで遊べる場所。</p>
 <div class="atama"><img src="../img/beta/dokudan_feature.jpg" alt="独壇場 ウケた一言が、主役になる。" loading="lazy"></div>
 <div class="shashin gamen">
@@ -341,13 +341,22 @@ x.onclick=function(){o.hidden=true;try{localStorage.setItem(K,"0")}catch(e){}};}
 </ul>
 <p class="onegai"><b>テスターにお願いしたい事：</b>配信を1回見て、コメントを1つ書いて、変な所があればアプリの感想ボタンから教えてください。</p>
 <div class="tok"><b>独壇場だけの特典：ベータポイントとベータランキング</b><p>遊ぶほどベータポイントがたまり、ベータランキングに載ります。上位の方は、正式に出た時に高いランクから始められます。</p><p class="chui">ポイントがもらえるのは、データ協力をしてくださった方だけです。現金のお礼はありません。ベータが終わったら、ポイントはリセットされます。</p></div>
-<!-- 控え（まだ出さない）：独壇場の Play の参加リンク https://play.google.com/apps/testing/jp.madbrolab.dokudan は審査待ち（2026-11-29）。通ったと主任から届いたら、下の「準備中」を参加ボタン（①集まり ②テスターになる）に替える -->
-
-<div class="sanka"><div class="mada"><span class="fu jb">準備中・近日ひらきます</span><p>参加の受付が始まったら、このページでお知らせします。</p></div></div>
+<div class="sanka">
+<details>
+<summary>独壇場のベータに参加する</summary>
+<div class="te">
+<ol>
+<li><b>① テスターの集まりに入る</b><span>個人の Google アカウント（Gmail）で開き、「グループに参加」を押します。</span><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">縁ything テスターの集まり</a></li>
+<li><b>② テスターになる（Android）</b><span>「テスターになる」を押した後、Google Play から入れます。</span><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">テスターになる</a></li>
+</ol>
+<p class="chui">会社や学校のアカウントでは開けない場合があります。個人の Google アカウント（Gmail）でお試しください。iPhone 版は準備中・近日ひらきます。<br>独壇場は縁ything のテスターの集まりを使います。縁ything かバベルの集まりにもう入っている方は、①は飛ばして②へ進んでください。</p>
+</div>
+</details>
+</div>
 <!--touroku_dokudan-->
 <form class="touroku" id="touroku-dokudan" data-basho="dokudan" data-app="dokudan" novalidate>
 <h3>独壇場（DOKUDAN）の案内をメールで受け取る</h3>
-<p>参加の受付が始まったら、メールでお知らせします。</p>
+<p>新しい版が出た時などに、メールでお知らせします。</p>
 <label class="tm"><span>メールアドレス</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
 <fieldset><legend>お使いのスマホ</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
 <div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>

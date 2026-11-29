@@ -53,7 +53,8 @@ APPS = {
     },
     "dokudan": {
         "group": "https://groups.google.com/g/enishi-testers",   # 言霊・独壇場は enishi/babel の集まりで通る（主任 2026-11-29）
-        "play": "https://play.google.com/apps/testing/jp.madbrolab.dokudan", "play_open": False,   # 審査待ち（2026-11-29）
+        "play": "https://play.google.com/apps/testing/jp.madbrolab.dokudan", "play_open": True,   # 2026-11-29 10:49 公開（独壇場主任）
+        "group_app": "enishi",   # 集まりのボタンの名前は縁ything の物（行き先が enishi-testers なので）
         "ios": None, "ios_open": False,
         "thumb": "img/beta/dokudan_feature.jpg", "atama": "img/beta/dokudan_feature.jpg",
         "photos": ["img/beta/dokudan_g1.jpg", "img/beta/dokudan_g2.jpg", "img/beta/dokudan_g3.jpg"], "gamen": "gamen",
@@ -376,7 +377,7 @@ def tsukuru(l, T, langs, style):
             tok = f'<div class="tok"><b>{e(C["tok"]["b"])}</b>{ps}</div>\n'
         if A["play_open"]:
             J = T["join"]
-            steps = [f'<li><b>{e(J["s1_b"])}</b><span>{e(J["s1_span"])}</span><a class="btn" href="{A["group"]}" target="_blank" rel="noopener">{e(J["btn_group"].replace("{app}", C["short"]))}</a></li>',
+            steps = [f'<li><b>{e(J["s1_b"])}</b><span>{e(J["s1_span"])}</span><a class="btn" href="{A["group"]}" target="_blank" rel="noopener">{e(J["btn_group"].replace("{app}", T["apps"][A.get("group_app", key)]["short"]))}</a></li>',
                      f'<li><b>{e(J["s2_b"])}</b><span>{e(J["s2_span"])}</span><a class="btn" href="{A["play"]}" target="_blank" rel="noopener">{e(J["btn_tester"])}</a></li>']
             if A["ios_open"]:
                 steps.append(f'<li><b>{e(J["s3_b"])}</b><span>{e(J["s3_span"])}</span><a class="btn" href="{A["ios"]}" target="_blank" rel="noopener">{e(J["btn_ios"])}</a></li>')
