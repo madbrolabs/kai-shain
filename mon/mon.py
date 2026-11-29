@@ -620,6 +620,11 @@ def main() -> None:
         shanai.tsukeru(app)
     except Exception as e:
         log(f"社内向けの資料を付けられませんでした {e!r}")
+    try:  # アドオン：KAIアカウントの受け口への道（kai_account_michi.py・/kai/hairu・kagi・watashi・hajime だけ・受け口＝kai_account/server.py）。kai.py より先に付ける
+        import kai_account_michi
+        kai_account_michi.tsukeru(app)
+    except Exception as e:
+        log(f"KAIアカウントの道を付けられませんでした {e!r}")
     try:  # アドオン：ID とパスワードの入口（kai.py・/kai/・ID の表＝内緒の場所/kai_id.json・入/切＝内緒の場所/kai_id_settei.json）。亀井ページより先に付ける
         import kai
         kai.tsukeru(app)

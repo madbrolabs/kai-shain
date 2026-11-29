@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- KAIアカウントの入口（ブラウザ）の見本：Google のボタン（GIS）と Apple のボタン（Sign in with Apple JS）→ KAI の札 → 初めての時だけ1画面。
+     使う時に書き換える所（各アプリの内緒の設定から入れる。公開の頁に受け口の住所をそのまま書かない約束なら、アプリのサーバーから渡す）：
+       KAI_URL         受け口の住所（例 https://<受け口の住所>/kai）
+       GOOGLE_CLIENT   KAI の Google の Web 用の札の番号
+       APPLE_SERVICES  KAI の Apple の Services ID
+       APPLE_REDIRECT  Apple に登録した戻り先（この頁の https の住所）
+     この頁の住所は、受け口の settei.json の modori_ok に入っている所（kailab.co.jp など）に置く。 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAI に入る</title>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
+<style>
+  body { margin:0; font:17px/1.6 system-ui,sans-serif; display:flex; justify-content:center; padding:40px 16px; }
+  main { max-width:360px; width:100%; display:flex; flex-direction:column; gap:14px; align-items:stretch; }
+  #apple { height:44px; cursor:pointer; }
+  #jou { color:#5b6273; min-height:1.5em; }
+</style>
+</head>
+<body>
+<main>
+  <div id="google"></div>
+  <div id="apple" data-color="black" data-border="false" data-type="sign-in"></div>
+  <p id="jou"></p>
+</main>
+<script>
+var KAI_URL = 'https://<受け口の住所>/kai';
+var GOOGLE_CLIENT = '<Google の Web 用の札>.apps.googleusercontent.com';
+var APPLE_SERVICES = '<Apple の Services ID>';
+var APPLE_REDIRECT = location.origin + location.pathname;
+var APP = 'kotodama';   // どのアプリから入ったか（記録だけ）
+
+function nonceTsukuru() {
+  var a = new Uint8Array(16); crypto.getRandomValues(a);
+  return Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+}
+async function sha256hex(s) {
+  var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+}
+
+// 受け口へ本人の印を送り、KAI の札をもらう
+async function hairu(saki, idToken, nonce) {
+  var r = await fetch(KAI_URL + '/hairu', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ saki: saki, id_token: idToken, nonce: nonce, app: APP }) });
+  var j = await r.json();
+  if (!j.ok) { document.getElementById('jou').textContent = '入れませんでした（' + j.err + '）'; return; }
+  try { localStorage.setItem('kai_fuda', j.kai_fuda); } catch (e) {}
+  if (!j.hajime_zumi) {   // 初めての人だけ1画面。済むとこの頁へ #kai=ok で戻る
+    location.href = KAI_URL + '/hajime?modori=' + encodeURIComponent(location.origin + location.pathname)
+      + '&kotoba=' + encodeURIComponent((navigator.language || 'ja').slice(0, 2)) + '#fuda=' + j.kai_fuda;
+    return;
+  }
+  document.getElementById('jou').textContent = '入りました';
+}
+
+(async function () {
+  var gNonce = nonceTsukuru(), aNonce = nonceTsukuru();
+  window.addEventListener('load', function () {
+    google.accounts.id.initialize({ client_id: GOOGLE_CLIENT, nonce: gNonce,
+      callback: function (r) { hairu('google', r.credential, gNonce); } });
+    google.accounts.id.renderButton(document.getElementById('google'), { theme: 'outline', size: 'large', width: 320 });
+  });
+  AppleID.auth.init({ clientId: APPLE_SERVICES, scope: 'email', redirectURI: APPLE_REDIRECT, usePopup: true,
+                      nonce: await sha256hex(aNonce) });   // Apple へは sha256 を渡す。受け口へは元の字
+  document.getElementById('apple').addEventListener('click', async function () {
+    try {
+      var r = await AppleID.auth.signIn();
+      hairu('apple', r.authorization.id_token, aNonce);
+    } catch (e) { document.getElementById('jou').textContent = 'Apple で入れませんでした'; }
+  });
+  if (location.hash === '#kai=ok') document.getElementById('jou').textContent = '入りました';
+})();
+</script>
+</body>
+</html>

@@ -215,6 +215,13 @@ function bu_kanri_(d) {
     var e1 = bu_shibori_(rows, d);
     return { ok: true, kazu: e1.length, hito: e1.map(function (x) { return { mail: x.mail, l: x.l, apps: x.apps, kikai: x.kikai, tameshi: x.tameshi }; }) };
   }
+  if (d.cmd === 'kai_sagasu') {   // {mail} KAIアカウントの受け口（kai_account/server.py）が、初めて入った人のベータの印を引き継ぐ時だけ呼ぶ。1人分だけ返す
+    var km = String(d.mail || '').trim().toLowerCase();
+    var kx = null;
+    rows.forEach(function (x) { if (x.mail.toLowerCase() === km) kx = x; });
+    if (!kx || kx.joutai === '停止') return { ok: true, aru: false };
+    return { ok: true, aru: true, apps: kx.apps, kikai: kx.kikai, l: kx.l, tameshi: kx.tameshi };
+  }
   if (d.cmd === 'tameshi') {   // {mail, fuda:true|false} 試しの札を付ける・外す
     var m = String(d.mail || '').trim().toLowerCase();
     var r = bu_sagasu_(sh, col['メール'], m);

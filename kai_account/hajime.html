@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KAI</title>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --fg:#1d2230; --sub:#5b6273; --ac:#1f5fae; --ac2:#164a8a; --line:#e3e6ee; --err:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1218; --card:#181c25; --fg:#e9ecf3; --sub:#a3aabb; --ac:#5b9cff; --ac2:#8fb8ff; --line:#2a3040; --err:#ff8a80; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.65 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","PingFang SC","Malgun Gothic",sans-serif; }
+  html:lang(en) body, html:lang(es) body, html:lang(vi) body { font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif; }
+  html:lang(zh) body { font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; }
+  html:lang(ko) body { font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif; }
+  option[lang=vi], option[lang=es], option[lang=en] { font-family:"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width:520px; margin:0 auto; padding:22px 16px 56px; }
+  .logo { display:inline-block; border:2.5px solid var(--fg); border-radius:999px; padding:2px 18px; font-weight:800; letter-spacing:.12em; }
+  .ue { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  select, input[type=text] { font:inherit; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; width:100%; }
+  .ue select { width:auto; padding:6px 8px; font-size:.9em; }
+  h1 { font-size:1.35em; line-height:1.35; margin:18px 0 4px; }
+  .lead { color:var(--sub); margin:0 0 6px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-top:16px; }
+  label.na { display:block; font-weight:700; margin:14px 0 6px; }
+  label.na:first-child { margin-top:0; }
+  .erabi { display:flex; flex-wrap:wrap; gap:8px; }
+  .erabi label { display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer; }
+  .erabi input { margin:0; }
+  h2 { font-size:1.05em; margin:0 0 8px; }
+  .shou { display:flex; gap:10px; align-items:flex-start; margin:10px 0; cursor:pointer; }
+  .shou input { width:22px; height:22px; margin-top:3px; flex:none; }
+  .chui { color:var(--sub); font-size:.88em; margin:6px 0 0; }
+  button { display:block; width:100%; margin-top:20px; font:inherit; font-size:1.15em; font-weight:700; color:#fff; background:var(--ac); border:0; border-radius:14px; padding:16px 12px; cursor:pointer; }
+  button:disabled { opacity:.6; }
+  .err { color:var(--err); font-weight:700; min-height:1.4em; margin:10px 0 0; }
+  .zumi { text-align:center; font-weight:700; font-size:1.15em; padding:28px 8px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="ue">
+    <span class="logo">KAI</span>
+    <select id="gengo" aria-label="Language">
+      <option value="ja">日本語</option><option value="en">English</option><option value="zh">中文</option>
+      <option value="ko">한국어</option><option value="es" lang="es">Español</option><option value="vi" lang="vi">Tiếng Việt</option>
+    </select>
+  </div>
+
+  <section id="fom" hidden>
+    <h1 data-t="dai"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="card">
+      <label class="na" for="yobina" data-t="yobina"></label>
+      <input type="text" id="yobina" maxlength="30" autocomplete="nickname">
+      <label class="na" data-t="seibetsu"></label>
+      <div class="erabi" id="seibetsu"></div>
+      <label class="na" for="kotoba" data-t="kotoba"></label>
+      <select id="kotoba">
+        <option value="ja">日本語</option><option value="en">English</option><option value="zh">中文</option>
+        <option value="ko">한국어</option><option value="es" lang="es">Español</option><option value="vi" lang="vi">Tiếng Việt</option>
+      </select>
+      <label class="na" for="nendai" data-t="nendai"></label>
+      <select id="nendai"></select>
+    </div>
+    <div class="card">
+      <h2 data-t="shou_dai"></h2>
+      <label class="shou"><input type="checkbox" id="ai"><span data-t="ai"></span></label>
+      <label class="shou"><input type="checkbox" id="kangen"><span data-t="kangen"></span></label>
+      <p class="chui" data-t="ato"></p>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <button id="okuru" data-t="okuru"></button>
+  </section>
+
+  <section id="zumi" class="card zumi" hidden><span data-t="zumi"></span></section>
+  <section id="dame" class="card zumi" hidden><span data-t="fuda_dame"></span></section>
+</main>
+<script>
+(function () {
+  var S = __SETTEI__;
+  var T = {
+    ja: { dai: 'KAIアカウント　はじめに', lead: 'KAI のアプリで使う呼び名などを、ここで1回だけ決めます。2つ目のアプリからは聞きません。',
+      yobina: '呼び名', yobina_ph: '例：たろう', seibetsu: '性別', s: ['男性', '女性', 'その他', '答えない'], kotoba: 'ふだん使う言葉',
+      nendai: '年代（よければ）', n0: '答えない', nd: function (x) { return x === '70' ? '70代以上' : x + '代'; },
+      shou_dai: 'AI の学習と還元について（ここで1回だけ伺います）',
+      ai: '私の声・字・訳を、KAI の AI をよくするために使ってよい。',
+      kangen: 'AI で利益が出た時に、私の分の還元を受け取る。（受け取り先は、還元が始まる時に1回だけ伺います）',
+      ato: 'どちらも、あとから変えられます。', okuru: 'これで始める', zumi: '済みました。アプリへ戻ってください。',
+      fuda_dame: 'アプリから開き直してください。', e_yobina: '呼び名を入れてください。', e_seibetsu: '性別を選んでください。',
+      e_okuru: 'うまく送れませんでした。もう一度押してください。' },
+    en: { dai: 'KAI account — getting started', lead: 'Choose your nickname and a few details once. Other KAI apps will not ask again.',
+      yobina: 'Nickname', yobina_ph: 'e.g. Taro', seibetsu: 'Gender', s: ['Male', 'Female', 'Other', 'Prefer not to say'], kotoba: 'Your main language',
+      nendai: 'Age group (optional)', n0: 'Prefer not to say', nd: function (x) { return x === '70' ? '70s or older' : x + 's'; },
+      shou_dai: 'AI learning and sharing of profits (asked only once, here)',
+      ai: 'KAI may use my voice, text and translations to improve its AI.',
+      kangen: 'When the AI earns a profit, I will receive my share. (We will ask once where to send it when sharing begins.)',
+      ato: 'You can change both later.', okuru: 'Start', zumi: 'All set. Please go back to the app.',
+      fuda_dame: 'Please open this again from the app.', e_yobina: 'Please enter a nickname.', e_seibetsu: 'Please choose an option for gender.',
+      e_okuru: 'Could not send. Please try again.' },
+    zh: { dai: 'KAI 账号——开始使用', lead: '在这里设置一次昵称等信息，其他 KAI 应用将不再询问。',
+      yobina: '昵称', yobina_ph: '例：小明', seibetsu: '性别', s: ['男', '女', '其他', '不愿透露'], kotoba: '常用语言',
+      nendai: '年龄段（可选）', n0: '不愿透露', nd: function (x) { return x === '70' ? '70岁以上' : x + '多岁'; },
+      shou_dai: '关于 AI 学习与收益回馈（只在这里询问一次）',
+      ai: 'KAI 可以使用我的声音、文字和翻译来改进 AI。',
+      kangen: 'AI 产生收益时，我将领取属于我的回馈。（回馈开始时，我们会询问一次领取方式。）',
+      ato: '两项都可以之后更改。', okuru: '开始', zumi: '已完成。请返回应用。',
+      fuda_dame: '请从应用重新打开。', e_yobina: '请输入昵称。', e_seibetsu: '请选择性别选项。',
+      e_okuru: '发送失败，请再试一次。' },
+    ko: { dai: 'KAI 계정 — 시작하기', lead: '닉네임 등을 여기서 한 번만 정합니다. 다른 KAI 앱에서는 다시 묻지 않습니다.',
+      yobina: '닉네임', yobina_ph: '예: 민준', seibetsu: '성별', s: ['남성', '여성', '기타', '답하지 않음'], kotoba: '주로 쓰는 언어',
+      nendai: '연령대(선택)', n0: '답하지 않음', nd: function (x) { return x === '70' ? '70대 이상' : x + '대'; },
+      shou_dai: 'AI 학습과 수익 환원에 대해 (여기서 한 번만 묻습니다)',
+      ai: 'KAI가 AI를 개선하기 위해 내 목소리, 글, 번역을 사용해도 됩니다.',
+      kangen: 'AI로 수익이 나면 내 몫의 환원을 받겠습니다. (받을 곳은 환원이 시작될 때 한 번만 묻습니다.)',
+      ato: '둘 다 나중에 바꿀 수 있습니다.', okuru: '시작하기', zumi: '완료되었습니다. 앱으로 돌아가 주세요.',
+      fuda_dame: '앱에서 다시 열어 주세요.', e_yobina: '닉네임을 입력해 주세요.', e_seibetsu: '성별을 선택해 주세요.',
+      e_okuru: '보내지 못했습니다. 다시 눌러 주세요.' },
+    es: { dai: 'Cuenta KAI: primeros pasos', lead: 'Elige tu apodo y algunos datos una sola vez. Las demás apps de KAI no volverán a preguntar.',
+      yobina: 'Apodo', yobina_ph: 'p. ej. Ana', seibetsu: 'Género', s: ['Hombre', 'Mujer', 'Otro', 'Prefiero no decirlo'], kotoba: 'Tu idioma principal',
+      nendai: 'Edad (opcional)', n0: 'Prefiero no decirlo', nd: function (x) { return x === '70' ? '70 o más' : 'De ' + x + ' a ' + (+x + 9); },
+      shou_dai: 'Aprendizaje de la IA y reparto de beneficios (solo se pregunta una vez, aquí)',
+      ai: 'KAI puede usar mi voz, mis textos y traducciones para mejorar su IA.',
+      kangen: 'Cuando la IA genere beneficios, recibiré mi parte. (Te preguntaremos una vez a dónde enviarla cuando empiece el reparto.)',
+      ato: 'Puedes cambiar ambas cosas más tarde.', okuru: 'Empezar', zumi: 'Listo. Vuelve a la app.',
+      fuda_dame: 'Vuelve a abrir esto desde la app.', e_yobina: 'Escribe un apodo.', e_seibetsu: 'Elige una opción de género.',
+      e_okuru: 'No se pudo enviar. Inténtalo de nuevo.' },
+    vi: { dai: 'Tài khoản KAI — bắt đầu', lead: 'Chọn biệt danh và vài thông tin một lần tại đây. Các ứng dụng KAI khác sẽ không hỏi lại.',
+      yobina: 'Biệt danh', yobina_ph: 'VD: Minh', seibetsu: 'Giới tính', s: ['Nam', 'Nữ', 'Khác', 'Không muốn trả lời'], kotoba: 'Ngôn ngữ chính',
+      nendai: 'Độ tuổi (không bắt buộc)', n0: 'Không muốn trả lời', nd: function (x) { return x === '70' ? 'Từ 70 trở lên' : 'Khoảng ' + x + ' tuổi'; },
+      shou_dai: 'Về việc AI học và chia sẻ lợi nhuận (chỉ hỏi một lần tại đây)',
+      ai: 'KAI được dùng giọng nói, chữ viết và bản dịch của tôi để cải thiện AI.',
+      kangen: 'Khi AI tạo ra lợi nhuận, tôi sẽ nhận phần của mình. (Chúng tôi sẽ hỏi một lần nơi nhận khi bắt đầu chia sẻ.)',
+      ato: 'Bạn có thể thay đổi cả hai sau.', okuru: 'Bắt đầu', zumi: 'Đã xong. Vui lòng quay lại ứng dụng.',
+      fuda_dame: 'Vui lòng mở lại từ ứng dụng.', e_yobina: 'Vui lòng nhập biệt danh.', e_seibetsu: 'Vui lòng chọn giới tính.',
+      e_okuru: 'Không gửi được. Vui lòng thử lại.' }
+  };
+  var SEI = ['otoko', 'onna', 'sonota', 'kotaenai'], NEN = ['', '10', '20', '30', '40', '50', '60', '70'];
+  var $ = function (i) { return document.getElementById(i); };
+  var nav = String(navigator.language || 'ja').slice(0, 2).toLowerCase();
+  var L = T[S.kotoba] ? S.kotoba : (T[nav] ? nav : 'ja');
+
+  var fuda = '';
+  var m = /[#&]fuda=([A-Za-z0-9._-]+)/.exec(location.hash || '');
+  if (m) {
+    fuda = m[1];
+    try { sessionStorage.setItem('kai_fuda', fuda); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  } else {
+    try { fuda = sessionStorage.getItem('kai_fuda') || ''; } catch (e) {}
+  }
+
+  function nuru() {
+    var t = T[L];
+    document.documentElement.lang = L;
+    document.title = t.dai;
+    $('gengo').value = L;
+    document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t[e.getAttribute('data-t')]; });
+    $('yobina').placeholder = t.yobina_ph;
+    var sel = (document.querySelector('input[name=sei]:checked') || {}).value;
+    $('seibetsu').innerHTML = '';
+    SEI.forEach(function (v, i) {
+      var lb = document.createElement('label'), r = document.createElement('input'), sp = document.createElement('span');
+      r.type = 'radio'; r.name = 'sei'; r.value = v; if (v === sel) r.checked = true;
+      sp.textContent = t.s[i]; lb.appendChild(r); lb.appendChild(sp); $('seibetsu').appendChild(lb);
+    });
+    var nv = $('nendai').value;
+    $('nendai').innerHTML = '';
+    NEN.forEach(function (v) {
+      var o = document.createElement('option'); o.value = v; o.textContent = v ? t.nd(v) : t.n0; $('nendai').appendChild(o);
+    });
+    $('nendai').value = nv || '';
+  }
+  $('gengo').addEventListener('change', function () { L = this.value; nuru(); });
+  nuru();
+
+  function modoru() {
+    try { sessionStorage.removeItem('kai_fuda'); } catch (e) {}
+    $('fom').hidden = true;
+    $('zumi').hidden = false;
+    if (S.modori) location.href = S.modori + (S.modori.indexOf('#') < 0 ? '#kai=ok' : '');
+  }
+  function dame() { $('fom').hidden = true; $('dame').hidden = false; }
+
+  function kiku(houhou, body) {
+    return fetch('/kai/watashi', { method: houhou, headers: { 'Authorization': 'Bearer ' + fuda, 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+  }
+
+  if (!fuda) { dame(); return; }
+  kiku('GET').then(function (r) {
+    if (r.status === 401) { dame(); return null; }
+    return r.json();
+  }).then(function (w) {
+    if (!w) return;
+    if (w.hajime_zumi) { modoru(); return; }
+    if (w.yobina) $('yobina').value = w.yobina;
+    $('kotoba').value = w.kotoba || L;
+    if (w.nendai) $('nendai').value = w.nendai;
+    if (w.seibetsu) { var r = document.querySelector('input[name=sei][value=' + w.seibetsu + ']'); if (r) r.checked = true; }
+    $('fom').hidden = false;
+  }).catch(function () { $('fom').hidden = false; });
+
+  $('okuru').addEventListener('click', function () {
+    var t = T[L], y = $('yobina').value.trim(), sei = (document.querySelector('input[name=sei]:checked') || {}).value;
+    if (!y) { $('err').textContent = t.e_yobina; $('yobina').focus(); return; }
+    if (!sei) { $('err').textContent = t.e_seibetsu; return; }
+    $('err').textContent = '';
+    $('okuru').disabled = true;
+    kiku('POST', { yobina: y, seibetsu: sei, kotoba: $('kotoba').value, nendai: $('nendai').value,
+                   shounin: { ai_gakushuu: $('ai').checked, kangen: $('kangen').checked } })
+      .then(function (r) {
+        if (r.status === 401) { dame(); return; }
+        return r.json().then(function (w) { if (w.ok && w.hajime_zumi) modoru(); else throw 0; });
+      })
+      .catch(function () { $('err').textContent = t.e_okuru; })
+      .then(function () { $('okuru').disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
