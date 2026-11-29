@@ -158,7 +158,10 @@
   "footer_contact": "Contact:",
   "touroku": {
     "h": "Get beta news by email",
-    "p": "Apps that aren't open yet (Kotodama, DOKUDAN) and the iPhone versions: we'll email you when they open. All you need is an email address.",
+    "p": "Apps that aren't open yet ({mada}) and the iPhone versions: we'll email you when they open. All you need is an email address.",
+    "p_mada_sep": ", ",
+    "p_mada_app": {"babel": "Babel", "enishi": "Enything", "kotodama": "Kotodama", "dokudan": "DOKUDAN"},
+    "p_nashi": "The iPhone versions: we'll email you when they open. All you need is an email address.",
     "mail_label": "Email address",
     "mail_ph": "you@example.com",
     "apps_label": "Apps you'd like to try (choose any)",

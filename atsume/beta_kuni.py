@@ -153,6 +153,14 @@ def app_p(key, t):
     return t["app_p_open"]
 
 
+def touroku_p(t):
+    """上の登録の欄の一言。受付前のアプリ（APPS の play_open が False）の名前を自動で並べる。全部開いたら iPhone 版の話だけ。"""
+    mada = [t["p_mada_app"][k] for k in JUN_APP if not APPS[k]["play_open"]]
+    if not mada:
+        return t["p_nashi"]
+    return t["p"].replace("{mada}", t["p_mada_sep"].join(mada))
+
+
 def touroku_form(t, basho, app=None):
     """メール1つで登録する欄。app を渡すとそのアプリの節の小さい欄（アプリは決まっている）。"""
     E = lambda x: html.escape(x, quote=True)
@@ -160,7 +168,7 @@ def touroku_form(t, basho, app=None):
     if app:
         h, p, apps = t["app_h"].replace("{app}", t["app"][app]), app_p(app, t), ""
     else:
-        h, p = t["h"], t["p"]
+        h, p = t["h"], touroku_p(t)
         apps = (f'<fieldset><legend>{E(t["apps_label"])}</legend><div class="chk">'
                 + "".join(f'<label><input type="checkbox" name="app" value="{k}"> {E(t["app"][k])}</label>' for k in JUN_APP)
                 + "</div></fieldset>\n")

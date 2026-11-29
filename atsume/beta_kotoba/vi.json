@@ -158,7 +158,10 @@
   "footer_contact": "Liên hệ:",
   "touroku": {
     "h": "Nhận tin beta qua email",
-    "p": "Các ứng dụng chưa mở (Kotodama, DOKUDAN) và bản iPhone: khi mở, chúng tôi sẽ báo cho bạn qua email. Chỉ cần địa chỉ email là đăng ký được.",
+    "p": "Các ứng dụng chưa mở ({mada}) và bản iPhone: khi mở, chúng tôi sẽ báo cho bạn qua email. Chỉ cần địa chỉ email là đăng ký được.",
+    "p_mada_sep": ", ",
+    "p_mada_app": {"babel": "Babel", "enishi": "Enything", "kotodama": "Kotodama", "dokudan": "DOKUDAN"},
+    "p_nashi": "Bản iPhone: khi mở, chúng tôi sẽ báo cho bạn qua email. Chỉ cần địa chỉ email là đăng ký được.",
     "mail_label": "Địa chỉ email",
     "mail_ph": "ban@vidu.com",
     "apps_label": "Ứng dụng bạn muốn dùng (chọn bao nhiêu cũng được)",

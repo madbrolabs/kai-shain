@@ -158,7 +158,10 @@
   "footer_contact": "Contacto:",
   "touroku": {
     "h": "Recibe las novedades de la beta por correo",
-    "p": "Las apps que aún no están abiertas (Kotodama, DOKUDAN) y las versiones para iPhone: te avisaremos por correo cuando abran. Solo necesitas tu correo electrónico.",
+    "p": "Las apps que aún no están abiertas ({mada}) y las versiones para iPhone: te avisaremos por correo cuando abran. Solo necesitas tu correo electrónico.",
+    "p_mada_sep": ", ",
+    "p_mada_app": {"babel": "Babel", "enishi": "Enything", "kotodama": "Kotodama", "dokudan": "DOKUDAN"},
+    "p_nashi": "Las versiones para iPhone: te avisaremos por correo cuando abran. Solo necesitas tu correo electrónico.",
     "mail_label": "Correo electrónico",
     "mail_ph": "tu@ejemplo.com",
     "apps_label": "Apps que quieres probar (elige las que quieras)",

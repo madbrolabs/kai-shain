@@ -158,7 +158,10 @@
   "footer_contact": "联系我们：",
   "touroku": {
     "h": "通过邮件接收内测通知",
-    "p": "尚未开放的应用（Kotodama、DOKUDAN）和 iPhone 版，开放后会发邮件通知您。只需填写邮箱即可登记。",
+    "p": "尚未开放的应用（{mada}）和 iPhone 版，开放后会发邮件通知您。只需填写邮箱即可登记。",
+    "p_mada_sep": "、",
+    "p_mada_app": {"babel": "Babel", "enishi": "Enything", "kotodama": "Kotodama", "dokudan": "DOKUDAN"},
+    "p_nashi": "iPhone 版开放后会发邮件通知您。只需填写邮箱即可登记。",
     "mail_label": "邮箱地址",
     "mail_ph": "you@example.com",
     "apps_label": "想使用的应用（可多选）",
