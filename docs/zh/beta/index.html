@@ -90,6 +90,9 @@ br.sp{display:none}
 .sanka .btn{margin:8px 8px 0 0;padding:8px 20px;font-size:15px}
 @media (prefers-color-scheme:dark){.sanka .btn:not(.s){color:#0b1520}}
 .sanka .chui{font-size:13.5px;color:var(--sub);margin:4px 0 0}
+.sanka .hajime{margin:0 0 6px;font-size:14.5px;font-weight:700}
+.sanka .apk-michi{margin:14px 0 0;padding:12px 0 0;border-top:1px dashed var(--line)}
+.sanka .apk-michi>p:first-child{margin:0;font-size:14px;font-weight:700}
 .sanka .mada{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:16px 18px;text-align:center}
 .sanka .mada p{margin:6px 0 0;font-size:14px;color:var(--sub)}
 .yoko{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
@@ -192,14 +195,14 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans S
 <p>只需加入“Enything 测试者群组”这一个群组，即可参加所有正在招募的应用。</p>
 <div class="nara g"><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Enything 测试者群组</a></div>
 <p>加入群组后，请为每个应用点按“成为测试者”，再从 Google Play 安装。</p>
-<div class="nara"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">Babel：成为测试者</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Enything：成为测试者</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">DOKUDAN：成为测试者</a></div>
+<div class="nara"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">Babel：成为测试者</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Enything：成为测试者</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.rokuon" target="_blank" rel="noopener">Kotodama：成为测试者</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">DOKUDAN：成为测试者</a></div>
 <p>在 Google Play 上，每个应用都需要至少 12 位测试者连续参加 14 天，才能正式公开。</p>
 <p class="soudan-hako"><span>如有不明白的地方，欢迎随时咨询。</span><button type="button" class="btn" data-soudan>不太明白？请在这里咨询</button><a class="hj" href="hajimete/">第一次参加？看图了解步骤 →</a></p>
 <p class="chui">公司或学校的账号可能无法打开。请使用个人 Google 账号（Gmail）。</p>
 </section>
 <form class="touroku" id="touroku" data-basho="ue" novalidate>
 <h3>通过邮件接收内测通知</h3>
-<p>尚未开放的应用（Kotodama）和 iPhone 版，开放后会发邮件通知您。只需填写邮箱即可登记。</p>
+<p>iPhone 版开放后会发邮件通知您。只需填写邮箱即可登记。</p>
 <label class="tm"><span>邮箱地址</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
 <fieldset><legend>想使用的应用（可多选）</legend><div class="chk"><label><input type="checkbox" name="app" value="babel"> Babel（巴别）</label><label><input type="checkbox" name="app" value="enishi"> Enything（缘）</label><label><input type="checkbox" name="app" value="kotodama"> Kotodama（录音君）</label><label><input type="checkbox" name="app" value="dokudan"> DOKUDAN（独坛场）</label></div></fieldset>
 <fieldset><legend>您的手机</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
@@ -214,7 +217,7 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans S
 <div class="fuda">
 <a href="#babel"><img src="../../img/p/tsuuyaku_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">内测招募中</span></div><b>Babel（巴别）</b><small>同声传译应用：您说的话，对方立刻用自己的语言看到。</small><span class="yaji">查看 ↓</span></div></a>
 <a href="#enishi"><img src="../../img/beta/enishi_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">内测招募中</span></div><b>Enything（缘）</b><small>自带翻译的聊天应用，像 LINE、微信一样好用。</small><span class="yaji">查看 ↓</span></div></a>
-<a href="#kotodama"><img src="../../img/beta/kotodama_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu jb">即将开放</span></div><b>Kotodama（录音君）</b><small>录下会议和现场的声音，是我们会议纪要系统的录音应用。</small><span class="yaji">查看 ↓</span></div></a>
+<a href="#kotodama"><img src="../../img/beta/kotodama_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">内测招募中</span></div><b>Kotodama（录音君）</b><small>录下会议和现场的声音，是我们会议纪要系统的录音应用。</small><span class="yaji">查看 ↓</span></div></a>
 <a href="#dokudan"><img src="../../img/beta/dokudan_feature.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">内测招募中</span></div><b>DOKUDAN（独坛场）</b><small>逗笑大家的一句话，就能变成收入。直播和大喜利（即兴搞笑问答）。</small><span class="yaji">查看 ↓</span></div></a>
 </div>
 
@@ -290,6 +293,7 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans S
 <li><b>① 加入测试者群组</b><span>用个人 Google 账号（Gmail）打开，点击“加入群组”。</span><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Enything 测试者群组</a></li>
 <li><b>② 成为测试者（Android）</b><span>点击“成为测试者”后，从 Google Play 安装。</span><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">成为测试者</a></li>
 </ol>
+<p class="hajime">安装后，点按“开始（测试版）”即可开始。不需要邀请或密钥。</p>
 <p class="chui">公司或学校的账号可能无法打开。请使用个人 Google 账号（Gmail）。</p>
 </div>
 </details>
@@ -307,7 +311,7 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans S
 </section>
 <section class="app" id="kotodama">
 <h2><small>KOTODAMA</small>Kotodama（录音君）</h2>
-<div class="yoko"><span class="fu jb">报名即将开放</span><span class="fu jb">iPhone 版即将推出</span></div>
+<div class="yoko"><span class="fu ok">内测招募中（Android）</span><span class="fu jb">iPhone 版即将推出</span></div>
 <p class="hitokoto">录下会议和现场声音的录音应用。<br>用手机录下来，谈话就会变成文字保存。</p>
 <div class="shashin gamen hiroi">
 <figure><img src="../../img/beta/kotodama_g1.jpg" alt="Kotodama 录音前的界面：中间是红色录音按钮" loading="lazy"><figcaption><b>一按，当场开始录音</b>只需一个按钮</figcaption></figure><figure><img src="../../img/beta/kotodama_g2.jpg" alt="Kotodama 录音中的界面：时间和“结束”按钮" loading="lazy"><figcaption><b>录音中</b>关掉屏幕也会继续录音</figcaption></figure>
@@ -319,10 +323,22 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans S
 <li>现场和路上的商谈也能用。关掉屏幕也会继续录音，通话后的记录也会保存下来。</li>
 </ul>
 <p class="onegai"><b>希望测试者帮忙做的事：</b>安装后保留 14 天，在会议或商谈中按一次录音按钮。结束后看看收到的摘要，如有不清楚的地方，请通过应用内的“改进建议”告诉我们。</p>
-<div class="sanka"><div class="mada"><span class="fu jb">即将开放</span><p>开始报名后，我们会在本页面通知。</p></div></div>
+<div class="sanka">
+<details>
+<summary>参加 Kotodama 内测</summary>
+<div class="te">
+<ol>
+<li><b>① 加入测试者群组</b><span>用个人 Google 账号（Gmail）打开，点击“加入群组”。</span><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Enything 测试者群组</a></li>
+<li><b>② 成为测试者（Android）</b><span>点击“成为测试者”后，从 Google Play 安装。</span><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.rokuon" target="_blank" rel="noopener">成为测试者</a></li>
+</ol>
+<p class="chui">公司或学校的账号可能无法打开。请使用个人 Google 账号（Gmail）。<br>Kotodama 使用 Enything 的测试者群组。已加入 Enything、Babel 或 DOKUDAN 群组的人，可跳过 ①，直接进行 ②。</p>
+<div class="apk-michi"><p>无法使用 Google Play 的用户，也可以直接安装。</p><a class="btn s" href="../../kotodama/">下载言灵引擎（Android）</a><p class="chui">安装后：点按“ベータで試す”（试用测试版）→ 输入昵称 → 点按“はじめる”（开始）。不需要密钥或链接。</p></div>
+</div>
+</details>
+</div>
 <form class="touroku" id="touroku-kotodama" data-basho="kotodama" data-app="kotodama" novalidate>
 <h3>通过邮件接收 Kotodama（录音君） 的通知</h3>
-<p>开始报名后，会发邮件通知您。</p>
+<p>iPhone 版（TestFlight）开始报名后，会发邮件通知您。</p>
 <label class="tm"><span>邮箱地址</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
 <fieldset><legend>您的手机</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
 <div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>

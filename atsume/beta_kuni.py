@@ -46,7 +46,9 @@ APPS = {
     },
     "kotodama": {
         "group": "https://groups.google.com/g/enishi-testers",   # 言霊は enishi/babel の集まりで通る（主任 2026-11-29）
-        "play": "https://play.google.com/apps/testing/jp.madbro.rokuon", "play_open": False,   # 審査待ち（2026-11-29）
+        "play": "https://play.google.com/apps/testing/jp.madbro.rokuon", "play_open": True,   # 2026-11-29 審査が通り公開（言霊主任）
+        "group_app": "enishi",   # 集まりのボタンの名前は縁ything の物（行き先が enishi-testers なので）
+        "apk": "kotodama/",   # Play が使えない人向けに apk を直接入れる道（docs/kotodama/・2026-11-29 社長の命）
         "ios": "https://testflight.apple.com/join/b6f8wJzv", "ios_open": False,   # 審査待ち（2026-11-29）
         "thumb": "img/beta/kotodama_1.jpg",
         "photos": ["img/beta/kotodama_g1.jpg", "img/beta/kotodama_g2.jpg"], "gamen": "gamen hiroi",
@@ -404,6 +406,7 @@ def hajimete_page(l, T, style):
                 out.append(f'<a class="btn" href="{APPS["enishi"]["group"]}" target="_blank" rel="noopener">{E(H["b_group"])}</a>')
             elif b == "testers":
                 out += [f'<a class="btn" href="{APPS[k]["play"]}" target="_blank" rel="noopener">{E(H["b_tester"].replace("{app}", names[k]))}</a>' for k in hiraki]
+                out += [f'<a class="btn s" href="{root}{APPS[k]["apk"]}">{E(T[f"{k}_apk"]["btn"])}</a>' for k in hiraki if APPS[k].get("apk") and T.get(f"{k}_apk")]
             elif b == "beta":
                 out.append(f'<a class="btn s" href="{beta}">{E(H["b_beta"])}</a>')
             elif b == "touroku":
@@ -650,8 +653,12 @@ def tsukuru(l, T, langs, style):
             if A["ios_open"]:
                 steps.append(f'<li><b>{e(J["s3_b"])}</b><span>{e(J["s3_span"])}</span><a class="btn" href="{A["ios"]}" target="_blank" rel="noopener">{e(J["btn_ios"])}</a></li>')
             chui = e(J["chui_work"]) + ("<br>" + R(C["join_note"]) if C.get("join_note") else "")
+            ka = T.get(f"{key}_apk") if A.get("apk") else None
+            apk = (f'\n<div class="apk-michi"><p>{e(ka["lead"])}</p><a class="btn s" href="../../{A["apk"]}">{e(ka["btn"])}</a>'
+                   f'<p class="chui">{e(ka["te"])}</p></div>') if ka else ""   # Play が使えない人向けの、apk を直接入れる道
+            st = f'<p class="hajime">{e(C["start_note"])}</p>\n' if C.get("start_note") else ""   # 入れた後の始め方（②の後の一行）
             join = (f'<div class="sanka">\n<details>\n<summary>{e(J["summary"].replace("{app}", C["short"]))}</summary>\n<div class="te">\n<ol>\n'
-                    + "\n".join(steps) + f'\n</ol>\n<p class="chui">{chui}</p>\n</div>\n</details>\n</div>')
+                    + "\n".join(steps) + f'\n</ol>\n{st}<p class="chui">{chui}</p>{apk}\n</div>\n</details>\n</div>')
         else:
             join = f'<div class="sanka"><div class="mada"><span class="fu jb">{e(T["mada_tag"])}</span><p>{e(T["mada_p"])}</p></div></div>'
         a_html.append(f"""<section class="app" id="{key}">

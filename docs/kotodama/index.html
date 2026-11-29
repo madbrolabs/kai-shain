@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>言霊エンジン（Android）のダウンロード</title>
+<meta name="description" content="声を字にする「言霊エンジン」（Android・ベータ）をダウンロードして入れる">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<!-- 2026-11-29 社長の命（言霊主任→社員ページ主任）：Play の審査を待たずに、バベルと同じ形でベータの頁から直接入れられるように。
+     kotodama.apk＝gijiroku_private/out/android/play/rokuon_universal.apk を名前だけ変えて写した物（中は変えない）。版の札＝version.json（バベルと同じ形）。
+     画面の言葉「ベータで試す」「呼び名」「はじめる」は apk の中の字で確かめた。 -->
+<style>
+  :root { --bg: #f6f7fb; --card: #fff; --fg: #1d2230; --sub: #5b6273; --ac: #1f5fae; --ac2: #164a8a; --line: #e3e6ee; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f1218; --card: #181c25; --fg: #e9ecf3; --sub: #a3aabb; --ac: #5b9cff; --ac2: #8fb8ff; --line: #2a3040; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.7 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 28px 16px 64px; }
+  .kao { display: flex; gap: 16px; align-items: center; }
+  .kao img { width: 76px; height: 76px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+  h1 { font-size: 1.5em; line-height: 1.3; margin: 0; }
+  .aikotoba { color: var(--sub); margin: 2px 0 0; font-size: .95em; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 20px; }
+  .btn { display: block; width: 100%; text-align: center; background: var(--ac); color: #fff; text-decoration: none;
+         font-size: 1.2em; font-weight: 700; padding: 18px 12px; border-radius: 14px; }
+  .btn:active { background: var(--ac2); }
+  .han { color: var(--sub); font-size: .88em; text-align: center; margin-top: 8px; }
+  ol { padding-left: 1.4em; margin: 8px 0 0; }
+  ol li { margin: 6px 0; }
+  h2 { font-size: 1.1em; margin: 0 0 4px; }
+  .tsugi { background: var(--bg); border-radius: 12px; padding: 12px 14px; margin-top: 14px; font-weight: 700; }
+  .qr { display: flex; justify-content: center; margin: 12px 0 4px; }
+  .qr svg { width: 220px; height: 220px; background: #fff; padding: 10px; border-radius: 12px; }
+  .chui { color: var(--sub); font-size: .9em; }
+  a { color: var(--ac); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kao">
+    <img src="icon.svg" alt="">
+    <div>
+      <h1 data-en="Kotodama Engine (Android)">言霊エンジン（Android）</h1>
+      <p class="aikotoba" data-en="Turns your voice into text — beta">話した声を、そのまま字に。ベータ版</p>
+    </div>
+  </div>
+
+  <!-- Android：ボタン1つで落とす -->
+  <section class="card" id="android" hidden>
+    <a class="btn" href="kotodama.apk" download="kotodama.apk" data-en="Download Kotodama Engine (Android)">言霊エンジン（Android）をダウンロード</a>
+    <p class="han" id="han"></p>
+    <h2 data-en="How to install">入れ方</h2>
+    <ol id="tejun"></ol>
+    <p class="tsugi" data-en="Once installed: tap “ベータで試す” (Try the beta) → enter a nickname → tap “はじめる” (Start). No key or link is needed.">入れたら［ベータで試す］→呼び名を入れて→［はじめる］。鍵やリンクは要りません。</p>
+  </section>
+
+  <!-- パソコン：スマホで読む QR -->
+  <section class="card" id="pc" hidden>
+    <h2 data-en="Scan with your phone camera">スマホのカメラで読んでください</h2>
+    <div class="qr" id="qr"></div>
+    <p class="chui" data-en="Open it on an Android phone to get the download button.">Android のスマホで開くと、ダウンロードのボタンが出ます。</p>
+    <p class="chui"><a href="kotodama.apk" download="kotodama.apk" data-en="Save the apk to this computer">このパソコンに apk を保存する</a></p>
+  </section>
+
+  <!-- iPhone：まだ -->
+  <section class="card" id="ios" hidden>
+    <h2 data-en="For iPhone">iPhone の方へ</h2>
+    <p data-en="The iPhone version is still being prepared. You can sign up on the beta page to be notified by email when it is ready.">iPhone 版は準備中です。始まったらメールでお知らせしますので、よろしければベータの頁でご登録ください。</p>
+    <a class="btn" href="../beta/#kotodama" data-en="Back to the beta page">ベータの頁へ</a>
+  </section>
+
+  <p class="chui" style="margin-top:28px"><a href="../beta/#kotodama" data-en="Back to the beta page">← ベータの頁へ戻る</a></p>
+</main>
+<script src="../babel/qrcode.js"></script>
+<script>
+(function () {
+  var en = !/^ja\b/i.test(navigator.language || 'ja');
+  var L = function (ja, e) { return en ? e : ja; };
+  if (en) {
+    document.documentElement.lang = 'en';
+    document.title = 'Kotodama Engine (Android) download';
+    document.querySelectorAll('[data-en]').forEach(function (e) { e.textContent = e.getAttribute('data-en'); });
+  }
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  document.getElementById(android ? 'android' : ios ? 'ios' : 'pc').hidden = false;
+
+  // 入れ方（バベルの公式版の頁と同じ書き方）
+  var TEJUN = [
+    L('上の青いボタンを押します。', 'Tap the blue button above.'),
+    L('ダウンロードが終わったら、画面に出る知らせからファイルを開きます。', 'When the download finishes, open the file from the message on screen.'),
+    L('初めての時だけ、ブラウザからのインストールを許可するか聞かれます。設定の画面で「この提供元のアプリを許可」をオンにして戻ります。', 'The first time only, Android asks whether to allow installs from your browser. Turn on permission for this source in Settings and go back.'),
+    L('インストールを押し、終わったら開きます。', 'Tap install, then open Kotodama Engine.')
+  ];
+  var ol = document.getElementById('tejun');
+  TEJUN.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
+
+  fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+    var mb = (v.size / 1048576).toFixed(1);
+    document.getElementById('han').textContent = L('版 ' + v.version_name + '・' + mb + ' MB・Android 13 以上', 'Version ' + v.version_name + ' · ' + mb + ' MB · Android 13 or later');
+  }).catch(function () {});
+
+  if (!android && !ios && window.qrcode) {
+    var q = qrcode(0, 'M'); q.addData(location.origin + location.pathname); q.make();
+    document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+  }
+})();
+</script>
+</body>
+</html>

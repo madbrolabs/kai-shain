@@ -90,6 +90,9 @@ br.sp{display:none}
 .sanka .btn{margin:8px 8px 0 0;padding:8px 20px;font-size:15px}
 @media (prefers-color-scheme:dark){.sanka .btn:not(.s){color:#0b1520}}
 .sanka .chui{font-size:13.5px;color:var(--sub);margin:4px 0 0}
+.sanka .hajime{margin:0 0 6px;font-size:14.5px;font-weight:700}
+.sanka .apk-michi{margin:14px 0 0;padding:12px 0 0;border-top:1px dashed var(--line)}
+.sanka .apk-michi>p:first-child{margin:0;font-size:14px;font-weight:700}
 .sanka .mada{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:16px 18px;text-align:center}
 .sanka .mada p{margin:6px 0 0;font-size:14px;color:var(--sub)}
 .yoko{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
@@ -192,14 +195,14 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 <p>‘Enything 테스터 그룹’ 하나에만 가입하시면, 모집 중인 앱 전부에 참여하실 수 있습니다.</p>
 <div class="nara g"><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Enything 테스터 그룹</a></div>
 <p>그룹에 가입한 뒤, 앱마다 ‘테스터 되기’를 누르고 Google Play에서 설치해 주세요.</p>
-<div class="nara"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">Babel: 테스터 되기</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Enything: 테스터 되기</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">DOKUDAN: 테스터 되기</a></div>
+<div class="nara"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">Babel: 테스터 되기</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Enything: 테스터 되기</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.rokuon" target="_blank" rel="noopener">Kotodama: 테스터 되기</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">DOKUDAN: 테스터 되기</a></div>
 <p>Google Play에서는 앱마다 12명 이상이 14일 동안 계속 참여해 주셔야 일반에 공개할 수 있습니다.</p>
 <p class="soudan-hako"><span>모르시는 점이 있으면 편하게 물어봐 주세요.</span><button type="button" class="btn" data-soudan>잘 모르시겠다면 여기로</button><a class="hj" href="hajimete/">처음이신가요? 그림으로 순서 보기 →</a></p>
 <p class="chui">회사나 학교 계정으로는 열리지 않을 수 있습니다. 개인 Google 계정(Gmail)을 이용해 주세요.</p>
 </section>
 <form class="touroku" id="touroku" data-basho="ue" novalidate>
 <h3>베타 소식을 메일로 받기</h3>
-<p>아직 열리지 않은 앱(Kotodama)과 iPhone 버전도, 시작되면 메일로 알려 드립니다. 메일 주소만 있으면 등록할 수 있습니다.</p>
+<p>iPhone 버전도, 시작되면 메일로 알려 드립니다. 메일 주소만 있으면 등록할 수 있습니다.</p>
 <label class="tm"><span>메일 주소</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
 <fieldset><legend>써 보고 싶은 앱(여러 개 선택 가능)</legend><div class="chk"><label><input type="checkbox" name="app" value="babel"> Babel(바벨)</label><label><input type="checkbox" name="app" value="enishi"> Enything(에니시)</label><label><input type="checkbox" name="app" value="kotodama"> Kotodama(녹음군)</label><label><input type="checkbox" name="app" value="dokudan"> DOKUDAN(독단장)</label></div></fieldset>
 <fieldset><legend>사용하는 휴대폰</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
@@ -214,7 +217,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 <div class="fuda">
 <a href="#babel"><img src="../../img/p/tsuuyaku_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">베타 참여 모집 중</span></div><b>Babel (바벨)</b><small>말하면 상대방의 언어로 바로 보여 주는 통역 앱.</small><span class="yaji">보기 ↓</span></div></a>
 <a href="#enishi"><img src="../../img/beta/enishi_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">베타 참여 모집 중</span></div><b>Enything (엔이싱)</b><small>번역 기능이 들어간, 카카오톡이나 LINE 같은 메신저 앱.</small><span class="yaji">보기 ↓</span></div></a>
-<a href="#kotodama"><img src="../../img/beta/kotodama_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu jb">곧 오픈</span></div><b>Kotodama (녹음군)</b><small>회의와 현장의 목소리를 녹음하는, 회의록 시스템의 녹음 앱.</small><span class="yaji">보기 ↓</span></div></a>
+<a href="#kotodama"><img src="../../img/beta/kotodama_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">베타 참여 모집 중</span></div><b>Kotodama (녹음군)</b><small>회의와 현장의 목소리를 녹음하는, 회의록 시스템의 녹음 앱.</small><span class="yaji">보기 ↓</span></div></a>
 <a href="#dokudan"><img src="../../img/beta/dokudan_feature.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">베타 참여 모집 중</span></div><b>DOKUDAN (독단장)</b><small>빵 터진 한마디가 돈이 된다. 라이브 방송과 즉흥 개그 대결.</small><span class="yaji">보기 ↓</span></div></a>
 </div>
 
@@ -290,6 +293,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 <li><b>① 테스터 그룹에 가입</b><span>개인 Google 계정(Gmail)으로 열고 ‘그룹 가입’을 누릅니다.</span><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Enything 테스터 그룹</a></li>
 <li><b>② 테스터 되기 (Android)</b><span>‘테스터 되기’를 누른 뒤 Google Play에서 설치합니다.</span><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">테스터 되기</a></li>
 </ol>
+<p class="hajime">설치한 뒤 ‘시작하기 (베타)’를 누르면 시작됩니다. 초대나 키는 필요 없습니다.</p>
 <p class="chui">회사나 학교 계정으로는 열리지 않을 수 있습니다. 개인 Google 계정(Gmail)을 이용해 주세요.</p>
 </div>
 </details>
@@ -307,7 +311,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 </section>
 <section class="app" id="kotodama">
 <h2><small>KOTODAMA</small>Kotodama (녹음군)</h2>
-<div class="yoko"><span class="fu jb">참여 접수 곧 오픈</span><span class="fu jb">iPhone 버전 준비 중</span></div>
+<div class="yoko"><span class="fu ok">베타 참여 모집 중 (Android)</span><span class="fu jb">iPhone 버전 준비 중</span></div>
 <p class="hitokoto">회의와 현장의 목소리를 녹음하는 앱.<br>휴대폰으로 녹음만 하면 대화가 글로 남습니다.</p>
 <div class="shashin gamen hiroi">
 <figure><img src="../../img/beta/kotodama_g1.jpg" alt="Kotodama 녹음 전 화면: 가운데 빨간 녹음 버튼" loading="lazy"><figcaption><b>누르면 바로 녹음 시작</b>버튼 하나로</figcaption></figure><figure><img src="../../img/beta/kotodama_g2.jpg" alt="Kotodama 녹음 중 화면: 시간과 ‘종료’ 버튼" loading="lazy"><figcaption><b>녹음 중</b>화면을 꺼도 녹음은 계속돼요</figcaption></figure>
@@ -319,10 +323,22 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 <li>현장이나 이동 중 미팅에도. 화면을 꺼도 녹음이 계속되고, 통화 후 기록도 그대로 남아요.</li>
 </ul>
 <p class="onegai"><b>테스터분께 부탁드리는 것: </b>설치한 채로 14일 동안, 회의나 미팅에서 한 번 녹음 버튼을 눌러 주세요. 끝나면 도착한 요약을 보고, 알기 어려운 곳이 있으면 앱의 ‘개선 요청’으로 한마디 남겨 주세요.</p>
-<div class="sanka"><div class="mada"><span class="fu jb">곧 오픈</span><p>참여 접수가 시작되면 이 페이지에서 알려 드립니다.</p></div></div>
+<div class="sanka">
+<details>
+<summary>Kotodama 베타 참여하기</summary>
+<div class="te">
+<ol>
+<li><b>① 테스터 그룹에 가입</b><span>개인 Google 계정(Gmail)으로 열고 ‘그룹 가입’을 누릅니다.</span><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Enything 테스터 그룹</a></li>
+<li><b>② 테스터 되기 (Android)</b><span>‘테스터 되기’를 누른 뒤 Google Play에서 설치합니다.</span><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.rokuon" target="_blank" rel="noopener">테스터 되기</a></li>
+</ol>
+<p class="chui">회사나 학교 계정으로는 열리지 않을 수 있습니다. 개인 Google 계정(Gmail)을 이용해 주세요.<br>Kotodama는 Enything 테스터 그룹을 함께 씁니다. 이미 Enything, Babel 또는 DOKUDAN 그룹에 가입했다면 ①은 건너뛰고 ②로 가세요.</p>
+<div class="apk-michi"><p>Google Play를 쓸 수 없는 분은 바로 설치하실 수도 있습니다.</p><a class="btn s" href="../../kotodama/">고토다마 엔진(Android) 다운로드</a><p class="chui">설치한 뒤 ‘ベータで試す’(베타로 써 보기) → 닉네임 입력 → ‘はじめる’(시작)를 누르세요. 키나 링크는 필요 없습니다.</p></div>
+</div>
+</details>
+</div>
 <form class="touroku" id="touroku-kotodama" data-basho="kotodama" data-app="kotodama" novalidate>
 <h3>Kotodama(녹음군) 소식을 메일로 받기</h3>
-<p>참가 접수가 시작되면 메일로 알려 드립니다.</p>
+<p>iPhone 버전(TestFlight) 접수가 시작되면 메일로 알려 드립니다.</p>
 <label class="tm"><span>메일 주소</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
 <fieldset><legend>사용하는 휴대폰</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
 <div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>

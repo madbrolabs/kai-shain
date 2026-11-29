@@ -90,6 +90,9 @@ br.sp{display:none}
 .sanka .btn{margin:8px 8px 0 0;padding:8px 20px;font-size:15px}
 @media (prefers-color-scheme:dark){.sanka .btn:not(.s){color:#0b1520}}
 .sanka .chui{font-size:13.5px;color:var(--sub);margin:4px 0 0}
+.sanka .hajime{margin:0 0 6px;font-size:14.5px;font-weight:700}
+.sanka .apk-michi{margin:14px 0 0;padding:12px 0 0;border-top:1px dashed var(--line)}
+.sanka .apk-michi>p:first-child{margin:0;font-size:14px;font-weight:700}
 .sanka .mada{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:16px 18px;text-align:center}
 .sanka .mada p{margin:6px 0 0;font-size:14px;color:var(--sub)}
 .yoko{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
@@ -192,14 +195,14 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <p>Chỉ cần tham gia “Nhóm thử nghiệm Enything” là bạn có thể tham gia tất cả các ứng dụng đang mở.</p>
 <div class="nara g"><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Nhóm thử nghiệm Enything</a></div>
 <p>Sau đó, hãy bấm “Trở thành người thử nghiệm” cho từng ứng dụng và cài từ Google Play.</p>
-<div class="nara"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">Babel: Trở thành người thử nghiệm</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Enything: Trở thành người thử nghiệm</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">DOKUDAN: Trở thành người thử nghiệm</a></div>
+<div class="nara"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">Babel: Trở thành người thử nghiệm</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Enything: Trở thành người thử nghiệm</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.rokuon" target="_blank" rel="noopener">Kotodama: Trở thành người thử nghiệm</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">DOKUDAN: Trở thành người thử nghiệm</a></div>
 <p>Trên Google Play, mỗi ứng dụng cần ít nhất 12 người tham gia liên tục 14 ngày thì mới được phát hành công khai.</p>
 <p class="soudan-hako"><span>Nếu có điều gì chưa rõ, bạn cứ thoải mái hỏi nhé.</span><button type="button" class="btn" data-soudan>Chưa rõ? Hỏi tại đây</button><a class="hj" href="hajimete/">Lần đầu tham gia? Xem các bước bằng hình →</a></p>
 <p class="chui">Tài khoản của công ty hoặc trường học có thể không mở được. Vui lòng dùng tài khoản Google cá nhân (Gmail).</p>
 </section>
 <form class="touroku" id="touroku" data-basho="ue" novalidate>
 <h3>Nhận tin beta qua email</h3>
-<p>Các ứng dụng chưa mở (Kotodama) và bản iPhone: khi mở, chúng tôi sẽ báo cho bạn qua email. Chỉ cần địa chỉ email là đăng ký được.</p>
+<p>Bản iPhone: khi mở, chúng tôi sẽ báo cho bạn qua email. Chỉ cần địa chỉ email là đăng ký được.</p>
 <label class="tm"><span>Địa chỉ email</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="ban@vidu.com" required></label>
 <fieldset><legend>Ứng dụng bạn muốn dùng (chọn bao nhiêu cũng được)</legend><div class="chk"><label><input type="checkbox" name="app" value="babel"> Babel</label><label><input type="checkbox" name="app" value="enishi"> Enything</label><label><input type="checkbox" name="app" value="kotodama"> Kotodama</label><label><input type="checkbox" name="app" value="dokudan"> DOKUDAN</label></div></fieldset>
 <fieldset><legend>Điện thoại của bạn</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
@@ -214,7 +217,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <div class="fuda">
 <a href="#babel"><img src="../../img/p/tsuuyaku_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">Đang nhận người thử nghiệm</span></div><b>Babel</b><small>Ứng dụng phiên dịch: bạn nói, người kia đọc ngay bằng ngôn ngữ của họ.</small><span class="yaji">Xem ↓</span></div></a>
 <a href="#enishi"><img src="../../img/beta/enishi_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">Đang nhận người thử nghiệm</span></div><b>Enything</b><small>Ứng dụng nhắn tin như Zalo hay LINE, có sẵn tính năng dịch.</small><span class="yaji">Xem ↓</span></div></a>
-<a href="#kotodama"><img src="../../img/beta/kotodama_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu jb">Sắp mở</span></div><b>Kotodama (Máy ghi âm)</b><small>Ứng dụng ghi âm cuộc họp và trao đổi tại hiện trường, thuộc hệ thống biên bản họp của chúng tôi.</small><span class="yaji">Xem ↓</span></div></a>
+<a href="#kotodama"><img src="../../img/beta/kotodama_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">Đang nhận người thử nghiệm</span></div><b>Kotodama (Máy ghi âm)</b><small>Ứng dụng ghi âm cuộc họp và trao đổi tại hiện trường, thuộc hệ thống biên bản họp của chúng tôi.</small><span class="yaji">Xem ↓</span></div></a>
 <a href="#dokudan"><img src="../../img/beta/dokudan_feature.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">Đang nhận người thử nghiệm</span></div><b>DOKUDAN</b><small>Câu nói gây cười cũng thành tiền. Livestream và đấu ứng biến hài hước.</small><span class="yaji">Xem ↓</span></div></a>
 </div>
 
@@ -290,6 +293,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <li><b>① Tham gia nhóm người thử nghiệm</b><span>Mở bằng tài khoản Google cá nhân (Gmail) và chạm “Tham gia nhóm”.</span><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Nhóm thử nghiệm Enything</a></li>
 <li><b>② Trở thành người thử nghiệm (Android)</b><span>Chạm “Trở thành người thử nghiệm”, rồi cài ứng dụng từ Google Play.</span><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Trở thành người thử nghiệm</a></li>
 </ol>
+<p class="hajime">Sau khi cài, bấm “Bắt đầu (Beta)” để bắt đầu. Không cần lời mời hay mã khóa.</p>
 <p class="chui">Tài khoản của công ty hoặc trường học có thể không mở được. Vui lòng dùng tài khoản Google cá nhân (Gmail).</p>
 </div>
 </details>
@@ -307,7 +311,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 </section>
 <section class="app" id="kotodama">
 <h2><small>KOTODAMA</small>Kotodama (Máy ghi âm)</h2>
-<div class="yoko"><span class="fu jb">Sắp mở đăng ký</span><span class="fu jb">Bản iPhone sắp ra mắt</span></div>
+<div class="yoko"><span class="fu ok">Đang nhận người thử nghiệm (Android)</span><span class="fu jb">Bản iPhone sắp ra mắt</span></div>
 <p class="hitokoto">Ứng dụng ghi âm cuộc họp và trao đổi tại hiện trường.<br>Chỉ cần ghi âm bằng điện thoại, cuộc nói chuyện được lưu lại thành chữ.</p>
 <div class="shashin gamen hiroi">
 <figure><img src="../../img/beta/kotodama_g1.jpg" alt="Kotodama trước khi ghi âm: nút ghi âm màu đỏ ở giữa" loading="lazy"><figcaption><b>Chạm là bắt đầu ghi âm ngay</b>Chỉ một nút</figcaption></figure><figure><img src="../../img/beta/kotodama_g2.jpg" alt="Kotodama đang ghi âm: thời gian và nút kết thúc" loading="lazy"><figcaption><b>Đang ghi âm</b>Tắt màn hình vẫn tiếp tục ghi âm</figcaption></figure>
@@ -319,10 +323,22 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <li>Dùng được cả ở công trường hay khi đang di chuyển. Tắt màn hình vẫn ghi âm, ghi chú sau cuộc gọi cũng được lưu lại.</li>
 </ul>
 <p class="onegai"><b>Điều chúng tôi mong bạn thử: </b>Giữ ứng dụng trong máy 14 ngày, hãy chạm nút ghi âm một lần trong một cuộc họp. Xong rồi xem bản tóm tắt nhận được, nếu có chỗ khó hiểu, hãy góp ý một câu qua mục “Đề xuất cải tiến” trong ứng dụng.</p>
-<div class="sanka"><div class="mada"><span class="fu jb">Sắp mở</span><p>Khi bắt đầu nhận đăng ký, chúng tôi sẽ thông báo trên trang này.</p></div></div>
+<div class="sanka">
+<details>
+<summary>Tham gia beta Kotodama</summary>
+<div class="te">
+<ol>
+<li><b>① Tham gia nhóm người thử nghiệm</b><span>Mở bằng tài khoản Google cá nhân (Gmail) và chạm “Tham gia nhóm”.</span><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Nhóm thử nghiệm Enything</a></li>
+<li><b>② Trở thành người thử nghiệm (Android)</b><span>Chạm “Trở thành người thử nghiệm”, rồi cài ứng dụng từ Google Play.</span><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.rokuon" target="_blank" rel="noopener">Trở thành người thử nghiệm</a></li>
+</ol>
+<p class="chui">Tài khoản của công ty hoặc trường học có thể không mở được. Vui lòng dùng tài khoản Google cá nhân (Gmail).<br>Kotodama dùng chung nhóm thử nghiệm của Enything. Nếu bạn đã tham gia nhóm Enything, Babel hoặc DOKUDAN, hãy bỏ qua ① và làm ②.</p>
+<div class="apk-michi"><p>Nếu không dùng được Google Play, bạn cũng có thể cài trực tiếp.</p><a class="btn s" href="../../kotodama/">Tải Kotodama Engine (Android)</a><p class="chui">Sau khi cài: bấm “ベータで試す” (dùng thử bản beta) → nhập tên gọi → bấm “はじめる” (bắt đầu). Không cần mã khóa hay đường link.</p></div>
+</div>
+</details>
+</div>
 <form class="touroku" id="touroku-kotodama" data-basho="kotodama" data-app="kotodama" novalidate>
 <h3>Nhận tin Kotodama qua email</h3>
-<p>Khi bắt đầu nhận đăng ký, chúng tôi sẽ báo qua email.</p>
+<p>Khi bản iPhone (TestFlight) bắt đầu nhận đăng ký, chúng tôi sẽ báo qua email.</p>
 <label class="tm"><span>Địa chỉ email</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="ban@vidu.com" required></label>
 <fieldset><legend>Điện thoại của bạn</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
 <div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>

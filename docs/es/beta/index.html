@@ -90,6 +90,9 @@ br.sp{display:none}
 .sanka .btn{margin:8px 8px 0 0;padding:8px 20px;font-size:15px}
 @media (prefers-color-scheme:dark){.sanka .btn:not(.s){color:#0b1520}}
 .sanka .chui{font-size:13.5px;color:var(--sub);margin:4px 0 0}
+.sanka .hajime{margin:0 0 6px;font-size:14.5px;font-weight:700}
+.sanka .apk-michi{margin:14px 0 0;padding:12px 0 0;border-top:1px dashed var(--line)}
+.sanka .apk-michi>p:first-child{margin:0;font-size:14px;font-weight:700}
 .sanka .mada{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:16px 18px;text-align:center}
 .sanka .mada p{margin:6px 0 0;font-size:14px;color:var(--sub)}
 .yoko{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
@@ -192,14 +195,14 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <p>Con unirte solo al «Grupo de testers de Enything», podrás participar en todas las apps abiertas.</p>
 <div class="nara g"><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Grupo de testers de Enything</a></div>
 <p>Después, toca «Convertirse en tester» en cada app e instálala desde Google Play.</p>
-<div class="nara"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">Babel: Convertirse en tester</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Enything: Convertirse en tester</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">DOKUDAN: Convertirse en tester</a></div>
+<div class="nara"><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.ribaberu" target="_blank" rel="noopener">Babel: Convertirse en tester</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Enything: Convertirse en tester</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.rokuon" target="_blank" rel="noopener">Kotodama: Convertirse en tester</a><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.dokudan" target="_blank" rel="noopener">DOKUDAN: Convertirse en tester</a></div>
 <p>En Google Play, una app no puede publicarse para todos hasta que al menos 12 personas participen durante 14 días seguidos.</p>
 <p class="soudan-hako"><span>Si algo no queda claro, no dudes en preguntarnos.</span><button type="button" class="btn" data-soudan>¿Tienes dudas? Pregúntanos aquí</button><a class="hj" href="hajimete/">¿Primera vez? Mira los pasos con imágenes →</a></p>
 <p class="chui">Las cuentas del trabajo o de la escuela pueden no funcionar. Usa una cuenta personal de Google (Gmail).</p>
 </section>
 <form class="touroku" id="touroku" data-basho="ue" novalidate>
 <h3>Recibe las novedades de la beta por correo</h3>
-<p>Las apps que aún no están abiertas (Kotodama) y las versiones para iPhone: te avisaremos por correo cuando abran. Solo necesitas tu correo electrónico.</p>
+<p>Las versiones para iPhone: te avisaremos por correo cuando abran. Solo necesitas tu correo electrónico.</p>
 <label class="tm"><span>Correo electrónico</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="tu@ejemplo.com" required></label>
 <fieldset><legend>Apps que quieres probar (elige las que quieras)</legend><div class="chk"><label><input type="checkbox" name="app" value="babel"> Babel</label><label><input type="checkbox" name="app" value="enishi"> Enything</label><label><input type="checkbox" name="app" value="kotodama"> Kotodama</label><label><input type="checkbox" name="app" value="dokudan"> DOKUDAN</label></div></fieldset>
 <fieldset><legend>Tu teléfono</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
@@ -214,7 +217,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <div class="fuda">
 <a href="#babel"><img src="../../img/p/tsuuyaku_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">Beta abierta</span></div><b>Babel</b><small>Una app de interpretación: hablas y la otra persona lo lee al instante en su idioma.</small><span class="yaji">Ver más ↓</span></div></a>
 <a href="#enishi"><img src="../../img/beta/enishi_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">Beta abierta</span></div><b>Enything</b><small>Una app de mensajería, como WhatsApp o LINE, con traducción incorporada.</small><span class="yaji">Ver más ↓</span></div></a>
-<a href="#kotodama"><img src="../../img/beta/kotodama_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu jb">Muy pronto</span></div><b>Kotodama (Grabadora)</b><small>Una app para grabar reuniones y conversaciones en el lugar de trabajo, parte de nuestro sistema de actas.</small><span class="yaji">Ver más ↓</span></div></a>
+<a href="#kotodama"><img src="../../img/beta/kotodama_1.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">Beta abierta</span></div><b>Kotodama (Grabadora)</b><small>Una app para grabar reuniones y conversaciones en el lugar de trabajo, parte de nuestro sistema de actas.</small><span class="yaji">Ver más ↓</span></div></a>
 <a href="#dokudan"><img src="../../img/beta/dokudan_feature.jpg" alt="" loading="lazy"><div class="u"><div><span class="fu ok">Beta abierta</span></div><b>DOKUDAN</b><small>Si tu frase hace reír, vale oro. Directos y batallas de humor.</small><span class="yaji">Ver más ↓</span></div></a>
 </div>
 
@@ -290,6 +293,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <li><b>① Únete al grupo de testers</b><span>Ábrelo con una cuenta personal de Google (Gmail) y toca “Unirse al grupo”.</span><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Grupo de testers de Enything</a></li>
 <li><b>② Hazte tester (Android)</b><span>Toca “Convertirse en tester” y luego instala la app desde Google Play.</span><a class="btn" href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Convertirse en tester</a></li>
 </ol>
+<p class="hajime">Después de instalarla, toca «Empezar (Beta)» para comenzar. No necesitas invitación ni clave.</p>
 <p class="chui">Las cuentas del trabajo o de la escuela pueden no funcionar. Usa una cuenta personal de Google (Gmail).</p>
 </div>
 </details>
@@ -307,7 +311,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 </section>
 <section class="app" id="kotodama">
 <h2><small>KOTODAMA</small>Kotodama (Grabadora)</h2>
-<div class="yoko"><span class="fu jb">Inscripciones muy pronto</span><span class="fu jb">Versión para iPhone muy pronto</span></div>
+<div class="yoko"><span class="fu ok">Beta abierta (Android)</span><span class="fu jb">Versión para iPhone muy pronto</span></div>
 <p class="hitokoto">Una app para grabar reuniones y conversaciones en el lugar de trabajo.<br>Graba con tu móvil y la conversación queda guardada como texto.</p>
 <div class="shashin gamen hiroi">
 <figure><img src="../../img/beta/kotodama_g1.jpg" alt="Kotodama antes de grabar: un gran botón rojo en el centro" loading="lazy"><figcaption><b>Tócalo y empieza a grabar</b>Con un solo botón</figcaption></figure><figure><img src="../../img/beta/kotodama_g2.jpg" alt="Kotodama grabando: el tiempo y un botón para terminar" loading="lazy"><figcaption><b>Grabando</b>Sigue grabando aunque apagues la pantalla</figcaption></figure>
@@ -319,10 +323,22 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sa
 <li>Sirve también en obra o de camino. Sigue grabando con la pantalla apagada y guarda también las notas tras una llamada.</li>
 </ul>
 <p class="onegai"><b>Lo que te pedimos: </b>Mantén la app instalada 14 días. Toca el botón de grabar una vez en una reunión. Después, lee el resumen que recibas y, si algo no se entiende, escríbenos desde “Sugerencias” en la app.</p>
-<div class="sanka"><div class="mada"><span class="fu jb">Muy pronto</span><p>Lo anunciaremos en esta página en cuanto se abran las inscripciones.</p></div></div>
+<div class="sanka">
+<details>
+<summary>Unirme a la beta de Kotodama</summary>
+<div class="te">
+<ol>
+<li><b>① Únete al grupo de testers</b><span>Ábrelo con una cuenta personal de Google (Gmail) y toca “Unirse al grupo”.</span><a class="btn" href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Grupo de testers de Enything</a></li>
+<li><b>② Hazte tester (Android)</b><span>Toca “Convertirse en tester” y luego instala la app desde Google Play.</span><a class="btn" href="https://play.google.com/apps/testing/jp.madbro.rokuon" target="_blank" rel="noopener">Convertirse en tester</a></li>
+</ol>
+<p class="chui">Las cuentas del trabajo o de la escuela pueden no funcionar. Usa una cuenta personal de Google (Gmail).<br>Kotodama usa el grupo de testers de Enything. Si ya te uniste al grupo de Enything, Babel o DOKUDAN, salta el ① y ve al ②.</p>
+<div class="apk-michi"><p>¿No puedes usar Google Play? También puedes instalarla directamente.</p><a class="btn s" href="../../kotodama/">Descargar Kotodama Engine (Android)</a><p class="chui">Después de instalarla: toca «ベータで試す» (probar la beta) → escribe un apodo → toca «はじめる» (empezar). No necesitas ninguna clave ni enlace.</p></div>
+</div>
+</details>
+</div>
 <form class="touroku" id="touroku-kotodama" data-basho="kotodama" data-app="kotodama" novalidate>
 <h3>Recibe las novedades de Kotodama por correo</h3>
-<p>Te avisaremos por correo cuando abran las inscripciones.</p>
+<p>Te avisaremos por correo cuando abra la versión para iPhone (TestFlight).</p>
 <label class="tm"><span>Correo electrónico</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="254" placeholder="tu@ejemplo.com" required></label>
 <fieldset><legend>Tu teléfono</legend><div class="chk"><label><input type="checkbox" name="kikai" value="android"> Android</label><label><input type="checkbox" name="kikai" value="iphone"> iPhone</label></div></fieldset>
 <div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
