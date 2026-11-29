@@ -14,6 +14,7 @@
   "h1": "Ứng dụng chưa ra mắt,<br>dùng thử trước tiên.",
   "hero_p": "Ứng dụng của KAI Lab được hoàn thiện nhờ ý kiến của chính người dùng. Khi tham gia beta, bạn được dùng ứng dụng trước khi ra mắt, và mọi điều bạn nhận thấy sẽ đến thẳng đội ngũ phát triển. Người tham gia còn có quyền lợi riêng.",
   "onegai_ue": "Chúng tôi là một công ty nhỏ. Chỉ cần bạn dùng thử vài phút cũng đã giúp chúng tôi rất nhiều. Bạn có thể giúp chúng tôi thử nghiệm được không ạ?",
+  "mezasu": {"h": "Điều KAI Lab đang hướng tới", "p": "Điều chúng tôi hướng tới là một cơ chế: chỉ cung cấp chữ và giọng nói trong cuộc trò chuyện của những người đã đồng ý hợp tác để dùng cho việc huấn luyện AI, rồi trả lại số tiền thu được cho chính người sử dụng. Hiện chúng tôi vẫn đang trao đổi với các doanh nghiệp tiếp nhận và chưa có thu nhập, nên trong giai đoạn beta, rất tiếc chúng tôi chưa thể trả phí hợp tác. Thay vào đó, sự hợp tác của bạn sẽ được ghi lại bằng điểm beta và các hình thức khác, để có thể ưu đãi bạn khi bản chính thức ra mắt."},
   "matome": {"h": "Tham gia tất cả cùng lúc là giúp chúng tôi nhiều nhất", "p": "Chỉ cần tham gia {groups} là bạn có thể tham gia tất cả các ứng dụng đang mở.", "g": "“Nhóm thử nghiệm {app}”", "and": " và ", "gbtn": "Nhóm thử nghiệm {app}", "p2": "Sau đó, hãy bấm “{btn}” cho từng ứng dụng và cài từ Google Play.", "bfmt": "{app}: {btn}", "wake": "Trên Google Play, mỗi ứng dụng cần ít nhất 12 người tham gia liên tục 14 ngày thì mới được phát hành công khai."},
   "perks_label": "Quyền lợi cho người thử nghiệm (mọi ứng dụng)",
   "perks": [

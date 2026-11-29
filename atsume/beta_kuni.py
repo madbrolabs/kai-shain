@@ -98,6 +98,10 @@ TOUROKU_CSS = """/* メールの登録の欄（atsume/beta_kuni.py が書く） 
 .matome .nara .btn{margin:0;padding:8px 18px;font-size:15px}
 .matome .nara.g .btn{background:transparent;color:var(--acc);border:2px solid var(--acc);padding:12px 28px;font-size:17px;font-weight:700}
 .matome .chui{font-size:13.5px;color:var(--sub);margin:0}
+.mezasu{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:16px;padding:18px 20px;margin:18px 0 0}
+.mezasu h3{margin:0 0 8px;font-size:18px;line-height:1.5;color:var(--ink)}
+.mezasu p{margin:0;font-size:15px;line-height:1.85}
+@media (prefers-color-scheme:dark){.mezasu{border-left-color:var(--acc)}}
 @media (prefers-color-scheme:dark){.matome .nara:not(.g) .btn{color:#0b1520}}"""
 
 GENGO_CSS = """/* 言葉の切り替え（atsume/beta_kuni.py が書く） */
@@ -161,6 +165,12 @@ def app_p(key, t):
     if A["ios"] and not A["ios_open"]:
         return t["app_p_ios"]
     return t["app_p_open"]
+
+
+def mezasu_html(X):
+    """「KAI Lab が目指していること」の段（2026-11-29 社長OK）。まとめて参加の箱のすぐ上に置く。"""
+    E = lambda x: html.escape(x, quote=True)
+    return f'<section class="mezasu" id="mezasu">\n<h3>{E(X["h"])}</h3>\n<p>{E(X["p"])}</p>\n</section>\n'
 
 
 def matome_html(M, names, btn_tester, chui):
@@ -339,7 +349,7 @@ def nihongo_ni_kaku(langs, kotoba, ja_t, ja_all):
     M = ja_all["matome"]
     for mae, ato, naka in [
             ("<!--tanomu_ue-->", "<!--/tanomu_ue-->", '<p class="tanomu">' + html.escape(ja_all["onegai_ue"]) + "</p>"),
-            ("<!--matome-->", "<!--/matome-->", "\n" + matome_html(M, ja_t["p_mada_app"], M["btn"], M["chui"]) + "\n")]:
+            ("<!--matome-->", "<!--/matome-->", "\n" + mezasu_html(ja_all["mezasu"]) + matome_html(M, ja_t["p_mada_app"], M["btn"], M["chui"]) + "\n")]:
         s, ok = oki(s, mae, ato, naka)
         if not ok:
             sys.exit("日本語の頁に印が無い: " + mae)
@@ -503,7 +513,7 @@ body{{font-family:{T["font"]}}}
 {perks}
 </div>
 <p class="tokuten-ato">{e(T["perks_note"])}</p>
-{matome_html(T["matome"], t["p_mada_app"], T["join"]["btn_tester"], T["join"]["chui_work"])}
+{mezasu_html(T["mezasu"])}{matome_html(T["matome"], t["p_mada_app"], T["join"]["btn_tester"], T["join"]["chui_work"])}
 {touroku_form(t, "ue")}
 
 <h2><small>APPS</small>{e(T["apps_h"])}</h2>
