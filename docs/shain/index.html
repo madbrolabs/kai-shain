@@ -22,6 +22,7 @@ main{max-width:900px;margin:0 auto;padding:16px}
 .mon input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .mon button{width:100%;margin-top:12px;background:var(--acc);color:#fff;border-color:var(--acc);padding:10px}
 .err{color:var(--warn);font-size:14px;min-height:1.5em;margin-top:8px}
+.toi{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.mon button.toi-a{width:auto;margin:0;padding:4px 0;background:none;border:0;color:var(--acc);font-size:14px;text-decoration:underline;cursor:pointer}.toi label{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}.toi textarea{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:70px}.toi .yoi{color:var(--acc);font-weight:bold;font-size:15px;line-height:1.6;margin:8px 0 0}.toi p{margin:8px 0 0}
 .heya{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:transform .1s}
 .card:hover{transform:translateY(-2px)}
@@ -268,25 +269,53 @@ async function hiraku(aik){
   return null;
 }
 
+// 「合言葉がわからない方はこちら」（2026-11-30 社長「問い合わせ窓口つけてあげて、その時僕に連絡ください。…私が OK って言ったら、すぐ教えてあげてください」）
+// 送り先＝ベータの受付と同じ Apps Script（表に1行足すだけ）。社長の PC の見張り（atsume/toiawase_mihari.py）が拾って決裁ボタンに出し、OK ならメールで知らせる。
+const TOI_U="https://script.google.com/macros/s/AKfycbxDemGmkMc4uKcHaYLR9QHZP7GHcy1IEz_yUH-LypskwWq98hThxnSij5tvX0KrkuzWGA/exec";
+const TOI_HTML=`<div class="toi"><button type="button" class="toi-a" id="toi-a" aria-expanded="false">合言葉がわからない方はこちら</button><div id="toi" hidden>
+<p>お名前と連絡先を送ってください。確かめてから、メールでお知らせします。</p>
+<label for="toi-namae">お名前</label><input id="toi-namae" maxlength="40" autocomplete="name">
+<label for="toi-mail">連絡先（メールアドレス）</label><input id="toi-mail" type="email" inputmode="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false">
+<label for="toi-id">ID（分かれば。空でも大丈夫）</label><input id="toi-id" maxlength="40" autocapitalize="none" spellcheck="false">
+<label for="toi-hito">一言（あれば）</label><textarea id="toi-hito" maxlength="300"></textarea>
+<input id="toi-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<button type="button" id="toi-go">送る</button><div class="err" id="toi-err"></div></div></div>`;
+function toiTsukeru(){
+  const a=$("#toi-a"),w=$("#toi");if(!a||!w)return;let t0=0;
+  a.onclick=()=>{w.hidden=!w.hidden;a.setAttribute("aria-expanded",String(!w.hidden));if(!w.hidden){t0=Date.now();$("#toi-namae").focus()}};
+  $("#toi-go").onclick=async()=>{
+    const namae=$("#toi-namae").value.trim(),mail=$("#toi-mail").value.trim(),er=$("#toi-err"),b=$("#toi-go");
+    if(!namae)return er.textContent="お名前を入れてください。";
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))return er.textContent="メールアドレスの形を確かめてください。";
+    let cid=get("kai_toi_cid");if(!cid){cid=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,"0")).join("");put("kai_toi_cid",cid)}
+    er.textContent="";b.disabled=true;b.textContent="送っています…";
+    let j={};
+    try{const r=await fetch(TOI_U,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({a:"toiawase",namae,mail,id:$("#toi-id").value.trim(),hito:$("#toi-hito").value.trim(),hp:$("#toi-hp").value,t:Date.now()-t0,cid})});j=await r.json()}
+    catch(e){b.disabled=false;b.textContent="送る";return er.textContent="つながりませんでした。電波を確かめて、もう一度どうぞ。"}
+    if(!j.ok){b.disabled=false;b.textContent="送る";
+      return er.textContent=j.err==="mail"?"メールアドレスの形を確かめてください。":j.err==="namae"?"お名前を入れてください。":"いまは送れません。しばらくしてから、もう一度どうぞ。"}
+    w.innerHTML=`<p class="yoi">${esc(mail)} でお伝えしますので、お待ちください。</p>`;
+  };
+}
 let KID="";
 function mon(msg){
   $("#deru").hidden=true;kyoKesu();$("#who").textContent="";
   if(IDMODE){
     M.innerHTML=`<div class="mon"><h1>社員の入口</h1><p>社長から届いた ID（例：社長、または shachou）とパスワードを入れてください。この端末では、「ログアウト」を押すまで入ったままです。</p>
     <input id="kid" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ID" value="${esc(KID)}" style="margin-bottom:10px">
-    <input id="aik" autocomplete="current-password" type="password" placeholder="パスワード"><button id="go">入る</button><div class="err">${esc(msg||"")}</div>${SHIN?`<p style="margin-top:14px;font-size:13px;color:var(--sub)">🔑 住所が新しくなりました。これからは <a href="${esc(SHIN)}">${esc(SHIN)}</a> から入ってください（このアドレスも、しばらくは使えます）。</p>`:""}</div>`;
+    <input id="aik" autocomplete="current-password" type="password" placeholder="パスワード"><button id="go">入る</button><div class="err">${esc(msg||"")}</div>${TOI_HTML}${SHIN?`<p style="margin-top:14px;font-size:13px;color:var(--sub)">🔑 住所が新しくなりました。これからは <a href="${esc(SHIN)}">${esc(SHIN)}</a> から入ってください（このアドレスも、しばらくは使えます）。</p>`:""}</div>`;
     const go=async()=>{const i=$("#kid").value.trim(),p=$("#aik").value;if(!i||!p)return;KID=i;$("#go").textContent="ひらいています…";$("#go").disabled=true;
       let j={};
       try{const r=await fetch("/kai/api/login",{method:"POST",headers:{"Content-Type":"application/json","X-KAI":"1"},body:JSON.stringify({id:i,pw:p})});j=await r.json().catch(()=>({}))}
       catch(e){return mon("つながりませんでした。電波を確かめて、もう一度どうぞ。")}
       if(!j.ok)return mon(j.naze||"入れませんでした。");
       ORE={namae:j.namae,kubun:j.kubun,shoki:j.shoki};KID="";await hairu("")};
-    $("#go").onclick=go;$("#kid").onkeydown=$("#aik").onkeydown=e=>{if(e.key==="Enter")go()};(KID?$("#aik"):$("#kid")).focus();
+    $("#go").onclick=go;$("#kid").onkeydown=$("#aik").onkeydown=e=>{if(e.key==="Enter")go()};(KID?$("#aik"):$("#kid")).focus();toiTsukeru();
     return}
   M.innerHTML=`<div class="mon"><h1>社員の入口</h1><p>KAI Lab の社員だけが読めるページです。配られた合言葉を入れてください。この機械では次から入れなくて済みます。</p>
-  <input id="aik" autocomplete="current-password" type="password" placeholder="合言葉"><button id="go">入る</button><div class="err">${esc(msg||"")}</div></div>`;
+  <input id="aik" autocomplete="current-password" type="password" placeholder="合言葉"><button id="go">入る</button><div class="err">${esc(msg||"")}</div>${TOI_HTML}</div>`;
   const go=async()=>{const v=$("#aik").value;if(!v)return;$("#go").textContent="ひらいています…";await hairu(v)};
-  $("#go").onclick=go;$("#aik").onkeydown=e=>{if(e.key==="Enter")go()};$("#aik").focus();
+  $("#go").onclick=go;$("#aik").onkeydown=e=>{if(e.key==="Enter")go()};$("#aik").focus();toiTsukeru();
 }
 
 async function hairu(aik){
