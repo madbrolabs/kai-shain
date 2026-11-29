@@ -311,6 +311,9 @@ def hoka_no_mono(settei: dict) -> dict:
             o["shoukai"] = shoukai_yomu(Path(sk), settei)
         except Exception:
             pass
+    sl = settei.get("slack")  # 会社の Slack（招待のリンク・最初の部屋）。公開の倉庫・鍵の外の頁には出さない＝鍵の中身の札だけ
+    if sl and str(sl.get("url", "")).startswith("https://"):
+        o["slack"] = {k: sl.get(k, "") for k in ("namae", "url", "heya")}
     mon = settei.get("mon")
     if mon:
         k = json.loads(Path(mon["kagi"]).read_text(encoding="utf-8"))

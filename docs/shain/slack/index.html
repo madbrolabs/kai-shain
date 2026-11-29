@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Slack の入れ方｜KAI Lab 社員ページ</title>
-<script>
-/* ★会社の Slack に入るための招待のリンク。総務部が用意したら、ここ1か所に貼るだけで頁の全部に出ます（空のままなら「準備中」と出ます）。 */
-var SLACK_SANKA = "";
-</script>
+<!-- 招待のリンクはこの頁に書かない（だれでも開ける頁のため）。リンクは社員ページの鍵の中身の札だけに出す（内緒の場所の settei.json の slack）。 -->
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--ink:#1d1f24;--sub:#6a6f78;--line:#e3dfd6;--acc:#1f6f5c;--acc2:#e8f2ee;--sl:#4a154b;--sl2:#f4ecf5;--warn:#9a4b16;--warn2:#fbefe5}
 @media (prefers-color-scheme:dark){:root{--bg:#15171b;--card:#1e2127;--ink:#e9eaec;--sub:#9aa0aa;--line:#30343c;--acc:#5cc3a6;--acc2:#1d322c;--sl:#d9a6db;--sl2:#2c1f2d;--warn:#f0a66c;--warn2:#3a281b}}
@@ -88,15 +85,16 @@ figcaption{font-size:13px;color:var(--sub);margin-top:4px}
 </section>
 
 <section class="dan"><h2><i>2</i><span>会社の Slack に入る</span></h2>
-<p>会社の Slack には、招待のリンクから入ります。リンクを押して、案内のとおりに進めてください。</p>
-<div id="sanka"></div>
+<p>会社の Slack には、招待のリンクから入ります。</p>
+<div class="junbi">招待のリンクは、社員ページ（ID とパスワードで入った中）のいちばん上の「💬 会社の連絡ツールに Slack を採用しました」の札にあります。その「会社の Slack に入る」を押して、案内のとおりに進めてください。</div>
+<p class="chui">リンクは社員だけの物です。外の人には渡さないでください。リンクが開けない・切れている時は総務部へ。</p>
 <p class="chui">入る時のメールアドレスは、社員ページの ID とは別です。ふだん使うメールアドレスで大丈夫です。</p>
 </section>
 
 <section class="dan"><h2><i>3</i><span>入ったら、最初にすること</span></h2>
 <ol class="te">
 <li><b>名前と写真を入れる。</b>Slack の「プロフィール」に、みんなが分かる名前と顔の写真（または似顔絵）を入れてください。だれの書き込みかが一目で分かります。</li>
-<li><b>最初の部屋に、一言あいさつ。</b>会社の Slack に入ると、最初からみんなが入っている部屋があります。そこに「〇〇です。よろしくお願いします」と一言どうぞ。</li>
+<li><b>最初の部屋に、一言あいさつ。</b>会社の Slack に入ると、最初からみんなが入っている部屋があります（部屋の名前は社員ページの札に書いてあります）。そこに「〇〇です。よろしくお願いします」と一言どうぞ。</li>
 </ol>
 <p class="chui">わからない事は、社員ページの「💬 チャット部屋」か、総務部に聞いてください。</p>
 </section>
@@ -114,9 +112,6 @@ figcaption{font-size:13px;color:var(--sub);margin-top:4px}
   }
   document.querySelectorAll("[data-kiri]").forEach(function(b){b.onclick=function(){erabu(b.dataset.kiri)}});
   erabu(k);
-  var s=document.getElementById("sanka"),u=String(SLACK_SANKA||"");
-  if(/^https:\/\//.test(u)){var a=document.createElement("a");a.className="btn";a.href=u;a.target="_blank";a.rel="noopener";a.textContent="会社の Slack に入る（招待のリンク）";s.appendChild(a)}
-  else{s.className="junbi";s.textContent="（仮・準備中）招待のリンクは、総務部が用意したらここに出ます。"}
   // 社員ページ（ID の入口）から来た時は、そこへ戻す
   try{var r=new URL(document.referrer);if(/^shain\./.test(r.hostname))document.getElementById("modoru").href=r.origin+"/kai/shain/"}catch(e){}
 })();

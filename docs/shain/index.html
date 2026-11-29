@@ -176,7 +176,7 @@ body.kyo-ari #m{padding-bottom:96px}.sanka-n{font-size:13px;color:var(--sub);mar
 .yf .ykk{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:0}.yf .ykk dt{font-weight:700;white-space:nowrap}.yf .ykk dd{margin:0}
 .yf ul{margin:0;padding-left:1.2em}.yf .ydan{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}
 .yf .ydare{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
-a.mazu.slack{background:#f4ecf5;border-color:#4a154b;color:#2a0b2b;box-shadow:none}a.mazu.slack b{font-size:20px}a.mazu.slack u{font-weight:bold;white-space:nowrap}
+.slack-fuda{margin:0 0 14px;padding:16px 20px;border-radius:16px;background:#f4ecf5;border:3px solid #4a154b;color:#2a0b2b}.slack-fuda>b{display:block;font-size:20px;line-height:1.4}.slack-fuda p{margin:4px 0 0;font-size:15px;line-height:1.6}.slack-fuda .sl-bt{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}.slack-fuda .sl-bt a{display:inline-block;padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none;line-height:1.4;background:#4a154b;color:#fff}.slack-fuda .sl-bt a.s{background:#fff;color:#4a154b;border:2px solid #4a154b}.slack-fuda .sl-s{font-size:13px;color:#5b3d5c}
 a.mazu.shin{background:#dbeafe;border-color:#2563eb;color:#0b2a5b;box-shadow:none}a.mazu.shin b{font-size:20px}a.mazu.shin i{font-style:normal;font-weight:bold;word-break:break-all}
 /* テスト中のアプリ・感想・パスワード（2026-11-27 社長「スマホしかない人は アプリのテストをしてもらう」） */
 .ts-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
@@ -381,7 +381,10 @@ function ichiran(push=1){
   let shin=SHIN;try{if(!IDMODE&&H.mon)shin="https://"+new URL(H.mon.url).hostname+"/kai/"}catch(e){}
   M.innerHTML=`${IDMODE&&ORE&&ORE.shoki?`<a class="mazu" href="#" data-y="pw"><b>🔑 初めのパスワードのままです</b><span>押して、自分だけのパスワードに変えてください</span></a>`:""}
   ${shin?`<a class="mazu shin" href="${esc(shin)}"><b>🔑 入口が新しくなりました</b><span>これからは、みんな共通の入口 <i>${esc(shin)}</i> で、社長から届いた ID とパスワードで入れます。</span></a>`:""}
-  <a class="mazu slack" href="https://kailab.co.jp/shain/slack/"><b>💬 会社の連絡ツールに Slack を採用しました</b><span>人間の社員どうしの連絡は Slack で行います。AI（Claude）にも Slack の中から頼めるようになります。<u>入れ方はこちら →</u></span></a>
+  <div class="slack-fuda"><b>💬 会社の連絡ツールに Slack を採用しました</b><p>人間の社員どうしの連絡は Slack で行います。AI（Claude）にも Slack の中から頼めるようになります。</p>
+  <div class="sl-bt">${H.slack&&/^https:\/\//.test(H.slack.url||"")?`<a href="${esc(H.slack.url)}" target="_blank" rel="noopener">会社の Slack${H.slack.namae?`（${esc(H.slack.namae)}）`:""}に入る</a>`:""}<a class="s" href="https://kailab.co.jp/shain/slack/">入れ方（パソコン・スマホ）→</a></div>
+  ${H.slack&&H.slack.heya?`<p>入ったら、名前と写真を入れて、<b>${esc(H.slack.heya)}</b> の部屋に一言あいさつをどうぞ。</p>`:""}
+  <p class="sl-s">${H.slack&&H.slack.url?"招待のリンクは社員だけの物です。外の人には渡さないでください。リンクが開けない・切れている時は総務部へ。":"招待のリンクは準備中です（総務部が用意したらここに出ます）。"}</p></div>
   ${hj?`<a class="mazu" href="#" data-y="yomu:${esc(HJ)}"><b>👉 はじめての人は、ここを上から順に</b><span>① 入口に入る　② あいさつ　③ 課金　④ アプリを入れる　⑤ 会社に参加</span></a>`:""}
   <div class="bu-tabs" role="tablist">${BU.map(b=>`<button role="tab" data-bu="${esc(b.id)}" class="${b.id===BU_IMA?"on":""}" aria-selected="${b.id===BU_IMA}"><b><i>${b.e}</i>${esc(b.namae).replace("ソフトウェア","ソフトウェア<wbr>")}</b><span>${esc(b.s)}</span></button>`).join("")}</div>
   ${BU.map(b=>`<section class="bu" data-bu="${esc(b.id)}"${b.id===BU_IMA?"":" hidden"}>${naka(b)}</section>`).join("")}
