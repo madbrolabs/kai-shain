@@ -2,12 +2,12 @@
 
 使い方:
   pythonw -I -X utf8 hikae.py                       控えを1つ置く（タスク KAIACCOUNT_hikae が毎日呼ぶ）
-  python  -I -X utf8 hikae.py kagi_modosu <鍵の控え>  新しいPCで：鍵の控えから台帳の鍵と署名の鍵を戻す（DPAPI で包み直す）
+  python  -I -X utf8 hikae.py kagi_modosu <鍵の控え>  新しいPCで：鍵の控えから台帳の鍵と署名の鍵を戻す
   python  -I -X utf8 hikae.py modosu <台帳の控え>     新しいPCで：台帳の控えを台帳に戻す（先に kagi_modosu）
 
   ・台帳の控え：台帳と設定を1つにまとめ、台帳の鍵で暗号化（AES-256-GCM）して「控えの場所」へ。新しい物から7つ残し、古い物は消す。
   ・鍵の控え：台帳の鍵と署名の鍵（kai_sign.json）を、控えとは別の「鍵の場所」へ1つだけ置く（変わった時だけ書き直す）。
-    DPAPI の包みは別のPCでは開けないので、PCが壊れた時はこの鍵の控えが無いと誰も入れなくなる。
+    PCが壊れた時は、台帳の控えとこの鍵の控えを新しいPCに戻せば開ける（鍵はPCに縛らない）。
     鍵と台帳の控えを同じ所に置くと暗号化の意味が無くなるので、必ず別の場所に置く。
   ・場所は settei.json の hikae_basho・kagi_hikae_basho・hikae_sedai で変えられる。
   ・記録（kai_account.log）には人数と場所の名前だけを書く（中身・鍵は書かない）。
@@ -35,7 +35,7 @@ KAGI_NA = "KAIアカウント鍵.json"
 
 def basho() -> dict:
     p = {"okiba": OKIBA, "kouza": OKIBA / "kouza.kai", "moto": OKIBA / "kouza.json",
-         "kagi": OKIBA / "secret" / "daichou_kagi.dpapi", "sign": OKIBA / "secret" / "kai_sign.json",
+         "kagi": OKIBA / "secret" / "daichou_kagi.txt", "sign": OKIBA / "secret" / "kai_sign.json",
          "settei": OKIBA / "settei.json", "log": OKIBA / "kai_account.log"}
     try:
         s = json.loads(p["settei"].read_text(encoding="utf-8"))
@@ -75,6 +75,8 @@ def hikae(p: dict | None = None) -> dict:
         raise kakushi.KakushiDame("onaji_basho（鍵と台帳の控えは別の場所に）")
     dc = kakushi.Daichou(p["kouza"], p["kagi"], p["moto"])
     d = dc.yomu() or {}
+    if dc.utsushi == "utsushita":
+        log(p, "台帳の鍵を DPAPI の形から鍵ファイルの形へ移した（前の台帳と鍵は _bak に残した）")
     try:
         settei = json.loads(p["settei"].read_text(encoding="utf-8"))
     except Exception:
@@ -92,8 +94,8 @@ def hikae(p: dict | None = None) -> dict:
         x.unlink()
         keshita += 1
     # 鍵の控え（変わった時だけ）
-    kg = {"daichou_kagi": dc.kagi().hex(), "kai_sign": json.loads(p["sign"].read_text(encoding="utf-8")) if p["sign"].exists() else None,
-          "setsumei": "KAIアカウントの鍵の控え。台帳の控え（KAIアカウント控え）とは必ず別の場所に置く。新しいPCで hikae.py kagi_modosu <このファイル>。"}
+    kg = {"katachi": "kagi_fairu", "daichou_kagi": dc.kagi().hex(), "kai_sign": json.loads(p["sign"].read_text(encoding="utf-8")) if p["sign"].exists() else None,
+          "setsumei": "KAIアカウントの鍵の控え（PC に縛らない鍵ファイルの形）。台帳の控え（KAIアカウント控え）とは必ず別の場所に置く。新しいPCで hikae.py kagi_modosu <このファイル>。"}
     kq = p["kagi_hikae"] / KAGI_NA
     kb = json.dumps(kg, ensure_ascii=False, indent=1).encode("utf-8")
     kagi_kaita = False
@@ -117,7 +119,7 @@ def kagi_modosu(f: str, p: dict | None = None) -> None:
     if len(k) != 32:
         sys.exit("鍵の控えの形が違います")
     if p["kagi"].exists():
-        if kakushi.dpapi_hiraku(p["kagi"].read_bytes()) != k:
+        if kakushi.kagi_yomu(p["kagi"]) != k:
             sys.exit("このPCにはもう別の台帳の鍵があります（消してから戻してください）")
     else:
         kakushi.kagi_oku(p["kagi"], k)

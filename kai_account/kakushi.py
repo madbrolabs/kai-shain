@@ -1,8 +1,9 @@
 """KAIアカウントの台帳を暗号化して置く部品（Windows に元からある仕組みだけを使う・外の部品は要らない）。
 
   ・台帳（kouza.kai）は AES-256-GCM で暗号化して置く（Windows の BCrypt）。書き換えられたり壊れたりしたら開かない。
-  ・台帳の鍵（32バイト）は Windows の DPAPI（今のユーザー）で包んで secret/daichou_kagi.dpapi に置く。
-    この PC のこのユーザーでしか開けない。PC が壊れた時のために、鍵の控えは hikae.py が別の場所へ置く。
+  ・台帳の鍵（32バイト）は鍵ファイル secret/daichou_kagi.txt（16進の字）に置く。PC には縛らない（社長の決め・2026-11-30）：
+    別の PC に台帳の控えと鍵ファイルを戻せば開ける。鍵の控えは hikae.py が、台帳の控えとは別のフォルダへ置く。
+    鍵ファイルを盗まれないよう、置き場（kai_shain_private/kai_account）は hiroy だけが読み書きできる。
   ・書く時は「暗号化した一時ファイル → 1つ前を .1 に残す → os.replace」。平文の台帳はディスクに一度も書かない。
     途中で落ちても前の台帳がそのまま残る。
   ・前の形（平文の kouza.json）があれば読んで、次に書く時に暗号化に置き換え、平文は消す。
@@ -14,57 +15,63 @@ import json
 import os
 import secrets
 import shutil
+import time
 from ctypes import wintypes
 from pathlib import Path
 
 MAGIC = b"KAI1"
-KAGI_ENTROPY = b"kai_account:daichou_kagi:v1"
 
 
 class KakushiDame(Exception):
     pass
 
 
-# ── DPAPI（今のユーザーだけが開ける包み）──
-class _BLOB(ctypes.Structure):
-    _fields_ = [("cbData", wintypes.DWORD), ("pbData", ctypes.POINTER(ctypes.c_ubyte))]
-
-
-def _blob(b: bytes):
-    buf = ctypes.create_string_buffer(b, len(b))
-    return _BLOB(len(b), ctypes.cast(buf, ctypes.POINTER(ctypes.c_ubyte))), buf
-
-
-_crypt32 = ctypes.WinDLL("crypt32", use_last_error=True)
-_kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
-_kernel32.LocalFree.argtypes = [ctypes.c_void_p]
-CRYPTPROTECT_UI_FORBIDDEN = 0x1
-
-
-def dpapi_tsutsumu(b: bytes, entropy: bytes = KAGI_ENTROPY) -> bytes:
-    i, _k1 = _blob(b)
-    e, _k2 = _blob(entropy)
-    o = _BLOB()
-    if not _crypt32.CryptProtectData(ctypes.byref(i), "KAI account", ctypes.byref(e), None, None,
-                                     CRYPTPROTECT_UI_FORBIDDEN, ctypes.byref(o)):
-        raise KakushiDame(f"dpapi_tsutsumu {ctypes.get_last_error()}")
+# ── 前の形（2213cd1・DPAPI で包んだ鍵）から移すためだけに使う ──
+def _dpapi_hiraku(b: bytes, entropy: bytes = b"kai_account:daichou_kagi:v1") -> bytes:
+    class BLOB(ctypes.Structure):
+        _fields_ = [("cbData", wintypes.DWORD), ("pbData", ctypes.POINTER(ctypes.c_ubyte))]
+    ib, eb = ctypes.create_string_buffer(b, len(b)), ctypes.create_string_buffer(entropy, len(entropy))
+    i = BLOB(len(b), ctypes.cast(ib, ctypes.POINTER(ctypes.c_ubyte)))
+    e = BLOB(len(entropy), ctypes.cast(eb, ctypes.POINTER(ctypes.c_ubyte)))
+    o = BLOB()
+    if not ctypes.WinDLL("crypt32").CryptUnprotectData(ctypes.byref(i), None, ctypes.byref(e), None, None, 1, ctypes.byref(o)):
+        raise KakushiDame("dpapi_hirakenai")
     try:
         return ctypes.string_at(o.pbData, o.cbData)
     finally:
-        _kernel32.LocalFree(o.pbData)
+        k32 = ctypes.WinDLL("kernel32")
+        k32.LocalFree.argtypes = [ctypes.c_void_p]
+        k32.LocalFree(o.pbData)
 
 
-def dpapi_hiraku(b: bytes, entropy: bytes = KAGI_ENTROPY) -> bytes:
-    i, _k1 = _blob(b)
-    e, _k2 = _blob(entropy)
-    o = _BLOB()
-    if not _crypt32.CryptUnprotectData(ctypes.byref(i), None, ctypes.byref(e), None, None,
-                                       CRYPTPROTECT_UI_FORBIDDEN, ctypes.byref(o)):
-        raise KakushiDame(f"dpapi_hiraku {ctypes.get_last_error()}")
+def dpapi_kara_utsusu(kagi_p: Path, daichou_p: Path | None = None) -> str:
+    """前の形（同じ所の daichou_kagi.dpapi）から鍵ファイルへ移す。戻り＝""（移す物なし）・"utsushita"・"dame"（元の形のまま）。
+    ① 移す前の台帳と daichou_kagi.dpapi を置き場の _bak/dpapi_<時> に写して残す。
+    ② 新しい鍵で台帳が開けるのを確かめてから鍵ファイルを置き、前の物を .moto に退かす。開けなければ何も変えずに "dame"。"""
+    kagi_p = Path(kagi_p)
+    mae = kagi_p.with_name("daichou_kagi.dpapi")
+    if kagi_p.exists() or not mae.exists():
+        return ""
+    k = _dpapi_hiraku(mae.read_bytes())
+    bak = kagi_p.parent.parent / "_bak" / ("dpapi_" + time.strftime("%Y%m%d_%H%M%S"))
+    bak.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(mae, bak / mae.name)
+    for q in ([daichou_p, daichou_p.with_suffix(daichou_p.suffix + ".1")] if daichou_p else []):
+        if q.exists():
+            shutil.copy2(q, bak / q.name)
     try:
-        return ctypes.string_at(o.pbData, o.cbData)
-    finally:
-        _kernel32.LocalFree(o.pbData)
+        if len(k) != 32:
+            raise KakushiDame("kagi_katachi")
+        if daichou_p and Path(daichou_p).exists():
+            hiraku(k, Path(daichou_p).read_bytes(), Daichou.AAD)
+    except KakushiDame:
+        return "dame"
+    kagi_oku(kagi_p, k)
+    if kagi_yomu(kagi_p) != k:
+        kagi_p.unlink()
+        return "dame"
+    os.replace(mae, mae.with_name(mae.name + ".moto"))
+    return "utsushita"
 
 
 # ── AES-256-GCM（Windows の BCrypt）──
@@ -138,19 +145,25 @@ def hiraku(kagi: bytes, b: bytes, aad: bytes) -> bytes:
 
 # ── 台帳 ──
 class Daichou:
-    """台帳の置き場。p＝暗号化した台帳、kagi_p＝DPAPI で包んだ鍵、moto＝前の平文の台帳（あれば移す）。"""
+    """台帳の置き場。p＝暗号化した台帳、kagi_p＝鍵ファイル、moto＝前の平文の台帳（あれば移す）。"""
 
     AAD = b":kouza"
 
     def __init__(self, p: Path, kagi_p: Path, moto: Path | None = None):
         self.p, self.kagi_p, self.moto = Path(p), Path(kagi_p), Path(moto) if moto else None
         self._kagi: bytes | None = None
+        self.utsushi = ""   # 前の形（DPAPI）から移した時 "utsushita"・移せなかった時 "dame"
 
     def kagi(self) -> bytes:
         if self._kagi:
             return self._kagi
+        if not self.kagi_p.exists() and self.kagi_p.with_name("daichou_kagi.dpapi").exists():   # 前の形（DPAPI）なら、ここで鍵ファイルへ移す
+            self.utsushi = dpapi_kara_utsusu(self.kagi_p, self.p)
+            if self.utsushi == "dame":   # 新しい形にできない時は、元の形（DPAPI の鍵）のまま動く
+                self._kagi = _dpapi_hiraku(self.kagi_p.with_name("daichou_kagi.dpapi").read_bytes())
+                return self._kagi
         if self.kagi_p.exists():
-            k = dpapi_hiraku(self.kagi_p.read_bytes())
+            k = kagi_yomu(self.kagi_p)
         elif self.p.exists() or self.p.with_suffix(self.p.suffix + ".1").exists():
             # 台帳はあるのに鍵が無い：新しい鍵を作ると台帳が二度と開けなくなるので止まる
             raise KakushiDame("kagi_nai（鍵の控えから hikae.py kagi_modosu で戻す）")
@@ -187,8 +200,15 @@ class Daichou:
                     q.unlink()
 
 
+def kagi_yomu(kagi_p: Path) -> bytes:
+    try:
+        return bytes.fromhex(Path(kagi_p).read_text(encoding="ascii").strip())
+    except ValueError:
+        raise KakushiDame("kagi_katachi")
+
+
 def kagi_oku(kagi_p: Path, k: bytes) -> None:
     kagi_p.parent.mkdir(parents=True, exist_ok=True)
     t = kagi_p.with_suffix(kagi_p.suffix + ".tmp")
-    t.write_bytes(dpapi_tsutsumu(k))
+    t.write_text(k.hex(), encoding="ascii")
     os.replace(t, kagi_p)

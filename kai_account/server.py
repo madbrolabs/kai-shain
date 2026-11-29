@@ -16,6 +16,7 @@ kai_id は受け口が作る中身の無い番号（k_＋16字）。メール1�
 
 動かし方: pythonw -I -X utf8 server.py                    （127.0.0.1 の口で聞く・窓は出さない。門番 mon の /kai/… から中継される）
           python  -I -X utf8 server.py app_kagi <アプリ>   （アプリのサーバー用の鍵を作り、内緒の場所の secret に置く。値は画面に出さない）
+          python  -I -X utf8 server.py kura_kagi           （声の倉庫の鍵を作り、secret/kura_kagi.txt に置く）
 外の道（門番が中継）：
   POST /kai/tsukuru   {mail, password, app?, kotoba?}   → {kai_fuda, koushin, kai_id, exp, atarashii, hajime_zumi, beta}
   POST /kai/hairu     {mail, password, app?}            → 同じ（違えば chigau・待ちは matsu）
@@ -28,10 +29,11 @@ kai_id は受け口が作る中身の無い番号（k_＋16字）。メール1�
   POST /kai/kawasu    {kari, himitsu}                    → 引換券と合言葉で札（短い札＋更新の札）
   GET  /kai/kagi      KAI の札を確かめる公開の鍵（JWKS・Ed25519）
   GET/POST /kai/watashi（札）・POST /kai/watashi/musubu（札＋アプリの鍵）・GET /kai/watashi/dare（アプリの鍵）
+内の道（127.0.0.1 だけ・門番には載せない）：GET /kura/hito?kazu=&tsugi=・GET /kura/hito/<kai_id>（声の倉庫の鍵 X-Kura-Kagi）
   （/kai/tsukuru・/kai/hairu・/kai/naosu に koushin:false を付けると更新の札を出さない＝共通の画面の中だけで使う時）
 お金の受け取り先は、今は持たない（還元を始める時に Google アカウントを1回だけ結ぶ欄を足す）。
-メール・パスワード・番号・更新の札は、どれも字のままは残さない（印だけ）。
-台帳（kouza.kai）は AES-256-GCM で暗号化して置く。鍵は DPAPI（このPCのこのユーザー）で包んで secret に別置き（kakushi.py）。
+パスワード・番号・更新の札は字のままは残さない（印だけ）。メールは暗号化した台帳の中に元の字で持つ（探すのは HMAC の印）。
+台帳（kouza.kai）は AES-256-GCM で暗号化して置く。鍵は secret の鍵ファイルに別置き（PC に縛らない・kakushi.py）。中にはメールの元の字も持つ。
 毎日の控えは hikae.py（暗号化のまま G: へ・7世代。鍵の控えは別のフォルダ）。
 """
 from __future__ import annotations
@@ -63,7 +65,7 @@ OKIBA = NAISHO / "kai_account"
 SETTEI = OKIBA / "settei.json"
 KOUZA = OKIBA / "kouza.kai"                          # 台帳（AES-256-GCM で暗号化・kakushi.py）
 KOUZA_MOTO = OKIBA / "kouza.json"                    # 前の形（平文）。あれば読んで、次に書く時に暗号化へ移して消す
-DAICHOU_KAGI = OKIBA / "secret" / "daichou_kagi.dpapi"  # 台帳の鍵（DPAPI で包む・このPCのこのユーザーだけが開ける）
+DAICHOU_KAGI = OKIBA / "secret" / "daichou_kagi.txt"  # 台帳の鍵ファイル（PC に縛らない・控えは hikae.py が別のフォルダへ）
 HIMITSU = OKIBA / "secret" / "kai_sign.json"
 LOG = OKIBA / "kai_account.log"
 JST = dt.timezone(dt.timedelta(hours=9))
@@ -95,6 +97,7 @@ KITEI = {
     "beta_shiken_fairu": "",         # 試験の時だけ：表の代わりに読む JSON（{mail: {apps, ...}}）
     "mail_shiken_fairu": "",         # 試験の時だけ：メールを送らずに、このファイルへ1行ずつ書く
     "apps": {},                      # {アプリ: {"kagi_h": 鍵の sha256}}（server.py app_kagi で作る）
+    "kura": {},                      # 声の倉庫の鍵 {"kagi_h": 鍵の sha256}（server.py kura_kagi で作る）
     "renda": 30,                     # 同じ所（IP）から 10分に何回まで（入る・作る・番号・作り直し）
     "tsukuru_ip_nichi": 20,          # 同じ所（IP）から 1日に何人まで作れるか
     "mail_jikan": 5,                 # 同じメールへ 1時間に何通まで
@@ -211,6 +214,17 @@ class Uke:
         except Exception as e:
             log(f"台帳を開けないので止まった {type(e).__name__} {e}")
             raise
+        if self.daichou.utsushi == "utsushita":
+            log("台帳の鍵を DPAPI の形から鍵ファイルの形へ移した（前の台帳と鍵は _bak に残した）")
+            try:
+                import hikae
+                hikae.OKIBA = OKIBA
+                hikae.hikae(hikae.basho())
+                log("G: の鍵の控えを新しい形（鍵ファイル）に書き直した")
+            except Exception as e:
+                log(f"鍵の控えを書き直せなかった {type(e).__name__}（次の毎日の控えでもう一度）")
+        elif self.daichou.utsushi == "dame":
+            log("台帳の鍵を鍵ファイルの形へ移せなかったので、元の形（DPAPI）のまま動く")
         for k in ("hito", "mail", "app_uid", "koushin"):
             self.d.setdefault(k, {})
         self.kazoe = Kazoe()
@@ -266,13 +280,13 @@ class Uke:
         return r if r and r.get("ok") else None
 
     # ── 人 ──
-    def hito_tsukuru(self, mh: str, pw_shirushi: dict, app: str, kotoba: str) -> str:
+    def hito_tsukuru(self, mh: str, pw_shirushi: dict, app: str, kotoba: str, mail: str = "") -> str:
         """ロックの中で呼ぶ。"""
         d = self.d
         kid = "k_" + base64.b32encode(secrets.token_bytes(10)).decode().lower()
         while kid in d["hito"]:
             kid = "k_" + base64.b32encode(secrets.token_bytes(10)).decode().lower()
-        d["hito"][kid] = {"tsukutta": ima_iso(), "mail_h": mh, "pw": pw_shirushi,
+        d["hito"][kid] = {"tsukutta": ima_iso(), "mail": mail, "mail_h": mh, "pw": pw_shirushi,
                           "yobina": "", "seibetsu": "", "kotoba": kotoba if kotoba in KOTOBA else "", "nendai": "",
                           "shounin": None, "beta": None, "beta_mita": False, "apps": {}, "hiraita": []}
         d["mail"][mh] = kid
@@ -349,6 +363,26 @@ class Uke:
         if koushin:
             r["koushin"] = koushin
         return r
+
+    # ── 声の倉庫の読む口 ──
+    def kura_kara(self, req: web.Request) -> bool:
+        """127.0.0.1 から・中継の印が無く・倉庫の鍵が合う時だけ。"""
+        if (req.remote or "") not in ("127.0.0.1", "::1") or req.headers.get("Cf-Connecting-IP") or req.headers.get("X-KAI-IP"):
+            return False
+        k = req.headers.get("X-Kura-Kagi", "")
+        c = self.s.get("kura") or {}
+        return bool(k and c.get("kagi_h")) and hmac.compare_digest(sha(k), c["kagi_h"])
+
+    def kura_mise(self, kid: str) -> dict:
+        """倉庫へ渡す1人分。パスワードの印・更新の札・HMAC の印は出さない。"""
+        h = self.d["hito"][kid]
+        apps = [{"app": a, "musunda": (h["apps"].get(a) or {}).get("hiduke")} for a in h.get("hiraita", [])]
+        apps += [{"app": a, "musunda": v.get("hiduke")} for a, v in h.get("apps", {}).items() if a not in h.get("hiraita", [])]
+        sh = h.get("shounin")
+        return {"kai_id": kid, "mail": h.get("mail", ""), "yobina": h.get("yobina", ""), "seibetsu": h.get("seibetsu", ""),
+                "nendai": h.get("nendai", ""), "kotoba": h.get("kotoba", ""), "apps": apps,
+                "shounin": {"kyouryoku": sh["kyouryoku"], "doui_v": sh["doui_v"], "hiduke": sh["hiduke"]} if sh else None,
+                "tsukutta": h.get("tsukutta", ""), "saigo": h.get("saigo", "")}
 
     def app_kara(self, req: web.Request, app: str) -> bool:
         k = req.headers.get("X-KAI-App-Kagi", "")
@@ -439,7 +473,7 @@ def tsukuru_app(U: Uke | None = None) -> web.Application:
         async with U.lock:
             if mh in U.d["mail"]:
                 return kotae({"ok": False, "err": "aru"}, 409)
-            kid = U.hito_tsukuru(mh, shirushi, str(d.get("app", "")), str(d.get("kotoba", "")))
+            kid = U.hito_tsukuru(mh, shirushi, str(d.get("app", "")), str(d.get("kotoba", "")), m)
             k = U.koushin_dasu(kid) if koushin_iru(d) else None
             U.hozon()
         await U.beta_tsunagu(kid, m)
@@ -737,6 +771,42 @@ def tsukuru_app(U: Uke | None = None) -> web.Application:
             return kotae({"ok": False, "err": "app_kagi"}, 403)
         return kotae({"ok": True, "kai_id": U.d["app_uid"].get(f"{app_na}:{uid}")})
 
+    async def kura_zenbu(req):
+        """声の倉庫：全員（作った日の順・kazu 件ずつ・tsugi で続き）。127.0.0.1 だけ・門番には載せない。"""
+        if not U.kura_kara(req):
+            return kotae({"ok": False, "err": "kura_kagi"}, 403)
+        try:
+            kazu = int(req.query.get("kazu", "100"))
+        except ValueError:
+            kazu = 0
+        if not 1 <= kazu <= 500:
+            return kotae({"ok": False, "err": "kazu", "max": 500}, 400)
+        narabi = sorted(U.d["hito"], key=lambda k: (U.d["hito"][k].get("tsukutta", ""), k))
+        t = req.query.get("tsugi", "")
+        if t:
+            try:
+                ato = base64.urlsafe_b64decode(t + "=" * (-len(t) % 4)).decode("utf-8").split("|", 1)
+            except Exception:
+                ato = []
+            if len(ato) != 2:
+                return kotae({"ok": False, "err": "tsugi"}, 400)
+            narabi = [k for k in narabi if (U.d["hito"][k].get("tsukutta", ""), k) > (ato[0], ato[1])]
+        l = narabi[:kazu]
+        tsugi = None
+        if len(narabi) > kazu:
+            tsugi = base64.urlsafe_b64encode(f"{U.d['hito'][l[-1]].get('tsukutta', '')}|{l[-1]}".encode()).decode().rstrip("=")
+        log(f"倉庫が {len(l)} 件読んだ")
+        return kotae({"ok": True, "zen": len(U.d["hito"]), "hito": [U.kura_mise(k) for k in l], "tsugi": tsugi})
+
+    async def kura_hitori(req):
+        if not U.kura_kara(req):
+            return kotae({"ok": False, "err": "kura_kagi"}, 403)
+        kid = req.match_info["kid"]
+        if kid not in U.d["hito"]:
+            return kotae({"ok": False, "err": "nai"}, 404)
+        log("倉庫が 1 件読んだ")
+        return kotae({"ok": True, "hito": U.kura_mise(kid)})
+
     hajime_html = (KOKO / "hajime.html").read_text(encoding="utf-8")
 
     async def hajime(req):
@@ -772,6 +842,8 @@ def tsukuru_app(U: Uke | None = None) -> web.Application:
     app.router.add_get("/kai/watashi/dare", dare)
     app.router.add_get("/kai/hajime", hajime)
     app.router.add_get("/kai/hajime/", hajime)
+    app.router.add_get("/kura/hito", kura_zenbu)          # 声の倉庫だけ（門番の道には載せない）
+    app.router.add_get("/kura/hito/{kid}", kura_hitori)
     return app
 
 
@@ -787,9 +859,22 @@ def app_kagi(na: str) -> None:
     print(f"{na} の鍵を作りました（値は {p} に置きました。画面には出しません）。受け口を起こし直すと効きます。")
 
 
+def kura_kagi() -> None:
+    k = "kkk_" + secrets.token_urlsafe(32)
+    s = rj(SETTEI, {})
+    s["kura"] = {"kagi_h": sha(k), "tsukutta": ima_iso()}
+    wj(SETTEI, s)
+    p = OKIBA / "secret" / "kura_kagi.txt"
+    p.write_text(k, encoding="utf-8")
+    print(f"声の倉庫の鍵を作りました（値は {p} に置きました。画面には出しません）。受け口を起こし直すと効きます。")
+
+
 def main() -> None:
     if len(sys.argv) >= 3 and sys.argv[1] == "app_kagi":
         app_kagi(sys.argv[2])
+        return
+    if len(sys.argv) >= 2 and sys.argv[1] == "kura_kagi":
+        kura_kagi()
         return
     s = settei()
     port = int(s.get("port", 8811))

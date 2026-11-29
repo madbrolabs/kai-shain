@@ -71,7 +71,7 @@ async def hontai() -> None:
     server.NAISHO = TMP
     server.OKIBA = TMP / "kai_account"
     server.SETTEI, server.KOUZA = server.OKIBA / "settei.json", server.OKIBA / "kouza.kai"
-    server.KOUZA_MOTO, server.DAICHOU_KAGI = server.OKIBA / "kouza.json", server.OKIBA / "secret" / "daichou_kagi.dpapi"
+    server.KOUZA_MOTO, server.DAICHOU_KAGI = server.OKIBA / "kouza.json", server.OKIBA / "secret" / "daichou_kagi.txt"
     server.HIMITSU, server.LOG = server.OKIBA / "secret" / "kai_sign.json", server.OKIBA / "kai_account.log"
 
     U = server.Uke()
@@ -391,7 +391,8 @@ async def hontai() -> None:
         mite(kb[:4] == b"KAI1" and b"hito" not in kb and b"scrypt" not in kb and not (TMP / "kai_account" / "kouza.json").exists(),
              "台帳（kouza.kai）は暗号化して置く（中の字が見えない・平文の kouza.json は無い）")
         raw_k = json.dumps(U.daichou.yomu(), ensure_ascii=False, indent=1)
-        mite("@example.com" not in raw_k.lower() and "kai_fuda" not in raw_k and "eyJ" not in raw_k, "台帳（開いた中身）にもメールの字そのものと札は残さない")
+        mite(U.daichou.yomu()["hito"][kid1]["mail"] == "beta@example.com" and U.d["mail"].get(U.mail_h("beta@example.com")) == kid1
+             and "kai_fuda" not in raw_k and "eyJ" not in raw_k, "台帳（開いた中身）にはメールを元の字で持つ（探すのは HMAC の印）・札は残さない")
         mite(all(p_ not in raw_k for p_ in (PW1, PW2, PW3)) and '"k": "scrypt"' in raw_k, "台帳にパスワードは残さない（scrypt の印だけ）")
         mite("kak1." not in raw_k, "台帳に更新の札そのものは残さない（印だけ）")
         mite(all(b not in raw_k for b in (b1, ok_b)), "台帳に番号は残さない")
@@ -481,6 +482,52 @@ async def hontai() -> None:
         mite(st == 200 and r["kai_id"] != kidT, "退会したメールで、新しく作り直せる（別の kai_id）")
         await post("/kai/taikai", {"password": PW2}, tok=r["kai_fuda"])
 
+        # 19b 声の倉庫の読む口（127.0.0.1 だけ・門番には載せない）
+        KK = "kura-kagi-shiken"
+        U.s["kura"] = {"kagi_h": hashlib.sha256(KK.encode()).hexdigest()}
+        KH = {"X-Kura-Kagi": KK}
+        st, r, _ = await get("/kura/hito")
+        mite(st == 403, "倉庫の鍵なしでは読めない")
+        st, r, _ = await get("/kura/hito", hdr={"X-Kura-Kagi": "chigau"})
+        mite(st == 403, "違う鍵では読めない")
+        st, r, _ = await get("/kura/hito", hdr=dict(KH, **{"X-KAI-IP": "1.2.3.4"}))
+        mite(st == 403, "門番を通って来た印があれば、鍵が合っても読めない")
+        zen, t_, pages = [], "", 0
+        st, r, _ = await get("/kura/hito?kazu=2&tsugi=dame!", hdr=KH)
+        mite(st == 400, "tsugi の形が違えば断る")
+        for _ in range(50):
+            st, r, _ = await get("/kura/hito?kazu=2" + (f"&tsugi={t_}" if t_ else ""), hdr=KH)
+            if st != 200:
+                break
+            zen += r["hito"]
+            pages += 1
+            t_ = r["tsugi"]
+            if not t_:
+                break
+        ids = [x["kai_id"] for x in zen]
+        tsu = [x["tsukutta"] for x in zen]
+        mite(st == 200 and r["zen"] == len(U.d["hito"]) and sorted(ids) == sorted(U.d["hito"]) and len(set(ids)) == len(ids) and pages >= 3
+             and tsu == sorted(tsu), f"全員：kazu 件ずつ tsugi で続けると、全員が作った日の順に1回ずつ出る（{len(ids)}人・{pages}回）")
+        mite(kidT not in ids, "退会した人は出ない")
+        x1 = next(x for x in zen if x["kai_id"] == kid1)
+        mite(set(x1) == {"kai_id", "mail", "yobina", "seibetsu", "nendai", "kotoba", "apps", "shounin", "tsukutta", "saigo"}
+             and x1["mail"] == "beta@example.com" and x1["yobina"] == "たろうb" and x1["shounin"]["kyouryoku"] is True and x1["shounin"]["doui_v"] == 1,
+             "1人分は kai_id・メール（元の字）・呼び名・性別・年代・言葉・アプリ・承認・作った日・最後に入った日")
+        ap = {a["app"]: a["musunda"] for a in x1["apps"]}
+        mite("enishi" in ap and ap["enishi"] is None and ap.get("kotodama"), "アプリは名前と結んだ日（結んでいなければ null）")
+        jj = json.dumps(zen, ensure_ascii=False)
+        mite(all(w not in jj for w in ('"pw"', "scrypt", "mail_h", "kak1.", "koushin")), "パスワードの印・更新の札・HMAC の印は出さない")
+        st, r, _ = await get(f"/kura/hito/{kid1}", hdr=KH)
+        mite(st == 200 and r["hito"] == x1, "1人：/kura/hito/<kai_id>")
+        st, r, _ = await get("/kura/hito/k_nainainainainainai", hdr=KH)
+        st2, r2, _ = await get(f"/kura/hito/{kidT}", hdr=KH)
+        mite(st == 404 and st2 == 404, "いない人・退会した人は 404")
+        st, r, _ = await get("/kura/hito?kazu=501", hdr=KH)
+        st2, r2, _ = await get("/kura/hito?kazu=500", hdr=KH)
+        mite(st == 400 and st2 == 200, "kazu は500まで")
+        lgk = (TMP / "kai_account" / "kai_account.log").read_text(encoding="utf-8")
+        mite("倉庫が 2 件読んだ" in lgk and "倉庫が 1 件読んだ" in lgk, "記録には「倉庫が N 件読んだ」だけを書く")
+
         # 20 台帳の暗号化
         import kakushi
         c, t = kakushi._gcm(b"\0" * 32, b"\0" * 12, b"\0" * 16, b"", None)
@@ -497,14 +544,78 @@ async def hontai() -> None:
             mite(False, "違う鍵では台帳は開かない")
         except kakushi.KakushiDame:
             mite(True, "違う鍵では台帳は開かない")
-        kp = TMP / "kai_account" / "secret" / "daichou_kagi.dpapi"
-        kpb = kp.read_bytes()
-        mite(len(kg) == 32 and kg not in kpb and kakushi.dpapi_hiraku(kpb) == kg, "台帳の鍵は DPAPI で包んで secret に別置き（鍵の字のままは置かない）")
+        kp = TMP / "kai_account" / "secret" / "daichou_kagi.txt"
+        mite(len(kg) == 32 and kp.read_text().strip() == kg.hex() and not hasattr(kakushi, "dpapi_tsutsumu"),
+             "台帳の鍵は secret の鍵ファイルに別置き（PC に縛らない・DPAPI は使わない）")
+        # 別の PC：台帳と鍵ファイルだけを、まっさらな所へ写して開ける
+        bp = TMP / "betsu_pc"
+        (bp / "secret").mkdir(parents=True)
+        shutil.copy2(TMP / "kai_account" / "kouza.kai", bp / "kouza.kai")
+        shutil.copy2(kp, bp / "secret" / "daichou_kagi.txt")
+        mite(kakushi.Daichou(bp / "kouza.kai", bp / "secret" / "daichou_kagi.txt").yomu()["hito"].keys() == U.d["hito"].keys(),
+             "台帳と鍵ファイルを別の所（別の PC と同じ）へ写せば、そのまま開ける")
+        # 前の形（2213cd1・DPAPI で包んだ鍵）から鍵ファイルへ移す
+        import ctypes
+        from ctypes import wintypes
+
+        class BLOB(ctypes.Structure):
+            _fields_ = [("cbData", wintypes.DWORD), ("pbData", ctypes.POINTER(ctypes.c_ubyte))]
+
+        def tsutsumu(b, ent=b"kai_account:daichou_kagi:v1"):
+            ib, eb = ctypes.create_string_buffer(b, len(b)), ctypes.create_string_buffer(ent, len(ent))
+            o = BLOB()
+            assert ctypes.WinDLL("crypt32").CryptProtectData(ctypes.byref(BLOB(len(b), ctypes.cast(ib, ctypes.POINTER(ctypes.c_ubyte)))), None,
+                                                              ctypes.byref(BLOB(len(ent), ctypes.cast(eb, ctypes.POINTER(ctypes.c_ubyte)))),
+                                                              None, None, 1, ctypes.byref(o))
+            return ctypes.string_at(o.pbData, o.cbData)
+        dp = TMP / "dpapi_mae"
+        (dp / "secret").mkdir(parents=True)
+        k0 = secrets.token_bytes(32)
+        tsutsumu_mae = tsutsumu(k0)
+        kouza_mae = kakushi.fuu(k0, json.dumps({"hito": {"k_mae": {"mail": "mae@example.com"}}}).encode(), b":kouza")
+        (dp / "secret" / "daichou_kagi.dpapi").write_bytes(tsutsumu_mae)
+        (dp / "kouza.kai").write_bytes(kouza_mae)
+        dd0 = kakushi.Daichou(dp / "kouza.kai", dp / "secret" / "daichou_kagi.txt").yomu()
+        mite(dd0["hito"]["k_mae"]["mail"] == "mae@example.com" and (dp / "secret" / "daichou_kagi.txt").read_text().strip() == k0.hex()
+             and not (dp / "secret" / "daichou_kagi.dpapi").exists() and (dp / "secret" / "daichou_kagi.dpapi.moto").exists(),
+             "本番の前の形（DPAPI の鍵）は、初めて開く時に鍵ファイルへ移る（前の物は .moto に退かす）")
+        bk = list((dp / "_bak").glob("dpapi_*"))
+        mite(len(bk) == 1 and (bk[0] / "daichou_kagi.dpapi").read_bytes() == tsutsumu_mae and (bk[0] / "kouza.kai").read_bytes() == kouza_mae,
+             "① 移す前の台帳と daichou_kagi.dpapi は _bak に写して残す")
+        # ② 新しい鍵で台帳が開けなければ、何も変えずに元の形のまま
+        dq = TMP / "dpapi_dame"
+        (dq / "secret").mkdir(parents=True)
+        (dq / "secret" / "daichou_kagi.dpapi").write_bytes(tsutsumu(secrets.token_bytes(32)))
+        (dq / "kouza.kai").write_bytes(kakushi.fuu(secrets.token_bytes(32), b"{}", b":kouza"))
+        dcq = kakushi.Daichou(dq / "kouza.kai", dq / "secret" / "daichou_kagi.txt")
         try:
-            kakushi.dpapi_hiraku(kpb, b"betsu")
-            mite(False, "包みは決まった印が無いと開かない")
+            dcq.yomu()
+            ok_q = False
         except kakushi.KakushiDame:
-            mite(True, "包みは決まった印が無いと開かない")
+            ok_q = True
+        mite(ok_q and dcq.utsushi == "dame" and not (dq / "secret" / "daichou_kagi.txt").exists() and (dq / "secret" / "daichou_kagi.dpapi").exists(),
+             "② 新しい鍵で台帳が読めなければ切り替えない（鍵ファイルを置かず、DPAPI の鍵のまま・台帳も触らない）")
+        # ③ 受け口が起きた時に移したら、G: の鍵の控えを書き直して記録に1行
+        ds = TMP / "dpapi_server" / "kai_account"
+        (ds / "secret").mkdir(parents=True)
+        k9 = secrets.token_bytes(32)
+        (ds / "secret" / "daichou_kagi.dpapi").write_bytes(tsutsumu(k9))
+        (ds / "kouza.kai").write_bytes(kakushi.fuu(k9, json.dumps({"hito": {}, "mail": {}, "app_uid": {}, "koushin": {}}).encode(), b":kouza"))
+        (ds / "secret" / "kai_sign.json").write_text((TMP / "kai_account" / "secret" / "kai_sign.json").read_text())
+        (ds / "settei.json").write_text(json.dumps({"hikae_basho": str(ds.parent / "G" / "KAIアカウント控え"), "kagi_hikae_basho": str(ds.parent / "G" / "_鍵控え_KAIアカウント")}))
+        mae_k = {n_: getattr(server, n_) for n_ in ("OKIBA", "SETTEI", "KOUZA", "KOUZA_MOTO", "DAICHOU_KAGI", "HIMITSU", "LOG")}
+        server.OKIBA, server.SETTEI, server.KOUZA, server.KOUZA_MOTO = ds, ds / "settei.json", ds / "kouza.kai", ds / "kouza.json"
+        server.DAICHOU_KAGI, server.HIMITSU, server.LOG = ds / "secret" / "daichou_kagi.txt", ds / "secret" / "kai_sign.json", ds / "kai_account.log"
+        try:
+            server.Uke()
+        finally:
+            for n_, v_ in mae_k.items():
+                setattr(server, n_, v_)
+        lgs = (ds / "kai_account.log").read_text(encoding="utf-8")
+        kj9 = json.loads((ds.parent / "G" / "_鍵控え_KAIアカウント" / "KAIアカウント鍵.json").read_text(encoding="utf-8"))
+        mite("DPAPI の形から鍵ファイルの形へ移した" in lgs and "G: の鍵の控えを新しい形（鍵ファイル）に書き直した" in lgs
+             and kj9["katachi"] == "kagi_fairu" and kj9["daichou_kagi"] == k9.hex() and (ds / "secret" / "daichou_kagi.txt").exists(),
+             "③ 受け口が起きて移した時は、G: の鍵の控えを新しい形に書き直し、記録に残す")
         # 途中で落ちても前の台帳が残る
         mae = (TMP / "kai_account" / "kouza.kai").read_bytes()
         moto_replace = kakushi.os.replace
@@ -548,7 +659,7 @@ async def hontai() -> None:
         ut.mkdir()
         (ut / "kouza.json").write_text(json.dumps({"hito": {"k_x": {"yobina": "まえのひと"}}}, ensure_ascii=False), encoding="utf-8")
         (ut / "kouza.json.1").write_text("{}", encoding="utf-8")
-        dc = kakushi.Daichou(ut / "kouza.kai", ut / "secret" / "k.dpapi", ut / "kouza.json")
+        dc = kakushi.Daichou(ut / "kouza.kai", ut / "secret" / "k.txt", ut / "kouza.json")
         dd = dc.yomu()
         dc.kaku(dd)
         mite(dd["hito"]["k_x"]["yobina"] == "まえのひと" and not (ut / "kouza.json").exists() and not (ut / "kouza.json.1").exists()
@@ -572,7 +683,7 @@ async def hontai() -> None:
         # 22 毎日の控え
         import hikae as hk
         sj = json.loads((TMP / "kai_account" / "settei.json").read_text())
-        sj.update({"hikae_basho": str(TMP / "G" / "KAIアカウント控え"), "kagi_hikae_basho": str(TMP / "G" / "_鍵控え_KAIアカウント")})
+        sj.update({"hikae_basho": str(TMP / "G" / "KAIアカウント控え"), "kagi_hikae_basho": str(TMP / "G" / "KAIアカウント鍵")})
         (TMP / "kai_account" / "settei.json").write_text(json.dumps(sj))
         hk.OKIBA = TMP / "kai_account"
         hp = hk.basho()
@@ -602,7 +713,7 @@ async def hontai() -> None:
             mite(True, "鍵と台帳の控えを同じ場所にしようとすると断る")
         # 新しいPCに戻す（別の置き場で）
         np_ = TMP / "atarashii_pc" / "kai_account"
-        hn = dict(hp, okiba=np_, kouza=np_ / "kouza.kai", moto=np_ / "kouza.json", kagi=np_ / "secret" / "daichou_kagi.dpapi",
+        hn = dict(hp, okiba=np_, kouza=np_ / "kouza.kai", moto=np_ / "kouza.json", kagi=np_ / "secret" / "daichou_kagi.txt",
                   sign=np_ / "secret" / "kai_sign.json", settei=np_ / "settei.json", log=np_ / "kai_account.log")
         np_.mkdir(parents=True)
         hk.kagi_modosu(str(kq), hn)
@@ -611,6 +722,12 @@ async def hontai() -> None:
         sg = json.loads(hn["sign"].read_text())
         mite(U3["hito"].keys() == U.daichou.yomu()["hito"].keys() and sg["shio"] == U.h["shio"],
              "新しいPCで、鍵の控え → 台帳の控えの順に戻すと、同じ台帳と署名の鍵になる")
+        bp2 = TMP / "betsu_pc2"
+        bp2.mkdir()
+        shutil.copy2(hp["hikae"] / l[-1], bp2 / "hikae.kai")
+        k2 = bytes.fromhex(json.loads(kq.read_text(encoding="utf-8"))["daichou_kagi"])
+        m2 = json.loads(kakushi.hiraku(k2, (bp2 / "hikae.kai").read_bytes(), b":hikae"))
+        mite(m2["kouza"]["hito"].keys() == U.daichou.yomu()["hito"].keys(), "控えのファイルと鍵の控えだけがあれば、どこでも開ける（PC に縛らない）")
         try:
             hk.modosu(str(hp["hikae"] / l[-1]), hn)
             mite(False, "台帳がもうある所へは戻さない（上書きしない）")
@@ -642,6 +759,9 @@ async def hontai() -> None:
         st, r = await post("/kai/tsukuru", {"mail": "mon-taikai@example.com", "password": PW1}, base=MB)
         st, r = await post("/kai/taikai", {"password": PW1}, tok=r["kai_fuda"], base=MB)
         mite(st == 200 and r["ok"], "門番の道から退会できる（/kai/taikai）")
+        st, r, _ = await get("/kura/hito", hdr=KH, base=MB)
+        st2, r2, _ = await get(f"/kura/hito/{kid1}", hdr=KH, base=MB)
+        mite(st == 404 and st2 == 404, "声の倉庫の口は門番の道には無い（外からは 404）")
         st, r, _ = await get("/kai/watashi", tok=tok1, base=MB)
         mite(st == 200 and r["kai_id"] == kid1, "門番の道を通しても札で中身が見られる")
         st, r = await post("/kai/hajime/kari", {"kagi": kagi_h}, tok=tok1, base=MB)

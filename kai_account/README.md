@@ -54,7 +54,7 @@
 
 - **kai_id**：`k_` ＋16字。受け口が作る中身の無い番号。メール1つに kai_id 1つ。どのアプリから入っても同じ kai_id。
 - **ベータとのつなぎ**：作った時（見られなければ次に入った時）、そのメールがベータの受付の表にあれば、初期テスターの印と参加したアプリを引き継ぐ（言葉も、まだ決めていなければ表の言葉に・Apps Script の `kai_sagasu`）。
-- **持つ物**：呼び名・性別・言葉・年代・承認（協力する／しない・版・日時）・ベータの印・結んだアプリの uid・開いたアプリ。メール・パスワード・番号・更新の札は字のままは持たない（印だけ）。
+- **持つ物**：呼び名・性別・言葉・年代・承認（協力する／しない・版・日時）・ベータの印・結んだアプリの uid・開いたアプリ。メールは元の字で持つ（探すのは HMAC の印）。パスワード・番号・更新の札は字のままは持たない（印だけ）。
 - **承認の文（版1・doui_v=1）**：「協力を選んだ会話（声と文字）は、名前などを消したうえで、AI づくり・言葉の研究・音楽などの素材をはじめ、さまざまな用途で使える形でお預かりし、必要としている所へ届けます。その収益は協力した方へのお礼に回します。いつでも切れます」。文を変えたら `server.py` の `DOUI_V` を上げる（上がると、次に入った時にもう一度聞く）。
 - **お金の受け取り先は持たない**。還元を始める時に、Google アカウントを1回だけ結ぶ欄を足す。
 - 作る時にメールが本人の物かは確かめない（確かめるのは、パスワードを忘れた時の番号）。
@@ -117,20 +117,53 @@ urllib.request.urlopen(urllib.request.Request(KAI_URL + "/watashi/musubu",
 
 - **どこに溜まるか**：受け口の PC の内緒の場所 `C:\cl\kai_shain_private\kai_account\` の台帳 `kouza.kai` 1つだけ（各アプリや公開の倉庫には置かない）。
 - **暗号化**：台帳は AES-256-GCM で暗号化して置く（Windows の BCrypt・`kakushi.py`）。1字でも書き換えられたり壊れたりしたら開かない。開けない時は受け口は起きない（空の台帳で上書きしない）。
-- **台帳の鍵**：32バイトの鍵を Windows の DPAPI（このPCのこのユーザー）で包んで `secret/daichou_kagi.dpapi` に別置き。台帳があるのに鍵が無い時は、新しい鍵を作らずに止まる。
+- **台帳の鍵**：32バイトの鍵ファイル `secret/daichou_kagi.txt`（16進の字）に別置き。**PC には縛らない**（社長の決め・DPAPI は使わない）：別の PC に台帳の控えと鍵ファイルを戻せば開ける。台帳があるのに鍵が無い時は、新しい鍵を作らずに止まる。
+- **前の形（2213cd1・DPAPI の鍵）からの移し替え**：新しい受け口（か毎日の控え）が初めて台帳を開く時に自分で移す。① 移す前の台帳と `daichou_kagi.dpapi` を `kai_account/_bak/dpapi_<時>/` に写して残す。② 新しい鍵で台帳が開けるのを確かめてから鍵ファイルを置き、前の物は `daichou_kagi.dpapi.moto` に退かす（開けなければ何も変えず、DPAPI の鍵のまま動く）。③ 移したら G: の鍵の控えを新しい形（`"katachi": "kagi_fairu"`）に書き直し、記録に1行ずつ残す。
 - **平文はディスクに出ない**：書く時は「暗号化した一時ファイル `.tmp` → 1つ前を `.1` に残す → `os.replace`」。一時ファイルも `.1` も暗号化したまま。途中で落ちても前の台帳が残る。前の形（平文の `kouza.json`）があれば、次に書く時に暗号化へ移して平文を消す。
-- **字のままは持たない物**：メール（HMAC の印）・パスワード（scrypt の印）・番号・更新の札（sha256 の印）。台帳を開いても、メールの字やパスワードは出てこない。
+- **メールは元の字で持つ**（暗号化した台帳の中・声の倉庫が読む）。探す時は HMAC の印を使う。
+- **字のままは持たない物**：パスワード（scrypt の印）・番号・更新の札（sha256 の印）。
 - **フォルダの許し**：`kai_account\`（と中の `secret\`）は hiroy だけが読み書きできる（`icacls /inheritance:r`・2026-11-30）。受け口と門番は hiroy で動く。
 - **記録**（`kai_account.log`）：kai_id と出来事（作った・作り直した・出た・退会した・まちがいが続いた・控えを置いた）だけ。メール・呼び名・パスワード・札・番号は書かない（試験で一通り流して字を調べる）。
 - **毎日の控え**（`hikae.py`・タスク `KAIACCOUNT_hikae`・毎日 4:20・pythonw で窓なし）：台帳と設定をまとめて台帳の鍵で暗号化し、`G:\マイドライブ\新PCへの引継ぎ\KAIアカウント控え\kai_hikae_<日付>.kai` へ。新しい物から7つ残し、古い物は消す。
-- **鍵の控えは別の場所**：DPAPI の包みは別のPCでは開けないので、台帳の鍵と署名の鍵（`kai_sign.json`）の控えを `G:\マイドライブ\新PCへの引継ぎ\_鍵控え_KAIアカウント\KAIアカウント鍵.json` に置く（変わった時だけ書き直す）。**鍵と台帳の控えは必ず別の場所**（同じ場所にしようとすると `hikae.py` が断る）。鍵の控えを人に見せない・送らない。
+- **鍵の控えは別の場所**：PC が壊れた時のために、台帳の鍵と署名の鍵（`kai_sign.json`）の控えを `G:\マイドライブ\新PCへの引継ぎ\_鍵控え_KAIアカウント\KAIアカウント鍵.json` に置く（変わった時だけ書き直す）。**鍵と台帳の控えは必ず別の場所**（同じ場所にしようとすると `hikae.py` が断る）。鍵の控えを人に見せない・送らない。
 - **新しいPCに戻す**：`python -I -X utf8 hikae.py kagi_modosu <鍵の控え>` → `python -I -X utf8 hikae.py modosu <台帳の控え>`（台帳がもうある所へは上書きしない）→ 受け口を起こし直す。
 - **退会**：`/kai/taikai`（上の「入りっぱなし」の節）。
 
+## 声の倉庫の読む口
+
+声の倉庫（縁ything の管理用サーバー `127.0.0.1:8806` の `/api/kura/*`）が裏で呼ぶ口。ブラウザからは呼ばない。
+
+- **受け口（`127.0.0.1:8811`）にだけある**。門番の道（`kai_account_michi.py`）には載せない（外からは 404）。127.0.0.1 から来て、門番を通った印（`X-KAI-IP`・`Cf-Connecting-IP`）が無い時だけ答える。
+- **鍵**：受け口の PC で `python -I -X utf8 server.py kura_kagi` → 値は `secret/kura_kagi.txt`（settei.json には sha256 の印 `kura.kagi_h` だけ）。受け口を起こし直すと効く。毎回ヘッダー `X-Kura-Kagi: <値>` を付ける。違えば 403 `{"ok":false,"err":"kura_kagi"}`。
+- **全員**：`GET /kura/hito?kazu=100&tsugi=<前の返事の tsugi>` → `{"ok":true,"zen":総数,"hito":[1人分,…],"tsugi":"次の印" か null}`。`kazu` は 1〜500（既定100・外れたら 400 `kazu`）。並びは作った日の順（同じ時は kai_id の順）。`tsugi` は中身を気にせずそのまま渡す（形が違えば 400 `tsugi`）。退会した人は出ない。
+- **1人**：`GET /kura/hito/<kai_id>` → `{"ok":true,"hito":1人分}`。いなければ 404 `{"ok":false,"err":"nai"}`。
+- **出さない物**：パスワードの印・更新の札・メールの HMAC の印・ベータの印。
+- **記録**：「倉庫が N 件読んだ」だけ（中身は書かない）。
+
+1人分（欄の名前は台帳と同じ）：
+
+```json
+{
+  "kai_id": "k_abcdefghijklmnop",
+  "mail": "taro@example.com",
+  "yobina": "たろう",
+  "seibetsu": "otoko",            // otoko | onna | sonota | kotaenai | ""（まだ）
+  "nendai": "30",                 // "" | "10" … "70"
+  "kotoba": "ja",                 // ja | en | zh | ko | es | vi | ""
+  "apps": [                       // 使うアプリ（開いた順）。musunda＝uid を結んだ日（結んでいなければ null）
+    {"app": "kotodama", "musunda": "2026-11-30T12:00:00+09:00"},
+    {"app": "enishi", "musunda": null}
+  ],
+  "shounin": {"kyouryoku": true, "doui_v": 1, "hiduke": "2026-11-30T12:01:00+09:00"},   // まだなら null
+  "tsukutta": "2026-11-30T11:59:00+09:00",   // 作った日
+  "saigo": "2026-11-30T12:05:00+09:00"       // 最後に入った日
+}
+```
+
 ## 動かす・試す
 
-- 受け口：`pythonw -I -X utf8 kai_account\server.py`（127.0.0.1:8811・窓なし）。門番（mon）の `kai_account_michi.py` が `/kai/tsukuru`・`/kai/hairu`・`/kai/koushin`・`/kai/deru`・`/kai/taikai`・`/kai/mail`・`/kai/naosu`・`/kai/kawasu`・`/kai/kagi`・`/kai/watashi`・`/kai/hajime` を中継し、止まっていれば1回起こす。
+- 受け口：`pythonw -I -X utf8 kai_account\server.py`（127.0.0.1:8811・窓なし）。門番（mon）の `kai_account_michi.py` が `/kai/tsukuru`・`/kai/hairu`・`/kai/koushin`・`/kai/deru`・`/kai/taikai`・`/kai/mail`・`/kai/naosu`・`/kai/kawasu`・`/kai/kagi`・`/kai/watashi`（`/kai/watashi/musubu`・`/kai/watashi/dare` も）・`/kai/hajime` を中継し、止まっていれば1回起こす。`/kura/…`（声の倉庫の読む口）は中継しない。
 - 番号のメールは Apps Script の `kai_bangou`（`uketsuke/gas/KaiAccount.js`）。受け口は内緒の場所 `beta_uketsuke/` の鍵で呼ぶ。
-- 内緒の場所 `kai_account/`：`kouza.kai`（暗号化した台帳・書くたびに1つ前を `.1` に残す）・`secret/daichou_kagi.dpapi`（台帳の鍵・DPAPI の包み）・`secret/kai_sign.json`（署名の鍵と印の塩・初めて起きた時に作る）・`kai_account.log`。
-- 試験：`python -I -X utf8 kai_account\shiken.py`（一時のフォルダで動き、終わったら消す。メールは送らない。暗号化・途中で落ちた時・退会・記録・控えと戻し方も含めて 154 項目）。
+- 内緒の場所 `kai_account/`：`kouza.kai`（暗号化した台帳・書くたびに1つ前を `.1` に残す）・`secret/daichou_kagi.txt`（台帳の鍵ファイル）・`secret/kura_kagi.txt`（声の倉庫の鍵・`server.py kura_kagi` で作る）・`secret/kai_sign.json`（署名の鍵と印の塩・初めて起きた時に作る）・`kai_account.log`。
+- 試験：`python -I -X utf8 kai_account\shiken.py`（一時のフォルダで動き、終わったら消す。メールは送らない。暗号化・途中で落ちた時・退会・記録・控えと戻し方・別の PC での戻し・DPAPI からの移し替え・声の倉庫の口も含めて 173 項目）。
 - 画面の autocomplete とブラウザの見本は、頭なし Chrome（音なし）で入る・作る・忘れた・見本の裏の取り直し・出るを通して確かめた（2026-11-30）。
