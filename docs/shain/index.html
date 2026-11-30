@@ -63,6 +63,9 @@ main{max-width:900px;margin:0 auto;padding:16px}
 a.mazu{display:block;margin:0 0 14px;padding:16px 20px;border-radius:16px;text-decoration:none;color:#3a1d00;background:#ffd23f;border:3px solid #e0a100;box-shadow:0 3px 12px rgba(224,161,0,.25)}
 a.mazu b{display:block;font-size:24px;line-height:1.4}
 a.mazu span{display:block;font-size:16px;line-height:1.55;margin-top:2px}
+.hj-kiri{display:flex;gap:8px;margin:0 0 14px}
+.hj-kiri button{flex:1;font:inherit;font-weight:700;font-size:16px;padding:10px 8px;border-radius:12px;border:2px solid var(--line,#ccc);background:transparent;color:inherit;cursor:pointer}
+.hj-kiri button.on{border-color:#e0a100;background:#ffd23f;color:#3a1d00}
 a.mazu:hover,a.mazu:focus{border-color:#b37f00}
 .hibi.mt{padding:12px 16px}
 .mt-m{font-size:18px;margin:6px 0 4px}
@@ -377,6 +380,9 @@ function buList(){
   return xs;
 }
 let BU_IMA=(()=>{try{return localStorage.getItem("kai_bu")||"kaihatsuka"}catch(e){return "kaihatsuka"}})();
+// はじめての人の入口：パソコンの人の版とスマホの人の版（手引きの id）。スマホ＝幅が狭いか、スマホの機械
+const HJ="0_はじめての人の入口", HJS="0_はじめての人の入口_スマホ";
+const SUMAHO=()=>matchMedia("(max-width:700px)").matches||/iPhone|iPod|Android/.test(navigator.userAgent);
 function ichiran(push=1){
   iku({v:"ichiran"},push);
   window.scrollTo(0,0);
@@ -387,12 +393,12 @@ function ichiran(push=1){
     ${!KIROKU_MISERU?"":`<div class="kazu">${KIND.filter(([k])=>h[k].length).map(([k,n])=>`<span>${n} ${KZ(h,k)}</span>`).join("")}</div>
     ${ima.text||ima.daimei?`<div class="ima">いま：${(()=>{const t=Y(ima,"text")||Y(ima,"daimei");return esc((t.startsWith(ima.hi)?t:ima.hi+" "+t).slice(0,80))})()}…</div>`:""}`}</div>`}).join("");
   const H=D.hoka||{}, tb=H.tebiki||[];
-  const HJ="0_はじめての人の入口", hj=tb.find(x=>x.id===HJ);
+  const hj=tb.find(x=>x.id===HJ), hjs=tb.find(x=>x.id===HJS), sp=!!hjs&&SUMAHO();  // スマホの人にはスマホの版（2026-11-30 社長「スマホの人バージョンも作ってあげて」）
   // 札の中身：[押した時の印, 名前, ひとこと]。手引きの「主任向け…」は開発の道具なので開発課へ
   const tbFuda=x=>[`yomu:${x.id}`,x.md.match(/^# (.+)/m)?.[1].split("：")[0]||x.id,(x.md.match(/^# .+：(.+)/m)||[])[1]||""];
   const shunin=x=>x.id.startsWith("主任向け");
   // 2つの課に入らない物だけ、下の小さい札に残す（2026-11-28 社長「同じことを2箇所に書かないように、まとめていって」）
-  const yaru=[...tb.filter(x=>x.id!==HJ&&!shunin(x)).map(tbFuda),
+  const yaru=[...tb.filter(x=>x.id!==HJ&&x.id!==HJS&&!shunin(x)).map(tbFuda),
     IDMODE?["pw","パスワードを変える","自分だけのパスワードに替える"]:null].filter(Boolean);
   // 録音君の札は外した（2026-11-28：言霊エンジンの入れ方は超議事録の部屋の「入れ方」に載せた）
   // 「テスト中のアプリ」の札も外した（2026-11-28：試し方は各ソフトの部屋、感想は部屋の「✍ 感想を書く」、カードに「テスト中」の印）
@@ -416,7 +422,7 @@ function ichiran(push=1){
   ${H.slack&&H.slack.heya?`<p>入ったら、名前と写真を入れて、<b>${esc(H.slack.heya)}</b> の部屋に一言あいさつをどうぞ。</p>`:""}
   <p class="sl-s">${H.slack&&H.slack.url?"招待のリンクは社員だけの物です。外の人には渡さないでください。リンクが開けない・切れている時は総務部へ。":"招待のリンクは準備中です（総務部が用意したらここに出ます）。"}</p></div>
   ${IDMODE?KAI_NOMI:""}
-  ${hj?`<a class="mazu" href="#" data-y="yomu:${esc(HJ)}"><b>👉 はじめての人は、ここを上から順に</b><span>① 入口に入る　② あいさつ　③ 課金　④ アプリを入れる　⑤ 会社に参加</span></a>`:""}
+  ${hj||hjs?`<a class="mazu" href="#" data-y="yomu:${esc(sp||!hj?HJS:HJ)}"><b>👉 はじめての人は、ここを上から順に</b><span>${sp||!hj?"① 入口に入る　② あいさつ　③ Slack を入れる　④ アプリを試す　⑤ 気づいた事を伝える":"① 入口に入る　② あいさつ　③ 課金　④ アプリを入れる　⑤ 会社に参加"}</span></a>`:""}
   <div class="bu-tabs" role="tablist">${BU.map(b=>`<button role="tab" data-bu="${esc(b.id)}" class="${b.id===BU_IMA?"on":""}" aria-selected="${b.id===BU_IMA}"><b><i>${b.e}</i>${esc(b.namae).replace("ソフトウェア","ソフトウェア<wbr>")}</b><span>${esc(b.s)}</span></button>`).join("")}</div>
   ${BU.map(b=>`<section class="bu" data-bu="${esc(b.id)}"${b.id===BU_IMA?"":" hidden"}>${naka(b)}</section>`).join("")}
   ${yaru.length?`<h3 class="bu-h">そのほか</h3>${fudaL(yaru)}`:""}
@@ -748,10 +754,13 @@ async function busho(id,push=1){
   el.innerHTML=md(j.md,1)+`<div class="shita">最後に書き直した時：${esc(j.toki)}</div>`;
 }
 function yomu(id,push=1){
-  const x=(D.hoka.tebiki||[]).find(t=>t.id===id);if(!x)return ichiran(0);
+  const tb=D.hoka.tebiki||[], x=tb.find(t=>t.id===id);if(!x)return ichiran(0);
   iku({v:"yomu",i:id},push);window.scrollTo(0,0);
-  M.innerHTML=`<div class="mae"><button id="modoru">← 部屋の一覧</button></div><div class="md">${md(x.md)}</div>`;
+  // はじめての人の入口は「パソコンの人／スマホの人」を自分で替えられる（間違って開いても戻れる）
+  const kiri=(id===HJ||id===HJS)&&tb.some(t=>t.id===HJ)&&tb.some(t=>t.id===HJS)?`<div class="hj-kiri" role="tablist"><button data-hj="${esc(HJ)}" class="${id===HJ?"on":""}" aria-selected="${id===HJ}">💻 パソコンの人</button><button data-hj="${esc(HJS)}" class="${id===HJS?"on":""}" aria-selected="${id===HJS}">📱 スマホの人</button></div>`:"";
+  M.innerHTML=`<div class="mae"><button id="modoru">← 部屋の一覧</button></div>${kiri}<div class="md">${md(x.md)}</div>`;
   $("#modoru").onclick=()=>ichiran(1);kopiBotan();
+  M.querySelectorAll(".hj-kiri button").forEach(b=>b.onclick=()=>{if(b.dataset.hj!==id)yomu(b.dataset.hj,1)});
 }
 function shorui(id,push=1){
   const H=D.hoka, xs=H.shorui||[];if(!xs.length)return ichiran(0);
