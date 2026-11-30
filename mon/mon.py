@@ -317,8 +317,13 @@ async def matsu_port(port: int, sec: int = 60) -> bool:
 
 
 # ---------- 門 ----------
-def shirushi(soft: str, n: str) -> str:
-    return hmac.new(kagi()["cookie"].encode(), f"{soft}|{n}".encode(), hashlib.sha256).hexdigest()
+def shirushi(soft: str, n: str, dare_: str | None = None) -> str:
+    """門の印。社長の鍵で入った時だけ |shachou を混ぜる（社員の印は前と同じ形なので、今の印はそのまま社員として通る）。"""
+    naka = f"{soft}|{n}|shachou" if dare_ == "shachou" else f"{soft}|{n}"
+    return hmac.new(kagi()["cookie"].encode(), naka.encode(), hashlib.sha256).hexdigest()
+
+
+DARE_HDR = "X-Kai-Dare"   # 社長の時だけ中継先へ渡す（間取りAI の人ごとの入口のため）。外から来た物は必ず捨てる
 
 
 def cors(req: web.Request, res: web.StreamResponse) -> web.StreamResponse:
@@ -345,7 +350,8 @@ async def t_iriguchi(req: web.Request) -> web.StreamResponse:
     """/t/<soft>?k=鍵[&n=PR番号] → 印を渡して、そのソフトへ。"""
     soft, k, n = req.match_info["soft"], req.query.get("k", ""), req.query.get("n", "")
     s = next((x for x in kaihatsu() if x["id"] == soft), None)
-    if not dare(k) or not s or s.get("tameshi") != "pc" or (n and not n.isdigit()):
+    who = dare(k)
+    if not who or not s or s.get("tameshi") != "pc" or (n and not n.isdigit()):
         return web.Response(text=MON_HTML, content_type="text/html", status=403)
     if n or not s.get("port"):
         try:
@@ -355,8 +361,12 @@ async def t_iriguchi(req: web.Request) -> web.StreamResponse:
         if not await matsu_port(port):
             return web.Response(text="試しの部屋が起きませんでした。少し待ってもう一度どうぞ。", status=503)
     res = web.HTTPFound(await asyncio.to_thread(hajime, s, int(n or 0)))
-    for c, v in (("kai_soft", soft), ("kai_n", n), ("kai_mon", shirushi(soft, n))):
+    for c, v in (("kai_soft", soft), ("kai_n", n), ("kai_mon", shirushi(soft, n, who))):
         res.set_cookie(c, v, max_age=12 * 3600, secure=True, httponly=True, samesite="Lax", path="/")
+    if who == "shachou":
+        res.set_cookie("kai_dare", "shachou", max_age=12 * 3600, secure=True, httponly=True, samesite="Lax", path="/")
+    else:   # 社長の後に社員の鍵で入り直したら社員に戻す
+        res.del_cookie("kai_dare", path="/")
     return res
 
 
@@ -367,7 +377,11 @@ HOP = {"connection", "keep-alive", "proxy-authenticate", "proxy-authorization", 
 async def chuukei(req: web.Request) -> web.StreamResponse:
     """印がある人だけ、ソフト（または PR の試しの部屋）へ中継する。"""
     soft, n, m = req.cookies.get("kai_soft", ""), req.cookies.get("kai_n", ""), req.cookies.get("kai_mon", "")
-    if not soft or not onaji(m, shirushi(soft, n)):
+    if not soft:
+        return web.Response(text=MON_HTML, content_type="text/html", status=403)
+    # 社長＝kai_dare が shachou で、印も shachou 入りで合う時だけ。kai_dare だけ書き換えても印が合わなければ社長にしない
+    shachou = req.cookies.get("kai_dare", "") == "shachou" and onaji(m, shirushi(soft, n, "shachou"))
+    if not shachou and not onaji(m, shirushi(soft, n)):
         return web.Response(text=MON_HTML, content_type="text/html", status=403)
     s = next((x for x in kaihatsu() if x["id"] == soft), None)
     if not s:
@@ -381,7 +395,9 @@ async def chuukei(req: web.Request) -> web.StreamResponse:
     else:
         port = s["port"]
     url = f"http://127.0.0.1:{port}{req.rel_url}"
-    hdr = {k: v for k, v in req.headers.items() if k.lower() not in HOP and k.lower() != "cookie"}
+    hdr = {k: v for k, v in req.headers.items() if k.lower() not in HOP and k.lower() not in ("cookie", DARE_HDR.lower())}
+    if shachou:
+        hdr[DARE_HDR] = "shachou"
     hdr["X-Forwarded-Proto"] = "https"
     hdr["X-Forwarded-Host"] = req.headers.get("Host", "")
     if req.headers.get("Upgrade", "").lower() == "websocket":
