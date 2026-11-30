@@ -562,6 +562,10 @@ def tsukeru(app) -> None:
         shin = shin_juusho()
         if shin and req.host.split(":")[0].lower() != urlsplit(shin).hostname:  # 前のアドレス（tailnet）で来た人に、新しい住所を見せる
             t = t.replace('const SHIN="";', "const SHIN=" + json.dumps(shin + "/kai/") + ";", 1)
+        # 入口の中だけの札（社外秘の CM の見本・2026-11-30 社長）。公開の docs/shain には空の入れ物しか無い
+        t = t.replace('const KAI_NOMI="";', "const KAI_NOMI=" + json.dumps(
+            '<a class="mazu" href="/kai/cm/" style="border-color:#c62f3a"><b>🎬 CM の見本と感想（社外秘）</b>'
+            '<span>作った CM の見本を見て、感想を書けます。特許の出願にかかわる中身のため、社外には出さないでください。</span></a>') + ";", 1)
         r = web.Response(text=t, content_type="text/html")
         kabuse(r)
         r.headers["Content-Security-Policy"] = "frame-ancestors 'self'; base-uri 'none'; form-action 'none'"
@@ -840,6 +844,8 @@ def tsukeru(app) -> None:
     r.add_post("/kai/kansou/api/kaku", k_kaku)
     r.add_get("/kai/kansou/api/jibun", k_jibun)
     app.on_startup.append(haitatsu_loop)
+    import cm_mihon  # CM の見本と感想（社外秘・/kai/cm/）
+    cm_mihon.tsukeru(app)
 
 
 # ---------- 道具（初めの4人を作る・確かめる） ----------

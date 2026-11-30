@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CM の見本（社外秘） | KAI 社員ページ</title>
+<link rel="icon" href="/kai/img/kai_logo_s.png">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#14202c;--sub:#5b6573;--line:#e1e4ea;--acc:#1b6f78;--aka:#c62f3a}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1318;--card:#171d24;--ink:#e8edf2;--sub:#9aa5b2;--line:#2a323c;--acc:#5cc3cc;--aka:#ff6b74}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.w{max-width:760px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;gap:12px;padding:14px 0}
+header img{height:30px}
+header .sp{flex:1}
+header a{color:var(--acc);font-weight:700;text-decoration:none;font-size:15px}
+.himitsu{border:3px solid var(--aka);color:var(--aka);border-radius:16px;text-align:center;padding:14px 12px;margin:8px 0 22px;background:var(--card)}
+.himitsu b{display:block;font-size:clamp(34px,11vw,56px);letter-spacing:.18em;line-height:1.2}
+.himitsu span{display:block;font-weight:700;font-size:15px;margin-top:4px}
+.himitsu small{display:block;color:var(--sub);font-size:13px;margin-top:4px}
+h1{font-size:22px;margin:0 0 6px}
+.lead{color:var(--sub);margin:0 0 18px;font-size:15px}
+.v{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 18px}
+.v h2{font-size:18px;margin:0 0 2px}
+.v .s{color:var(--sub);font-size:13.5px;margin:0 0 10px}
+video{display:block;width:100%;max-height:70vh;background:#000;border-radius:12px}
+.ks{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.ks li{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.ks li .m{display:block;color:var(--sub);font-size:12.5px;white-space:normal}
+.ks .nai{color:var(--sub);border-style:dashed}
+textarea{display:block;width:100%;min-height:76px;margin:10px 0 8px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
+.bt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:9px 22px;cursor:pointer;background:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){button{color:#0b1520}}
+button:disabled{opacity:.5}
+.msg{font-size:14px;color:var(--sub)}
+.msg.err{color:var(--aka)}
+footer{color:var(--sub);font-size:13px;text-align:center;padding:20px 0 40px}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a href="/kai/shain/"><img src="/kai/img/kai_logo.png" alt="KAI"></a><span class="sp"></span><a href="/kai/shain/">← 社員ページへ</a></header>
+<div class="himitsu"><b>社外秘</b><span>特許の出願にかかわる中身のため</span><small>動画も感想も、社外の人に見せたり、渡したり、話したりしないでください。</small></div>
+<h1>CM の見本</h1>
+<p class="lead">作った CM の見本です。見て、感じた事を気軽に書いてください。書いた人の名前と日時が残り、みんなの感想が並びます。</p>
+<div id="naka"><p class="msg">読み込んでいます…</p></div>
+<footer>KAI Lab 社員ページ ・ 社外秘</footer>
+</div>
+<script>
+(function(){
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var N=document.getElementById("naka");
+function ks(xs){return xs.length?xs.map(function(k){return '<li><span class="m">'+esc(k.na)+"・"+esc(String(k.t).replace("T"," ").slice(0,16))+"</span>"+esc(k.bun)+"</li>"}).join(""):'<li class="nai">まだ感想はありません。最初の一言をどうぞ。</li>'}
+function yomu(){
+ fetch("/kai/cm/api/ichiran",{cache:"no-store"}).then(function(r){if(r.status===401){location.href="/kai/shain/";throw 0}return r.json()}).then(function(j){
+  if(!j.ok||!j.douga.length){N.innerHTML='<p class="msg">見本はまだありません。</p>';return}
+  N.innerHTML=j.douga.map(function(v){return '<section class="v" data-v="'+esc(v.id)+'"><h2>'+esc(v.dai)+'</h2>'+(v.setsumei?'<p class="s">'+esc(v.setsumei)+"</p>":"")+
+   '<video controls playsinline preload="metadata" controlsList="nodownload" src="/kai/cm/v/'+esc(v.id)+'.mp4"></video>'+
+   '<ul class="ks">'+ks(v.kansou)+'</ul><textarea maxlength="2000" placeholder="この CM の感想（よかった所・気になった所など）"></textarea>'+
+   '<div class="bt"><button type="button">感想を残す</button><span class="msg"></span></div></section>'}).join("");
+  Array.prototype.forEach.call(N.querySelectorAll("section.v"),function(s){
+   var b=s.querySelector("button"),t=s.querySelector("textarea"),m=s.querySelector(".msg");
+   s.querySelector("video").addEventListener("contextmenu",function(e){e.preventDefault()});
+   b.onclick=function(){var bun=t.value.trim();if(!bun){m.textContent="感想を書いてください";m.className="msg err";return}
+    b.disabled=true;m.textContent="残しています…";m.className="msg";
+    fetch("/kai/cm/api/kaku",{method:"POST",headers:{"Content-Type":"application/json","X-KAI":"1"},body:JSON.stringify({v:s.dataset.v,bun:bun})})
+    .then(function(r){return r.json()}).then(function(r){b.disabled=false;
+     if(!r.ok){m.textContent=r.naze||"残せませんでした";m.className="msg err";return}
+     var u=s.querySelector(".ks"),nai=u.querySelector(".nai");if(nai)u.removeChild(nai);
+     u.insertAdjacentHTML("beforeend",'<li><span class="m">'+esc(r.na)+"・"+esc(String(r.t).replace("T"," ").slice(0,16))+"</span>"+esc(bun)+"</li>");
+     t.value="";m.textContent="残しました";m.className="msg"})
+    .catch(function(){b.disabled=false;m.textContent="残せませんでした。もう一度どうぞ";m.className="msg err"})}})
+ }).catch(function(e){if(e!==0)N.innerHTML='<p class="msg err">読み込めませんでした。開き直してください。</p>'})}
+yomu();
+})();
+</script>
+</body>
+</html>
