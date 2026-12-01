@@ -100,7 +100,11 @@
     "ios_span": "iPhone에서 링크 열기 → ‘TestFlight’ 설치 → ‘수락’ → ‘설치’.",
     "web_b": "브라우저로 즐기기",
     "web_span": "휴대폰이나 컴퓨터 브라우저에서도 열립니다.",
-    "btn_web": "브라우저로 열기"
+    "btn_web": "브라우저로 열기",
+    "set_b": "사용 방식을 골라 시작하기",
+    "set_span": "데이터 협력을 선택한 상태로 열리며, 무료로 쓸 수 있습니다.",
+    "btn_set_dake": "Kotodama만",
+    "btn_set_benten": "Kotodama＋Benten 세트"
   },
   "apps": {
     "babel": {

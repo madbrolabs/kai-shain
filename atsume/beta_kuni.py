@@ -52,6 +52,7 @@ APPS = {
         "apk": "kotodama/",   # Play が使えない人向けに apk を直接入れる道（docs/kotodama/・2026-11-29 社長の命）
         "store": "https://play.google.com/store/apps/details?id=jp.madbro.rokuon",   # ③ 入れる（2026-12-01）
         "ios": "https://testflight.apple.com/join/b6f8wJzv", "ios_open": True,   # 2026-12-01 開け直し
+        "set": "https://script.google.com/macros/s/AKfycbxzen36HQUvBWqnFNVxDuV0dNLDNtW-0fRuG0dqPhna8DrfKk20iX1nx-0iVl_JdLlW/exec?p=rokuon&erabi=muryou&set=",   # 言霊のベータの受け口（協力して無料で使う形・set=kotodama / kotodama_benten・2026-12-02 社長の決め）
         "thumb": "img/beta/kotodama_1.jpg",
         "photos": ["img/beta/kotodama_g1.jpg", "img/beta/kotodama_g2.jpg"], "gamen": "gamen hiroi",
     },
@@ -671,6 +672,10 @@ def tsukuru(l, T, langs, style):
                    f'<p class="chui">{e(ka["te"])}</p></div>') if ka else ""   # Play が使えない人向けの、apk を直接入れる道
             st = f'<p class="hajime">{e(C["start_note"])}</p>\n' if C.get("start_note") else ""   # 入れた後の始め方（②の後の一行）
             st += f'<p class="hajime">{e(J["kyouryoku"])}</p>\n'   # 協力するとポイント（2026-12-01 社長の決め・参加の手順のすぐ後）
+            if A.get("set"):   # 言霊だけ／言霊＋弁天のセットを選んで、ベータの受け口へ（協力して無料で使う形）
+                st += (f'<div class="set-erabi"><p class="hajime"><b>{e(J["set_b"])}</b> {e(J["set_span"])}</p>'
+                       f'<div class="nara"><a class="btn" href="{e(A["set"])}kotodama" target="_blank" rel="noopener">{e(J["btn_set_dake"])}</a>'
+                       f'<a class="btn" href="{e(A["set"])}kotodama_benten" target="_blank" rel="noopener">{e(J["btn_set_benten"])}</a></div></div>\n')
             if C.get("data_note"):   # 入れた後に入れてほしい設定のスイッチ（字はアプリの字の表のまま）
                 st += f'<p class="hajime">{e(C["data_note"])}</p>\n'
             st += f'<p class="hajime">{e(J["iken"])} <a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></p>\n'

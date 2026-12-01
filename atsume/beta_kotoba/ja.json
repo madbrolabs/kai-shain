@@ -321,6 +321,10 @@
     "btn_ios": "iPhone で参加する（TestFlight）",
     "web_b": "ブラウザで遊ぶ",
     "web_span": "スマホやパソコンのブラウザでも開けます。",
-    "btn_web": "ブラウザで開く"
+    "btn_web": "ブラウザで開く",
+    "set_b": "使い方を選んで始める",
+    "set_span": "協力を選んだ形で開き、無料で使えます。",
+    "btn_set_dake": "言霊だけ",
+    "btn_set_benten": "言霊＋弁天のセット"
   }
 }

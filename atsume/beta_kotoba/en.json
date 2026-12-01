@@ -99,7 +99,11 @@
     "ios_span": "Open the link on your iPhone → install “TestFlight” → tap “Accept” → tap “Install.”",
     "web_b": "Play in your browser",
     "web_span": "It also opens in a phone or computer browser.",
-    "btn_web": "Open in browser"
+    "btn_web": "Open in browser",
+    "set_b": "Choose how to start",
+    "set_span": "Opens with data contribution selected, so you can use it free.",
+    "btn_set_dake": "Kotodama only",
+    "btn_set_benten": "Kotodama + Benten set"
   },
   "apps": {
     "babel": {

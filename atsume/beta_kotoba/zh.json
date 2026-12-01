@@ -99,7 +99,11 @@
     "ios_span": "在 iPhone 上打开链接 → 安装“TestFlight” → 点“接受” → 点“安装”。",
     "web_b": "在浏览器中玩",
     "web_span": "手机或电脑的浏览器也能打开。",
-    "btn_web": "在浏览器中打开"
+    "btn_web": "在浏览器中打开",
+    "set_b": "选择使用方式并开始",
+    "set_span": "以选择协助数据制作的方式打开，可免费使用。",
+    "btn_set_dake": "仅 Kotodama",
+    "btn_set_benten": "Kotodama＋Benten 套装"
   },
   "apps": {
     "babel": {
