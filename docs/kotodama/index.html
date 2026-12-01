@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>言霊エンジン（Android）のダウンロード</title>
 <meta name="description" content="声を字にする「言霊エンジン」（Android・ベータ）をダウンロードして入れる">
+<link rel="alternate" hreflang="ja" href="https://kailab.co.jp/kotodama/">
+<link rel="alternate" hreflang="en" href="https://kailab.co.jp/en/kotodama/">
+<link rel="alternate" hreflang="x-default" href="https://kailab.co.jp/kotodama/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <!-- 2026-11-29 社長の命（言霊主任→社員ページ主任）：Play の審査を待たずに、バベルと同じ形でベータの頁から直接入れられるように。
      kotodama.apk＝gijiroku_private/out/android/play/rokuon_universal.apk を名前だけ変えて写した物（中は変えない）。版の札＝version.json（バベルと同じ形）。
@@ -33,10 +36,15 @@
   .chui { color: var(--sub); font-size: .9em; }
   a { color: var(--ac); }
   [hidden] { display: none !important; }
+  .kirikae { display: flex; justify-content: flex-end; gap: 6px; margin: -12px 0 16px; font-size: 12.5px; line-height: 1.7; }
+  .kirikae a { color: var(--ac); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 1px 11px; }
+  .kirikae a[aria-current] { background: var(--ac); border-color: var(--ac); color: #fff; font-weight: 700; }
+  @media (prefers-color-scheme: dark) { .kirikae a[aria-current] { color: #0f1218; } }
 </style>
 </head>
 <body>
 <main>
+  <div class="kirikae" aria-label="言葉を選ぶ"><a href="./" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="../en/kotodama/" lang="en" hreflang="en">English</a></div>
   <div class="kao">
     <img src="icon.svg" alt="">
     <div>

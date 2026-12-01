@@ -8,6 +8,9 @@
 <meta property="og:title" content="KAI Lab">
 <meta property="og:description" content="話すだけで、仕事が前に進む。現場で本当に使われる AI ソフトをつくる開発ラボ。">
 <meta property="og:image" content="https://kailab.co.jp/img/hero.jpg">
+<link rel="alternate" hreflang="ja" href="https://kailab.co.jp/">
+<link rel="alternate" hreflang="en" href="https://kailab.co.jp/en/">
+<link rel="alternate" hreflang="x-default" href="https://kailab.co.jp/">
 <link rel="icon" href="img/kai_logo_s.png">
 <style>
 :root{--bg:#f5f6f8;--card:#fff;--ink:#14202e;--sub:#5a6573;--line:#dfe3ea;--navy:#0d2843;--acc:#1b6f78;--acc2:#e4f1f2}
@@ -101,11 +104,23 @@ footer{color:var(--sub);font-size:13px;padding:28px 0 36px;text-align:center}
 .sr .bt a.hi{background:var(--acc);color:#fff}
 @media (prefers-color-scheme:dark){.sr .bt a.hi{color:#0b1520}}
 .sr .ok{font-size:12.5px;color:var(--sub)}
+.kirikae{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:12px 0 0;font-size:12.5px;line-height:1.7}
+.kirikae a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:1px 11px}
+.kirikae a:hover{background:rgba(255,255,255,.14)}
+.kirikae a[aria-current]{background:#fff;color:#0d2843;border-color:#fff;font-weight:700}
+.kirikae a[lang=en],#kirikae-obi{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+#kirikae-obi{background:#0d2843;color:#fff;font-size:15px;line-height:1.5}
+#kirikae-obi .w{display:flex;align-items:center;gap:10px;padding-top:9px;padding-bottom:9px}
+#kirikae-obi a{color:#fff;font-weight:700;flex:1;text-decoration:underline;text-underline-offset:3px}
+#kirikae-obi button{flex:none;background:none;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer}
 </style>
 </head>
 <body>
+<!--kirikae_obi--><div id="kirikae-obi" lang="en" hidden><div class="w"><a href="en/">English version →</a><button type="button" aria-label="Close" title="Close">×</button></div></div>
+<script>(function(){var K="kai_kirikae_obi";try{if(localStorage.getItem(K)==="0")return}catch(e){}var L=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);if(!L[0])return;for(var i=0;i<L.length;i++){if(String(L[i]||"").toLowerCase().split(/[-_;]/)[0]==="ja")return}var o=document.getElementById("kirikae-obi"),a=o.querySelector("a");a.href+=location.hash;o.hidden=false;o.querySelector("button").onclick=function(){o.hidden=true;try{localStorage.setItem(K,"0")}catch(e){}}})();</script><!--/kirikae_obi-->
 <header class="hero">
 <div class="w">
+<div class="kirikae" aria-label="言葉を選ぶ"><a href="./" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="en/" lang="en" hreflang="en">English</a></div>
 <nav><img src="img/kai_logo_shiro_s.png" alt="KAI"><span class="sp"></span><a class="toi" href="#toiawase">お問い合わせ</a><a href="shain/">社員の入口</a></nav>
 <div class="hero-in">
 <a class="koe-ue" href="koe/">CM づくりの応募はこちら<small>監督・音楽・声優を募集中・プロ・アマ問わず</small></a>

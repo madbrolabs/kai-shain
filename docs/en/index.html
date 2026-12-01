@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAI Lab</title>
+<meta name="description" content="KAI Lab is a development lab that builds AI software that gets work done just by talking.">
+<meta property="og:title" content="KAI Lab">
+<meta property="og:description" content="Just talk, and work moves forward. A development lab that builds AI software people actually use on the job.">
+<meta property="og:image" content="https://kailab.co.jp/img/hero.jpg">
+<link rel="alternate" hreflang="ja" href="https://kailab.co.jp/">
+<link rel="alternate" hreflang="en" href="https://kailab.co.jp/en/">
+<link rel="alternate" hreflang="x-default" href="https://kailab.co.jp/">
+<link rel="icon" href="../img/kai_logo_s.png">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#14202e;--sub:#5a6573;--line:#dfe3ea;--navy:#0d2843;--acc:#1b6f78;--acc2:#e4f1f2}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1520;--card:#122233;--ink:#e8edf3;--sub:#9fb0c2;--line:#243649;--acc:#6cc6cc;--acc2:#16303a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",system-ui,sans-serif}
+.w{max-width:960px;margin:0 auto;padding:0 16px}
+.hero{position:relative;color:#fff;background:#0a1a2b url(../img/hero.jpg) center/cover no-repeat;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,28,.82) 0%,rgba(6,16,28,.45) 55%,rgba(6,16,28,.1) 100%)}
+.hero>*{position:relative;z-index:1}
+nav{display:flex;align-items:center;padding:16px 0}
+nav img{height:40px;width:auto;display:block}
+nav .sp{flex:1}
+nav a{color:#fff;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:5px 16px;backdrop-filter:blur(4px);white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a+a{margin-left:8px}
+nav a.toi{background:#fff;color:#0d2843;border-color:#fff;font-weight:700}
+nav a.toi:hover{background:#e4f1f2}
+#toiawase{scroll-margin-top:16px}
+.toibox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.toibox p{margin:0 0 12px;font-size:15px}
+.toibox .na{font-weight:700;font-size:17px;margin:0 0 4px}
+.toibox a.mail{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;border-radius:99px;padding:10px 22px;font-weight:700;font-size:16px;word-break:break-all}
+@media (prefers-color-scheme:dark){.toibox a.mail{color:#0b1520}}
+.koe-ue{display:block;width:fit-content;max-width:100%;margin:0 0 22px;background:#fff;color:#0d2843;text-decoration:none;border-radius:16px;padding:12px 22px;font-weight:800;font-size:19px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.koe-ue::before{content:"🎙 "}
+.koe-ue small{display:block;font-weight:600;font-size:13px;color:#1b6f78;margin-top:2px}
+.koe-ue:hover{background:#e4f1f2}
+.fu-ue{display:inline-block;margin:-10px 0 22px;color:#fff;text-decoration:none;border:2px solid rgba(255,255,255,.85);border-radius:16px;padding:10px 20px;font-weight:800;font-size:17px;line-height:1.4}
+.fu-ue::before{content:"🛠 "}
+.fu-ue:hover{background:rgba(255,255,255,.12)}
+.fubtn{display:inline-block;margin:12px 0 0;border:1px solid var(--acc);color:var(--acc);text-decoration:none;border-radius:99px;padding:8px 18px;font-weight:700;font-size:15px}
+.fubtn::before{content:"🛠 "}
+.nanori{font-size:19px;font-weight:800;margin:-4px 0 16px;letter-spacing:.01em}
+footer .nanori-f{display:block;font-weight:700;color:var(--ink);margin-bottom:4px}
+.toibox .koe{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+footer .toi1{display:block;margin-top:4px}
+footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.hero .w{padding-bottom:0}
+.hero-in{padding:min(10vw,96px) 0 min(14vw,120px)}
+.hero h1{font-size:clamp(30px,6.4vw,52px);line-height:1.2;margin:0 0 18px;letter-spacing:.01em;font-weight:700}
+.hero p{color:rgba(255,255,255,.85);font-size:17px;max-width:560px;margin:0}
+h2{font-size:23px;margin:56px 0 16px;letter-spacing:.01em}
+h2 small{display:block;font-size:12px;color:var(--acc);letter-spacing:.2em;font-weight:600}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .2s,box-shadow .2s}
+.c:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(13,40,67,.10)}
+.c h3{margin:0 0 6px;font-size:19px}
+.c p{margin:0;color:var(--sub);font-size:15px}
+.tag{display:inline-block;font-size:12px;background:var(--acc2);color:var(--acc);border-radius:99px;padding:0 10px;margin-bottom:10px}
+.c a{color:var(--acc)}
+a.ln2{display:block;color:inherit;text-decoration:none}
+a.ln2:hover h3{color:var(--acc)}
+a.ln2 .more{display:block;margin-top:12px;font-size:14px;font-weight:700;color:var(--acc)}
+.beta{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.beta .bh{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 6px}
+.beta ol{margin:0;padding-left:1.4em;font-size:15px}
+.beta li{margin:0 0 8px}
+.beta li a{font-weight:700}
+.beta li span{display:block;color:var(--sub);font-size:13px;line-height:1.6}
+.fu{display:inline-block;font-size:12px;border-radius:99px;padding:0 10px;margin:0 0 10px 6px;font-weight:700;text-decoration:none;position:relative;z-index:2}
+a.fu.ok{background:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){a.fu.ok{color:#0b1520}}
+a.fu.jb{border:1px solid var(--acc);color:var(--acc)}
+.c .beta p.bn{margin:4px 0 0;font-size:12.5px;color:var(--sub);line-height:1.6}
+.c a.dlb{display:inline-block;margin-top:14px;background:var(--acc);color:#fff;text-decoration:none;border-radius:99px;padding:9px 22px;font-weight:700;font-size:15px}
+.gaiyou{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 22px;margin:0}
+.gaiyou div{display:grid;grid-template-columns:10em 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.gaiyou div:first-child{border-top:0}
+.gaiyou dt{color:var(--sub);font-size:14px;font-weight:600}
+.gaiyou dd{margin:0;font-size:15px}
+.gaiyou ol{margin:0;padding-left:1.4em}
+@media (max-width:560px){.gaiyou div{grid-template-columns:1fr;gap:2px}}
+.mark{display:flex;justify-content:center;margin:72px 0 0}
+.mark img{width:min(260px,60vw);height:auto}
+.mark .d{display:none}
+@media (prefers-color-scheme:dark){.mark .l{display:none}.mark .d{display:block}}
+footer{color:var(--sub);font-size:13px;padding:28px 0 36px;text-align:center}
+.sr{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.sr .mi{aspect-ratio:16/10;background:var(--acc2);overflow:hidden;border-bottom:1px solid var(--line)}
+.sr .mi img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.sr .ui{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.sr .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.sr .bt a{display:inline-block;text-decoration:none;font-size:14px;font-weight:700;border-radius:99px;padding:6px 16px;border:1px solid var(--acc);color:var(--acc)}
+.sr .bt a.hi{background:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){.sr .bt a.hi{color:#0b1520}}
+.sr .ok{font-size:12.5px;color:var(--sub)}
+.kirikae{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:12px 0 0;font-size:12.5px;line-height:1.7}
+.kirikae a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:1px 11px}
+.kirikae a:hover{background:rgba(255,255,255,.14)}
+.kirikae a[aria-current]{background:#fff;color:#0d2843;border-color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="w">
+<div class="kirikae" aria-label="Choose a language"><a href="../" lang="ja" hreflang="ja">日本語</a><a href="./" lang="en" hreflang="en" aria-current="page">English</a></div>
+<nav><img src="../img/kai_logo_shiro_s.png" alt="KAI"><span class="sp"></span><a class="toi" href="#toiawase">Contact</a><a href="../shain/">Staff login</a></nav>
+<div class="hero-in">
+<a class="koe-ue" href="koe/">Help make our commercial<small>Directors, musicians and voice actors wanted · pros and amateurs welcome</small></a>
+<a class="fu-ue" href="fuguai/">Report a bug</a>
+<h1>Just talk,<br>and work moves forward.</h1>
+<p>KAI Lab is a development lab that builds AI software people actually use in their everyday work. We turn work that used to take effort and time into work you finish just by talking.</p>
+</div>
+</div>
+</header>
+<main class="w">
+<h2><small>PRODUCTS</small>What we make</h2>
+<div class="g">
+<div class="c"><a class="ln2" href="gijiroku.html"><span class="tag">Field testing</span><h3>Chogijiroku</h3><p>Just record your meeting to get a transcript that misses not a single word, plus the minutes. Ask later, and the record gives you the answer. No more “But I told you last week.”</p><span class="more">Learn more →</span></a><a class="fubtn" href="fuguai/?soft=gijiroku">Report a bug</a><p style="margin:12px 0 0;font-size:14px"><a class="fu jb" style="margin:0" href="beta/#kotodama">Recording app “Kotodama”: beta now open →</a></p></div>
+<div class="c"><span class="tag">Beta · free to try</span><a class="fu ok" href="beta/#babel">Beta now open →</a><a class="ln2" href="tsuuyaku.html"><h3>Babel</h3><p>One world. An interpreter app that shows what you say in the other person’s language at the same time. Supports 21 languages.</p><span class="more">Learn more →</span></a><a class="dlb" href="babel/">Download (Android)</a><br><a class="fubtn" href="fuguai/?soft=babel">Report a bug</a></div>
+<div class="c"><span class="tag">Beta</span><a class="fu ok" href="beta/#enishi">Beta now open →</a><h3>Enything</h3><p>A messaging app like LINE, with translation built in. Even when your languages differ, you can talk as you are, by voice and text. We are building it to be a place where children can talk safely too.</p><div class="beta"><p class="bh">Join the Android beta (2 steps)</p><ol><li><a href="https://groups.google.com/g/enishi-testers" target="_blank" rel="noopener">Join the tester group</a><span>With your personal Google account, press “Join group”</span></li><li><a href="https://play.google.com/apps/testing/jp.madbrolab.enything" target="_blank" rel="noopener">Become a tester on Android</a><span>Press “Become a tester”, then install from Google Play</span></li></ol><p class="bn">Work or school accounts may not be able to open these. Please try with a personal Google account (Gmail).</p><p class="bn"><a href="beta/#enishi">Beta test page (with perks) →</a></p></div><a class="fubtn" href="fuguai/?soft=enything">Report a bug</a></div>
+<div class="c"><span class="tag">Beta</span><a class="fu jb" href="beta/#dokudan">Beta now open →</a><h3>DOKUDAN</h3><p><b>A line that lands can earn you money.</b></p><p style="margin-top:6px">A website where you can play with live streaming, ōgiri (one-line comedy) and clips. Just open it in a browser and play on any device.</p><a class="fubtn" href="fuguai/?soft=dokudan">Report a bug</a></div>
+</div>
+
+<section id="eigyou" hidden>
+<h2><small>SALES</small>Sales materials (in Japanese)</h2>
+<div class="g" id="eigyou-tana"></div>
+</section>
+<script>
+/* Sales shelf: the same list as the Japanese page (../eigyou/tana.json). The materials themselves are in Japanese. */
+(function(){
+  var box = document.getElementById("eigyou-tana");
+  function el(t, c, x){ var e = document.createElement(t); if(c) e.className = c; if(x) e.textContent = x; return e; }
+  function bt(href, text, cls, dl){ var a = el("a", cls, text); a.href = href; if(dl) a.setAttribute("download", dl); else { a.target = "_blank"; a.rel = "noopener"; } return a; }
+  fetch("../eigyou/tana.json", {cache: "no-cache"}).then(function(r){ return r.ok ? r.json() : {tana: []}; }).then(function(j){
+    var t = (j && j.tana) || []; if(!t.length) return;
+    t.forEach(function(x){
+      var ue = "../eigyou/" + x.id + "/", c = el("div", "c sr"), mi = el("div", "mi"), ui = el("div", "ui"), b = el("div", "bt");
+      if(x.e){ var im = el("img"); im.src = ue + "e.jpg"; im.alt = ""; im.loading = "lazy"; mi.appendChild(im); }
+      c.appendChild(mi);
+      ui.appendChild(el("span", "tag", x.shurui === "PDF" ? (x.zentai ? "PDF · light version available" : "PDF") : (x.shurui === "動画" ? "Video" : x.shurui === "絵" ? "Image" : "Page")));
+      ui.appendChild(el("h3", "", x.dai));
+      if(x.hitokoto) ui.appendChild(el("p", "", x.hitokoto));
+      if(x.soto){ b.appendChild(bt(x.soto, "Open", "hi")); }
+      else {
+        var pc = ue + x.hiraku, sp = ue + (x.sumaho || x.hiraku), hk = bt(pc, "Open", "hi");
+        hk.onclick = function(){ hk.href = window.matchMedia && matchMedia("(max-width:700px)").matches ? sp : pc; };
+        b.appendChild(hk); b.appendChild(bt(sp, "For phones", "")); b.appendChild(bt(pc, "For computers", ""));
+        b.appendChild(bt(ue + x.hiraku, "Save", "", x.dl_na));
+        if(x.zentai) b.appendChild(bt(ue + x.zentai, "Full version (" + x.ookisa_zentai + ")", ""));
+      }
+      ui.appendChild(b);
+      if(x.ookisa) ui.appendChild(el("span", "ok", (x.zentai ? "Light version " : "") + x.ookisa));
+      c.appendChild(ui); box.appendChild(c);
+    });
+    document.getElementById("eigyou").hidden = false;
+  }).catch(function(){});
+})();
+</script>
+
+<h2><small>COMPANY</small>Company overview</h2>
+<p class="nanori">A small voice-and-words company in Osaka — KAI Lab</p>
+<dl class="gaiyou">
+<div><dt>Company name</dt><dd>KAI Lab LLC<br><span style="color:var(--sub);font-size:14px">Also known as KAI Lab · incorporation in preparation</span></dd></div>
+<div><dt>Business</dt><dd><ol>
+<li>Planning, development, sales, maintenance and operation of software and apps</li>
+<li>Research, development and provision of AI-based systems and services</li>
+<li>Contract system development and related consulting</li>
+<li>Internet information services; planning, production and operation of websites</li>
+<li>Planning, production and sales of digital content such as e-books, video and music</li>
+</ol></dd></div>
+<div><dt>Fiscal year end</dt><dd>November</dd></div>
+</dl>
+
+<section id="toiawase">
+<h2><small>CONTACT</small>Contact</h2>
+<div class="toibox">
+<p>For work inquiries or questions about our software, please email us here.</p>
+<p class="na">KAI Lab</p>
+<a class="mail" href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a>
+<div class="koe"><p class="na">Help make our commercial</p><p>Would you like to make this commercial with us? We are looking for directors, musicians and voice actors. Pros and amateurs alike, feel free to apply. You can record your voice on your phone right there and send it.</p><a class="mail" href="koe/">Apply here</a></div>
+<div class="koe"><p class="na">Report a bug</p><p>If you notice anything odd, in a beta test or elsewhere, please let us know. You can also send photos and screen recordings. Our team will look at it right away and fix it.</p><a class="mail" href="fuguai/">Report a bug here</a></div>
+</div>
+</section>
+
+<div class="mark"><img class="l" src="../img/kai_logo.png" alt="KAI"><img class="d" src="../img/kai_logo_shiro.png" alt=""></div>
+<footer><span class="nanori-f">A small voice-and-words company in Osaka — KAI Lab</span>© KAI Lab<span class="toi1"><a href="beta/">Join the beta test (all apps, with perks)</a></span><span class="toi1">Contact: <a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></span></footer>
+</main>
+</body>
+</html>

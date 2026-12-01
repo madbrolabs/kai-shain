@@ -7,7 +7,7 @@
   "title": "Join the Beta ｜ KAI Lab",
   "desc": "Try KAI Lab's new apps (Babel, Enything, Kotodama, DOKUDAN) before anyone else. Joining the beta is free, with perks for early testers.",
   "og_desc": "Try our new apps before anyone else. Free to join, with perks for early testers.",
-  "nav_logo_title": "KAI Lab home (Japanese)",
+  "nav_logo_title": "KAI Lab home",
   "nav_contact": "Contact",
   "nav_home": "← Home",
   "tag": "Beta testing · Free",
@@ -147,7 +147,7 @@
           "After launch, you'll get a free trial period of our premium translation (we'll announce the length once it's decided)."
         ]
       },
-      "join_note": "There's also an official Android version you can install without Google Play: <a href='{R}babel/'>Download (Android)</a> · On iPhone or a computer, use the browser version: <a href='{R}tsuuyaku.html'>Learn more</a> (Japanese)"
+      "join_note": "There's also an official Android version you can install without Google Play: <a href='{R}en/babel/'>Download (Android)</a> · On iPhone or a computer, use the browser version: <a href='{R}en/tsuuyaku.html'>Learn more</a>"
     },
     "enishi": {
       "small": "ENYTHING",
@@ -283,7 +283,7 @@
   ],
   "contact_h": "Contact",
   "contact_p": "Need help installing, or noticed something? Email us.",
-  "back_home": "Back to KAI Lab home (Japanese)",
+  "back_home": "Back to KAI Lab home",
   "nanori": "A small voice-and-words company in Osaka — KAI Lab",
   "footer_contact": "Contact:",
   "touroku": {
@@ -578,5 +578,6 @@
     "lead": "Can't use Google Play? You can also install it directly.",
     "btn": "Download Kotodama Engine (Android)",
     "te": "Once installed: tap “ベータで試す” (Try the beta) → enter a nickname → tap “はじめる” (Start). No key or link is needed."
-  }
+  },
+  "home": "../"
 }

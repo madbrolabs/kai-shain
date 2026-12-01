@@ -7,11 +7,28 @@
 <meta name="description" content="話した言葉が、相手の言葉で同時に出る通訳アプリ「バベル（Babel）」。合言葉は「世界を一つに」。21の言葉に対応、無料で試せます。">
 <meta property="og:image" content="https://kailab.co.jp/img/p/tsuuyaku_1.jpg">
 <link rel="icon" href="img/kai_logo_s.png">
+<link rel="alternate" hreflang="ja" href="https://kailab.co.jp/tsuuyaku.html">
+<link rel="alternate" hreflang="en" href="https://kailab.co.jp/en/tsuuyaku.html">
+<link rel="alternate" hreflang="x-default" href="https://kailab.co.jp/tsuuyaku.html">
 <link rel="stylesheet" href="seihin.css">
+<style>
+.kirikae{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:12px 0 0;font-size:12.5px;line-height:1.7}
+.kirikae a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:1px 11px}
+.kirikae a:hover{background:rgba(255,255,255,.14)}
+.kirikae a[aria-current]{background:#fff;color:#0d2843;border-color:#fff;font-weight:700}
+.kirikae a[lang=en],#kirikae-obi{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+#kirikae-obi{background:#0d2843;color:#fff;font-size:15px;line-height:1.5}
+#kirikae-obi .w{display:flex;align-items:center;gap:10px;padding-top:9px;padding-bottom:9px}
+#kirikae-obi a{color:#fff;font-weight:700;flex:1;text-decoration:underline;text-underline-offset:3px}
+#kirikae-obi button{flex:none;background:none;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer}
+</style>
 </head>
 <body>
+<!--kirikae_obi--><div id="kirikae-obi" lang="en" hidden><div class="w"><a href="en/tsuuyaku.html">English version →</a><button type="button" aria-label="Close" title="Close">×</button></div></div>
+<script>(function(){var K="kai_kirikae_obi";try{if(localStorage.getItem(K)==="0")return}catch(e){}var L=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);if(!L[0])return;for(var i=0;i<L.length;i++){if(String(L[i]||"").toLowerCase().split(/[-_;]/)[0]==="ja")return}var o=document.getElementById("kirikae-obi"),a=o.querySelector("a");a.href+=location.hash;o.hidden=false;o.querySelector("button").onclick=function(){o.hidden=true;try{localStorage.setItem(K,"0")}catch(e){}}})();</script><!--/kirikae_obi-->
 <header class="hero" style="background-image:url(img/p/tsuuyaku_1.jpg)">
 <div class="w">
+<div class="kirikae" aria-label="言葉を選ぶ"><a href="tsuuyaku.html" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="en/tsuuyaku.html" lang="en" hreflang="en">English</a></div>
 <nav><a href="./" title="トップへ戻る"><img src="img/kai_logo_shiro_s.png" alt="KAI"></a><span class="sp"></span><a href="./">← トップへ</a></nav>
 <div class="hero-in">
 <span class="tag">ベータ・無料で試せます</span>

@@ -530,7 +530,7 @@ body{{font-family:{T.get("font", "system-ui,sans-serif")}}}
 </style>
 </head>
 <body>
-<header class="hj-atama"><div class="w"><a href="{root}"><img src="{root}img/kai_logo_shiro_s.png" alt="KAI"></a><span class="hj-sp"></span><a class="hj-g" href="{root}{HJ_LANGS[other]}" lang="{other}">{E(H["gengo"])}</a></div></header>
+<header class="hj-atama"><div class="w"><a href="{root}{"en/" if l == "en" else ""}"><img src="{root}img/kai_logo_shiro_s.png" alt="KAI"></a><span class="hj-sp"></span><a class="hj-g" href="{root}{HJ_LANGS[other]}" lang="{other}">{E(H["gengo"])}</a></div></header>
 <main class="hj">
 <h1>{E(H["h1"])}</h1>
 <p class="lead">{E(H["lead"])}</p>
@@ -732,7 +732,7 @@ body{{font-family:{T["font"]}}}
 <header class="hero" style="background-image:url(../../img/hero.jpg)">
 <div class="w">
 {gengo_bar(l, langs, T["gengo_label"])}
-<nav><a class="logo" href="../../" title="{e(T["nav_logo_title"])}"><img src="../../img/kai_logo_shiro_s.png" alt="KAI"></a><span class="sp"></span><a class="toi" href="#toiawase">{e(T["nav_contact"])}</a><a href="../../" title="{e(T["nav_logo_title"])}">{e(T["nav_home"])}</a></nav>
+<nav><a class="logo" href="{T.get("home", "../../")}" title="{e(T["nav_logo_title"])}"><img src="../../img/kai_logo_shiro_s.png" alt="KAI"></a><span class="sp"></span><a class="toi" href="#toiawase">{e(T["nav_contact"])}</a><a href="{T.get("home", "../../")}" title="{e(T["nav_logo_title"])}">{e(T["nav_home"])}</a></nav>
 <div class="hero-in">
 <span class="tag">{e(T["tag"])}</span>
 <h1>{T["h1"]}</h1>
@@ -774,7 +774,7 @@ body{{font-family:{T["font"]}}}
 </div>
 </section>
 
-<div class="owari"><a class="btn s" href="../../">{e(T["back_home"])}</a></div>
+<div class="owari"><a class="btn s" href="{T.get("home", "../../")}">{e(T["back_home"])}</a></div>
 <footer>{('<span class="toi1" style="font-weight:700;margin:0 0 4px">' + e(T["nanori"]) + "</span>") if T.get("nanori") else ""}© KAI Lab<span class="toi1">{e(T["footer_contact"])} <a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></span></footer>
 </main>
 {touroku_js(t, l)}

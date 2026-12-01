@@ -9,6 +9,9 @@
 <meta property="og:description" content="プロ・アマ問わず、我こそはという方、お気軽にどうぞ。スマホでその場で録って送れます。">
 <meta property="og:image" content="https://kailab.co.jp/img/hero.jpg">
 <link rel="icon" href="../img/kai_logo_s.png">
+<link rel="alternate" hreflang="ja" href="https://kailab.co.jp/koe/">
+<link rel="alternate" hreflang="en" href="https://kailab.co.jp/en/koe/">
+<link rel="alternate" hreflang="x-default" href="https://kailab.co.jp/koe/">
 <link rel="stylesheet" href="../seihin.css">
 <style>
 .hero{background-image:url(../img/hero.jpg)}
@@ -64,9 +67,20 @@ audio{width:100%;margin:12px 0 0}
 .sumi .ban{display:inline-block;margin:8px 0 16px;font-variant-numeric:tabular-nums;background:var(--acc2);color:var(--acc);border-radius:99px;padding:2px 14px;font-weight:700}
 [hidden]{display:none!important}
 footer .nanori{display:block;font-weight:700;color:var(--ink);margin-bottom:4px}
+.kirikae{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:12px 0 0;font-size:12.5px;line-height:1.7}
+.kirikae a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:1px 11px}
+.kirikae a:hover{background:rgba(255,255,255,.14)}
+.kirikae a[aria-current]{background:#fff;color:#0d2843;border-color:#fff;font-weight:700}
+.kirikae a[lang=en],#kirikae-obi{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+#kirikae-obi{background:#0d2843;color:#fff;font-size:15px;line-height:1.5}
+#kirikae-obi .w{display:flex;align-items:center;gap:10px;padding-top:9px;padding-bottom:9px}
+#kirikae-obi a{color:#fff;font-weight:700;flex:1;text-decoration:underline;text-underline-offset:3px}
+#kirikae-obi button{flex:none;background:none;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer}
 </style>
 </head>
 <body>
+<!--kirikae_obi--><div id="kirikae-obi" lang="en" hidden><div class="w"><a href="?lang=en">English version →</a><button type="button" aria-label="Close" title="Close">×</button></div></div>
+<script>(function(){var K="kai_kirikae_obi";if(/[?&]lang=en\b/.test(location.search))return;try{if(localStorage.getItem(K)==="0")return}catch(e){}var L=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);if(!L[0])return;for(var i=0;i<L.length;i++){if(String(L[i]||"").toLowerCase().split(/[-_;]/)[0]==="ja")return}var o=document.getElementById("kirikae-obi"),a=o.querySelector("a");a.href+=location.hash;o.hidden=false;o.querySelector("button").onclick=function(){o.hidden=true;try{localStorage.setItem(K,"0")}catch(e){}}})();</script><!--/kirikae_obi-->
 <header class="hero">
 <div class="w">
 <nav><a href="../" style="border:0;padding:0;backdrop-filter:none"><img src="../img/kai_logo_shiro_s.png" alt="KAI"></a><span class="sp"></span><a id="lang" href="?lang=en">English</a><a class="kt" href="../" data-k="top">トップへ</a></nav>
@@ -216,6 +230,7 @@ var en=/[?&]lang=en\b/.test(location.search), L=en?"en":"ja", T=en?EN:JA;
 function $(s){return document.querySelector(s)}
 function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
 if(en){
+ $$('a[href="../"]').forEach(function(a){a.href="../en/"});
  document.documentElement.lang="en";document.title="Voice & Music Entry | KAI Lab";
  $$("[data-k]").forEach(function(e){var v=EN[e.getAttribute("data-k")];if(v!=null)e.textContent=v});
  $$("[data-kp]").forEach(function(e){var v=EN[e.getAttribute("data-kp")];if(v!=null)e.placeholder=v});

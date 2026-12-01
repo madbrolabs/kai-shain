@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Babel — official version download</title>
+<meta name="description" content="Download and install the official version (Android) of the real-time interpreter app “Babel”">
+<link rel="alternate" hreflang="ja" href="https://kailab.co.jp/babel/">
+<link rel="alternate" hreflang="en" href="https://kailab.co.jp/en/babel/">
+<link rel="alternate" hreflang="x-default" href="https://kailab.co.jp/babel/">
+<link rel="icon" href="../../babel/icon-192.png">
+<!-- English version of docs/babel/ (the Japanese page's source lives in the tsuuyaku repo). The apk and version.json are the same files as the Japanese page. -->
+<style>
+  :root { --bg: #f6f7fb; --card: #fff; --fg: #1d2230; --sub: #5b6273; --ac: #2f6bff; --ac2: #1b4fd6; --line: #e3e6ee; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f1218; --card: #181c25; --fg: #e9ecf3; --sub: #a3aabb; --ac: #5b8cff; --ac2: #8fb0ff; --line: #2a3040; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 16px 16px 64px; }
+  .kirikae { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 16px; font-size: 12.5px; line-height: 1.7; }
+  .kirikae a { color: var(--ac); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 1px 11px; }
+  .kirikae a[aria-current] { background: var(--ac); border-color: var(--ac); color: #fff; font-weight: 700; }
+  @media (prefers-color-scheme: dark) { .kirikae a[aria-current] { color: #0f1218; } }
+  .kao { display: flex; gap: 16px; align-items: center; }
+  .kao img { width: 76px; height: 76px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+  h1 { font-size: 1.5em; line-height: 1.3; margin: 0; }
+  .aikotoba { color: var(--sub); margin: 2px 0 0; font-size: .95em; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 20px; }
+  .btn { display: block; width: 100%; text-align: center; background: var(--ac); color: #fff; text-decoration: none;
+         font-size: 1.25em; font-weight: 700; padding: 18px 12px; border-radius: 14px; }
+  .btn:active { background: var(--ac2); }
+  .han { color: var(--sub); font-size: .88em; text-align: center; margin-top: 8px; }
+  ol { padding-left: 1.4em; margin: 8px 0 0; }
+  ol li { margin: 6px 0; }
+  h2 { font-size: 1.1em; margin: 0 0 4px; }
+  .qr { display: flex; justify-content: center; margin: 12px 0 4px; }
+  .qr svg { width: 220px; height: 220px; background: #fff; padding: 10px; border-radius: 12px; }
+  .chui { color: var(--sub); font-size: .9em; }
+  a { color: var(--ac); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kirikae" aria-label="Choose a language"><a href="../../babel/" lang="ja" hreflang="ja">日本語</a><a href="./" lang="en" hreflang="en" aria-current="page">English</a></div>
+  <div class="kao">
+    <img src="../../babel/icon-192.png" alt="">
+    <div>
+      <h1>Babel — official version</h1>
+      <p class="aikotoba">Real-time interpreter app — one world</p>
+    </div>
+  </div>
+
+  <section class="card" id="android" hidden>
+    <a class="btn" href="../../babel/babel.apk" download="babel.apk">Download (Android)</a>
+    <p class="han" id="han"></p>
+    <h2>How to install</h2>
+    <ol>
+      <li>Tap the blue button above.</li>
+      <li>When the download finishes, open the file from the message on screen.</li>
+      <li>The first time only, Android asks whether to allow installs from your browser. Turn on permission for this source in Settings and go back.</li>
+      <li>Tap install, then open Babel.</li>
+    </ol>
+    <p class="chui">After installing, updates come inside the app: just tap Update when it tells you a new version is ready.</p>
+  </section>
+
+  <section class="card" id="pc" hidden>
+    <h2>Scan with your phone camera</h2>
+    <div class="qr" id="qr"></div>
+    <p class="chui">Open it on an Android phone to get the download button.</p>
+    <p class="chui"><a href="../../babel/babel.apk" download="babel.apk">Save the apk to this computer</a></p>
+  </section>
+
+  <section class="card" id="ios" hidden>
+    <h2>For iPhone</h2>
+    <p>The iPhone app is coming soon. We will announce it on this page.</p>
+  </section>
+
+  <p class="chui" style="margin-top:28px"><a href="../../babel/privacy.html">Privacy policy</a> · <a href="../">KAI Lab home</a></p>
+</main>
+<script src="../../babel/qrcode.js"></script>
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  document.getElementById(android ? 'android' : ios ? 'ios' : 'pc').hidden = false;
+  fetch('../../babel/version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+    var mb = (v.size / 1048576).toFixed(1);
+    document.getElementById('han').textContent = 'Version ' + v.version_name + ' · ' + mb + ' MB · Android 13 or later';
+  }).catch(function () {});
+  if (!android && !ios && window.qrcode) {
+    var q = qrcode(0, 'M'); q.addData(location.origin + location.pathname); q.make();
+    document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+  }
+})();
+</script>
+</body>
+</html>
