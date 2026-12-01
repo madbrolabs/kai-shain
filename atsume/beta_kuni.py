@@ -33,7 +33,8 @@ APPS = {
     "babel": {
         "group": "https://groups.google.com/g/babel-testers",
         "play": "https://play.google.com/apps/testing/jp.madbro.ribaberu", "play_open": True,
-        "ios": "https://testflight.apple.com/join/3MZ5USfk", "ios_open": False,   # Apple のベータ審査待ち（2026-11-29）
+        "store": "https://play.google.com/store/apps/details?id=jp.madbro.ribaberu",   # ③ 入れる（2026-12-01 開け直し）
+        "ios": "https://testflight.apple.com/join/3MZ5USfk", "ios_open": True,   # 2026-12-01 開け直し
         "thumb": "img/p/tsuuyaku_1.jpg",
         "photos": ["img/beta/babel_g1.jpg", "img/beta/babel_g2.jpg", "img/beta/babel_g3.jpg"], "gamen": "gamen",
     },
@@ -49,7 +50,8 @@ APPS = {
         "play": "https://play.google.com/apps/testing/jp.madbro.rokuon", "play_open": True,   # 2026-11-29 審査が通り公開（言霊主任）
         "group_app": "enishi",   # 集まりのボタンの名前は縁ything の物（行き先が enishi-testers なので）
         "apk": "kotodama/",   # Play が使えない人向けに apk を直接入れる道（docs/kotodama/・2026-11-29 社長の命）
-        "ios": "https://testflight.apple.com/join/b6f8wJzv", "ios_open": False,   # 審査待ち（2026-11-29）
+        "store": "https://play.google.com/store/apps/details?id=jp.madbro.rokuon",   # ③ 入れる（2026-12-01）
+        "ios": "https://testflight.apple.com/join/b6f8wJzv", "ios_open": True,   # 2026-12-01 開け直し
         "thumb": "img/beta/kotodama_1.jpg",
         "photos": ["img/beta/kotodama_g1.jpg", "img/beta/kotodama_g2.jpg"], "gamen": "gamen hiroi",
     },
@@ -57,7 +59,8 @@ APPS = {
         "group": "https://groups.google.com/g/enishi-testers",   # 言霊・独壇場は enishi/babel の集まりで通る（主任 2026-11-29）
         "play": "https://play.google.com/apps/testing/jp.madbrolab.dokudan", "play_open": True,   # 2026-11-29 10:49 公開（独壇場主任）
         "group_app": "enishi",   # 集まりのボタンの名前は縁ything の物（行き先が enishi-testers なので）
-        "ios": "https://testflight.apple.com/join/tHW7aBAE", "ios_open": False,   # Apple のベータ確認待ち 2026-11-29
+        "ios": "https://testflight.apple.com/join/tHW7aBAE", "ios_open": True,   # 2026-12-01 開け直し
+        "web": "https://galleria.tail26f071.ts.net:8443/k/d/",   # ブラウザ版（funnel で外に出ている入口・主任の紙のとおり。ts.net を出すのはここだけ）
         "thumb": "img/beta/dokudan_feature.jpg", "atama": "img/beta/dokudan_feature.jpg",
         "photos": ["img/beta/dokudan_g1.jpg", "img/beta/dokudan_g2.jpg", "img/beta/dokudan_g3.jpg"], "gamen": "gamen",
     },
@@ -409,6 +412,8 @@ def hajimete_page(l, T, style):
             elif b == "testers":
                 out += [f'<a class="btn" href="{APPS[k]["play"]}" target="_blank" rel="noopener">{E(H["b_tester"].replace("{app}", names[k]))}</a>' for k in hiraki]
                 out += [f'<a class="btn s" href="{root}{APPS[k]["apk"]}">{E(T[f"{k}_apk"]["btn"])}</a>' for k in hiraki if APPS[k].get("apk") and T.get(f"{k}_apk")]
+            elif b == "ios":   # iPhone（TestFlight）の開いている物
+                out += [f'<a class="btn" href="{APPS[k]["ios"]}" target="_blank" rel="noopener">{E(H["b_ios"].replace("{app}", names[k]))}</a>' for k in JUN_APP if APPS[k]["ios_open"]]
             elif b == "beta":
                 out.append(f'<a class="btn s" href="{beta}">{E(H["b_beta"])}</a>')
             elif b == "touroku":
@@ -652,15 +657,22 @@ def tsukuru(l, T, langs, style):
             J = T["join"]
             steps = [f'<li><b>{e(J["s1_b"])}</b><span>{e(J["s1_span"])}</span><a class="btn" href="{A["group"]}" target="_blank" rel="noopener">{e(J["btn_group"].replace("{app}", T["apps"][A.get("group_app", key)]["short"]))}</a></li>',
                      f'<li><b>{e(J["s2_b"])}</b><span>{e(J["s2_span"])}</span><a class="btn" href="{A["play"]}" target="_blank" rel="noopener">{e(J["btn_tester"])}</a></li>']
-            if A["ios_open"]:
-                steps.append(f'<li><b>{e(J["s3_b"])}</b><span>{e(J["s3_span"])}</span><a class="btn" href="{A["ios"]}" target="_blank" rel="noopener">{e(J["btn_ios"])}</a></li>')
-            chui = e(J["chui_work"]) + ("<br>" + R(C["join_note"]) if C.get("join_note") else "")
+            nums = ["③", "④", "⑤"] if J["s1_b"].startswith("①") else ["3.", "4.", "5."]
+            if A.get("store"):   # ③ 入れる（Play の店の頁）
+                steps.append(f'<li><b>{e(J["store_b"].replace("{n}", nums.pop(0)))}</b><span>{e(J["store_span"])}</span><a class="btn" href="{A["store"]}" target="_blank" rel="noopener">{e(J["btn_store"])}</a></li>')
+            if A["ios_open"]:   # iPhone の流れ（リンク→TestFlight→受け入れる→インストール）
+                steps.append(f'<li><b>{e(J["ios_b"].replace("{n}", nums.pop(0)))}</b><span>{e(J["ios_span"])}</span><a class="btn" href="{A["ios"]}" target="_blank" rel="noopener">{e(J["btn_ios"])}</a></li>')
+            if A.get("web"):   # ブラウザで遊ぶ
+                steps.append(f'<li><b>{e(J["web_b"])}</b><span>{e(J["web_span"])}</span><a class="btn" href="{A["web"]}" target="_blank" rel="noopener">{e(J["btn_web"])}</a></li>')
+            chui = e(J["nissuu"].replace("{tester}", J["btn_tester"])) + "<br>" + e(J["chui_work"]) + ("<br>" + R(C["join_note"]) if C.get("join_note") else "")
             ka = T.get(f"{key}_apk") if A.get("apk") else None
             apk = (f'\n<div class="apk-michi"><p>{e(ka["lead"])}</p><a class="btn s" href="../../{A["apk"]}">{e(ka["btn"])}</a>'
                    f'<p class="chui">{e(ka["te"])}</p></div>') if ka else ""   # Play が使えない人向けの、apk を直接入れる道
             st = f'<p class="hajime">{e(C["start_note"])}</p>\n' if C.get("start_note") else ""   # 入れた後の始め方（②の後の一行）
+            st += f'<p class="hajime">{e(J["kyouryoku"])}</p>\n'   # 協力するとポイント（2026-12-01 社長の決め・参加の手順のすぐ後）
             if C.get("data_note"):   # 入れた後に入れてほしい設定のスイッチ（字はアプリの字の表のまま）
                 st += f'<p class="hajime">{e(C["data_note"])}</p>\n'
+            st += f'<p class="hajime">{e(J["iken"])} <a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></p>\n'
             join = (f'<div class="sanka">\n<details>\n<summary>{e(J["summary"].replace("{app}", C["short"]))}</summary>\n<div class="te">\n<ol>\n'
                     + "\n".join(steps) + f'\n</ol>\n{st}<p class="chui">{chui}</p>{apk}\n</div>\n</details>\n</div>')
         else:
