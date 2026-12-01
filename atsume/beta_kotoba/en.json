@@ -191,6 +191,7 @@
     "kotodama": {
       "small": "KOTODAMA",
       "name": "Kotodama (Recorder)",
+      "imi": "“the spirit of words”",
       "short": "Kotodama",
       "join_note": "Kotodama uses the Enything tester group. If you have already joined the Enything, Babel or DOKUDAN group, skip step 1 and go to step 2.",
       "card": "A recording app for meetings and on-site talks, part of our meeting-notes system.",
@@ -218,16 +219,12 @@
       "join_note": "DOKUDAN uses the Enything tester group. If you have already joined the Enything or Babel group, skip step 1 and go to step 2.",
       "small": "DOKUDAN",
       "name": "DOKUDAN",
+      "imi": "“your own stage”",
       "short": "DOKUDAN",
-      "card": "When your one-liner gets laughs, it pays off. Live streams and comedy battles.",
+      "card": "When your one-liner gets laughs, it pays off. Live streams and clips.",
       "atama_alt": "DOKUDAN — your best line takes center stage.",
-      "hitokoto": "When your one-liner gets laughs, it pays off.<br>Live streams, comedy battles, and clips.",
+      "hitokoto": "When your one-liner gets laughs, it pays off.<br>Live streams and clips.",
       "photos": [
-        [
-          "DOKUDAN home screen: recommended streams, comedy battles and adventure parties",
-          "Pick a stream to watch",
-          "Comedy battles and adventure parties, too"
-        ],
         [
           "Watching a DOKUDAN stream: like, comment and points buttons",
           "Watch and comment",
@@ -240,7 +237,7 @@
         ]
       ],
       "handy": [
-        "Want to stand out with a funny line? (Comedy battles — your best lines become clips.)",
+        "Want to stand out with a funny line? (Your best lines become clips.)",
         "Want to watch streamers who speak other languages? (Comments are translated automatically.)",
         "Want to play together? (Adventure parties — vote and battle as a team.)"
       ],
@@ -579,5 +576,6 @@
     "btn": "Download Kotodama Engine (Android)",
     "te": "Once installed: tap “ベータで試す” (Try the beta) → enter a nickname → tap “はじめる” (Start). No key or link is needed."
   },
-  "home": "../"
+  "home": "../",
+  "tag_patent": "Patent pending"
 }

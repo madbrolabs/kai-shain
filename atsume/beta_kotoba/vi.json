@@ -219,15 +219,10 @@
       "small": "DOKUDAN",
       "name": "DOKUDAN",
       "short": "DOKUDAN",
-      "card": "Câu nói gây cười cũng thành tiền. Livestream và đấu ứng biến hài hước.",
+      "card": "Câu nói gây cười cũng thành tiền. Livestream và clip.",
       "atama_alt": "DOKUDAN — câu nói gây cười trở thành nhân vật chính.",
-      "hitokoto": "Câu nói gây cười cũng thành tiền.<br>Nơi chơi livestream, đấu ứng biến hài hước và xem clip.",
+      "hitokoto": "Câu nói gây cười cũng thành tiền.<br>Nơi chơi livestream và xem clip.",
       "photos": [
-        [
-          "Trang chủ DOKUDAN: livestream đề xuất, đấu ứng biến hài hước, tiệc phiêu lưu",
-          "Chọn livestream muốn xem",
-          "Có cả đấu ứng biến hài hước và tiệc phiêu lưu"
-        ],
         [
           "Đang xem livestream trên DOKUDAN: nút thích, bình luận và điểm",
           "Xem và bình luận",
@@ -240,7 +235,7 @@
         ]
       ],
       "handy": [
-        "Muốn nổi bật bằng một câu nói hài hước (đấu ứng biến hài hước — câu gây cười sẽ thành clip)",
+        "Muốn nổi bật bằng một câu nói hài hước (câu gây cười sẽ thành clip)",
         "Muốn xem livestream của người nói ngôn ngữ khác (bình luận được dịch tự động)",
         "Muốn chơi cùng mọi người (tiệc phiêu lưu — bỏ phiếu và cùng chiến đấu)"
       ],
@@ -576,5 +571,6 @@
     "lead": "Nếu không dùng được Google Play, bạn cũng có thể cài trực tiếp.",
     "btn": "Tải Kotodama Engine (Android)",
     "te": "Sau khi cài: bấm “ベータで試す” (dùng thử bản beta) → nhập tên gọi → bấm “はじめる” (bắt đầu). Không cần mã khóa hay đường link."
-  }
+  },
+  "tag_patent": "Đang chờ cấp bằng sáng chế"
 }

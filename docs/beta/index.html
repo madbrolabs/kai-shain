@@ -42,6 +42,7 @@ br.sp{display:none}
 .fu.ok{background:var(--acc);color:#fff}
 @media (prefers-color-scheme:dark){.fu.ok{color:#0b1520}}
 .fu.jb{background:var(--acc2);color:var(--acc)}
+.fu.tk{background:transparent;border:1px solid var(--sub);color:var(--sub);line-height:1.65}
 /* アプリの節 */
 .app{border-top:1px solid var(--line);padding-top:8px;margin-top:56px}
 .app h2{margin-top:28px}
@@ -241,7 +242,7 @@ x.onclick=function(){o.hidden=true;try{localStorage.setItem(K,"0")}catch(e){}};}
 <!-- ───── バベル ───── -->
 <section class="app" id="babel">
 <h2><small>BABEL</small>バベル（Babel）</h2>
-<div class="yoko"><span class="fu ok">ベータ参加受付中（Android）</span><span class="fu ok">iPhone も参加受付中（TestFlight）</span></div>
+<div class="yoko"><span class="fu ok">ベータ参加受付中（Android）</span><span class="fu ok">iPhone も参加受付中（TestFlight）</span><span class="fu tk">特許出願中</span></div>
 <p class="hitokoto">話した言葉が、相手の言葉で同時に出る通訳アプリ。<br>合言葉は「世界を一つに」。</p>
 <div class="shashin gamen">
 <figure><img src="../img/beta/babel_g1.jpg" alt="バベルの画面：日本語と英語の文が同じ番号で並ぶ" loading="lazy"><figcaption><b>話すと、すぐに訳が出る</b>上と下、同じ番号の文がつながる</figcaption></figure>
@@ -289,7 +290,7 @@ x.onclick=function(){o.hidden=true;try{localStorage.setItem(K,"0")}catch(e){}};}
 <!-- ───── 縁ything ───── -->
 <section class="app" id="enishi">
 <h2><small>ENYTHING</small>縁ything（エニシ）</h2>
-<div class="yoko"><span class="fu ok">ベータ参加受付中（Android）</span><span class="fu jb">iPhone 版は準備中</span></div>
+<div class="yoko"><span class="fu ok">ベータ参加受付中（Android）</span><span class="fu jb">iPhone 版は準備中</span><span class="fu tk">特許出願中</span></div>
 <p class="hitokoto">翻訳つきの LINE みたいな連絡アプリ。<br>こちらは日本語のまま、相手の言葉で届きます。</p>
 <div class="shashin gamen">
 <figure><img src="../img/beta/enishi_g1.jpg" alt="縁ything のお客様側の画面：ベトナム語で話した言葉が入っている" loading="lazy"><figcaption><b>お客様が話す</b>（お客様は自分の言葉で話す）</figcaption></figure>
@@ -340,7 +341,7 @@ x.onclick=function(){o.hidden=true;try{localStorage.setItem(K,"0")}catch(e){}};}
 <!-- ───── 言霊 ───── -->
 <section class="app" id="kotodama">
 <h2><small>KOTODAMA</small>言霊（録音君）</h2>
-<div class="yoko"><span class="fu ok">ベータ参加受付中（Android）</span><span class="fu ok">iPhone も参加受付中（TestFlight）</span></div>
+<div class="yoko"><span class="fu ok">ベータ参加受付中（Android）</span><span class="fu ok">iPhone も参加受付中（TestFlight）</span><span class="fu tk">特許出願中</span></div>
 <p class="hitokoto">会議や現場の声を録る、超議事録の録音アプリ。<br>スマホで録るだけで、話が字になって残ります。</p>
 <div class="shashin gamen hiroi">
 <figure><img src="../img/beta/kotodama_g1.jpg" alt="言霊の録音前の画面：まん中に赤い録音ボタン" loading="lazy"><figcaption><b>押すと、その場で録音がはじまる</b>ボタン1つ</figcaption></figure>
@@ -387,17 +388,16 @@ x.onclick=function(){o.hidden=true;try{localStorage.setItem(K,"0")}catch(e){}};}
 <!-- ───── 独壇場 ───── -->
 <section class="app" id="dokudan">
 <h2><small>DOKUDAN</small>独壇場（DOKUDAN）</h2>
-<div class="yoko"><span class="fu ok">ベータ参加受付中（Android）</span><span class="fu ok">iPhone も参加受付中（TestFlight）</span></div>
+<div class="yoko"><span class="fu ok">ベータ参加受付中（Android）</span><span class="fu ok">iPhone も参加受付中（TestFlight）</span><span class="fu tk">特許出願中</span></div>
 <p class="hitokoto">ウケた一言が、金になる。<br>配信と大喜利、切り抜きで遊べる場所。</p>
 <div class="atama"><img src="../img/beta/dokudan_feature.jpg" alt="独壇場 ウケた一言が、主役になる。" loading="lazy"></div>
 <div class="shashin gamen">
-<figure><img src="../img/beta/dokudan_g1.jpg" alt="独壇場のホーム画面：おすすめ・大喜利バトル・冒険パーティーの配信が並ぶ" loading="lazy"><figcaption><b>見たい配信を選ぶ</b>大喜利バトル・冒険パーティーも</figcaption></figure>
 <figure><img src="../img/beta/dokudan_g2.jpg" alt="独壇場の配信を見ている画面：いいね・コメント・ポイントのボタン" loading="lazy"><figcaption><b>配信を見て、コメント</b>言葉を選べば、自動で訳される</figcaption></figure>
 <figure><img src="../img/beta/dokudan_g3.jpg" alt="独壇場の切り抜きの画面" loading="lazy"><figcaption><b>切り抜き</b>ウケた場面が残る</figcaption></figure>
 </div>
 <h3>こんな時に便利</h3>
 <ul class="hito">
-<li>面白い一言で目立ちたい時（大喜利バトル・ウケた一言が切り抜きになる）</li>
+<li>面白い一言で目立ちたい時（ウケた一言が切り抜きになる）</li>
 <li>言葉の違う人の配信を見たい時（コメントが自動で訳される）</li>
 <li>みんなで遊びたい時（冒険パーティー・投票で一緒に戦う）</li>
 </ul>

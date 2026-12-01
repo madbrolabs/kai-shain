@@ -219,15 +219,10 @@
       "small": "DOKUDAN",
       "name": "DOKUDAN",
       "short": "DOKUDAN",
-      "card": "Si tu frase hace reír, vale oro. Directos y batallas de humor.",
+      "card": "Si tu frase hace reír, vale oro. Directos y clips.",
       "atama_alt": "DOKUDAN: tu mejor frase se lleva el protagonismo.",
-      "hitokoto": "Si tu frase hace reír, vale oro.<br>Directos, batallas de humor y clips.",
+      "hitokoto": "Si tu frase hace reír, vale oro.<br>Directos y clips.",
       "photos": [
-        [
-          "Inicio de DOKUDAN: directos recomendados, batallas de humor y fiestas de aventura",
-          "Elige el directo que quieres ver",
-          "También batallas de humor y fiestas de aventura"
-        ],
         [
           "Viendo un directo en DOKUDAN: botones de me gusta, comentarios y puntos",
           "Mira y comenta",
@@ -240,7 +235,7 @@
         ]
       ],
       "handy": [
-        "¿Quieres destacar con una frase ingeniosa? (Batallas de humor: tus mejores frases se convierten en clips.)",
+        "¿Quieres destacar con una frase ingeniosa? (Tus mejores frases se convierten en clips.)",
         "¿Quieres ver directos de gente que habla otros idiomas? (Los comentarios se traducen solos.)",
         "¿Quieres jugar en grupo? (Fiestas de aventura: voten y luchen en equipo.)"
       ],
@@ -576,5 +571,6 @@
     "lead": "¿No puedes usar Google Play? También puedes instalarla directamente.",
     "btn": "Descargar Kotodama Engine (Android)",
     "te": "Después de instalarla: toca «ベータで試す» (probar la beta) → escribe un apodo → toca «はじめる» (empezar). No necesitas ninguna clave ni enlace."
-  }
+  },
+  "tag_patent": "Patente en trámite"
 }

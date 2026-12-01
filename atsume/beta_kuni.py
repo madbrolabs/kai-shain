@@ -62,7 +62,7 @@ APPS = {
         "ios": "https://testflight.apple.com/join/tHW7aBAE", "ios_open": True,   # 2026-12-01 開け直し
         "web": "https://galleria.tail26f071.ts.net:8443/k/d/",   # ブラウザ版（funnel で外に出ている入口・主任の紙のとおり。ts.net を出すのはここだけ）
         "thumb": "img/beta/dokudan_feature.jpg", "atama": "img/beta/dokudan_feature.jpg",
-        "photos": ["img/beta/dokudan_g1.jpg", "img/beta/dokudan_g2.jpg", "img/beta/dokudan_g3.jpg"], "gamen": "gamen",
+        "photos": ["img/beta/dokudan_g2.jpg", "img/beta/dokudan_g3.jpg"], "gamen": "gamen",
     },
 }
 JUN_APP = ["babel", "enishi", "kotodama", "dokudan"]
@@ -638,6 +638,7 @@ def tsukuru(l, T, langs, style):
             tags.append(("ok", T["tag_ios_open"]))
         else:
             tags.append(("jb", C.get("tag_ios") or T["tag_ios_soon"]))
+        tags.append(("tk", T["tag_patent"]))   # 特許出願中（4アプリとも出願済み・2026-12-02 社長の決め）
         tg = "".join(f'<span class="fu {c}">{e(t)}</span>' for c, t in tags)
         figs = "".join(
             f'<figure><img src="../../{src}" alt="{e(alt)}" loading="lazy"><figcaption><b>{e(b)}</b>{e(sub)}</figcaption></figure>'
@@ -678,7 +679,7 @@ def tsukuru(l, T, langs, style):
         else:
             join = f'<div class="sanka"><div class="mada"><span class="fu jb">{e(T["mada_tag"])}</span><p>{e(T["mada_p"])}</p></div></div>'
         a_html.append(f"""<section class="app" id="{key}">
-<h2><small>{e(C["small"])}</small>{e(C["name"])}</h2>
+<h2><small>{e(C["small"])}</small>{e(C["name"])}{('<span style="font-size:.62em;font-weight:400;opacity:.75;margin-left:6px;white-space:nowrap">— ' + e(C["imi"]) + '</span>') if C.get("imi") else ""}</h2>
 <div class="yoko">{tg}</div>
 <p class="hitokoto">{C["hitokoto"]}</p>
 {atama}<div class="shashin {A["gamen"]}">
