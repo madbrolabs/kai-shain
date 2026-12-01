@@ -684,7 +684,7 @@ def tsukuru(l, T, langs, style):
         else:
             join = f'<div class="sanka"><div class="mada"><span class="fu jb">{e(T["mada_tag"])}</span><p>{e(T["mada_p"])}</p></div></div>'
         a_html.append(f"""<section class="app" id="{key}">
-<h2><small>{e(C["small"])}</small>{e(C["name"])}{('<span style="font-size:.62em;font-weight:400;opacity:.75;margin-left:6px;white-space:nowrap">— ' + e(C["imi"]) + '</span>') if C.get("imi") else ""}</h2>
+<h2><small>{e(C["small"])}</small>{e(C["name"])}</h2>{"".join('<p class="yurai" style="font-size:12.5px;line-height:1.6;margin:4px 0 10px;opacity:.8"><b style="font-size:10.5px;letter-spacing:.08em;margin-right:6px">' + e(lb) + '</b>' + e(tx) + '</p>' for lb, tx in C.get("yurai", []))}
 <div class="yoko">{tg}</div>
 <p class="hitokoto">{C["hitokoto"]}</p>
 {atama}<div class="shashin {A["gamen"]}">

@@ -101,7 +101,7 @@
     "web_span": "It also opens in a phone or computer browser.",
     "btn_web": "Open in browser",
     "set_b": "Choose how to start",
-    "set_span": "Opens with data contribution selected, so you can use it free. Benten is named after the Japanese goddess of eloquence and wisdom.",
+    "set_span": "Opens with data contribution selected, so you can use it free.",
     "btn_set_dake": "Kotodama only",
     "btn_set_benten": "Kotodama + Benten set"
   },
@@ -109,6 +109,7 @@
     "babel": {
       "small": "BABEL",
       "name": "Babel",
+      "yurai": [["NAME STORY", "In the old story, the Tower of Babel scattered the world’s languages. Babel puts them back together."]],
       "short": "Babel",
       "card": "An interpreter app: speak, and the other person reads it in their language — instantly.",
       "tag_ios": "iPhone app coming soon · browser version available",
@@ -156,6 +157,7 @@
     "enishi": {
       "small": "ENYTHING",
       "name": "Enything",
+      "yurai": [["NAME STORY", "A pun: “en” (縁, enishi) is the Japanese word for the invisible bond between people, and Enything sounds like “anything.” Anyone, any language, one bond."]],
       "short": "Enything",
       "start_note": "Once installed, tap “Start (Beta)” to begin. No invitation or key is needed.",
       "data_note": "Once installed, turn on “Help build conversation data (earn points)” in Settings. During the beta, these are recorded as beta points and become a bonus in the full release.",
@@ -195,7 +197,7 @@
     "kotodama": {
       "small": "KOTODAMA",
       "name": "Kotodama (Recorder)",
-      "imi": "“the spirit of words”",
+      "yurai": [["NAME STORY", "Kotodama (言霊) means “the soul of words.” In Japan, words are said to carry a spirit: say it out loud, and it comes true. So we keep every single word."], ["BENTEN", "Benten is Benzaiten, the Japanese goddess of eloquence, wisdom and music, and one of the Seven Lucky Gods. The perfect name for an AI that talks and helps you work."]],
       "short": "Kotodama",
       "join_note": "Kotodama uses the Enything tester group. If you have already joined the Enything, Babel or DOKUDAN group, skip step 1 and go to step 2.",
       "card": "A recording app for meetings and on-site talks, part of our meeting-notes system.",
@@ -223,7 +225,7 @@
       "join_note": "DOKUDAN uses the Enything tester group. If you have already joined the Enything or Babel group, skip step 1 and go to step 2.",
       "small": "DOKUDAN",
       "name": "DOKUDAN",
-      "imi": "“your own stage”",
+      "yurai": [["NAME STORY", "From the Japanese dokudanjō (独壇場): “a stage that’s all yours.”"]],
       "short": "DOKUDAN",
       "card": "When your one-liner gets laughs, it pays off. Live streams and clips.",
       "atama_alt": "DOKUDAN — your best line takes center stage.",
