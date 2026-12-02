@@ -114,12 +114,7 @@ def oshiraseru(text: str) -> None:
         kobo("/api/msg", {"title": "KAI社員ページより", "text": text})
     except Exception as e:
         log(f"お屋敷へ知らせられませんでした {e!r}")
-    try:  # 係長への報告帳にも残す（係長が各主任へ渡す）
-        subprocess.run([sys.executable.replace("pythonw", "python"), "-I", "-X", "utf8",
-                        r"C:\Users\hiroy\.claude\skills\shunin\tsuutatsu.py", "houkoku", "KAI社員ページの門番", text],
-                       capture_output=True, timeout=30, creationflags=NO_WINDOW)
-    except Exception as e:
-        log(f"報告帳に書けませんでした {e!r}")
+    # 課長室への報告帳へ書くのは 2026-12-02 社長の決めで廃止（門番の知らせ）
 
 
 JOUTAI_NA = {"OPEN": "kari", "MERGED": "saiyou", "CLOSED": "miokuri"}
