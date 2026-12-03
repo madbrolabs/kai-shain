@@ -35,9 +35,15 @@
   .bun { margin:0 0 10px; }
   .shou { display:flex; gap:10px; align-items:flex-start; margin:10px 0; cursor:pointer; font-weight:700; }
   .shou input { width:22px; height:22px; margin-top:3px; flex:none; }
-  .kyo { border:2px solid var(--ac); padding:20px 18px; }
-  .kyo h2 { font-size:1.25em; line-height:1.45; }
-  .kyo .toku { font-weight:800; font-size:1.08em; margin:0 0 10px; color:var(--ok); }
+  .kyo { border:1px solid #9e773c; padding:18px; }
+  .kyo h2 { font-size:1.14em; line-height:1.45; }
+  .kyo .reward { display:flex; align-items:center; gap:14px; padding:14px; margin-bottom:14px; border-radius:13px;
+    background:linear-gradient(120deg,#3c2a17,#251e1b); color:#fff4dd; }
+  .kyo .reward h2 { margin:0; font-size:1.27em; color:#ffe0a0; }
+  .kyo .coin { position:relative; flex:none; width:48px; height:48px; display:grid; place-items:center; border-radius:50%;
+    background:linear-gradient(145deg,#fff0ae,#e8a12e); border:2px solid #ffdf8a;
+    box-shadow:inset 0 0 0 3px #bf7a22, 4px 4px 0 #a76120; color:#583411; font-size:1.45em; font-weight:900; }
+  .kyo .toku { font-weight:700; font-size:.95em; margin:4px 0 0; color:#fff4dd; }
   .kyo .bun { font-size:.95em; }
   .kyo .futatsu { display:flex; flex-direction:column; gap:10px; margin-top:14px; }
   .kyo .futatsu button { margin:0; }
@@ -143,8 +149,14 @@
     <h1 data-t="dai"></h1>
     <!-- 協力の欄（2026-12-01 弁天・課長の頼み）：一番上・大きく。おすすめを先・目立つ色。承認の文 shou_bun は社長の決めのまま変えない -->
     <div class="card kyo" id="kyo">
+      <div class="reward">
+        <span class="coin" aria-hidden="true">¥</span>
+        <div>
+          <h2 data-t="reward_dai"></h2>
+          <p class="toku" data-t="toku"></p>
+        </div>
+      </div>
       <h2 data-t="shou_dai"></h2>
-      <p class="toku" data-t="toku"></p>
       <p class="bun" data-t="shou_bun"></p>
       <div class="futatsu" role="group">
         <button type="button" class="ichi" id="kyo_hai" aria-pressed="false"><span class="mk">✓ </span><span data-t="b_hai"></span></button>
@@ -286,8 +298,8 @@
     ja: { dai: 'KAIアカウント　はじめに', lead: 'KAI のアプリで使う呼び名などを、ここで1回だけ決めます。2つ目のアプリからは聞きません。',
       yobina: '呼び名', yobina_ph: '例：たろう', seibetsu: '性別', s: ['男性', '女性', 'その他', '答えない'], kotoba: 'ふだん使う言葉',
       nendai: '年代（よければ）', n0: '答えない', nd: function (x) { return x === '70' ? '70代以上' : x + '代'; },
-      toku: '協力すると、言霊は最初の1件のあとも無料で使え、収益のお礼も届きます。', b_hai: '協力して使う（おすすめ）', b_iie: '協力しないで使う', e_kyo: '協力するかどうかを選んでください。',
-      shou_dai: '会話の協力について（ここで1回だけ伺います）',
+      reward_dai: '会話の協力で、収益を還元', toku: '収益が出たら、お礼として協力した方に還元します。言霊は最初の1件のあとも無料です。', b_hai: '協力して使う（おすすめ）', b_iie: '協力しないで使う', e_kyo: '協力するかどうかを選んでください。',
+      shou_dai: '協力すると、会話はどう使われる？',
       shou_bun: '協力を選んだ会話（声と文字）は、名前などを消したうえで、AI づくり・言葉の研究・音楽などの素材をはじめ、さまざまな用途で使える形でお預かりし、必要としている所へ届けます。その収益は協力した方へのお礼に回します。いつでも切れます。',
       kyouryoku: '協力する', ato: 'あとから変えられます。', okuru: 'これで始める', zumi: '済みました。アプリへ戻ってください。',
       fuda_dame: 'アプリから開き直してください。', e_yobina: '呼び名を入れてください。', e_seibetsu: '性別を選んでください。',
@@ -295,7 +307,7 @@
     en: { dai: 'KAI account — getting started', lead: 'Choose your nickname and a few details once. Other KAI apps will not ask again.',
       yobina: 'Nickname', yobina_ph: 'e.g. Taro', seibetsu: 'Gender', s: ['Male', 'Female', 'Other', 'Prefer not to say'], kotoba: 'Your main language',
       nendai: 'Age group (optional)', n0: 'Prefer not to say', nd: function (x) { return x === '70' ? '70s or older' : x + 's'; },
-      toku: 'If you contribute, Kotodama stays free after your first one, and you get a share of the revenue as thanks.', b_hai: 'Use it and contribute (recommended)', b_iie: 'Use it without contributing', e_kyo: 'Please choose whether to contribute.',
+      reward_dai: 'Earn a share by contributing', toku: 'When contributions generate revenue, contributors receive a share. Kotodama stays free after the first use.', b_hai: 'Use it and contribute (recommended)', b_iie: 'Use it without contributing', e_kyo: 'Please choose whether to contribute.',
       shou_dai: 'Contributing your conversations (asked only once, here)',
       shou_bun: 'If you choose to contribute, your conversations (voice and text) will have names and other details removed and be kept in a form that can be used for many purposes, starting with material for building AI, language research and music, and delivered to those who need them. The revenue goes back to contributors as thanks. You can stop at any time.',
       kyouryoku: 'I will contribute', ato: 'You can change this later.', okuru: 'Start', zumi: 'All set. Please go back to the app.',
@@ -304,7 +316,7 @@
     zh: { dai: 'KAI 账号——开始使用', lead: '在这里设置一次昵称等信息，其他 KAI 应用将不再询问。',
       yobina: '昵称', yobina_ph: '例：小明', seibetsu: '性别', s: ['男', '女', '其他', '不愿透露'], kotoba: '常用语言',
       nendai: '年龄段（可选）', n0: '不愿透露', nd: function (x) { return x === '70' ? '70岁以上' : x + '多岁'; },
-      toku: '选择协助后，Kotodama 在第一次之后也能免费使用，还能收到收益的谢礼。', b_hai: '协助并使用（推荐）', b_iie: '不协助，直接使用', e_kyo: '请选择是否协助。',
+      reward_dai: '分享对话，获得收益回馈', toku: '协助内容产生收益时，收益将回馈给协助者。言霊在首次使用后仍可免费使用。', b_hai: '协助并使用（推荐）', b_iie: '不协助，直接使用', e_kyo: '请选择是否协助。',
       shou_dai: '关于协助提供对话（只在这里询问一次）',
       shou_bun: '选择协助的对话（声音和文字）会先删除姓名等信息，再以可用于多种用途的形式保管——包括 AI 开发、语言研究、音乐等素材——并提供给有需要的地方。所得收益将作为谢礼回馈给协助者。您可以随时停止。',
       kyouryoku: '我愿意协助', ato: '之后可以更改。', okuru: '开始', zumi: '已完成。请返回应用。',
@@ -313,7 +325,7 @@
     ko: { dai: 'KAI 계정 — 시작하기', lead: '닉네임 등을 여기서 한 번만 정합니다. 다른 KAI 앱에서는 다시 묻지 않습니다.',
       yobina: '닉네임', yobina_ph: '예: 민준', seibetsu: '성별', s: ['남성', '여성', '기타', '답하지 않음'], kotoba: '주로 쓰는 언어',
       nendai: '연령대(선택)', n0: '답하지 않음', nd: function (x) { return x === '70' ? '70대 이상' : x + '대'; },
-      toku: '협력하면 Kotodama를 첫 1건 이후에도 무료로 쓸 수 있고, 수익의 감사도 받습니다.', b_hai: '협력하고 사용하기 (추천)', b_iie: '협력하지 않고 사용하기', e_kyo: '협력할지 선택해 주세요.',
+      reward_dai: '대화에 협력하고 수익을 나눠 받아요', toku: '협력한 대화에서 수익이 나면 협력자에게 나눠 드려요. 언령은 첫 이용 후에도 무료예요.', b_hai: '협력하고 사용하기 (추천)', b_iie: '협력하지 않고 사용하기', e_kyo: '협력할지 선택해 주세요.',
       shou_dai: '대화 협력에 대해 (여기서 한 번만 묻습니다)',
       shou_bun: '협력을 선택한 대화(목소리와 글)는 이름 등을 지운 뒤, AI 개발·언어 연구·음악 등의 소재를 비롯해 다양한 용도로 쓸 수 있는 형태로 맡아 두고, 필요로 하는 곳에 전달합니다. 그 수익은 협력해 주신 분께 감사의 뜻으로 돌려드립니다. 언제든지 끊을 수 있습니다.',
       kyouryoku: '협력하겠습니다', ato: '나중에 바꿀 수 있습니다.', okuru: '시작하기', zumi: '완료되었습니다. 앱으로 돌아가 주세요.',
@@ -322,7 +334,7 @@
     es: { dai: 'Cuenta KAI: primeros pasos', lead: 'Elige tu apodo y algunos datos una sola vez. Las demás apps de KAI no volverán a preguntar.',
       yobina: 'Apodo', yobina_ph: 'p. ej. Ana', seibetsu: 'Género', s: ['Hombre', 'Mujer', 'Otro', 'Prefiero no decirlo'], kotoba: 'Tu idioma principal',
       nendai: 'Edad (opcional)', n0: 'Prefiero no decirlo', nd: function (x) { return x === '70' ? '70 o más' : 'De ' + x + ' a ' + (+x + 9); },
-      toku: 'Si colaboras, Kotodama sigue siendo gratis después del primero y recibes parte de los ingresos como agradecimiento.', b_hai: 'Usar y colaborar (recomendado)', b_iie: 'Usar sin colaborar', e_kyo: 'Elige si quieres colaborar.',
+      reward_dai: 'Colabora y comparte los ingresos', toku: 'Si las contribuciones generan ingresos, los repartimos entre quienes colaboran. Kotodama sigue siendo gratis después del primer uso.', b_hai: 'Usar y colaborar (recomendado)', b_iie: 'Usar sin colaborar', e_kyo: 'Elige si quieres colaborar.',
       shou_dai: 'Colaborar con tus conversaciones (solo se pregunta una vez, aquí)',
       shou_bun: 'Las conversaciones (voz y texto) de quienes eligen colaborar se guardan, tras eliminar el nombre y otros datos, de forma que puedan usarse para muchos fines —empezando por material para crear IA, investigar el lenguaje y hacer música— y se entregan a quienes las necesitan. Los ingresos vuelven a quienes colaboraron como agradecimiento. Puedes dejarlo en cualquier momento.',
       kyouryoku: 'Quiero colaborar', ato: 'Puedes cambiarlo más tarde.', okuru: 'Empezar', zumi: 'Listo. Vuelve a la app.',
@@ -331,7 +343,7 @@
     vi: { dai: 'Tài khoản KAI — bắt đầu', lead: 'Chọn biệt danh và vài thông tin một lần tại đây. Các ứng dụng KAI khác sẽ không hỏi lại.',
       yobina: 'Biệt danh', yobina_ph: 'VD: Minh', seibetsu: 'Giới tính', s: ['Nam', 'Nữ', 'Khác', 'Không muốn trả lời'], kotoba: 'Ngôn ngữ chính',
       nendai: 'Độ tuổi (không bắt buộc)', n0: 'Không muốn trả lời', nd: function (x) { return x === '70' ? 'Từ 70 trở lên' : 'Khoảng ' + x + ' tuổi'; },
-      toku: 'Khi hợp tác, Kotodama vẫn miễn phí sau lần đầu tiên, và bạn nhận được phần cảm ơn từ khoản thu.', b_hai: 'Dùng và hợp tác (khuyên dùng)', b_iie: 'Dùng mà không hợp tác', e_kyo: 'Vui lòng chọn có hợp tác hay không.',
+      reward_dai: 'Đóng góp hội thoại, nhận chia sẻ doanh thu', toku: 'Khi đóng góp tạo ra doanh thu, người tham gia được chia sẻ một phần. Kotodama vẫn miễn phí sau lần sử dụng đầu tiên.', b_hai: 'Dùng và hợp tác (khuyên dùng)', b_iie: 'Dùng mà không hợp tác', e_kyo: 'Vui lòng chọn có hợp tác hay không.',
       shou_dai: 'Về việc hợp tác cuộc trò chuyện (chỉ hỏi một lần tại đây)',
       shou_bun: 'Cuộc trò chuyện (giọng nói và chữ) của người chọn hợp tác sẽ được xóa tên và các thông tin tương tự, rồi được giữ ở dạng có thể dùng cho nhiều mục đích — trước hết là chất liệu để làm AI, nghiên cứu ngôn ngữ và âm nhạc — và được chuyển đến nơi cần đến. Khoản thu được sẽ dùng để cảm ơn người đã hợp tác. Bạn có thể ngừng bất cứ lúc nào.',
       kyouryoku: 'Tôi đồng ý hợp tác', ato: 'Bạn có thể thay đổi sau.', okuru: 'Bắt đầu', zumi: 'Đã xong. Vui lòng quay lại ứng dụng.',
