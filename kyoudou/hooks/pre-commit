@@ -1,0 +1,20 @@
+#!/bin/sh
+
+branch=$(git symbolic-ref --quiet HEAD) || exit 0
+case "$branch" in
+    refs/heads/kari/gpt-*) ;;
+    *) exit 0 ;;
+esac
+
+python='C:/Users/hiroy/AppData/Roaming/uv/python/cpython-3.11-windows-x86_64-none/python.exe'
+common=$(git rev-parse --path-format=absolute --git-common-dir) || exit 1
+# GPT 班の作業場にある写しは使わず、共通の倉庫にある道具を呼ぶ。
+mochiba="$common/../kyoudou/mochiba.py"
+if [ ! -x "$python" ] || [ ! -f "$mochiba" ]; then
+    printf '%s\n' '札を確かめられないため、コミットできません。' >&2
+    exit 1
+fi
+if ! "$python" -I -X utf8 "$mochiba" kakunin gpt --staged >&2; then
+    printf '%s\n' '札を確かめられないため、コミットできません。' >&2
+    exit 1
+fi

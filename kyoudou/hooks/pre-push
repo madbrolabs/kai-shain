@@ -1,0 +1,28 @@
+#!/bin/sh
+
+branch=$(git symbolic-ref --quiet HEAD) || branch=
+case "$branch" in
+    refs/heads/kari/gpt-*)
+        python='C:/Users/hiroy/AppData/Roaming/uv/python/cpython-3.11-windows-x86_64-none/python.exe'
+        if [ ! -x "$python" ]; then
+            printf '%s\n' '札を確かめられないため、送れません。' >&2
+            exit 1
+        fi
+        ;;
+    *)
+        top=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+        top=$(printf '%s' "$top" | LC_ALL=C tr '[:upper:]' '[:lower:]')
+        case "$top" in
+            c:/cl/kai_shain_gpt/*) ;;
+            *) exit 0 ;;
+        esac
+        ;;
+esac
+
+while read -r local_ref local_oid remote_ref remote_oid; do
+    if [ "$remote_ref" = refs/heads/main ]; then
+        printf '%s\n' 'GPT 班の作業場や枝から main へは送れません。' >&2
+        exit 1
+    fi
+done
+exit 0
