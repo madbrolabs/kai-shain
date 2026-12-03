@@ -60,9 +60,12 @@
   .err { color:var(--err); font-weight:700; min-height:1.4em; margin:10px 0 0; }
   .zumi { text-align:center; font-weight:700; font-size:1.15em; padding:28px 8px; }
   [hidden] { display:none !important; }
-  .welcome { padding:30px 20px; text-align:center; background:radial-gradient(ellipse at top,#284e67,#152439 62%,#101725); border-color:#406077; }
-  .welcome .pulse { display:block; width:64px; height:64px; margin:0 auto 16px; border-radius:50%; color:#163b49;
-    background:linear-gradient(145deg,#95f5e4,#a8bcff); box-shadow:0 0 28px #83e5ea55; font-size:2em; line-height:64px; }
+  main:has(.welcome:not([hidden])) .ue { justify-content:flex-end; }
+  main:has(.welcome:not([hidden])) .ue .logo { display:none; }
+  .welcome { padding:clamp(26px,7vh,60px) 20px 30px; min-height:min(610px,calc(100svh - 128px)); text-align:center;
+    background:radial-gradient(ellipse at 50% 18%,#2d5874,#152439 60%,#101725); border-color:#406077; }
+  .welcome .welcome-logo { display:block; width:88%; max-width:340px; height:auto; margin:0 auto clamp(24px,5vh,42px);
+    filter:drop-shadow(0 0 25px #83e5ea55); }
   .welcome h1 { margin:0 0 8px; font-size:1.55em; color:#f2fbff; }
   .welcome p { margin:0; color:#cbdbea; }
   .welcome .mission { margin:18px 0 0; padding:14px 0 0; border-top:1px solid #426079; color:#e6f5ff; font-weight:700; }
@@ -192,7 +195,7 @@
   </section>
 
   <section id="zumi" class="card welcome" hidden aria-live="polite">
-    <span class="pulse" aria-hidden="true">✦</span>
+    <img class="welcome-logo" src="https://kailab.co.jp/img/kai_logo_shiro.png" alt="KAI Lab Japan">
     <h1 data-t="zumi"></h1>
     <p data-t="welcome_next"></p>
     <p class="mission" data-t="welcome_mission"></p>
