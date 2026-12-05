@@ -3,7 +3,10 @@
 branch=$(git symbolic-ref --quiet HEAD) || branch=
 case "$branch" in
     refs/heads/kari/gpt-*)
-        python='C:/Users/hiroy/AppData/Roaming/uv/python/cpython-3.11-windows-x86_64-none/python.exe'
+        python=
+        for p in 'C:/Users/hiroy/AppData/Roaming/uv/python/cpython-3.11.18-windows-x86_64-none/python.exe'          'C:/Users/hiroy/AppData/Roaming/uv/python/cpython-3.11-windows-x86_64-none/python.exe'          'C:/AI/ComfyUI/python_embeded/python.exe'; do
+            if [ -x "$p" ]; then python=$p; break; fi
+        done
         if [ ! -x "$python" ]; then
             printf '%s\n' '札を確かめられないため、送れません。' >&2
             exit 1

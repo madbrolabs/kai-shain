@@ -6,7 +6,10 @@ case "$branch" in
     *) exit 0 ;;
 esac
 
-python='C:/Users/hiroy/AppData/Roaming/uv/python/cpython-3.11-windows-x86_64-none/python.exe'
+python=
+for p in 'C:/Users/hiroy/AppData/Roaming/uv/python/cpython-3.11.18-windows-x86_64-none/python.exe'          'C:/Users/hiroy/AppData/Roaming/uv/python/cpython-3.11-windows-x86_64-none/python.exe'          'C:/AI/ComfyUI/python_embeded/python.exe'; do
+    if [ -x "$p" ]; then python=$p; break; fi
+done
 common=$(git rev-parse --path-format=absolute --git-common-dir) || exit 1
 # GPT 班の作業場にある写しは使わず、共通の倉庫にある道具を呼ぶ。
 mochiba="$common/../kyoudou/mochiba.py"
