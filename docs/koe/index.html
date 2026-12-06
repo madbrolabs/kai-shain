@@ -17,6 +17,9 @@
 .hero{background-image:url(../img/hero.jpg)}
 nav a.kt{background:#fff;color:#0d2843;border-color:#fff;font-weight:700}
 .hero-in{padding:min(11vw,92px) 0}
+.cm{max-width:720px;margin:18px 0 0}
+.cm video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#0a1a2b}
+.cm figcaption{margin:8px 0 0;font-size:14px;color:rgba(255,255,255,.88)}
 .orei{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 16px 16px 0;padding:16px 20px;margin:28px 0 0;font-size:15.5px}
 .orei p{margin:0}
 .bo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
@@ -88,6 +91,10 @@ footer .nanori{display:block;font-weight:700;color:var(--ink);margin-bottom:4px}
 <span class="tag">DIRECTOR · MUSIC · VOICE</span>
 <h1 data-k="h1">この CM を、一緒に作りませんか。</h1>
 <p data-k="lead">監督・音楽・声優を募集しています。プロ・アマ問わず、我こそはという方、お気軽にどうぞ。</p>
+<figure class="cm">
+<video controls playsinline preload="none" width="1920" height="1080" poster="cm/babel_koukai.jpg" src="cm/babel_koukai.mp4" aria-label="BABEL"></video>
+<figcaption data-k="cm_caption">いまの CM（バベル）です。この CM を一緒に作り直してくれる方を探しています。</figcaption>
+</figure>
 </div>
 </div>
 </header>
@@ -187,6 +194,7 @@ var SERIFU=[
  {k:"free",ja:"自由に（台詞なしで好きに）",en:"Free (say anything you like)",t:[]}
 ];
 var EN={
+ cm_caption:"This is our current Babel commercial. We are looking for people to help us remake it.",
  top:"Top",h1:"Make this commercial with us.",lead:"We're looking for a director, music, and voice actors. Professional or amateur, if you think you've got it, just send it in.",nanori:"A small voice-and-words company in Osaka \u2014 KAI Lab",
  orei:"We're still a small company just getting started, so we can't offer payment right now. Your name will appear at the end of the commercial. We'd love to work with you on our future full-scale commercials, too.",
  h2:"Apply",erabu:"First, choose what you'd like to send.",
