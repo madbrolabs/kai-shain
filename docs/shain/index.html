@@ -378,6 +378,8 @@ function yaritaiBoshuu(i,H){
     const s=jibun.find(x=>x.shurui===shu);
     if(s)return `<div class="y-status" role="status">${n}：${esc(YARITAI_JOU[s.joutai])}</div>`;
     if(shu==="leader"&&k.leader)return "";
+    const oreNa=ORE?(ORE.kubun==="shachou"?"加藤":ORE.namae):"";  // 自分がリーダーの札には手挙げを出さない
+    if(k.leader&&k.leader===oreNa)return shu==="sanka"?`<div class="y-status">あなたがリーダーです</div>`:"";
     return `<div><button type="button" class="bt s" data-y-te aria-expanded="false">${n}</button>
       <form class="y-form" data-shurui="${shu}" aria-label="${n}" hidden>
         <label>一言（任意・200字まで）<textarea name="hitokoto" maxlength="200"></textarea></label>
