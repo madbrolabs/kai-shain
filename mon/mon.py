@@ -103,17 +103,25 @@ def gh(*args: str, timeout: int = 90) -> subprocess.CompletedProcess:
                           env=gh_env(), creationflags=NO_WINDOW, timeout=timeout)
 
 
+TANOMI_PY = r"C:\Users\hiroy\AppData\Roaming\uv\python\cpython-3.11.18-windows-x86_64-none\python.exe"
+TANOMI = r"C:\Users\hiroy\Claude\頼み帳\tanomi.py"
+
+
 def oshiraseru(text: str) -> None:
-    """社長へ：お屋敷に文字で知らせる（夜でも残る。声で起こすかはお屋敷の決まりに任せる）。"""
+    """社長の決めが要る知らせ：受付の【課長】ソフト開発課の頼み帳へ1件置く（社長の決め 2026-11-29「受付は3つ」）。
+    前はお屋敷へ送っていたが、お屋敷は休止中で届かなかった（2026-12-09 に直した）。"""
     if os.environ.get("KAI_MON_SHIKEN") == "1":  # 試験の時は知らせず、ログにだけ残す
         log(f"（試験）知らせ：{text}")
         return
     try:
-        sys.path.insert(0, r"C:\cl\meido_cho")
-        from meido_cho import kobo
-        kobo("/api/msg", {"title": "KAI社員ページより", "text": text})
+        r = subprocess.run([TANOMI_PY, "-I", "-X", "utf8", TANOMI, "oku", "ソフト開発課", "KAI社員ページ",
+                            "【社員ページの門番より・社長の決めが要る物】" + text],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           timeout=60, creationflags=NO_WINDOW)
+        if r.returncode:
+            log(f"頼み帳へ置けませんでした {r.stderr.strip()[-200:]}")
     except Exception as e:
-        log(f"お屋敷へ知らせられませんでした {e!r}")
+        log(f"頼み帳へ置けませんでした {e!r}")
     # 課長室への報告帳へ書くのは 2026-12-02 社長の決めで廃止（門番の知らせ）
 
 
