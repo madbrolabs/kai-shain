@@ -213,19 +213,6 @@
     "package": "dev.madbrolabs.hivot",
     "url": ""
    }
-  },
-  {
-   "id": "ai_norikae",
-   "namae": "AI乗り換え",
-   "hitokoto": "社内のAIを、別のAIへ取り替えます",
-   "fuda": "替",
-   "iro": "#2c3e50",
-   "jumbi": true,
-   "jumbi_wake": "まだ入れる形がありません",
-   "windows": {
-    "kata": "web",
-    "url": ""
-   }
   }
  ]
 }
