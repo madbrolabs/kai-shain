@@ -400,7 +400,8 @@ def shain_ban(data: dict, p: Path, shachou_dake: set[str]) -> None:
         soft.append({"id": h["id"], "namae": h["namae"], "hitokoto": h["hitokoto"],
                      "omoi": [x for x in h["omoi"] if kokai(x)], "kimatta": [], "fusaiyou": [],
                      "kobanashi": [x for x in h["kobanashi"] if kokai(x)], "dameshi": [],
-                     "susumi": [x for x in h["susumi"] if ok(x)],
+                     # 仕事の歴の見出しは社長の版だけ（まだ出願していない仕組みの中身が混じるため・特許部 2026-12-09）
+                     "susumi": [x for x in h["susumi"] if x.get("moto") != "仕事の歴" and ok(x)],
                      "houkoku": [x for x in h["houkoku"] if ok(x)],
                      "commit": [x for x in h["commit"] if ok(x)]})
     hoka = {k: v for k, v in data.get("hoka", {}).items()}
