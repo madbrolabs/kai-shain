@@ -78,15 +78,20 @@ def tsukuru(port: int, *, log, kousin_yomu, sanka_yomu, kettei_suru, atsumeru) -
             except Exception:
                 kyaku_na = []
         ka = kai_mod()
-        kai_id, kansou = None, None
+        kai_id, kansou, yaritai = None, None, None
         if ka:
             kai_id = [{"id": i, "namae": x.get("namae"), "kubun": x.get("kubun"), "teishi": bool(x.get("teishi")),
                        "shoki": bool(x.get("shoki")), "tsukutta": x.get("tsukutta", "")} for i, x in ka.hyou().items()]
             kansou = await asyncio.to_thread(ka.kansou_kanri)
+            try:
+                yaritai = await asyncio.to_thread(ka.yaritai_kanri)
+            except (OSError, ValueError) as e:
+                log(f"管理画面：やりたい札を読めませんでした {e!r}")
+                yaritai = {"err": "やりたい札を読み込めませんでした。"}
         return web.json_response({"ok": True, "tsukutta": j.get("tsukutta", ""), "soft": j.get("soft", []),
                                   "todoita": j.get("todoita", []), "sanka": await asyncio.to_thread(sanka_yomu),
                                   "kamei": kt, "kyaku_na": kyaku_na, "kai_id": kai_id, "kansou": kansou,
-                                  "kai_iri": bool(ka and ka.iri())})
+                                  "kai_iri": bool(ka and ka.iri()), "yaritai": yaritai})
 
     async def kai_id(req):
         ka = kai_mod()
@@ -130,6 +135,8 @@ def tsukuru(port: int, *, log, kousin_yomu, sanka_yomu, kettei_suru, atsumeru) -
             d = await req.json()
         except Exception:
             return web.json_response({"ok": False, "err": "形が違います"}, status=400)
+        if not isinstance(d, dict):
+            return web.json_response({"ok": False, "err": "形が違います"}, status=400)
         shurui, k = d.get("shurui"), d.get("kettei")
         if shurui == "kamei":
             km = kamei_mod()
@@ -145,6 +152,18 @@ def tsukuru(port: int, *, log, kousin_yomu, sanka_yomu, kettei_suru, atsumeru) -
             o, s = await kettei_suru({"soft": d.get("soft"), "n": d.get("n"), "kettei": k})
         elif shurui in ("todoita", "sanka"):
             o, s = await kettei_suru({"shurui": shurui, "id": d.get("id"), "kettei": k})
+        elif shurui == "yaritai":
+            ka = kai_mod()
+            if not ka:
+                return web.json_response({"ok": False, "err": "ID の入口がありません"}, status=404)
+            try:
+                await asyncio.to_thread(ka.yaritai_kettei, d)
+                o, s = {"ok": True}, 200
+            except ValueError as e:
+                o, s = {"ok": False, "err": str(e)}, 400
+            except OSError as e:
+                log(f"管理画面：やりたい札の決めを保存できませんでした {e!r}")
+                o, s = {"ok": False, "err": "決めを保存できませんでした。"}, 503
         else:
             o, s = {"ok": False, "err": "形が違います"}, 400
         log(f"管理画面：{shurui} {d.get('soft', '')}{d.get('n', '')}{d.get('id', '')} → {k} {s}")

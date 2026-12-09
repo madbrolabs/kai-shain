@@ -44,6 +44,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--sub);font-size:14.5px;
 .kbun{white-space:pre-wrap;margin:6px 0}
 .ksha{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.ksha img{max-width:180px;max-height:180px;border-radius:8px;border:1px solid var(--line)}
 .ksha a{font-size:14px;color:var(--acc)}
+.ykumi ul{margin:4px 0;padding-left:24px}.ykumi li{margin:4px 0}.ykumi button{margin-left:8px}
 </style></head>
 <body><div class="waku">
 <header><span class="kai" aria-label="KAI">KAI</span><h1>管理画面</h1></header>
@@ -80,6 +81,30 @@ function dan(id, dai, setsu, machi, sumi, ichi){
     + (sumi.length ? "<details><summary>決めた物・済んだ物（" + sumi.length + "）</summary>" + sumi.map(ichi).join("") + "</details>" : "")
     + "</section>";
 }
+function yaritaiDan(y){
+  if(!y)return "";
+  if(y.err)return "<section><h2>やりたい札の手挙げ</h2><p class='err'>" + esc(y.err) + "</p></section>";
+  var html = dan("d-yaritai", "やりたい札の手挙げ", "OK でリーダーの任命、または参加の承認をします。", y.te, [], function(x){
+    var shu = x.shurui === "leader" ? "リーダーをやりたい" : "参加したい";
+    return "<div class='ichi' data-shurui='yaritai' data-id='" + esc(x.id) + "'><b class='dai'>" + esc(x.daimei) + "</b>"
+      + "<div><span class='fuda machi'>" + shu + "</span>" + esc(x.namae) + " <time class='hi' datetime='" + esc(x.hi) + "'>"
+      + esc(x.hi.replace("T", " ").slice(0, 19)) + "</time></div>"
+      + (x.hitokoto ? "<p class='kbun'>" + esc(x.hitokoto) + "</p>" : "") + botan({}, ["ok", "OK"]) + "</div>";
+  });
+  html += "<h2>やりたい札のリーダー・参加者</h2>";
+  return html + (y.kumi.length ? y.kumi.map(function(f){
+    function hazusu(x, k, caption){
+      return "<button class='s' data-k='" + k + "' data-kai-id='" + esc(x.kai_id) + "' aria-label='"
+        + esc(x.namae + "を" + caption) + "'>" + caption + "</button>";
+    }
+    var leader = f.leader ? "リーダー：" + esc(f.leader.namae) + hazusu(f.leader, "leader_hazusu", "リーダーから外す") : "リーダー募集中";
+    return "<div class='ichi ykumi' data-shurui='yaritai' data-fuda='" + esc(f.fuda) + "'><b class='dai'>" + esc(f.daimei) + "</b>"
+      + "<div>" + leader + "</div><div>参加 " + f.sanka.length + "人</div>"
+      + (f.sanka.length ? "<ul>" + f.sanka.map(function(x){
+        return "<li>" + esc(x.namae) + hazusu(x, "hazusu", "参加者から外す") + "</li>";
+      }).join("") + "</ul>" : "") + "<div class='err' role='alert'></div></div>";
+  }).join("") : "<div class='kara'>札はまだありません。</div>");
+}
 function kaku(){
   var j = J, rows = [], soudan = [];
   var na = {}; (j.soft || []).forEach(function(s){ na[s.id] = s.namae; });
@@ -112,6 +137,7 @@ function kaku(){
               soudan.filter(function(p){ return p.joutai === "kari"; }), soudan.filter(function(p){ return p.joutai !== "kari"; }), prIchi);
   html += dan("d-sanka", "開発に参加したい人", "「招待する」で、その人の GitHub へ会社の倉庫の招待が届きます。",
               sk.filter(function(x){ return x.joutai === "machi"; }), sk.filter(function(x){ return x.joutai !== "machi"; }), skIchi);
+  html += yaritaiDan(j.yaritai);
   if(kt){
     var kIchi = function(x){
       var mt = (x.joutai || "試し中") === "試し中";
@@ -165,6 +191,8 @@ function yomu(){
 var KAKU = {pr:{saiyou:"この更新を採用して、本物に入れますか？", miokuri:"この更新を見送りますか？"},
             todoita:{saiyou:"この相談を採用にしますか？（主任へ知らせが届きます）", miokuri:"この相談を見送りますか？"},
             sanka:{saiyou:"この人を招待しますか？（GitHub の招待が届きます）", miokuri:"この希望を見送りますか？"},
+            yaritai:{ok:"この希望を承認しますか？", miokuri:"この希望を見送りますか？",
+                     hazusu:"この人を参加者から外しますか？", leader_hazusu:"この人をリーダーから外して、募集に戻しますか？"},
             kamei:{irete:"本番に入れるよう、その部屋の主任へ知らせます。よろしいですか？", miokuri:"見送りにします。よろしいですか？"}};
 $("#naka").addEventListener("click", function(e){
   var b = e.target.closest("button[data-k]"); if(!b) return;
@@ -172,11 +200,16 @@ $("#naka").addEventListener("click", function(e){
   if(!confirm((KAKU[s] || {})[k] || "よろしいですか？")) return;
   var body = {shurui:s, kettei:k};
   if(s === "pr"){ body.soft = c.dataset.soft; body.n = +c.dataset.n; } else if(s === "kamei"){ body.i = +c.dataset.i; } else { body.id = c.dataset.id; }
+  if(s === "yaritai" && c.dataset.fuda){ body.fuda = c.dataset.fuda; body.kai_id = b.dataset.kaiId; }
   c.querySelectorAll("button").forEach(function(x){ x.disabled = true; });
+  function dame(err){
+    c.querySelector(".err").textContent = "出来ませんでした：" + err;
+    c.querySelectorAll("button").forEach(function(x){ x.disabled = false; });
+  }
   api("kettei", body).then(function(j){
-    if(!j.ok){ c.querySelector(".err").textContent = "出来ませんでした：" + (j.err || ""); c.querySelectorAll("button").forEach(function(x){ x.disabled = false; }); return; }
-    yomu();
-  });
+    if(!j.ok){ dame(j.err || ""); return; }
+    return yomu();
+  }).catch(function(){ dame("門番につながりません。"); });
 });
 var KAI_KAKU = {saihakkou:"この ID のパスワードを作り直しますか？（今のパスワードと、入ったままの端末は使えなくなります）",
                 teishi:"この ID を止めますか？（入ったままの端末も切れます）", modosu:"この ID を戻しますか？", hakkou:"この ID を発行しますか？"};

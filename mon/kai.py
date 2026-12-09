@@ -49,6 +49,7 @@ PW_MAX = 200
 MOJI = "abcdefghjkmnpqrstuvwxyz23456789"  # 初めのパスワード（見間違えやすい字を外した）
 LOCK = threading.Lock()
 KANSOU_LOCK = threading.Lock()
+YARITAI_LOCK = threading.Lock()
 BUN_MAX = 2000
 FAIRU_KAZU = 6
 KUBUN = ("shachou", "shain")
@@ -372,6 +373,214 @@ def sippai(*keys: str) -> None:
             SIPPAI.pop(k, None)
 
 
+# ---------- やりたい札の手挙げ ----------
+YARITAI_SHURUI = {"leader": "リーダーをやりたい", "sanka": "参加したい"}
+
+
+def _yaritai_fuda(yr: dict) -> dict:
+    return {str(f["id"]): f for f in yr.get("fuda", []) if f.get("id") and f.get("daimei")}
+
+
+def _yaritai_genpon() -> dict:
+    return _yaritai_fuda(_yaritai_json(naisho() / "yaritai" / "yaritai.json", {}))
+
+
+def _yaritai_hako(a: dict) -> dict:
+    p = naisho() / "out" / ("data.json" if a["kubun"] == "shachou" else "data_shain.json")
+    return json.loads(p.read_bytes())
+
+
+def _yaritai_mieru(hoka: dict, a: dict, genpon: dict) -> dict:
+    fs = _yaritai_fuda(hoka.get("yaritai") or {})
+    if a["kubun"] == "shachou":
+        return {i: genpon[i] for i in fs if i in genpon}
+    # 集める係と同じ出し分け。次の集計より先に札が非表示へ変わった場合も、手挙げと名簿は出さない。
+    return {i: genpon[i] for i in fs if i in genpon
+            and not re.search(r"出願待ち|特許の下書き|BB-002", str(genpon[i].get("dankai", "")))}
+
+
+def _yaritai_te_d() -> Path:
+    return naisho() / "yaritai_te"
+
+
+def _yaritai_json(p: Path, default):
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return default
+
+
+def _yaritai_kumi() -> dict:
+    # OK は組と手挙げの両方が変わる。途中で止まったら、次に読む前に同じ決定を書き切る。
+    p = _yaritai_te_d() / "_kettei.pending"
+    kumi_p = naisho() / "yaritai_kumi.json"
+    tx = _yaritai_json(p, None)
+    if tx is not None:
+        _wj(kumi_p, tx["kumi"])
+        te = tx["te"]
+        _wj(_yaritai_te_d() / f'{te["id"]}.json', te)
+        p.unlink()
+    return _yaritai_json(kumi_p, {})
+
+
+def _yaritai_te() -> list[dict]:
+    rows = (_yaritai_json(p, None) for p in _yaritai_te_d().glob("*.json"))
+    return sorted((x for x in rows if x), key=lambda x: x["hi"], reverse=True)
+
+
+def _yaritai_namae(x: dict, ids: dict) -> str:
+    return "加藤" if ids.get(x["kai_id"], {}).get("kubun") == "shachou" else x["namae"]
+
+
+def _yaritai_leader(f: dict, k: dict, ids: dict) -> dict | None:
+    if k.get("leader") or k.get("leader_hazushita"):
+        return k.get("leader")
+    if str(f.get("dare") or "").startswith("加藤"):
+        kato = next((i for i, a in ids.items() if a.get("kubun") == "shachou" and not a.get("teishi")), "")
+        return {"kai_id": kato, "namae": "加藤"}
+    return None
+
+
+def yaritai_hako(a: dict) -> dict:
+    d = _yaritai_hako(a)
+    hoka = d.setdefault("hoka", {})
+    try:
+        kumi, jibun = _yaritai_hoka(hoka, a)
+    except (OSError, ValueError) as e:
+        log(f"やりたい札の名簿を読めませんでした {e!r}")
+        kumi, jibun = {}, []
+    hoka.update(yaritai_kumi=kumi, yaritai_jibun=jibun)
+    return d
+
+
+def _yaritai_hoka(hoka: dict, a: dict) -> tuple[dict, list]:
+    with YARITAI_LOCK:
+        kumi = _yaritai_kumi()
+        fs = _yaritai_mieru(hoka, a, _yaritai_genpon())
+        ids = hyou()
+        kumimei = {}
+        for i, f in fs.items():
+            k = kumi.get(i, {})
+            leader = _yaritai_leader(f, k, ids)
+            sanka = [_yaritai_namae(x, ids) for x in k.get("sanka", [])]
+            kumimei[i] = {"leader": _yaritai_namae(leader, ids) if leader else None,
+                          "sanka": sanka, "ninzuu": len(sanka)}
+        # 一番新しい希望だけ。以前OKになっていても、組から外れた後はもう一度手を挙げられる。
+        jibun = {}
+        for x in _yaritai_te():
+            i, shu = x["fuda"], x["shurui"]
+            if x["kai_id"] != a["id"] or i not in fs or (i, shu) in jibun:
+                continue
+            k = kumi.get(i, {})
+            if shu == "leader":
+                ari = (_yaritai_leader(fs[i], k, ids) or {}).get("kai_id") == a["id"]
+            else:
+                ari = any(s["kai_id"] == a["id"] for s in k.get("sanka", []))
+            jibun[i, shu] = {"fuda": i, "shurui": shu, "joutai": x["joutai"]} if x["joutai"] != "ok" or ari else None
+        return kumimei, [x for x in jibun.values() if x]
+
+
+def yaritai_uketsuke(a: dict, i: str, shu: str, hitokoto: str) -> tuple[dict, int, str | None]:
+    with YARITAI_LOCK:
+        key = "yaritai:" + a["id"]
+        if tomari(key, 5, 60, 61):
+            return {"ok": False, "naze": "少し待ってからもう一度送ってください。"}, 429, None
+        sippai(key)
+        kumi = _yaritai_kumi()
+        genpon = _yaritai_genpon()
+        try:
+            fs = _yaritai_mieru(_yaritai_hako(a).get("hoka", {}), a, genpon)
+        except FileNotFoundError:
+            fs = {}
+        f = fs.get(i)
+        if not f:
+            return {"ok": False, "naze": "この札は見つかりません。"}, 400, None
+        if any(x["fuda"] == i and x["kai_id"] == a["id"] and x["shurui"] == shu and x["joutai"] == "machi"
+               for x in _yaritai_te()):
+            return {"ok": True, "joutai": "machi"}, 200, None
+        k = kumi.get(i, {})
+        leader = _yaritai_leader(f, k, hyou())
+        if shu == "leader" and leader:
+            return {"ok": False, "naze": "この札にはリーダーがいます。画面を開き直してください。"}, 409, None
+        if shu == "sanka" and ((leader and leader["kai_id"] == a["id"])
+                               or any(x["kai_id"] == a["id"] for x in k.get("sanka", []))):
+            return {"ok": False, "naze": "この札にはすでに参加しています。"}, 409, None
+        namae = "加藤" if a["kubun"] == "shachou" else a["namae"]
+        te = {"id": secrets.token_hex(12), "hi": dt.datetime.now(JST).isoformat(timespec="microseconds"),
+              "fuda": i, "shurui": shu, "kai_id": a["id"], "namae": namae, "hitokoto": hitokoto,
+              "joutai": "machi", "kettei_hi": None}
+        _wj(_yaritai_te_d() / f'{te["id"]}.json', te)
+        bun = f'「{YARITAI_SHURUI[shu]}」が届きました：{namae}さん（{f["daimei"]}）。管理画面で決めてください。'
+        return {"ok": True, "joutai": "machi"}, 200, bun
+
+
+def yaritai_kanri() -> dict:
+    with YARITAI_LOCK:
+        kumi = _yaritai_kumi()
+        fs, ids = _yaritai_genpon(), hyou()
+
+        def mise(x):
+            return dict(x, namae=_yaritai_namae(x, ids)) if x else None
+
+        return {"te": [dict(mise(x), daimei=fs.get(x["fuda"], {}).get("daimei") or "取り下げ済みの札")
+                       for x in _yaritai_te() if x["joutai"] == "machi"],
+                "kumi": [{"fuda": i, "daimei": f["daimei"], "leader": mise(_yaritai_leader(f, kumi.get(i, {}), ids)),
+                          "sanka": [mise(x) for x in kumi.get(i, {}).get("sanka", [])]} for i, f in fs.items()]}
+
+
+def yaritai_kettei(d: dict) -> None:
+    kettei = d.get("kettei")
+    with YARITAI_LOCK:
+        kumi = _yaritai_kumi()
+        fs, ids = _yaritai_genpon(), hyou()
+        if kettei in ("hazusu", "leader_hazusu"):
+            i, kai_id = d.get("fuda"), d.get("kai_id")
+            if not isinstance(i, str) or i not in fs or not isinstance(kai_id, str):
+                raise ValueError("札または名前が見つかりません。")
+            k = kumi.setdefault(i, {"leader": None, "sanka": []})
+            if kettei == "leader_hazusu":
+                leader = _yaritai_leader(fs[i], k, ids)
+                if not leader or leader["kai_id"] != kai_id:
+                    raise ValueError("リーダーが変わりました。画面を開き直してください。")
+                k["leader"] = None
+                if str(fs[i].get("dare") or "").startswith("加藤"):
+                    k["leader_hazushita"] = True  # 自動表示の加藤も、管理画面で外したら募集に戻す。
+            else:
+                k["sanka"] = [x for x in k.get("sanka", []) if x["kai_id"] != kai_id]
+            _wj(naisho() / "yaritai_kumi.json", kumi)
+            return
+        tid = d.get("id")
+        if kettei not in ("ok", "miokuri") or not isinstance(tid, str) or not re.fullmatch(r"[0-9a-f]{24}", tid):
+            raise ValueError("決め方が違います。")
+        p = _yaritai_te_d() / f"{tid}.json"
+        te = _yaritai_json(p, None)
+        if not te or te["joutai"] != "machi":
+            raise ValueError("この手挙げはもう決まっています。")
+        te["joutai"], te["kettei_hi"] = kettei, ima()
+        if kettei == "miokuri":
+            _wj(p, te)
+            return
+        i = te["fuda"]
+        if i not in fs:
+            raise ValueError("札が取り下げられています。")
+        k = kumi.setdefault(i, {"leader": None, "sanka": []})
+        leader = _yaritai_leader(fs[i], k, ids)
+        hito = {"kai_id": te["kai_id"], "namae": _yaritai_namae(te, ids)}
+        sanka = k["sanka"]
+        if te["shurui"] == "leader":
+            k["leader"] = hito
+            k.pop("leader_hazushita", None)
+            sanka = [x for x in sanka if x["kai_id"] != hito["kai_id"]]
+            if leader and leader["kai_id"] and leader["kai_id"] != hito["kai_id"]:
+                if not any(x["kai_id"] == leader["kai_id"] for x in sanka):
+                    sanka.append(dict(leader, hi=te["kettei_hi"]))
+        elif (not leader or leader["kai_id"] != hito["kai_id"]) and not any(x["kai_id"] == hito["kai_id"] for x in sanka):
+            sanka.append(dict(hito, hi=te["kettei_hi"]))
+        k["sanka"] = sanka
+        _wj(_yaritai_te_d() / "_kettei.pending", {"kumi": kumi, "te": te})
+        _yaritai_kumi()
+
+
 # ---------- 感想（テスト中のアプリ） ----------
 def kansou_d() -> Path:
     return naisho() / "kansou"
@@ -641,15 +850,43 @@ def tsukeru(app) -> None:
         a = hito(req)
         if not a:
             return jres({"ok": False}, 401)
-        p = naisho() / "out" / ("data.json" if a["kubun"] == "shachou" else "data_shain.json")
         try:
-            body = await asyncio.to_thread(p.read_bytes)
-        except FileNotFoundError:
+            r = jres(await asyncio.to_thread(yaritai_hako, a))
+        except (OSError, ValueError) as e:
+            log(f"社員ページの箱を読めませんでした {e!r}")
             return jres({"ok": False, "naze": "中身がまだありません"}, 503)
-        r = web.Response(body=body, content_type="application/json")
-        kabuse(r)
         r.enable_compression()
         return r
+
+    async def yaritai_te(req):
+        a = hito(req)
+        if not a or a["kubun"] not in KUBUN:
+            return jres({"ok": False}, 401)
+        if not shirushi(req):
+            return jres({"ok": False, "naze": "印がありません"}, 403)
+        try:
+            await req.content.readexactly(4097)
+            x = None
+        except asyncio.IncompleteReadError as e:
+            try:
+                x = json.loads(e.partial)
+            except ValueError:
+                x = None
+        if not isinstance(x, dict):
+            return jres({"ok": False, "naze": "形が違います"}, 400)
+        i, shu, hitokoto = x.get("fuda"), x.get("shurui"), x.get("hitokoto", "")
+        if (not isinstance(i, str) or not i or not isinstance(shu, str) or shu not in YARITAI_SHURUI
+                or not isinstance(hitokoto, str) or len(hitokoto) > 200):
+            return jres({"ok": False, "naze": "札と手挙げの種類を選び、一言は200字までにしてください。"}, 400)
+        try:
+            o, status, bun = await asyncio.to_thread(yaritai_uketsuke, a, i, shu, hitokoto.strip())
+        except (OSError, ValueError) as e:
+            log(f"手挙げの札を読めませんでした {e!r}")
+            return jres({"ok": False, "naze": "手挙げを受け付けられませんでした。"}, 503)
+        if bun:
+            from mon import oshiraseru
+            await asyncio.to_thread(oshiraseru, bun)
+        return jres(o, status)
 
     async def kubari(req):
         """配り物（入っている人だけ）。置き場＝内緒の場所/kubari/。名前は KUBARI の表にある物だけ（ほかは 404）。"""
@@ -836,6 +1073,7 @@ def tsukeru(app) -> None:
     r.add_post("/kai/api/logout", logout)
     r.add_get("/kai/api/ore", ore)
     r.add_get("/kai/api/hako", hako)
+    r.add_post("/kai/api/yaritai_te", yaritai_te)
     r.add_post("/kai/api/pw", pw)
     r.add_get("/kai/kubari/{na}", kubari)
     r.add_get("/kai/api/busho", busho_ichiran)

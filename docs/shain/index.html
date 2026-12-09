@@ -174,12 +174,19 @@ body.kyo-ari #m{padding-bottom:96px}.sanka-n{font-size:13px;color:var(--sub);mar
 #kyo-ten{position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:50%;background:#ff3b30;border:2px solid #fff}
 .tsutsumi-n{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}.tsutsumi-n label{font-weight:bold}.tsutsumi-n input{flex:1;min-width:0;max-width:260px;padding:10px 12px;font-size:16px;border-radius:8px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit}
 .yaritai{margin:26px 0 0}.yaritai h2.ym{font-size:19px;margin:0 0 2px}.yaritai .ys{color:var(--sub);font-size:14px;margin:0 0 10px}
-.yfuda{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.yfuda{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .yf{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:14px;padding:16px;font-size:14.5px;line-height:1.7;min-width:0;overflow-wrap:anywhere}
 .yf h3{font-size:18px;margin:0 0 4px}.yf .yh{margin:0 0 10px}.yf .yd{font-size:12.5px;font-weight:700;color:var(--sub);margin:12px 0 2px}
 .yf .ykk{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:0}.yf .ykk dt{font-weight:700;white-space:nowrap}.yf .ykk dd{margin:0}
 .yf ul{margin:0;padding-left:1.2em}.yf .ydan{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}
 .yf .ydare{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.yf .y-leader{display:inline-block;max-width:100%;padding:2px 10px;border:1px solid var(--acc);border-radius:8px;color:var(--acc);background:var(--acc2);font-weight:700}
+.yf .y-leader.aki{border-color:var(--warn);color:var(--ink)}
+.yf .y-sanka{margin-top:8px}.yf .y-actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:10px}
+.yf .y-actions>div{min-width:0;max-width:100%}.yf .y-actions button{min-height:44px}
+.yf .y-form{margin-top:8px}.yf .y-form label{display:block;color:var(--sub)}
+.yf .y-form textarea{display:block;box-sizing:border-box;width:100%;min-height:76px;margin:4px 0 8px;padding:6px;border:1px solid var(--line);border-radius:6px;font:inherit;color:var(--ink);background:var(--bg);resize:vertical}
+.yf .y-status{color:var(--sub);font-weight:700}.yf .y-note{margin:0;color:var(--sub)}
 .slack-fuda{margin:0 0 14px;padding:16px 20px;border-radius:16px;background:#f4ecf5;border:3px solid #4a154b;color:#2a0b2b}.slack-fuda>b{display:block;font-size:20px;line-height:1.4}.slack-fuda p{margin:4px 0 0;font-size:15px;line-height:1.6}.slack-fuda .sl-bt{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}.slack-fuda .sl-bt a{display:inline-block;padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none;line-height:1.4;background:#4a154b;color:#fff}.slack-fuda .sl-bt a.s{background:#fff;color:#4a154b;border:2px solid #4a154b}.slack-fuda .sl-s{font-size:13px;color:#5b3d5c}
 a.mazu.shin{background:#dbeafe;border-color:#2563eb;color:#0b2a5b;box-shadow:none}a.mazu.shin b{font-size:20px}a.mazu.shin i{font-style:normal;font-weight:bold;word-break:break-all}
 /* テスト中のアプリ・感想・パスワード（2026-11-27 社長「スマホしかない人は アプリのテストをしてもらう」） */
@@ -360,7 +367,29 @@ function kidouKuchi(){
   el.querySelectorAll("button").forEach(b=>b.onclick=()=>{K.erabu(b.dataset.f);kidouKuchi()});
 }
 // 「やりたい人がいたら進めてね」の段（社長が置いた種の札。札は内緒の場所の表 yaritai.json に1項目足すだけで増える）
-function yaritaiDan(Y){
+const YARITAI_TE={leader:"リーダーをやりたい",sanka:"参加したい"};
+const YARITAI_JOU={machi:"手を挙げました（管理画面の OK 待ち）",ok:"承認されました",miokuri:"今回は見送りになりました"};
+function yaritaiBoshuu(i,H){
+  if(!IDMODE)return '<div class="ydare"><p class="y-note">ID で入ると手を挙げられます</p></div>';
+  if(!H.yaritai_kumi||!Object.hasOwn(H.yaritai_kumi,i))return "";
+  const k=H.yaritai_kumi[i];
+  const jibun=(H.yaritai_jibun||[]).filter(x=>x.fuda===i);
+  const te=([shu,n])=>{
+    const s=jibun.find(x=>x.shurui===shu);
+    if(s)return `<div class="y-status" role="status">${n}：${esc(YARITAI_JOU[s.joutai])}</div>`;
+    if(shu==="leader"&&k.leader)return "";
+    return `<div><button type="button" class="bt s" data-y-te aria-expanded="false">${n}</button>
+      <form class="y-form" data-shurui="${shu}" aria-label="${n}" hidden>
+        <label>一言（任意・200字まで）<textarea name="hitokoto" maxlength="200"></textarea></label>
+        <button type="submit" class="bt">送る</button><div class="err" role="alert"></div>
+      </form></div>`;
+  };
+  return `<div class="ydare"><div class="y-leader${k.leader?"":" aki"}">${k.leader?`リーダー：${esc(k.leader)}`:"リーダー募集中"}</div>
+    <div class="y-sanka"><b>参加 ${esc(k.ninzuu)}人</b>${k.sanka.length?`<ul>${k.sanka.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</div>
+    <div class="y-actions">${Object.entries(YARITAI_TE).map(te).join("")}</div></div>`;
+}
+function yaritaiDan(H){
+  const Y=H.yaritai;
   const fs=(Y&&Y.fuda)||[];
   if(!fs.length)return "";
   const fuda=f=>`<div class="yf" data-id="${esc(f.id)}"><h3>${esc(f.daimei)}</h3><p class="yh">${esc(f.hitokoto)}</p>
@@ -368,9 +397,41 @@ function yaritaiDan(Y){
     ${(f.dekiru||[]).length?`<div class="yd">出来る事（はじめの形）</div><ul>${f.dekiru.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
     ${f.okane_zero||f.okane_kakeru?`<div class="yd">お金</div><dl class="ykk">${f.okane_zero?`<dt>0円の道</dt><dd>${esc(f.okane_zero)}</dd>`:""}${f.okane_kakeru?`<dt>かける時</dt><dd>${esc(f.okane_kakeru)}</dd>`:""}</dl>`:""}
     ${f.dankai?`<div class="yd">今の段階</div><span class="ydan">${esc(f.dankai)}</span>${f.dankai_shousai?` <span class="hk">${esc(f.dankai_shousai)}</span>`:""}`:""}
-    ${f.dare?`<div class="ydare">やりたい人は <b>${esc(f.dare)}</b> へ一声。${esc(f.dare_hitokoto||"")}</div>`:""}</div>`;
+    ${yaritaiBoshuu(String(f.id),H)}</div>`;
   return `<section class="yaritai"><h2 class="ym">${esc(Y.midashi||"やりたい人がいたら進めてね")}</h2>${Y.hitokoto?`<p class="ys">${esc(Y.hitokoto)}</p>`:""}<div class="yfuda">${fs.map(fuda).join("")}</div></section>`;
 }
+M.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-y-te]");if(!b||!IDMODE)return;
+  const f=b.nextElementSibling;
+  f.hidden=!f.hidden;
+  b.setAttribute("aria-expanded",String(!f.hidden));
+  if(!f.hidden)f.elements.hitokoto.focus();
+});
+M.addEventListener("submit",async e=>{
+  const f=e.target;if(!f.matches(".y-form")||!IDMODE)return;
+  e.preventDefault();
+  const b=f.querySelector("button"), err=f.querySelector(".err"), d=D;
+  if(b.disabled)return;
+  const x={fuda:f.closest(".yf").dataset.id,shurui:f.dataset.shurui,hitokoto:f.elements.hitokoto.value};
+  b.disabled=true;err.textContent="";
+  try{
+    const r=await fetch("/kai/api/yaritai_te",{method:"POST",headers:{"Content-Type":"application/json","X-KAI":"1"},body:JSON.stringify(x)});
+    const j=await r.json();
+    if(!r.ok||!j.ok){
+      err.textContent=j.naze||(r.status===401?"ログインし直してください。":"送れませんでした。");
+      return;
+    }
+    const jibun=d.hoka.yaritai_jibun||(d.hoka.yaritai_jibun=[]);
+    const mae=jibun.find(y=>y.fuda===x.fuda&&y.shurui===x.shurui);
+    if(mae)mae.joutai=j.joutai;else jibun.push({fuda:x.fuda,shurui:x.shurui,joutai:j.joutai});
+    const s=document.createElement("div");
+    s.className="y-status";s.setAttribute("role","status");s.tabIndex=-1;
+    f.parentElement.replaceChildren(s);
+    s.textContent=YARITAI_TE[x.shurui]+"："+YARITAI_JOU[j.joutai];
+    s.focus();
+  }catch(e){err.textContent="送れませんでした。つながりを確かめて、もう一度どうぞ。"}
+  finally{b.disabled=false}
+});
 // 一覧の頭を2つの課に大きく分ける（2026-11-28 社長「営業部とソフトウェア開発課は…デカデカとね、分けてほしい」）
 // 課の名前とやる事一覧は門番の表 busho.json から（表に部署を1行足すと、ここにも課が1つ増える）。合言葉の入口では表が無いので、名前だけの2つ
 const BU_KIHON=[{id:"kaihatsuka",namae:"ソフトウェア開発課",e:"💻",s:"ソフトの一覧と、開発のやる事"},{id:"eigyoubu",namae:"営業部",e:"💼",s:"ソフト以外のやる事と資料"}];
@@ -411,7 +472,7 @@ function ichiran(push=1){
   const BU=buList(); if(!BU.some(b=>b.id===BU_IMA))BU_IMA=BU[0].id;
   const naka=b=>b.id==="kaihatsuka"?`<p class="bu-s">ソフトごとの部屋です。開くと、そのソフトが何か・何と何の組み合わせか・入れ方・使い方が見られます。どの部屋からも「試す」「開発に参加したい」ができます。「テスト中」の印のソフトは、部屋の「✍ 感想を書く」から感想を送れます。</p>
     <div class="heya">${rooms}${KIROKU_MISERU&&D.lab_dameshi.length?`<div class="card" data-i="lab"><h2>ラボ全体の心得</h2><p class="hk">どのソフトにも通じる、ダメ出しから学んだ決まり</p><div class="kazu"><span>心得 ${D.lab_dameshi.length}</span></div></div>`:""}</div>
-    <div id="bu-irig"></div>${yarukoto(b)}${dougu.length?`<h3 class="bu-h">開発の道具</h3>${fudaL(dougu)}`:""}${yaritaiDan(H.yaritai)}`
+    <div id="bu-irig"></div>${yarukoto(b)}${dougu.length?`<h3 class="bu-h">開発の道具</h3>${fudaL(dougu)}`:""}${yaritaiDan(H)}`
     :b.id==="eigyoubu"?`${yarukoto(b)}<h3 class="bu-h">資料</h3>${fudaL(eigyouFuda)}`:yarukoto(b);
   // 入口が新しくなった案内（前の合言葉の形で入った時だけ）。住所は門番の住所（中身の箱の中にある）から作る＝公開の倉庫には書かない
   let shin=SHIN;try{if(!IDMODE&&H.mon)shin="https://"+new URL(H.mon.url).hostname+"/kai/"}catch(e){}
