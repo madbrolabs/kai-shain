@@ -1,6 +1,6 @@
 """KAI社員ページ 集める係（コア）。
 
-指示書・報告書・コミットの日誌・ダメ出しのメモから、ソフトごとの「開発部屋」の材料を機械で集め、
+指示書・報告書・コミットの日誌・ダメ出しのメモ・仕事の歴から、ソフトごとの「開発部屋」の材料を機械で集め、
 1つの data.json にする。新しく書く手間はかけない（今ある物を読むだけ）。
 使い方: python -I -X utf8 atsume.py <設定.json> <出す場所/data.json>
 罠メモ: 設定（集める元の場所）は内緒の場所に置く。鍵らしい行は丸ごと捨てる（暗号にする前の守り）。
@@ -41,6 +41,10 @@ YOBINA = re.compile(r"ハイロ(様|さん|さま)?")
 
 # 社員（社長以外）の版に出さない内輪の話（2026-11-25 社長「変なことまで共有しなくていい」）
 NAIWA = re.compile(r"オフレコ|真実|不正|権限の段|グランドマスター|叱|ダメ出し|だめ出し|反省|scold|めんどく|お伺い|係長|主任|社長「|社長（|経由|給料|お金|体調|小話|いきさつ|事件")
+TOKKYO = re.compile(
+    r"特許|出願|発明|請求項|弁理士|先行技術|進歩性|優先権|拒絶理由|(?:EN|DK|BB|ＥＮ|ＤＫ|ＢＢ)[-－‐‑–]\d+",
+    re.I,
+)
 
 
 def kirei(s: str, n: int = 420) -> str:
@@ -209,12 +213,70 @@ def fuseji(t: str, kakusu: list[str]) -> str:
     return "\n".join(out)
 
 
+def anken_mei(namae: str) -> str:
+    return re.sub(r"(主任|係長)$", "", namae.strip()).rstrip()
+
+
+def rekishi_kara(settei: dict, scrub: list[str]) -> dict[str, list[dict]]:
+    rekishi = settei.get("rekishi")
+    if not rekishi or not rekishi.get("path"):
+        return {}
+
+    atesaki: dict[str, list[str]] = {}
+    for soft in settei["soft"]:
+        for namae in soft.get("anken", [soft["namae"]]):
+            anken = anken_mei(namae)
+            if anken and soft["id"] not in atesaki.get(anken, []):
+                atesaki.setdefault(anken, []).append(soft["id"])
+    nozoku = {anken_mei(n) for n in rekishi.get("nozoku", [])}
+    ima = dt.datetime.now(JST)
+    kara = ima - dt.timedelta(days=rekishi.get("hibi", 21))
+    susumi: dict[str, list[dict]] = {}
+    try:
+        source = Path(rekishi["path"]).open(encoding="utf-8-sig", errors="replace")
+    except OSError:
+        return {}
+    with source:
+        for line in source:
+            try:
+                row = json.loads(line)
+                if not isinstance(row, dict):
+                    continue
+                hi = dt.datetime.fromisoformat(row.get("ji", ""))
+            except (ValueError, TypeError):
+                continue
+            hi = hi.astimezone(JST) if hi.tzinfo else hi.replace(tzinfo=JST)
+            if not kara <= hi <= ima:
+                continue
+
+            anken = row.get("anken")
+            midashi = row.get("midashi")
+            if not isinstance(anken, str) or not isinstance(midashi, str):
+                continue
+            anken = anken_mei(anken)
+            ban = str(row.get("ban") or "")
+            if not anken or any(KAGI.search(s) for s in (anken, midashi, ban)):
+                continue
+            text = kirei(fuseji(midashi, scrub))
+            if not text:
+                continue
+            item = {"hi": hi.strftime("%Y-%m-%d %H:%M"), "text": text,
+                    "moto": "仕事の歴", "ban": fuseji(ban, scrub)}
+            if anken in atesaki:
+                for soft_id in atesaki[anken]:
+                    susumi.setdefault(soft_id, []).append(item)
+            elif anken not in nozoku:
+                namae = kirei(fuseji(anken, scrub))
+                susumi.setdefault("sonota", []).append(dict(item, text=f"【{namae}】{text}"))
+    return susumi
+
+
 # 見出しだけで中身の無い行／アドレス・番号・鍵らしき文字列の行／同じ中身の繰り返しは見せない（2026-11-25 社長）
 MIENAI = re.compile(r"[:：]\s*$|https?:|https?[A-Za-z0-9]{6,}|\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}|/h/|(?=[A-Za-z0-9_-]*\d)(?=[A-Za-z0-9_-]*[A-Z])[A-Za-z0-9_-]{16,}")
 ATAMA = re.compile(r"^\s*(20\d\d-\d\d-\d\d(\s+\d\d:\d\d)?\s*)?")
 
 
-def seiri(xs: list[dict]) -> list[dict]:
+def seiri(xs: list[dict], *, hi_mo: bool = False) -> list[dict]:
     mita, out = set(), []
     for x in xs:
         t = x.get("text") or x.get("daimei") or x.get("setsumei") or ""
@@ -222,7 +284,7 @@ def seiri(xs: list[dict]) -> list[dict]:
             continue
         if MIENAI.search(" ".join(str(v) for v in x.values() if isinstance(v, str)).replace("：", "").replace(":", "")):
             continue
-        kagi = ATAMA.sub("", t + "|" + (x.get("naiyou") or "")).strip()
+        kagi = (x.get("hi", ""), t) if hi_mo else ATAMA.sub("", t + "|" + (x.get("naiyou") or "")).strip()
         if kagi in mita:
             continue
         mita.add(kagi)
@@ -321,17 +383,20 @@ def hoka_no_mono(settei: dict) -> dict:
     return o
 
 
-def shain_ban(data: dict, p: Path) -> None:
+def shain_ban(data: dict, p: Path, shachou_dake: set[str]) -> None:
     """社員の版：エピソード（小話・ダメ出しと学び・ラボの心得）と、思い・決まった事・採らなかった案は社長だけ（「〜_小話.md」の思い・小話は社員にも出す）。
-    進み・出来た事・工事日誌だけを、内輪の言葉が混じる行を落として出す。"""
+    進み・出来た事・工事日誌は、内輪や特許の話が混じる行を落として出す。"""
     def ok(x: dict) -> bool:
         # 罠：出どころ（moto＝帳面の名前「〜主任」）まで網にかけると、主任の指示書の行が全部落ちる
-        return not NAIWA.search(json.dumps({k: v for k, v in x.items() if k != "moto"}, ensure_ascii=False))
+        bun = json.dumps({k: v for k, v in x.items() if k != "moto"}, ensure_ascii=False)
+        return not (NAIWA.search(bun) or TOKKYO.search(bun))
 
     def kokai(x: dict) -> bool:  # 社長が「社員にも」と言った話は「〜_小話.md」に書く＝社員の版にも出す
         return str(x.get("moto", "")).endswith("_小話")  # 帳面ごと社員向けに書く物なので内輪の言葉の網はかけない
     soft = []
     for h in data["soft"]:
+        if h["id"] in shachou_dake:
+            continue
         soft.append({"id": h["id"], "namae": h["namae"], "hitokoto": h["hitokoto"],
                      "omoi": [x for x in h["omoi"] if kokai(x)], "kimatta": [], "fusaiyou": [],
                      "kobanashi": [x for x in h["kobanashi"] if kokai(x)], "dameshi": [],
@@ -339,6 +404,14 @@ def shain_ban(data: dict, p: Path) -> None:
                      "houkoku": [x for x in h["houkoku"] if ok(x)],
                      "commit": [x for x in h["commit"] if ok(x)]})
     hoka = {k: v for k, v in data.get("hoka", {}).items()}
+    if "kaihatsu" in hoka:
+        hoka["kaihatsu"] = [s for s in hoka["kaihatsu"] if s.get("id") not in shachou_dake]
+    if "shoukai" in hoka:
+        hoka["shoukai"] = {k: v for k, v in hoka["shoukai"].items() if k not in shachou_dake}
+    if hoka.get("yaritai"):  # 特許の出願待ち・下書きの札は社長だけ（2026-12-06 社長・課長の頼み 1209-163459-33）
+        yr = hoka["yaritai"]
+        hoka["yaritai"] = dict(yr, fuda=[f for f in yr.get("fuda", [])
+                                        if not re.search(r"出願待ち|特許の下書き|BB-002", str(f.get("dankai", "")))])
     if "mon" in hoka:
         hoka["mon"] = {"url": hoka["mon"]["url"], "kagi": hoka["mon"]["_shain"], "dare": "shain"}
     p.write_text(json.dumps({"tsukutta": data["tsukutta"], "soft": soft, "lab_dameshi": [], "hoka": hoka},
@@ -348,33 +421,41 @@ def shain_ban(data: dict, p: Path) -> None:
 def main() -> None:
     settei = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     out_path = Path(sys.argv[2])
-    scrub: list[str] = []
+    scrub = settei.get("scrub", [])
+    rekishi = rekishi_kara(settei, scrub)
+    shachou_dake = {s["id"] for s in settei["soft"] if s.get("shachou_dake")}
+    shachou_dake.add("sonota")
+    soft = settei["soft"]
+    if rekishi.get("sonota"):
+        soft = [*soft, {"id": "sonota", "namae": "そのほかの案件",
+                        "hitokoto": "ソフトの部屋がまだ無い案件の、最近の進み"}]
     sdir = Path(settei["shijisho_dir"])
     memos = memo_kara(Path(settei["memory_dir"]), settei.get("memory_nozoku", []))
     tsukatta = set()
     soft_out = []
-    for s in settei["soft"]:
-        heya = {"id": s["id"], "namae": s["namae"], "hitokoto": s["hitokoto"],
-                "omoi": [], "kimatta": [], "fusaiyou": [], "susumi": [], "kobanashi": [],
+    for s in soft:
+        heya = {"id": s["id"], "namae": s["namae"], "hitokoto": s.get("hitokoto", ""),
+                "omoi": [], "kimatta": [], "fusaiyou": [],
+                "susumi": rekishi.get(s["id"], []), "kobanashi": [],
                 "houkoku": [], "commit": [], "dameshi": []}
-        for f in s["shijisho"]:
+        for f in s.get("shijisho", []):
             got = shijisho_kara(sdir / f, scrub)
             for k, v in got.items():
                 heya[k].extend(v)
-        for d in s["houkoku"]:
+        for d in s.get("houkoku", []):
             heya["houkoku"].extend(houkoku_kara(Path(d), scrub))
-        for g in s["git"]:
+        for g in s.get("git", []):
             heya["commit"].extend(git_kara(Path(g), scrub))
         for mm in memos:
-            if any(k.lower() in mm["_zen"].lower() for k in s["kotoba"]):
+            if any(k.lower() in mm["_zen"].lower() for k in s.get("kotoba", [])):
                 heya["dameshi"].append({k: v for k, v in mm.items() if k != "_zen"})
                 tsukatta.add(mm["namae"])
         for k in ("susumi", "houkoku", "commit", "kobanashi", "kimatta"):
             heya[k].sort(key=lambda x: x.get("hi", ""), reverse=True)
         for k in heya:
             if isinstance(heya[k], list):
-                heya[k] = seiri(heya[k])
-        heya["susumi"] = heya["susumi"][:60]
+                heya[k] = seiri(heya[k], hi_mo=k == "susumi" and s["id"] in rekishi)
+        heya["susumi"] = heya["susumi"][:300]
         heya["kobanashi"] = heya["kobanashi"][:40]
         heya["kimatta"] = heya["kimatta"][:80]
         soft_out.append(heya)
@@ -391,7 +472,7 @@ def main() -> None:
         m = shachou["hoka"]["mon"]
         shachou["hoka"]["mon"] = {"url": m["url"], "kagi": m["_shachou"], "dare": "shachou"}
     out_path.write_text(json.dumps(shachou, ensure_ascii=False, indent=1), encoding="utf-8")
-    shain_ban(data, out_path.with_name(out_path.stem + "_shain.json"))
+    shain_ban(data, out_path.with_name(out_path.stem + "_shain.json"), shachou_dake)
     kazu = {h["namae"]: {k: len(h[k]) for k in ("omoi", "kimatta", "fusaiyou", "susumi", "kobanashi", "houkoku", "commit", "dameshi")} for h in soft_out}
     print(json.dumps({"lab_dameshi": len(lab), **kazu}, ensure_ascii=False))
 

@@ -144,20 +144,23 @@ def matome(exe: str | None, datas: list, cache: dict, cache_p: Path) -> None:
         h["susumi_matome"] = [dict(json.loads(cache[k]), hi=hi, kazu=n) for hi, k, n in kumi if k in cache]
 
 
+def koumoku(d: dict):
+    """一つずつ言い直す欄。仕事の歴は原文のまま日ごとのまとめに渡す。"""
+    for h in d["soft"]:
+        for k, rans in RAN.items():
+            for x in h.get(k, []):
+                if x.get("moto") != "仕事の歴":
+                    yield x, rans
+    for x in d.get("lab_dameshi", []):
+        yield x, RAN["dameshi"]
+
+
 def main() -> int:
     naisho = Path(sys.argv[1])
     files = [Path(a) for a in sys.argv[2:]]
     cache_p = naisho / "yaku_cache.json"
     cache: dict[str, str] = json.loads(cache_p.read_text(encoding="utf-8")) if cache_p.exists() else {}
     datas = [json.loads(f.read_text(encoding="utf-8")) for f in files]
-
-    def koumoku(d):
-        for h in d["soft"]:
-            for k, rans in RAN.items():
-                for x in h.get(k, []):
-                    yield x, rans
-        for x in d.get("lab_dameshi", []):
-            yield x, RAN["dameshi"]
 
     mada: dict[str, str] = {}
     for d in datas:
