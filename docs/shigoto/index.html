@@ -53,7 +53,7 @@
   <!-- 入口：コーナーの一覧 -->
   <div id="iriguchi">
     <button class="corner" data-go="douga">🎬 動画翻訳<small>電話メモ・見積りのページを送る</small></button>
-    <button class="corner" data-go="heya">💬 主任と話す<small>この画面のまま、主任の会話に書き込めます</small></button>
+    <a class="corner" href="intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end" style="text-decoration:none">💬 主任と話す<small>Claude アプリを開く（チャットの調子が悪い時用）</small></a>
     <button class="corner mada" disabled>＋ ほかのコーナー<small>これから足します</small></button>
   </div>
 
@@ -108,6 +108,14 @@
       </section>
     </form>
 
+    <section>
+      <h2>主任とのチャット</h2>
+      <iframe id="heya_waku" title="主任とのチャット" style="width:100%;height:70vh;border:0;border-radius:10px;background:#fff" hidden></iframe>
+      <div id="heya_nashi" hidden>
+        <p class="note">まだつながっていません。私用メールの「【KAI 仕事】主任と話すボタンをつなぐ（1回だけ）」の中のリンクを、このスマホで1回押してください。</p>
+      </div>
+    </section>
+
     <section id="mitsu_sec" hidden>
       <h2>見積りの文（このまま送れます）</h2>
       <p class="note">送った中身から自動で作りました。直したい所はここで直してから送ってください。</p>
@@ -123,20 +131,11 @@
       <h2>お客様に送る</h2>
       <button class="big sub" id="share_mitsu" type="button">見積りのページを送る</button>
       <button class="big sub" id="share_mihon" type="button">見本の動画を送る</button>
-      <button class="big sub" type="button" data-go="heya">💬 主任と話す</button>
+      <a class="big sub" href="intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end" style="display:block;text-align:center;text-decoration:none">💬 主任と話す（Claude アプリ）</a>
       <p class="note">LINE・メール・SMS など、送る先を選べます。</p>
     </section>
   </div>
 
-  <!-- 主任と話す：社員ページの主任の部屋を、この画面の中に出す -->
-  <div id="heya" hidden>
-    <iframe id="heya_waku" title="主任の部屋" style="width:100%;height:calc(100vh - 90px);border:0;border-radius:12px;background:#fff" hidden></iframe>
-    <section id="heya_nashi" hidden>
-      <h2>まだつながっていません</h2>
-      <p>私用メールの「【KAI 仕事】主任と話すボタンをつなぐ（1回だけ）」の中のリンクを、このスマホで1回押してください。</p>
-      <a class="big sub" href="intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end" style="display:block;text-align:center;text-decoration:none">今は Claude アプリで話す</a>
-    </section>
-  </div>
 </main>
 <script>
 (function () {
@@ -148,26 +147,24 @@
   // 主任の部屋（社員ページの社長用・この会話そのもの）につなぐ。初回だけメールの特別なリンクで開くと、このスマホに覚える（鍵はページの外へ出さない）。
   if (location.hash.indexOf("#kagi=") === 0) {
     try { localStorage.setItem("heya_url", decodeURIComponent(location.hash.slice(6))); } catch (e) {}
-    history.replaceState(null, "", location.pathname + "#heya");
-    alert("主任の部屋をつなぎました。「主任と話す」で、この画面のまま主任の会話に書き込めます。");
+    history.replaceState(null, "", location.pathname + "#douga");
+    alert("主任とのチャットをつなぎました。動画翻訳の「主任へ送る」の下に出ます。");
   }
   var HEYA = "";
   try { HEYA = localStorage.getItem("heya_url") || ""; } catch (e) {}
-  if (location.hash === "#douga" || location.hash === "#heya") { var g0 = location.hash.slice(1); history.replaceState({ g: g0 }, ""); miseru(g0); }
+  if (location.hash === "#douga") { var g0 = location.hash.slice(1); history.replaceState({ g: g0 }, ""); miseru(g0); }
 
   // 画面の切り替え（戻るボタン・スマホの戻るにも対応）
   function miseru(naka) {
     $("iriguchi").hidden = !!naka;
     $("douga").hidden = naka !== "douga";
-    $("heya").hidden = naka !== "heya";
     $("modoru").hidden = !naka;
-    $("midashi").textContent = naka === "douga" ? "動画翻訳" : naka === "heya" ? "主任と話す" : "KAI 仕事";
-    if (naka === "heya") {
+    $("midashi").textContent = naka === "douga" ? "動画翻訳" : "KAI 仕事";
+    if (naka === "douga") {
       var ok = /^https:\/\/shain\.kailab\.co\.jp\//.test(HEYA);
       $("heya_waku").hidden = !ok; $("heya_nashi").hidden = ok;
       if (ok && !$("heya_waku").src) $("heya_waku").src = HEYA;
-      document.querySelector("main").style.paddingBottom = ok ? "0" : "";
-    } else { document.querySelector("main").style.paddingBottom = ""; }
+    }
     window.scrollTo(0, 0);
   }
   document.querySelectorAll("[data-go]").forEach(function (b) {
