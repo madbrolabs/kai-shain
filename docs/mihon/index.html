@@ -25,6 +25,8 @@
   <video class="mihon" src="mihon_mazeru.mp4" controls playsinline preload="metadata"></video>
   <p class="note">ベトナム語・中国語・ネパール語と、数行ごとに言葉が切り替わります。右上の印が、いま何語かを表します。下の大きい字が訳、上の小さい字は元の日本語です。素材の映像は見本用の物です。</p>
 
+  <p style="margin:16px 0 0"><a id="mitsu_link" href="mitsumori.html" style="display:inline-block;padding:12px 24px;background:#1a5fb4;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold">お見積り・お申し込みはこちら（その場で目安が出ます）</a></p>
+
   <section>
     <h2>お返しする物</h2>
     <ul>
@@ -63,6 +65,7 @@
   var KUCHI = "https://script.google.com/macros/s/AKfycbxsFr2CMFCFNEuAflW1Ud1Ie48KO7OGLJlWLrpTqNV28lnJzK8EXo0xsNKaCC8i7S8_/exec";
   var k = (new URLSearchParams(location.search).get("k") || "").replace(/[^0-9A-Za-z]/g, "").slice(0, 12);
   if (!k) return;
+  document.getElementById("mitsu_link").href = "mitsumori.html?k=" + encodeURIComponent(k);
   var sumi = {};
   function okuru(ev) {
     if (sumi[ev]) return;

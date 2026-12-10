@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>お見積り・お申し込み：安全の動画・書類の翻訳｜KAI Lab</title>
+<style>
+  body { margin: 0; font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; background: #f6f7f9; color: #1d2433; line-height: 1.7; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  .sub { color: #5b6475; margin: 0 0 16px; }
+  section { background: #fff; border-radius: 10px; padding: 16px 20px; margin-top: 16px; }
+  h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  label { display: block; margin: 12px 0 4px; font-weight: bold; }
+  .hissu { color: #c0392b; font-size: .85rem; margin-left: 4px; }
+  input[type=text], input[type=email], input[type=tel], input[type=number], textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; font-size: 1rem; border: 1px solid #c8ccd4; border-radius: 6px; font-family: inherit; }
+  input[type=number] { width: 8em; }
+  textarea { min-height: 90px; }
+  .gengo label { display: inline-block; font-weight: normal; margin: 4px 14px 4px 0; }
+  .meyasu { font-size: 1.25rem; font-weight: bold; color: #1a5fb4; }
+  .note { font-size: .9rem; color: #5b6475; }
+  button { margin-top: 16px; padding: 12px 28px; font-size: 1.05rem; background: #1a5fb4; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
+  button:disabled { background: #8aa4c8; cursor: default; }
+  .hp { position: absolute; left: -9999px; }
+  #kekka { margin-top: 12px; font-weight: bold; }
+  footer { margin-top: 24px; font-size: .9rem; color: #5b6475; }
+</style>
+</head>
+<body>
+<main>
+  <h1>お見積り・お申し込み</h1>
+  <p class="sub">作業や安全の動画・書類を、働く方の言葉に訳してお返しします。下に入れていただくと、その場で目安の金額が出ます。送っていただくと、正式なお見積りをメールでお送りします。お急ぎの方は お電話 080-2913-7935 でも承ります。</p>
+  <p class="note"><a href="./" id="mihon_link">見本の動画（3分半）はこちら</a></p>
+
+  <form id="f">
+    <section>
+      <h2>動画</h2>
+      <label for="honsuu">動画の本数</label>
+      <input type="number" id="honsuu" name="honsuu" min="0" max="999" value="1">
+      <label for="nagasa">1本の長さの目安（分）</label>
+      <input type="number" id="nagasa" name="nagasa" min="0" max="600" step="0.5" value="5">
+      <label>訳す言葉（いくつでも）</label>
+      <div class="gengo" id="gengo">
+        <label><input type="checkbox" value="ベトナム語"> ベトナム語</label>
+        <label><input type="checkbox" value="中国語"> 中国語</label>
+        <label><input type="checkbox" value="ネパール語"> ネパール語</label>
+        <label><input type="checkbox" value="インドネシア語"> インドネシア語</label>
+        <label><input type="checkbox" value="ミャンマー語"> ミャンマー語</label>
+        <label><input type="checkbox" value="フィリピン語"> フィリピン語</label>
+        <label><input type="checkbox" value="英語"> 英語</label>
+      </div>
+      <input type="text" id="gengo_hoka" placeholder="ほかの言葉（例：クメール語）">
+    </section>
+
+    <section>
+      <h2>書類（あれば）</h2>
+      <label for="shorui">A4の枚数</label>
+      <input type="number" id="shorui" name="shorui" min="0" max="9999" value="0">
+    </section>
+
+    <section>
+      <h2>目安の金額（税込）</h2>
+      <div class="meyasu" id="meyasu">—</div>
+      <p class="note">動画は5分まで1言語 9,800円、5分を超えた分は1分 1,980円。同じ動画・書類の2言語目からは半額。書類はA4 1枚 1,500円。正式な金額はメールでお送りするお見積りでお伝えします。</p>
+    </section>
+
+    <section>
+      <h2>ご連絡先</h2>
+      <label for="kaisha">会社名<span class="hissu">必須</span></label>
+      <input type="text" id="kaisha" name="kaisha" required autocomplete="organization">
+      <label for="tantou">ご担当者名</label>
+      <input type="text" id="tantou" name="tantou" autocomplete="name">
+      <label for="mail">メール<span class="hissu">必須</span></label>
+      <input type="email" id="mail" name="mail" required autocomplete="email">
+      <label for="denwa">電話</label>
+      <input type="tel" id="denwa" name="denwa" autocomplete="tel">
+      <label for="shoukai">ご紹介元（あれば）</label>
+      <input type="text" id="shoukai" name="shoukai" placeholder="例：○○協同組合">
+      <label for="shitsumon">ご質問・ご要望</label>
+      <textarea id="shitsumon" name="shitsumon"></textarea>
+      <input type="text" name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="note">会社の社内教育用のご注文に限ります（個人・個人事業主の方からのご注文は今はお受けしていません）。いただいた内容は、お見積りとご連絡にだけ使います。</p>
+      <button type="submit" id="okuru">見積りを頼む</button>
+      <div id="kekka"></div>
+    </section>
+  </form>
+
+  <footer>合同会社KAI Lab（カイラボ　加藤AI研究所）大阪府岸和田市　代表社員 加藤　電話 080-2913-7935　メール partners@kai-lab.jp　<a href="https://kailab.co.jp/">ホームページ</a></footer>
+</main>
+<script>
+(function () {
+  var KUCHI = "https://script.google.com/macros/s/AKfycbxsFr2CMFCFNEuAflW1Ud1Ie48KO7OGLJlWLrpTqNV28lnJzK8EXo0xsNKaCC8i7S8_/exec";
+  var k = (new URLSearchParams(location.search).get("k") || "").replace(/[^0-9A-Za-z]/g, "").slice(0, 12);
+  if (k) document.getElementById("mihon_link").href = "./?k=" + encodeURIComponent(k);
+  var $ = function (id) { return document.getElementById(id); };
+  function gengo() {
+    var a = [];
+    Array.prototype.forEach.call(document.querySelectorAll("#gengo input:checked"), function (c) { a.push(c.value); });
+    var h = $("gengo_hoka").value.trim();
+    if (h) a.push(h);
+    return a;
+  }
+  function yen(n) { return n.toLocaleString("ja-JP") + "円"; }
+  function keisan() {
+    var hon = Math.max(0, Math.floor(+$("honsuu").value || 0));
+    var fun = Math.max(0, +$("nagasa").value || 0);
+    var sho = Math.max(0, Math.floor(+$("shorui").value || 0));
+    var n = gengo().length;
+    if (!n) { $("meyasu").textContent = "言葉を選ぶと出ます"; return ""; }
+    var bai = 1 + 0.5 * (n - 1);
+    var ippon = 9800 + Math.max(0, Math.ceil(fun - 5)) * 1980;
+    var gaku = Math.round(hon * ippon * bai + sho * 1500 * bai);
+    var t = "約 " + yen(gaku);
+    $("meyasu").textContent = t + "（" + n + "言語）";
+    return t;
+  }
+  document.addEventListener("input", keisan);
+  document.addEventListener("change", keisan);
+  keisan();
+  $("f").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var b = $("okuru");
+    b.disabled = true;
+    $("kekka").textContent = "送っています…";
+    var fd = new URLSearchParams();
+    ["kaisha", "tantou", "mail", "denwa", "honsuu", "nagasa", "shorui", "shoukai", "shitsumon"].forEach(function (id) { fd.append(id, $(id).value); });
+    fd.append("hp", document.querySelector("input[name=hp]").value);
+    fd.append("gengo", gengo().join("、"));
+    fd.append("meyasu", keisan());
+    fd.append("k", k);
+    fetch(KUCHI, { method: "POST", mode: "no-cors", body: fd }).then(function () {
+      $("kekka").textContent = "ありがとうございます。受け付けました。正式なお見積りを、メールでお送りします。";
+      $("f").reset(); keisan();
+    }).catch(function () {
+      $("kekka").textContent = "うまく送れませんでした。お手数ですが partners@kai-lab.jp か 080-2913-7935 へご連絡ください。";
+      b.disabled = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
