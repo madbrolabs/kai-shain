@@ -53,7 +53,7 @@
   <!-- 入口：コーナーの一覧 -->
   <div id="iriguchi">
     <button class="corner" data-go="douga">🎬 動画翻訳<small>電話メモ・見積りのページを送る</small></button>
-    <a class="corner" id="claude_ake" href="intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end" style="text-decoration:none">💬 主任と話す<small>Claude アプリを開く（前に見ていた主任の会話に戻ります）</small></a>
+    <a class="corner heya_ake" id="claude_ake" href="intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end" style="text-decoration:none">💬 主任と話す<small id="heya_setsumei">Claude アプリを開く（前に見ていた主任の会話に戻ります）</small></a>
     <button class="corner mada" disabled>＋ ほかのコーナー<small>これから足します</small></button>
   </div>
 
@@ -123,7 +123,7 @@
       <h2>お客様に送る</h2>
       <button class="big sub" id="share_mitsu" type="button">見積りのページを送る</button>
       <button class="big sub" id="share_mihon" type="button">見本の動画を送る</button>
-      <a class="big sub" href="intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end" style="text-align:center;text-decoration:none;box-sizing:border-box">💬 主任と話す（Claude アプリ）</a>
+      <a class="big sub heya_ake" href="intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end" style="text-align:center;text-decoration:none;box-sizing:border-box">💬 主任と話す</a>
       <p class="note">LINE・メール・SMS など、送る先を選べます。</p>
     </section>
   </div>
@@ -135,6 +135,19 @@
   var MITSU = "https://kailab.co.jp/mihon/mitsumori.html";
   var MIHON = "https://kailab.co.jp/mihon/";
   var $ = function (id) { return document.getElementById(id); };
+
+  // 主任の部屋（社員ページの社長用・この会話そのもの）につなぐ。初回だけメールの特別なリンクで開くと、このスマホに覚える（鍵はページの外へ出さない）。
+  if (location.hash.indexOf("#kagi=") === 0) {
+    try { localStorage.setItem("heya_url", decodeURIComponent(location.hash.slice(6))); } catch (e) {}
+    history.replaceState(null, "", location.pathname);
+    alert("主任の部屋をつなぎました。「主任と話す」で、この会話にすぐ書き込めます。");
+  }
+  var HEYA = "";
+  try { HEYA = localStorage.getItem("heya_url") || ""; } catch (e) {}
+  if (/^https:\/\/shain\.kailab\.co\.jp\//.test(HEYA)) {
+    document.querySelectorAll(".heya_ake").forEach(function (a) { a.href = HEYA; });
+    if ($("heya_setsumei")) $("heya_setsumei").textContent = "主任の部屋を開く（この会話にそのまま書き込めて、返事も出ます）";
+  }
 
   // 画面の切り替え（戻るボタン・スマホの戻るにも対応）
   function miseru(naka) {
