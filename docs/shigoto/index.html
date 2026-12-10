@@ -107,6 +107,17 @@
       </section>
     </form>
 
+    <section id="mitsu_sec" hidden>
+      <h2>見積りの文（このまま送れます）</h2>
+      <p class="note">送った中身から自動で作りました。直したい所はここで直してから送ってください。</p>
+      <label for="mitsu_kenmei">件名</label>
+      <input id="mitsu_kenmei">
+      <label for="mitsu_hon">本文</label>
+      <textarea id="mitsu_hon" style="min-height:360px"></textarea>
+      <button class="big" id="mitsu_mail" type="button">メールで送る</button>
+      <button class="big sub" id="mitsu_utsusu" type="button">本文を写す</button>
+    </section>
+
     <section>
       <h2>お客様に送る</h2>
       <button class="big sub" id="share_mitsu" type="button">見積りのページを送る</button>
@@ -178,14 +189,79 @@
     fd.append("k", "denwa");
     // 主任のメール欄が空でも送れるように（受付側はメール必須なので印を入れる）
     if (!$("mail").value.trim()) fd.set("mail", "（電話で未確認）");
+    var mitsu = mitsumoriBun();
     fetch(KUCHI, { method: "POST", mode: "no-cors", body: fd }).then(function () {
-      $("kekka").textContent = "主任へ送りました。見積りの下書きができたら知らせます。";
+      $("kekka").textContent = "送りました（主任にも届きます）。下に見積りの文ができました。";
+      $("mitsu_kenmei").value = mitsu.kenmei;
+      $("mitsu_hon").value = mitsu.hon;
+      $("mitsu_sec").dataset.to = mitsu.to;
+      $("mitsu_sec").hidden = false;
+      setTimeout(function () { $("mitsu_sec").scrollIntoView({ behavior: "smooth" }); }, 100);
       $("f").reset(); keisan();
       b.disabled = false;
     }).catch(function () {
       $("kekka").textContent = "送れませんでした。電波を確かめて、もう一度押してください。";
       b.disabled = false;
     });
+  });
+
+  function en(n) { return n.toLocaleString("ja-JP") + "円"; }
+  function mitsumoriBun() {
+    var kaisha = $("kaisha").value.trim(), tantou = $("tantou").value.trim();
+    var hon = Math.max(0, Math.floor(+$("honsuu").value || 0));
+    var fun = Math.max(0, +$("nagasa").value || 0);
+    var sho = Math.max(0, Math.floor(+$("shorui").value || 0));
+    var gg = gengo();
+    var ippon = 9800 + Math.max(0, Math.ceil(fun - 5)) * 1980;
+    var gyou = [], goukei = 0;
+    gg.forEach(function (g, i) {
+      var tan = i === 0 ? ippon : Math.round(ippon / 2);
+      if (hon > 0) {
+        gyou.push("・動画 " + g + (i ? "（2言語目から半額）" : "") + "：" + en(tan) + " × " + hon + "本 ＝ " + en(tan * hon));
+        goukei += tan * hon;
+      }
+      if (sho > 0) {
+        var t2 = i === 0 ? 1500 : 750;
+        gyou.push("・書類 A4 " + g + (i ? "（2言語目から半額）" : "") + "：" + en(t2) + " × " + sho + "枚 ＝ " + en(t2 * sho));
+        goukei += t2 * sho;
+      }
+    });
+    var naiyou = [];
+    if (hon > 0) naiyou.push("動画 " + hon + "本（1本 約" + fun + "分）");
+    if (sho > 0) naiyou.push("書類 A4 " + sho + "枚");
+    var bun = [
+      kaisha, (tantou ? tantou + " 様" : "ご担当者 様"), "",
+      "お電話ありがとうございました。合同会社KAI Lab（カイラボ）の加藤です。",
+      "ご依頼の内容で、お見積りをお送りします。", "",
+      "■ ご依頼の内容",
+      "・" + (naiyou.join("・") || "（内容）"),
+      "・訳す言葉：" + (gg.join("、") || "（言葉）"), "",
+      "■ お見積り（税込）"
+    ].concat(gyou.length ? gyou : ["・（内容が決まり次第お出しします）"]).concat([
+      "合計：" + en(goukei),
+      (fun > 5 ? "（5分を超えた分は1分 1,980円で計算しています）" : ""), "",
+      "■ この後の流れ",
+      "1. このお見積りでよろしければ、このメールにご返信ください。",
+      "2. 先払いの請求書をお送りします（銀行振込・振込手数料はご負担をお願いします）。",
+      "3. ご入金を確かめましたら、動画・書類の送り方をご案内します。",
+      "4. 受け取ってから3営業日ほどで、字幕と声を付けた動画と、日本語と訳を並べた表をお返しします。直しは2回まで無料です。", "",
+      "お見積りの有効期限：本日から30日",
+      "見本（3分半）：" + MIHON, "",
+      "ご不明な点は、このメールか下の電話までお気軽にどうぞ。", "",
+      "合同会社KAI Lab（カイラボ　加藤AI研究所）",
+      "代表社員　加藤 広之",
+      "電話：080-2913-7935",
+      "メール：partners@kai-lab.jp"
+    ]).filter(function (x, i, a) { return !(x === "" && a[i - 1] === ""); });
+    var to = $("mail").value.trim();
+    return { kenmei: "【お見積り】" + (naiyou.join("・") || "翻訳") + "の翻訳（" + (gg.join("・") || "") + "）｜合同会社KAI Lab", hon: bun.join("\n"), to: /@/.test(to) ? to : "" };
+  }
+  $("mitsu_mail").addEventListener("click", function () {
+    location.href = "mailto:" + encodeURIComponent($("mitsu_sec").dataset.to || "") +
+      "?subject=" + encodeURIComponent($("mitsu_kenmei").value) + "&body=" + encodeURIComponent($("mitsu_hon").value);
+  });
+  $("mitsu_utsusu").addEventListener("click", function () {
+    navigator.clipboard.writeText($("mitsu_hon").value).then(function () { $("mitsu_utsusu").textContent = "写しました"; });
   });
 
   function okuru(url, title, text) {
