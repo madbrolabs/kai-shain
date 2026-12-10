@@ -110,9 +110,13 @@
 
     <section>
       <h2>主任とのチャット</h2>
-      <div id="hitokoto" style="display:none;gap:8px;margin-bottom:8px">
+      <div id="hitokoto" style="display:none;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
         <button class="big" type="button" data-hito="入れたぞ（電話メモを主任へ送った。表を見て）" style="flex:1">入れたぞ</button>
         <button class="big sub" type="button" data-hito="見て" style="flex:1">見て</button>
+        <button class="big sub" type="button" id="tenpu_fairu">📎 ファイル</button>
+        <button class="big sub" type="button" id="tenpu_camera">📷 カメラ</button>
+        <input type="file" id="tenpu_in_fairu" multiple hidden>
+        <input type="file" id="tenpu_in_camera" accept="image/*" capture="environment" hidden>
       </div>
       <p class="note" id="hitokoto_kekka"></p>
       <iframe id="heya_waku" title="主任とのチャット" style="width:100%;height:70vh;border:0;border-radius:10px;background:#fff" hidden></iframe>
@@ -157,18 +161,81 @@
   }
   var HEYA = "";
   try { HEYA = localStorage.getItem("heya_url") || ""; } catch (e) {}
+  // 添付の鍵：初回だけメールの特別なリンク（#tenpu=…）で、このスマホに覚える
+  if (location.hash.indexOf("#tenpu=") === 0) {
+    try { localStorage.setItem("tenpu_kagi", decodeURIComponent(location.hash.slice(7))); } catch (e) {}
+    history.replaceState(null, "", location.pathname + "#douga");
+    alert("📎・📷 の送り先をつなぎました。");
+  }
+  function heyaKuchi() { return HEYA.match(/^(https:\/\/shain\.kailab\.co\.jp\/kamei\/[^\/#]+\/)#\/h\/([^\/]+)/); }
+  function heyaNiKaku(text) {
+    var m = heyaKuchi();
+    if (!m) return Promise.reject();
+    return fetch(m[1] + "api/heya/" + m[2] + "/kaku", { method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ text: text }) })
+      .then(function () { setTimeout(function () { $("heya_waku").src = m[1] + "?t=" + Date.now() + "#/h/" + m[2]; }, 1500); });
+  }
+  // 📎・📷：写真は長い辺 2400 に縮めてから送る（速く・軽く）。それ以外はそのまま（25MB まで）
+  function chijimeru(f) {
+    return new Promise(function (ok) {
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size < 1500000) return ok(f);
+      var img = new Image(), u = URL.createObjectURL(f);
+      img.onload = function () {
+        var r = Math.min(1, 2400 / Math.max(img.width, img.height));
+        var c = document.createElement("canvas"); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        c.toBlob(function (b) { ok(b ? new File([b], f.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : f); }, "image/jpeg", 0.88);
+      };
+      img.onerror = function () { ok(f); };
+      img.src = u;
+    });
+  }
+  function base64(f) {
+    return new Promise(function (ok, ng) {
+      var r = new FileReader();
+      r.onload = function () { ok(String(r.result).split(",")[1] || ""); };
+      r.onerror = ng; r.readAsDataURL(f);
+    });
+  }
+  function tenpuSuru(files) {
+    var kagi = ""; try { kagi = localStorage.getItem("tenpu_kagi") || ""; } catch (e) {}
+    if (!kagi) { $("hitokoto_kekka").textContent = "📎・📷 はまだつながっていません。私用メールの「📎・📷 をつなぐ」のリンクを押してください"; return; }
+    files = Array.prototype.slice.call(files || []);
+    if (!files.length) return;
+    var deta = [], dame = [], i = 0;
+    function tsugi() {
+      if (i >= files.length) {
+        $("hitokoto_kekka").textContent = (deta.length ? deta.length + "件送りました" : "") + (dame.length ? "（送れなかった物：" + dame.join("、") + "）" : "");
+        if (deta.length) heyaNiKaku("📎 添付を送った（" + deta.length + "件）：" + deta.join("、") + "　見て").catch(function () {});
+        return;
+      }
+      var f0 = files[i++];
+      $("hitokoto_kekka").textContent = "送っています… " + i + "/" + files.length + "（" + f0.name + "）";
+      chijimeru(f0).then(function (f) {
+        if (f.size > 25 * 1024 * 1024) throw new Error("大きすぎ");
+        return base64(f).then(function (d) {
+          return fetch(KUCHI, { method: "POST", headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify({ kagi: kagi, namae: f.name || "shashin.jpg", shurui: f.type || "application/octet-stream", data: d }) });
+        });
+      }).then(function (r) { return r.json(); })
+        .then(function (o) { if (o && o.ok) deta.push(f0.name); else dame.push(f0.name); })
+        .catch(function () { dame.push(f0.name); })
+        .then(tsugi);
+    }
+    tsugi();
+  }
+  $("tenpu_fairu").addEventListener("click", function () { $("tenpu_in_fairu").click(); });
+  $("tenpu_camera").addEventListener("click", function () { $("tenpu_in_camera").click(); });
+  ["tenpu_in_fairu", "tenpu_in_camera"].forEach(function (id) {
+    $(id).addEventListener("change", function () { tenpuSuru(this.files); this.value = ""; });
+  });
   // 「入れたぞ」「見て」＝押すだけで主任の部屋へ一言を書く（社員ページの書き込みの口へ直に送る）
   document.querySelectorAll("[data-hito]").forEach(function (b) {
     b.addEventListener("click", function () {
-      var m = HEYA.match(/^(https:\/\/shain\.kailab\.co\.jp\/kamei\/[^\/#]+\/)#\/h\/([^\/]+)/);
-      if (!m) { $("hitokoto_kekka").textContent = "つながっていません"; return; }
+      if (!heyaKuchi()) { $("hitokoto_kekka").textContent = "つながっていません"; return; }
       b.disabled = true; $("hitokoto_kekka").textContent = "送っています…";
-      fetch(m[1] + "api/heya/" + m[2] + "/kaku", { method: "POST", mode: "no-cors",
-        headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ text: b.dataset.hito }) })
-        .then(function () {
-          $("hitokoto_kekka").textContent = "「" + b.textContent + "」を送りました";
-          setTimeout(function () { $("heya_waku").src = m[1] + "?t=" + Date.now() + "#/h/" + m[2]; }, 1500);
-        })
+      heyaNiKaku(b.dataset.hito)
+        .then(function () { $("hitokoto_kekka").textContent = "「" + b.textContent + "」を送りました"; })
         .catch(function () { $("hitokoto_kekka").textContent = "送れませんでした。下のチャットに直接書いてください"; })
         .then(function () { setTimeout(function () { b.disabled = false; }, 3000); });
     });
@@ -183,7 +250,7 @@
     $("midashi").textContent = naka === "douga" ? "動画翻訳" : "KAI 仕事";
     if (naka === "douga") {
       var ok = /^https:\/\/shain\.kailab\.co\.jp\//.test(HEYA);
-      $("heya_waku").hidden = !ok; $("heya_nashi").hidden = ok; $("hitokoto").style.display = ok ? "flex" : "none";
+      $("heya_waku").hidden = !ok; $("heya_nashi").hidden = ok; $("hitokoto").style.display = ok ? "grid" : "none";
       if (ok && !$("heya_waku").src) $("heya_waku").src = HEYA;
     }
     window.scrollTo(0, 0);
