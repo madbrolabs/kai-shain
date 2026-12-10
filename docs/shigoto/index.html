@@ -110,6 +110,11 @@
 
     <section>
       <h2>主任とのチャット</h2>
+      <div id="hitokoto" style="display:none;gap:8px;margin-bottom:8px">
+        <button class="big" type="button" data-hito="入れたぞ（電話メモを主任へ送った。表を見て）" style="flex:1">入れたぞ</button>
+        <button class="big sub" type="button" data-hito="見て" style="flex:1">見て</button>
+      </div>
+      <p class="note" id="hitokoto_kekka"></p>
       <iframe id="heya_waku" title="主任とのチャット" style="width:100%;height:70vh;border:0;border-radius:10px;background:#fff" hidden></iframe>
       <div id="heya_nashi" hidden>
         <p class="note">まだつながっていません。私用メールの「【KAI 仕事】主任と話すボタンをつなぐ（1回だけ）」の中のリンクを、このスマホで1回押してください。</p>
@@ -152,6 +157,22 @@
   }
   var HEYA = "";
   try { HEYA = localStorage.getItem("heya_url") || ""; } catch (e) {}
+  // 「入れたぞ」「見て」＝押すだけで主任の部屋へ一言を書く（社員ページの書き込みの口へ直に送る）
+  document.querySelectorAll("[data-hito]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var m = HEYA.match(/^(https:\/\/shain\.kailab\.co\.jp\/kamei\/[^\/#]+\/)#\/h\/([^\/]+)/);
+      if (!m) { $("hitokoto_kekka").textContent = "つながっていません"; return; }
+      b.disabled = true; $("hitokoto_kekka").textContent = "送っています…";
+      fetch(m[1] + "api/heya/" + m[2] + "/kaku", { method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ text: b.dataset.hito }) })
+        .then(function () {
+          $("hitokoto_kekka").textContent = "「" + b.textContent + "」を送りました";
+          setTimeout(function () { $("heya_waku").src = m[1] + "?t=" + Date.now() + "#/h/" + m[2]; }, 1500);
+        })
+        .catch(function () { $("hitokoto_kekka").textContent = "送れませんでした。下のチャットに直接書いてください"; })
+        .then(function () { setTimeout(function () { b.disabled = false; }, 3000); });
+    });
+  });
   if (location.hash === "#douga") { var g0 = location.hash.slice(1); history.replaceState({ g: g0 }, ""); miseru(g0); }
 
   // 画面の切り替え（戻るボタン・スマホの戻るにも対応）
@@ -162,7 +183,7 @@
     $("midashi").textContent = naka === "douga" ? "動画翻訳" : "KAI 仕事";
     if (naka === "douga") {
       var ok = /^https:\/\/shain\.kailab\.co\.jp\//.test(HEYA);
-      $("heya_waku").hidden = !ok; $("heya_nashi").hidden = ok;
+      $("heya_waku").hidden = !ok; $("heya_nashi").hidden = ok; $("hitokoto").style.display = ok ? "flex" : "none";
       if (ok && !$("heya_waku").src) $("heya_waku").src = HEYA;
     }
     window.scrollTo(0, 0);
