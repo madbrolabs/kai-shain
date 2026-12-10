@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /shiryou/
+Disallow: /mihon/
