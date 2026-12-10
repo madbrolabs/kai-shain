@@ -53,6 +53,7 @@
   <!-- 入口：コーナーの一覧 -->
   <div id="iriguchi">
     <button class="corner" data-go="douga">🎬 動画翻訳<small>電話メモ・見積りのページを送る</small></button>
+    <a class="corner" id="claude_ake" href="intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end" style="text-decoration:none">💬 主任と話す<small>Claude アプリを開く（前に見ていた主任の会話に戻ります）</small></a>
     <button class="corner mada" disabled>＋ ほかのコーナー<small>これから足します</small></button>
   </div>
 
@@ -122,6 +123,7 @@
       <h2>お客様に送る</h2>
       <button class="big sub" id="share_mitsu" type="button">見積りのページを送る</button>
       <button class="big sub" id="share_mihon" type="button">見本の動画を送る</button>
+      <a class="big sub" href="intent://claude.ai/#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2F;end" style="text-align:center;text-decoration:none;box-sizing:border-box">💬 主任と話す（Claude アプリ）</a>
       <p class="note">LINE・メール・SMS など、送る先を選べます。</p>
     </section>
   </div>
