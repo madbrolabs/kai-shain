@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1a5fb4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon192.png">
+<link rel="apple-touch-icon" href="icon192.png">
+<title>KAI 仕事</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif; background: #f2f4f7; color: #1d2433; line-height: 1.6; }
+  header { background: #1a5fb4; color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; }
+  header h1 { font-size: 1.15rem; margin: 0; flex: 1; }
+  header button { background: rgba(255,255,255,.18); color: #fff; border: 0; border-radius: 8px; padding: 6px 12px; font-size: .95rem; }
+  main { max-width: 640px; margin: 0 auto; padding: 12px 12px 80px; }
+  .corner { display: block; width: 100%; text-align: left; background: #fff; border: 0; border-radius: 12px; padding: 18px 16px; margin: 10px 0; font-size: 1.1rem; font-weight: bold; color: #1d2433; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .corner small { display: block; font-weight: normal; color: #5b6475; font-size: .85rem; }
+  .corner.mada { opacity: .45; }
+  section { background: #fff; border-radius: 12px; padding: 14px 16px; margin: 12px 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  h2 { font-size: 1.02rem; margin: 0 0 6px; }
+  label { display: block; margin: 10px 0 4px; font-weight: bold; font-size: .95rem; }
+  .hissu { color: #c0392b; font-size: .8rem; margin-left: 4px; }
+  input, textarea { width: 100%; padding: 10px; font-size: 1rem; border: 1px solid #c8ccd4; border-radius: 8px; font-family: inherit; }
+  input[type=number] { width: 7em; }
+  textarea { min-height: 80px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips label { display: inline-flex; align-items: center; gap: 4px; margin: 0; font-weight: normal; background: #eef2f8; border-radius: 16px; padding: 6px 10px; }
+  .chips input { width: auto; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .row > div { flex: 1; min-width: 120px; }
+  .kiku { font-size: .9rem; color: #1d2433; background: #fff8e6; border-radius: 10px; padding: 10px 12px; margin: 0; }
+  .kiku li { margin: 2px 0; }
+  .meyasu { font-weight: bold; color: #1a5fb4; }
+  .note { font-size: .85rem; color: #5b6475; }
+  .big { display: block; width: 100%; margin-top: 14px; padding: 14px; font-size: 1.1rem; background: #1a5fb4; color: #fff; border: 0; border-radius: 10px; font-weight: bold; }
+  .big.sub { background: #fff; color: #1a5fb4; border: 2px solid #1a5fb4; }
+  .big:disabled { background: #8aa4c8; }
+  #kekka { margin-top: 10px; font-weight: bold; }
+  .hp { position: absolute; left: -9999px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <button id="modoru" hidden>‹ もどる</button>
+  <h1 id="midashi">KAI 仕事</h1>
+</header>
+<main>
+
+  <!-- 入口：コーナーの一覧 -->
+  <div id="iriguchi">
+    <button class="corner" data-go="douga">🎬 動画翻訳<small>電話メモ・見積りのページを送る</small></button>
+    <button class="corner mada" disabled>＋ ほかのコーナー<small>これから足します</small></button>
+  </div>
+
+  <!-- 動画翻訳 -->
+  <div id="douga" hidden>
+    <section>
+      <h2>電話で聞く事</h2>
+      <ul class="kiku">
+        <li>「お見積りさせていただきますので、今回の案件の内容を教えていただけますか」</li>
+        <li>会社名・お名前 → どこで知ったか（紹介元）→ 動画か書類か → 本数・長さ → どこの国の方か → いつまで → メール</li>
+        <li>値段はその場で言わない。「今日中にお見積りをメールでお送りします」</li>
+      </ul>
+    </section>
+
+    <form id="f">
+      <section>
+        <h2>電話メモ</h2>
+        <label for="kaisha">会社名・屋号<span class="hissu">必須</span></label>
+        <input id="kaisha" required autocomplete="off">
+        <div class="row">
+          <div><label for="tantou">お名前</label><input id="tantou" autocomplete="off"></div>
+          <div><label for="denwa">電話</label><input id="denwa" type="tel" autocomplete="off"></div>
+        </div>
+        <label for="mail">メール</label>
+        <input id="mail" type="email" autocomplete="off" placeholder="見積りを送る先">
+        <label for="shoukai">紹介元（どこで知ったか）</label>
+        <input id="shoukai" autocomplete="off" placeholder="例：○○協同組合／メールを見て">
+        <div class="row">
+          <div><label for="honsuu">動画の本数</label><input id="honsuu" type="number" min="0" value="1"></div>
+          <div><label for="nagasa">1本の長さ（分）</label><input id="nagasa" type="number" min="0" step="0.5" value="5"></div>
+          <div><label for="shorui">書類（A4枚）</label><input id="shorui" type="number" min="0" value="0"></div>
+        </div>
+        <label>言葉</label>
+        <div class="chips" id="gengo">
+          <label><input type="checkbox" value="ベトナム語">ベトナム</label>
+          <label><input type="checkbox" value="中国語">中国</label>
+          <label><input type="checkbox" value="ネパール語">ネパール</label>
+          <label><input type="checkbox" value="インドネシア語">インドネシア</label>
+          <label><input type="checkbox" value="ミャンマー語">ミャンマー</label>
+          <label><input type="checkbox" value="フィリピン語">フィリピン</label>
+          <label><input type="checkbox" value="英語">英語</label>
+        </div>
+        <input id="gengo_hoka" placeholder="ほかの言葉" style="margin-top:6px">
+        <label for="itsu">いつまでに</label>
+        <input id="itsu" autocomplete="off" placeholder="例：来月の安全大会まで">
+        <label for="memo">メモ</label>
+        <textarea id="memo" placeholder="気になった事・頼まれた事"></textarea>
+        <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="note">目安（社長の控え・お客様には言わない）：<span class="meyasu" id="meyasu">—</span></p>
+        <button class="big" id="okuru" type="submit">主任へ送る</button>
+        <div id="kekka"></div>
+      </section>
+    </form>
+
+    <section>
+      <h2>お客様に送る</h2>
+      <button class="big sub" id="share_mitsu" type="button">見積りのページを送る</button>
+      <button class="big sub" id="share_mihon" type="button">見本の動画を送る</button>
+      <p class="note">LINE・メール・SMS など、送る先を選べます。</p>
+    </section>
+  </div>
+
+</main>
+<script>
+(function () {
+  var KUCHI = "https://script.google.com/macros/s/AKfycbxsFr2CMFCFNEuAflW1Ud1Ie48KO7OGLJlWLrpTqNV28lnJzK8EXo0xsNKaCC8i7S8_/exec";
+  var MITSU = "https://kailab.co.jp/mihon/mitsumori.html";
+  var MIHON = "https://kailab.co.jp/mihon/";
+  var $ = function (id) { return document.getElementById(id); };
+
+  // 画面の切り替え（戻るボタン・スマホの戻るにも対応）
+  function miseru(naka) {
+    $("iriguchi").hidden = !!naka;
+    $("douga").hidden = naka !== "douga";
+    $("modoru").hidden = !naka;
+    $("midashi").textContent = naka === "douga" ? "動画翻訳" : "KAI 仕事";
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { history.pushState({ g: b.dataset.go }, ""); miseru(b.dataset.go); });
+  });
+  $("modoru").addEventListener("click", function () { history.back(); });
+  window.addEventListener("popstate", function (e) { miseru(e.state && e.state.g); });
+  if (location.hash === "#douga") { history.replaceState({ g: "douga" }, ""); miseru("douga"); }
+
+  function gengo() {
+    var a = [];
+    document.querySelectorAll("#gengo input:checked").forEach(function (c) { a.push(c.value); });
+    var h = $("gengo_hoka").value.trim();
+    if (h) a.push(h);
+    return a;
+  }
+  function keisan() {
+    var hon = Math.max(0, Math.floor(+$("honsuu").value || 0));
+    var fun = Math.max(0, +$("nagasa").value || 0);
+    var sho = Math.max(0, Math.floor(+$("shorui").value || 0));
+    var n = gengo().length;
+    if (!n) { $("meyasu").textContent = "言葉を選ぶと出ます"; return ""; }
+    var bai = 1 + 0.5 * (n - 1);
+    var gaku = Math.round(hon * (9800 + Math.max(0, Math.ceil(fun - 5)) * 1980) * bai + sho * 1500 * bai);
+    var t = "約 " + gaku.toLocaleString("ja-JP") + "円（" + n + "言語）";
+    $("meyasu").textContent = t;
+    return t;
+  }
+  document.addEventListener("input", keisan);
+  document.addEventListener("change", keisan);
+  keisan();
+
+  $("f").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var b = $("okuru");
+    b.disabled = true;
+    $("kekka").textContent = "送っています…";
+    var fd = new URLSearchParams();
+    ["kaisha", "tantou", "mail", "denwa", "honsuu", "nagasa", "shorui", "shoukai"].forEach(function (id) { fd.append(id, $(id).value); });
+    var shitsumon = [];
+    if ($("itsu").value.trim()) shitsumon.push("いつまで：" + $("itsu").value.trim());
+    if ($("memo").value.trim()) shitsumon.push("メモ：" + $("memo").value.trim());
+    fd.append("shitsumon", shitsumon.join("\n"));
+    fd.append("gengo", gengo().join("、"));
+    fd.append("meyasu", keisan());
+    fd.append("hp", $("hp").value);
+    fd.append("k", "denwa");
+    // 主任のメール欄が空でも送れるように（受付側はメール必須なので印を入れる）
+    if (!$("mail").value.trim()) fd.set("mail", "（電話で未確認）");
+    fetch(KUCHI, { method: "POST", mode: "no-cors", body: fd }).then(function () {
+      $("kekka").textContent = "主任へ送りました。見積りの下書きができたら知らせます。";
+      $("f").reset(); keisan();
+      b.disabled = false;
+    }).catch(function () {
+      $("kekka").textContent = "送れませんでした。電波を確かめて、もう一度押してください。";
+      b.disabled = false;
+    });
+  });
+
+  function okuru(url, title, text) {
+    if (navigator.share) { navigator.share({ title: title, text: text, url: url }).catch(function () {}); }
+    else { navigator.clipboard.writeText(url).then(function () { alert("URLを写しました：" + url); }); }
+  }
+  $("share_mitsu").addEventListener("click", function () {
+    okuru(MITSU, "お見積り・お申し込み", "安全の動画・書類の翻訳のお見積りは、こちらから入れていただけます（その場で目安が出ます）。");
+  });
+  $("share_mihon").addEventListener("click", function () {
+    okuru(MIHON, "見本の動画", "安全の動画に、働く方の言葉の字幕と声を付けた見本です（3分半）。");
+  });
+
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+})();
+</script>
+</body>
+</html>
