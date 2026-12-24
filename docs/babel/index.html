@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>バベル（Babel）公式版のダウンロード</title>
-<meta name="description" content="同時通訳アプリ「バベル」の公式版（Android）をダウンロードして入れる">
+<title>和製双方向翻訳道具壱式 公式版のダウンロード</title>
+<meta name="description" content="同時通訳アプリ「和製双方向翻訳道具壱式」の公式版（Android）をダウンロードして入れる">
 <link rel="icon" href="icon-192.png">
 <!-- 2026-11-29 社長「公式サイトから簡単にダウンロードしてインストールできるようにしておいてください」。
      公式版＝jp.madbro.ribaberu.koushiki（Play 版と別の名札・入れた後はアプリの中で自分で更新する）。
-     置き場＝会社の公式ホームページ https://madbrolabs.github.io/kai-shain/babel/（倉庫 madbrolabs/kai-shain の docs/babel/）。
+     置き場＝会社の公式ホームページ https://kailab.co.jp/babel/（会社の住所 kailab.co.jp・倉庫 madbrolabs/kai-shain の docs/babel/）。
      正本＝tsuuyaku の haifu/babel/index.html。babel.apk と version.json は android/build.py の出来た物（haifu/kumu.py が揃える）。 -->
 <style>
   :root { --bg: #f6f7fb; --card: #fff; --fg: #1d2230; --sub: #5b6273; --ac: #2f6bff; --ac2: #1b4fd6; --line: #e3e6ee; }
@@ -40,7 +40,7 @@
   <div class="kao">
     <img src="icon-192.png" alt="">
     <div>
-      <h1 data-ja="バベル 公式版" data-en="Babel — official version">バベル 公式版</h1>
+      <h1 data-ja="和製双方向翻訳道具壱式 公式版" data-en="Two-way Translation Tool — official version">和製双方向翻訳道具壱式 公式版</h1>
       <p class="aikotoba" data-ja="同時通訳アプリ・世界を一つに" data-en="Real-time interpreter app — one world">同時通訳アプリ・世界を一つに</p>
     </div>
   </div>
@@ -51,7 +51,7 @@
     <p class="han" id="han"></p>
     <h2 data-ja="入れ方" data-en="How to install">入れ方</h2>
     <ol id="tejun"></ol>
-    <p class="chui" data-ja="入れた後の更新は、アプリの中で「新しいバベルがあります」と出た時に押すだけです。" data-en="After installing, updates come inside the app: just tap Update when it tells you a new version is ready.">入れた後の更新は、アプリの中で「新しいバベルがあります」と出た時に押すだけです。</p>
+    <p class="chui" data-ja="入れた後の更新は、アプリの中で「新しい版があります」と出た時に押すだけです。" data-en="After installing, updates come inside the app: just tap Update when it tells you a new version is ready.">入れた後の更新は、アプリの中で「新しい版があります」と出た時に押すだけです。</p>
   </section>
 
   <!-- パソコン：スマホで読む QR -->
@@ -80,7 +80,7 @@
   var L = function (ja, e) { return en ? e : ja; };
   if (en) {
     document.documentElement.lang = 'en';
-    document.title = 'Babel — official version download';
+    document.title = 'Two-way Translation Tool — official version download';
     document.querySelectorAll('[data-en]').forEach(function (e) { e.textContent = e.getAttribute('data-en'); });
   }
   var ua = navigator.userAgent || '';
@@ -93,7 +93,7 @@
     [L('上の青いボタンを押します。', 'Tap the blue button above.')],
     [L('ダウンロードが終わったら、画面に出る知らせからファイルを開きます。', 'When the download finishes, open the file from the message on screen.')],
     [L('初めての時だけ、ブラウザからのインストールを許可するか聞かれます。設定の画面で「この提供元のアプリを許可」をオンにして戻ります。', 'The first time only, Android asks whether to allow installs from your browser. Turn on permission for this source in Settings and go back.')],
-    [L('インストールを押し、終わったら開きます。', 'Tap install, then open Babel.')]
+    [L('インストールを押し、終わったら開きます。', 'Tap install, then open the app.')]
   ];
   var ol = document.getElementById('tejun');
   TEJUN.forEach(function (t) { var li = document.createElement('li'); li.textContent = t[0]; ol.appendChild(li); });
