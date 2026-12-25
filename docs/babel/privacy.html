@@ -9,85 +9,210 @@
   main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
   h1 { font-size: 1.4em; line-height: 1.4; }
   h2 { font-size: 1.1em; margin-top: 2em; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
-  ul { padding-left: 1.3em; }
+  h3 { font-size: 1em; margin: 1.4em 0 .3em; }
+  ul, ol { padding-left: 1.3em; }
+  li { margin: .35em 0; }
   .en { color: #555; font-size: .95em; }
+  .mokuji { padding: .8em 1em; background: #f4f6fa; border-radius: 10px; }
   hr { margin: 3em 0; border: 0; border-top: 1px solid #ddd; }
-  @media (prefers-color-scheme: dark) { body { background: #111; color: #e8e8e8; } .en { color: #aaa; } h2, hr { border-color: #333; } }
+  @media (prefers-color-scheme: dark) { body { background: #111; color: #e8e8e8; } a { color: #8ab4ff; } .en { color: #aaa; } .mokuji { background: #1d212a; } h2, hr { border-color: #333; } }
 </style>
 </head>
 <body>
 <main>
 <h1>和製双方向翻訳道具壱式 プライバシーポリシー</h1>
-<p>KAI Lab Japan（以下「私たち」）は、同時通訳アプリ「和製双方向翻訳道具壱式」（Android アプリ jp.madbro.ribaberu と、その Web 画面）で扱う情報について、次のとおり定めます。</p>
+<p>KAI Lab Japan（以下「私たち」）の同時通訳アプリ「和製双方向翻訳道具壱式」（Android アプリ jp.madbro.ribaberu と、その Web 画面）が、どんな情報を集め、何に使い、どこへ渡し、どうすれば消せるかを書いたページです。</p>
+<p class="mokuji">アカウントやデータを消したい方は <a href="#sakujo">6. 置いておく長さと、消し方</a> へ。<br><a href="#en">English</a></p>
 
-<h2>1. 扱う情報</h2>
+<h2>1. 集める情報</h2>
 <ul>
-  <li><b>声（マイクの音）</b>：通訳のために、話している間だけ私たちのサーバーへ送り、文字にして訳します。声そのものは保存しません。</li>
-  <li><b>会話の文字</b>：聞き取った文と、その訳文。会話の記録として私たちのサーバーに残ります。</li>
-  <li><b>端末の登録情報</b>：担当者の端末を会社につなぐための札（ランダムな番号）。</li>
-  <li><b>利用の統計と不具合の記録</b>：Google の Firebase（Analytics・Crashlytics）で、アプリの起動・つながらなかった回数・落ちた時の記録を集めます。広告 ID は集めません。</li>
+  <li><b>声（マイクの音）</b>：マイクが入っている間（話していない間の音も含みます）、通訳と練習のために私たちのサーバーへ送り、文字にします。文字にした後の声は残しません。ただし、データづくりへの協力を選んだ方が渡した声は残ります（4. をご覧ください）。</li>
+  <li><b>会話の文</b>：聞き取った文、打った文、会話に出した一言や長い説明の札と、その訳、だれがいつ話したか、会話の短いまとめ。</li>
+  <li><b>名前・アイコン・写真</b>：入れた名前（ニックネームで構いません）、選んだアイコン、自分の顔写真、会話で見せた写真や間取り図。</li>
+  <li><b>KAI アカウント（作った方だけ）</b>：メールアドレス、パスワード（元の字に戻せない印だけを残します）、呼び名、性別と年代（「答えない」を選べます）、ふだん使う言葉、会員番号、データづくりに協力するかどうか、使った KAI Lab のアプリと最後に入った日。</li>
+  <li><b>ご意見と不具合の報告（送った方だけ）</b>：書いた文、付けた写真、名前。「不具合を報告」では、画面の写し（会話や名前が写る事があります）、直前の画面の動きと操作、機種とアプリの版も一緒に届きます。メールアドレスやパスワードの欄に打った字は届きません。</li>
+  <li><b>練習の記録（練習の機能を使った方だけ）</b>：練習した言い回しと、単語ごとの覚え具合。</li>
+  <li><b>端末とつながりの情報</b>：端末ごとに作るランダムな番号、端末の種類、通信の種類と速さ、使った量、画面で起きた間違いの記録。IP アドレスは、使いすぎを防ぐために、別の字に置き換えてその日だけ数えます。</li>
+  <li><b>使われ方と、落ちた記録</b>：Google の Firebase（Analytics・Crashlytics）が、開いた回数や使った時間、つながらなかった回数、落ちた時の記録、機種と OS の版、アプリごとの識別番号、IP アドレスから出すおおよその地域を集めます。広告 ID は集めません。</li>
 </ul>
+<p>QR で入ったお客様の声・文・名前・写真も、同じように扱います。</p>
+<p>カメラは、担当の方が「カメラで読む」を押してお客様の QR を読む間と、写真を撮る時だけ使います。QR を読む時の映像は、スマホの中で読み取るだけで、保存も送信もしません。</p>
 
 <h2>2. 使う目的</h2>
 <ul>
-  <li>リアルタイムの通訳を出すため。</li>
-  <li>会話の記録を、使っている会社が後から見返せるようにするため。</li>
-  <li>不具合を直し、速く確かに動くようにするため。</li>
+  <li>通訳を出し、だれが話したか分かるようにし、会話を後から見返せるようにするため。</li>
+  <li>1つのアカウントで KAI Lab の全部のアプリを使えるようにするため。</li>
+  <li>不具合を直し、速く確かに動くようにするため。不具合の調べやお問い合わせへの返事に要る時は、私たちの担当者が会話の記録を見る事があります。</li>
+  <li>データづくりのため（協力を選んだ方の分だけ。4. をご覧ください）。</li>
 </ul>
-<p>集めた情報を、広告に使う事や売る事はありません。</p>
+<p>広告には使いません。広告も出しません。</p>
 
-<h2>3. 外の仕組みへ渡す場合</h2>
+<h2>3. 外へ渡る情報</h2>
+<p>アプリを動かすために、次の会社の仕組みを使っています。</p>
 <ul>
-  <li>Google Firebase：上の統計と不具合の記録。</li>
-  <li>端末の音声入力（Android の聞き取り）を使う時は、端末の仕組みに沿って処理されます。</li>
-  <li>カメラは、担当の方が「カメラで読む」を押してお客様の QR を読む間と、写真を撮る時だけ使います。QR を読む時の映像は、スマホの中で読み取るだけで、保存も送信もしません。</li>
-  <li>同じスマホで私たちのほかのアプリ（録音のアプリなど）も同時に声を聞いている時は、マイクを取り合わないよう、マイクの声と聞き取った文字をスマホの中でそのアプリと分け合います（スマホの外へは送りません）。和製双方向翻訳道具壱式を閉じても、そのアプリが聞いている間はマイクを使い続け、画面のマイクの印と「実行中のアプリ」に表示されます。そのアプリでの扱いは、そのアプリの方針に従います。</li>
-  <li>通訳の混み具合などにより、訳の一部に外の翻訳の仕組みを使う事があります。</li>
-  <li>法令に基づく求めがあった場合。</li>
+  <li><b>Google の翻訳</b>：会話の文（言い終わる前の文も）、まとめ、長い説明の札、練習の文を渡し、訳を受け取ります。</li>
+  <li><b>MyMemory（Translated 社の翻訳）</b>：Google の翻訳が使えない時や答えが遅い時に、同じ文を渡し、訳を受け取ります。</li>
+  <li><b>Claude（Anthropic 社の AI）</b>：会話の文と訳を渡し、同じ意味の言葉を同じ色でつなぐために使います。</li>
+  <li><b>Google の Firebase</b>：1. の「使われ方と、落ちた記録」を渡します。</li>
+  <li><b>Google のメールと置き場</b>：ご意見の文と写真、KAI アカウントのメールアドレス（番号のお知らせとベータの申し込みの確かめ）、会話の記録と KAI アカウントの控えを渡します。</li>
+  <li><b>Cloudflare・Tailscale</b>：アプリと私たちのサーバーの間の通信を中継します。</li>
+  <li><b>open.er-api.com（為替の目安）・jsDelivr・cdnjs（画面の部品の配布元）</b>：画面が直接読みに行くので、IP アドレスが伝わります。会話の中身は渡しません。</li>
+</ul>
+<p>翻訳と Claude へ渡すのは、文と言葉の種類だけです。名前の欄・メールアドレス・端末の番号は付けません（話した文に出てきた名前などは、そのまま渡ります）。</p>
+<p>このほか、次の所へ渡ります。</p>
+<ul>
+  <li><b>いっしょに話している相手の画面</b>：会話の文と訳、名前、アイコン、写真。会社から配られた入口で使った時は、その会社も会話の記録を見られます。</li>
+  <li><b>端末の聞き取りと読み上げ</b>：私たちのサーバーの聞き取りが使えない時は、自動で端末の音声入力に切り替わります。不具合の報告を声で入れる時も使います。端末の音声入力や読み上げを使う時は、声や訳文がその仕組みへ渡り、提供する会社（多くは Google）の決まりで処理されます。</li>
+  <li><b>同じスマホの私たちのほかのアプリ</b>：録音のアプリなども同時に声を聞いている時は、マイクを取り合わないよう、マイクの声と聞き取った文字をスマホの中でそのアプリと分け合います（スマホの外へは送りません）。和製双方向翻訳道具壱式を閉じても、そのアプリが聞いている間はマイクを使い続け、画面のマイクの印と「実行中のアプリ」に表示されます。そのアプリでの扱いは、そのアプリの方針に従います。</li>
+  <li><b>「一緒に作った人」</b>：名前を載せると決めた方の名前だけ、正式版に載せて公開します。</li>
+  <li><b>法令に基づく求めがあった場合</b>。</li>
 </ul>
 
-<h2 id="sakujo">4. 保存と削除（和製双方向翻訳道具壱式のデータ削除の申し出）</h2>
-<p>会話の記録は、使っている会社の業務に必要な間だけ保存します。</p>
-<p><b>削除の申し出の手順</b></p>
-<ol>
-  <li>件名を「和製双方向翻訳道具壱式 データ削除」として、<a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a> へメールを送ってください。</li>
-  <li>本文に、使った日（おおよそで可）・会社名（担当者として使った場合）・消したい物（会話の記録／端末の登録）を書いてください。</li>
-  <li>確認のうえ、30日以内に削除し、メールでお知らせします。</li>
-</ol>
-<p><b>削除される物</b>：会話の文字（聞き取った文と訳文）、端末の登録の札。</p>
-<p><b>残る物と期間</b>：利用の統計と不具合の記録（Firebase）は個人を名指ししない形で集めており、Google の設定に沿って自動で消えます（不具合の記録は最長90日、利用の統計は最長14か月）。声はもともと保存していません。</p>
+<h2>4. データづくりへの協力（選んだ方だけ）</h2>
+<ul>
+  <li>協力するかどうかは自由です。協力しなくても、通訳は同じように使えます。</li>
+  <li>渡すのは、縁ボタンを押した時に、それまでに溜まった、あなたが自分の言葉で話した文と、その訳と、その時のあなたの声だけです（文と訳には、協力を選ぶ前に話した分も入ります）。「あなたの言葉」は、協力を選ぶ画面で確かめていただきます。相手の言葉・声・名前・写真は渡しません。ただし、1台を2人で使う時に相手があなたと同じ言葉で話した文と声や、あなたの声の後ろのまわりの声は、入る事があります。</li>
+  <li>協力を選んだ会話（声と文字）は、名前などを消したうえで、AI づくり・言葉の研究・音楽などの素材をはじめ、さまざまな用途で使える形でお預かりし、必要としている所へ届けます。その収益は協力した方へのお礼に回します。</li>
+  <li>協力はいつでもやめられます（設定の「提供」）。やめると、それ以降の分の提供が止まります。それまでにお預かりした分は、名前を外して残ります。</li>
+</ul>
+<p>協力を選ばない方の分は、売ったり、3. に書いた所のほかへ渡したりしません。</p>
 
-<h2>5. 連絡先</h2>
+<h2>5. 守り方</h2>
+<ul>
+  <li>アプリと私たちのサーバーの間は、暗号をかけた通信だけを使います。</li>
+  <li>KAI アカウントの情報は、控えも含めて暗号をかけて置きます。</li>
+  <li>会話の記録は日本にある私たちのサーバーに、その控えは私たちの Google ドライブに置き、見られる人を限っています。</li>
+</ul>
+
+<h2 id="sakujo">6. 置いておく長さと、消し方（アカウントとデータの削除）</h2>
+<p>会話の記録・名前・写真・練習の記録と KAI アカウントは、消すまで残ります。和製双方向翻訳道具壱式（KAI Lab Japan）のアカウントとデータは、次のどちらでも消せます。</p>
+<h3>アプリの中で消す</h3>
+<ul>
+  <li><b>アカウント</b>：設定の「KAI アカウント」→「アカウントを消す」→ パスワードを入れて「消す」。会話の記録・名前・写真も、いっしょに消せます（このアカウントで入っている、ほかの端末の分も消えます）。</li>
+  <li><b>会話の記録・名前・写真だけ</b>：設定の「個人情報」→「このアプリのデータを消す」→「消す」。押した端末の分が消えます。</li>
+</ul>
+<h3>メールで頼む（アプリを消した後や、QR で入ったお客様もできます）</h3>
+<ol>
+  <li>件名を「和製双方向翻訳道具壱式 データ削除」として、<a href="mailto:partners@kai-lab.jp?subject=%E5%92%8C%E8%A3%BD%E5%8F%8C%E6%96%B9%E5%90%91%E7%BF%BB%E8%A8%B3%E9%81%93%E5%85%B7%E5%A3%B1%E5%BC%8F%20%E3%83%87%E3%83%BC%E3%82%BF%E5%89%8A%E9%99%A4">partners@kai-lab.jp</a> へ送ってください。KAI アカウントを作った方は、そのメールアドレスから送ってください。</li>
+  <li>本文に、消したい物（アカウント／会話の記録・名前・写真／ご意見や不具合の報告）と、使った日（おおよそで可）、会社名（会社の入口で使った場合）を書いてください。</li>
+  <li>確認のうえ、30日以内に消して、メールでお知らせします。</li>
+</ol>
+<h3>消える物</h3>
+<ul>
+  <li><b>アカウント</b>：メールアドレス、パスワードの印、呼び名、性別、年代、言葉、会員番号、協力の選択。押すとすぐに消え、KAI Lab の全部のアプリでそのアカウントが使えなくなります。控えからも、40日ほどで消えます。</li>
+  <li><b>データ</b>：会話の文と訳、まとめ、長い説明の札、名前、アイコン、写真、練習の記録、端末とつながりの情報。押すとすぐに使えなくなり、7日後にサーバーから消えます。控えからも、40日ほどで消えます。</li>
+</ul>
+<h3>残る物</h3>
+<ul>
+  <li>データづくりへの協力で渡した分：名前やアカウントとの結びを外して残ります。</li>
+  <li>ご意見と不具合の報告：直した後も確かめに使うため残ります。メールで頼まれた分は30日以内に消します。</li>
+  <li>Firebase の記録：Google の設定に沿って自動で消えます（落ちた記録は90日たつと消え始め、使われ方は最長14か月）。</li>
+</ul>
+
+<h2>7. 連絡先</h2>
 <p>KAI Lab Japan<br>メール：<a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></p>
 
-<h2>6. 改定</h2>
+<h2>8. 改定</h2>
 <p>内容を変える時は、このページで知らせます。</p>
-<p>制定：2026年11月28日／改定：2026年11月29日（ほかのアプリとのマイクの分け合いを追記）／改定：2026年12月24日（名前の変更・カメラの使い方を追記）</p>
+<p>制定：2026年11月28日／改定：2026年11月29日（ほかのアプリとのマイクの分け合いを追記）／改定：2026年12月24日（名前の変更・カメラの使い方を追記）／改定：2026年12月25日（集める情報・外へ渡る情報・データづくりへの協力・アカウントとデータの消し方を詳しくしました）</p>
 
 <hr>
-<div class="en" lang="en">
+<div class="en" lang="en" id="en">
 <h1>Two-way Translation Tool Privacy Policy</h1>
-<p>KAI Lab Japan ("we") operates the Two-way Translation Tool, a real-time interpretation app (Android app jp.madbro.ribaberu and its web screens).</p>
-<h2>Information we handle</h2>
+<p>This page explains what information the Two-way Translation Tool (Japanese name: 和製双方向翻訳道具壱式; Android app jp.madbro.ribaberu and its web screens), a live interpretation app by KAI Lab Japan ("we"), collects, how we use it, who receives it, and how you can delete it.</p>
+<p class="mokuji">To delete your account or data, see <a href="#delete">6. Retention and deletion</a>.</p>
+
+<h2>1. Information we collect</h2>
 <ul>
-  <li><b>Voice audio</b>: sent to our server only while you speak, to transcribe and translate it. Audio is not stored.</li>
-  <li><b>Conversation text</b>: recognized sentences and their translations, kept on our server as a conversation record.</li>
-  <li><b>Device registration</b>: a random ID used to link a staff device to its company.</li>
-  <li><b>Usage statistics and crash reports</b> via Google Firebase (Analytics, Crashlytics). We do not collect the advertising ID.</li>
+  <li><b>Voice (microphone audio)</b>: while the microphone is on, audio (including when no one is speaking) is sent to our server to be transcribed for interpretation and practice. We do not keep the audio after transcription. The exception is voice shared by people who chose to contribute to data creation (see 4).</li>
+  <li><b>Conversation text</b>: recognized and typed sentences, phrases and explanations you show in a conversation, their translations, who spoke and when, and a short summary.</li>
+  <li><b>Name, icon and photos</b>: the name you enter (a nickname is fine), the icon you choose, your profile photo, and photos or floor plans you show in a conversation.</li>
+  <li><b>KAI account (only if you create one)</b>: email address, password (stored only as a one-way hash), nickname, gender and age group (you can choose not to answer), usual language, member ID, whether you contribute to data creation, which KAI Lab apps you use and when you last signed in.</li>
+  <li><b>Feedback and bug reports (only if you send one)</b>: what you write, attached photos, and your name. "Report a bug" also sends a screenshot (which may show conversation text or names), the last few seconds of on-screen activity and actions, your device model and the app version. Text typed in email and password fields is not sent.</li>
+  <li><b>Practice records (only if you use the practice features)</b>: phrases you practiced and how well you know each word.</li>
+  <li><b>Device and connection information</b>: a random ID created for each device, device type, connection type and speed, amount of use, and screen errors. To prevent overuse, we count IP addresses for that day only, after replacing them with a different code.</li>
+  <li><b>Usage and crash data</b>: Google Firebase (Analytics, Crashlytics) collects how often and how long the app is used, failed connections, crash reports, device model and OS version, app instance identifiers, and approximate region derived from the IP address. We do not collect the advertising ID.</li>
 </ul>
-<h2>Purpose</h2>
-<p>To provide real-time interpretation, to let the company using the app review its records, and to fix problems. We never use this information for advertising and never sell it.</p>
-<h2>Third parties</h2>
-<p>Google Firebase (statistics and crash reports); the device's own speech input when used; external translation services for part of the translation in some cases; and when required by law.</p>
-<p>The camera is used only while staff press "Scan with camera" to read a customer's QR code, and when taking a photo. The QR video is read on the device only; it is not saved or sent.</p>
-<p>When another of our apps on the same phone (such as our recorder app) is listening at the same time, the app shares the microphone audio and recognized text with that app on the device only (not sent off the device), so the apps do not fight over the microphone. If you leave the app while that other app is still listening, it keeps using the microphone; this is shown by the system microphone indicator and in the "Active apps" list. That app handles the data under its own privacy policy.</p>
-<h2>Retention and deletion</h2>
-<p>Records are kept only as long as the company using the app needs them.</p>
-<p><b>How to request deletion</b>: email <a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a> with the subject "Two-way Translation Tool data deletion", stating the approximate date of use, your company name (if used as staff), and what to delete (conversation records / device registration). We delete it within 30 days and reply by email.</p>
-<p><b>Deleted</b>: conversation text and device registration ID. <b>Kept</b>: usage statistics and crash reports in Firebase, which expire automatically (crash reports up to 90 days, statistics up to 14 months). Voice audio is never stored.</p>
-<h2>Contact</h2>
-<p>KAI Lab Japan — <a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></p>
-<p>Effective: November 28, 2026 / Updated: November 29, 2026 (microphone sharing with our other apps) / Updated: December 24, 2026 (new name; how the camera is used)</p>
+<p>The voice, text, names and photos of guests who join by QR code are handled in the same way.</p>
+<p>The camera is used only while staff press "Scan with camera" to read a guest's QR code, and when taking a photo. The QR video is read on the device only; it is not saved or sent.</p>
+
+<h2>2. How we use it</h2>
+<ul>
+  <li>To interpret, to show who is speaking, and to let you look back at conversations.</li>
+  <li>To let you use every KAI Lab app with one account.</li>
+  <li>To fix problems and keep the app fast and reliable. When needed to investigate a problem or answer an inquiry, our staff may view conversation records.</li>
+  <li>For data creation (only for people who chose to contribute; see 4).</li>
+</ul>
+<p>We do not use this information for advertising, and the app shows no ads.</p>
+
+<h2>3. Who receives it</h2>
+<p>We use the following companies' services to run the app.</p>
+<ul>
+  <li><b>Google translation</b>: receives conversation sentences (including unfinished ones), summaries, saved explanations and practice sentences, and returns translations.</li>
+  <li><b>MyMemory (translation by Translated)</b>: receives the same text when Google translation is unavailable or slow, and returns translations.</li>
+  <li><b>Claude (AI by Anthropic)</b>: receives sentences and their translations, to link words with the same meaning in the same color.</li>
+  <li><b>Google Firebase</b>: receives the usage and crash data in 1.</li>
+  <li><b>Google mail and storage</b>: receives feedback text and photos, the KAI account email address (to send codes and check beta sign-ups), and backups of conversation records and KAI accounts.</li>
+  <li><b>Cloudflare and Tailscale</b>: relay traffic between the app and our server.</li>
+  <li><b>open.er-api.com (exchange rates), jsDelivr and cdnjs (screen components)</b>: the screen loads these directly, so your IP address is visible to them. No conversation content is sent.</li>
+</ul>
+<p>The translation services and Claude receive only the sentences and the language. We do not attach the name field, email address or device ID (names spoken in a sentence are sent as they are).</p>
+<p>Information also goes to:</p>
+<ul>
+  <li><b>The people you are talking with</b>: conversation text and translations, names, icons and photos. If you use the app through a company's entrance, that company can also see the conversation records.</li>
+  <li><b>Your device's speech input and text-to-speech</b>: if speech recognition on our server is unavailable, the app switches to your device's speech input automatically. It is also used when you dictate a bug report. When speech input or text-to-speech is used, audio or translated text is handled by its provider (often Google) under its own terms.</li>
+  <li><b>Our other apps on the same phone</b>: when another of our apps (such as our recorder app) is listening at the same time, the app shares the microphone audio and recognized text with that app on the device only (not sent off the device), so the apps do not fight over the microphone. If you leave the app while that other app is still listening, it keeps using the microphone; this is shown by the system microphone indicator and in the "Active apps" list. That app handles the data under its own privacy policy.</li>
+  <li><b>"Made together with" credits</b>: only the names of people who chose to be listed are published in the official version.</li>
+  <li><b>When required by law</b>.</li>
+</ul>
+
+<h2>4. Contributing to data creation (only if you choose to)</h2>
+<ul>
+  <li>Contributing is optional. Interpretation works the same if you do not contribute.</li>
+  <li>Only what you have said in your own language so far, its translation, and your voice at that time are shared, and only when you press the Share button (the text and translations include what you said before you chose to contribute). You confirm which language is yours on the screen where you choose to contribute. The other person's words, voice, name and photos are not shared. However, when two people use one phone, anything the other person says in your language (text and voice), and voices heard behind yours, may be included.</li>
+  <li>Conversations you chose to contribute (voice and text) have names and similar details removed, are kept in a form usable for various purposes, including AI development, language research and creative material such as music, and are delivered to those who need them. The proceeds go toward rewards for contributors.</li>
+  <li>You can stop at any time ("Share" in Settings). Sharing stops from then on. What was already shared remains without your name.</li>
+</ul>
+<p>If you do not contribute, we do not sell your information or give it to anyone other than those listed in 3.</p>
+
+<h2>5. How we protect it</h2>
+<ul>
+  <li>Traffic between the app and our server is always encrypted.</li>
+  <li>KAI account information, including its backups, is stored encrypted.</li>
+  <li>Conversation records are kept on our server in Japan and backed up to our Google Drive, and access is limited.</li>
+</ul>
+
+<h2 id="delete">6. Retention and deletion (deleting your account and data)</h2>
+<p>Conversation records, names, photos, practice records and KAI accounts are kept until they are deleted. You can delete your Two-way Translation Tool (KAI Lab Japan) account and data in either of these ways.</p>
+<h3>In the app</h3>
+<ul>
+  <li><b>Account</b>: Settings → "KAI account" → "Delete account" → enter your password and press "Delete". You can delete conversation records, names and photos at the same time (including those on other devices signed in with this account).</li>
+  <li><b>Conversation records, names and photos only</b>: Settings → "Privacy" → "Delete this app's data" → "Delete". This deletes the data of the device you are using.</li>
+</ul>
+<h3>By email (also after uninstalling the app, or if you joined as a guest by QR code)</h3>
+<ol>
+  <li>Email <a href="mailto:partners@kai-lab.jp?subject=Two-way%20Translation%20Tool%20data%20deletion">partners@kai-lab.jp</a> with the subject "Two-way Translation Tool data deletion". If you have a KAI account, send it from that email address.</li>
+  <li>Tell us what to delete (account / conversation records, names and photos / feedback or bug reports), the approximate date of use, and the company name if you used a company's entrance.</li>
+  <li>After checking, we delete it within 30 days and reply by email.</li>
+</ol>
+<h3>What is deleted</h3>
+<ul>
+  <li><b>Account</b>: email address, password hash, nickname, gender, age group, language, member ID and contribution choice. Deleted immediately; the account stops working in every KAI Lab app. Backups are gone in about 40 days.</li>
+  <li><b>Data</b>: conversation text and translations, summaries, saved explanations, names, icons, photos, practice records, and device and connection information. You can no longer open it as soon as you press the button, and it is removed from our server 7 days later. Backups are gone in about 40 days.</li>
+</ul>
+<h3>What remains</h3>
+<ul>
+  <li>What you contributed to data creation: kept without your name or any link to your account.</li>
+  <li>Feedback and bug reports: kept so we can check fixes. We delete them within 30 days if you ask by email.</li>
+  <li>Firebase data: expires automatically under Google's settings (crash reports start to be removed after 90 days, usage data after up to 14 months).</li>
+</ul>
+
+<h2>7. Contact</h2>
+<p>KAI Lab Japan<br>Email: <a href="mailto:partners@kai-lab.jp">partners@kai-lab.jp</a></p>
+
+<h2>8. Changes</h2>
+<p>We announce changes on this page.</p>
+<p>Effective: November 28, 2026 / Updated: November 29, 2026 (microphone sharing with our other apps) / Updated: December 24, 2026 (new name; how the camera is used) / Updated: December 25, 2026 (more detail on what we collect, who receives it, contributing to data creation, and deleting your account and data)</p>
 </div>
 </main>
 </body>
