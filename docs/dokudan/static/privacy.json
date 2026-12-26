@@ -1,29 +1,26 @@
 {
  "ja": {
   "title": "プライバシーポリシー",
-  "ban": "版 1.2（2026年11月30日）",
-  "mae": "独壇場（DOKUDAN）は、KAI Lab Japan が作る配信の場です。縁ything（エニシ）の印で入ります。ここでは、独壇場が集める物・使い方・消し方を、やさしい言葉で書きます。",
+  "ban": "版 2.0（2026年12月25日）",
+  "mae": "独壇場（DOKUDAN）は、KAI Lab Japan が作る、声で演じるサイトです。名前を決めるだけで始められます。ここでは、独壇場が集める物・使い方・消し方を、やさしい言葉で書きます。",
   "sections": [
    {
     "h": "集める物と使い道",
     "li": [
-     "縁ything の印：入った人を見分けるため。名前・アイコンは縁ything に書いた物を使います。電話番号は独壇場には渡りません。",
-     "コメントの字：配信の部屋の人へ届けるため。自動翻訳が入っている時は、訳すために通訳の働き（外の AI サービス）へ渡ります。",
-     "配信の映像と声：見る人へ流れるだけで、保存しません。切り抜きは、ご本人が作った物だけが残ります。",
-     "配信の一コマの絵（カードの絵）：一覧に出すため、親の機械が最新の1枚だけを覚えます。保存はせず、配信を閉じると消えます。",
-     "投票・❤・ポイント：遊びの結果を出すため。ポイントはベータの印で、お金には替わりません。",
-     "順番セッションの音と素材広場の音：ご本人が録った音を、ご本人が選んだ範囲（順番セッションの中だけ／素材広場にも出す／どこにも出さない）でだけ使います。広場の音には聞こえない印を入れます。",
+     "名前と年れい：名前は、劇や台本に出すため。本名でなくて大丈夫です。年れいは、18歳以上かを確かめるためで、ほかの人には見せません。電話番号とメールアドレスは聞きません。",
+     "IDとパスワード（決めた方だけ）：ほかの端末でも同じ名前で入れるようにするため。パスワードは、元に戻せない形に変えてから残します。",
+     "この端末に残す印（クッキーなど）：次に開いた時も、同じ名前のまま使えるようにするため。",
+     {"a": "uta", "t": "歌の録りかけ：この端末の中だけに残します。曲に入れるか消すと、無くなります。"},
+     "演じた声（顔も出すと選んだ時は映像も）：みんなに聞いてもらうため。投稿するまで、ほかの人には聞こえません。使ってよい範囲はご本人が選び、あとで変えられます。投稿しなかった声は、1日ほどで消えます。",
+     "声を字にした物：台詞を字で出すため。字にするのは、会社の機械の中です。",
+     "書いた台本：みんなに演じてもらうため。「付けたい絵」を書いた時は、その言葉と台本の字が、絵を描く外の AI サービスへ渡ります。書いた人の名前は渡しません。",
+     {"a": "uta", "t": "歌：録った歌と演奏・書いた歌詞は、その曲を見られる人に聞いてもらい、参加する人の伴奏にするため。曲に入れるまで、ほかの人には聞こえません。歌の決まりは、歌のページの下にあります。"},
+     "反応・お気に入り・劇団・お知らせ：続きから遊べるようにするため。",
+     {"a": "game", "t": "ゲーム：ゲームの中で決めた名前・点・送ると決めた声は、ゲームの順位と「みんなの声」に出すため。独壇場の名前とはつながっていません。声で唱える時の聞き取りは、お使いのブラウザの仕組みを使います。"},
+     {"a": "katana", "t": "俺の一本：打った物は、この端末の中だけに残ります。「プロフィールに飾る」を押した一本だけ、形と付けた名をプロフィールに出すために預かります。"},
+     "台詞の訳：訳が入っている時は、台詞の字が、訳すために外の AI サービスへ渡ります。",
      "通報：安全のため。通報された相手は押した人の画面から消え、記録は残ります。",
-     "お試しで参加（Demo）：入らずに全部の機能を試せます。付いたポイントとチャンネル登録は試しの帳面だけにあり、縁ything には送らず、1時間で丸ごと消えます。お金を払う所は使えません。"
-    ]
-   },
-   {
-    "h": "提供は、ご本人が押した時だけ",
-    "li": [
-     "協力を選んだ会話（声と文字）は、名前などを消したうえで、AI づくり・言葉の研究・音楽などの素材をはじめ、さまざまな用途で使える形でお預かりし、必要としている所へ届けます。その収益は、協力した方へのお礼（ポイント）に回します。",
-     "協力するのは、ご本人が画面で中身（コメントの字・配信の声と字幕・投票・素材広場に「全部」で出した音）を見て「承認する」を押した時だけです。承認は最初の1回だけで、説明の中身を変えた時だけ、もう一度お見せします。",
-     "押さなくても、見ることは出来ます（参加とお礼のポイントは、押した人だけです）。協力は、いつでも切れます。",
-     "名前や番号は、機械で伏せてから使います。"
+     {"a": "uta", "t": "歌の通報：相手は画面から消えません。通報した歌や歌詞を会社の人が確かめて決めます。"}
     ]
    },
    {
@@ -38,46 +35,48 @@
     "h": "守り",
     "li": [
      "送る時はすべて暗号化（https）します。",
-     "マイクとカメラは、配信や順番セッションでご本人が使う時だけ開きます。",
-     "嫌な事をされたら、だれでも通報できます（見るだけの人も）。"
+     "マイクは、演じる時に「はじめる」を押してから開きます。カメラは、顔も出すと選んだ時だけです。",
+     "嫌な物があったら、だれでも通報できます。"
     ]
    },
    {
     "id": "kesu",
     "h": "消し方（アカウントとデータの削除）",
     "li": [
-     "この節は、アプリ「独壇場（DOKUDAN）」のアカウントとデータの消し方です。独壇場は KAI Lab Japan が作っています。",
-     "独壇場のアカウントは、縁ything（エニシ）のアカウントにつながっています。縁ything のアカウントを消すと、独壇場の分も消えます。",
-     "お試し（Demo）で使った分は、手順なしで1時間たつと自動で消えます。"
+     "この節は、「独壇場（DOKUDAN）」のアカウントとデータの消し方です。独壇場は KAI Lab Japan が作っています。"
     ],
     "bu": [
      {
       "h": "消す手順",
       "ol": [
-       "下の「アカウントを消す（縁ything）」を押します。縁ything の消す頁が開きます（アプリの中からは、縁ything の設定の「アカウントを消す」でも同じです）。",
-       "縁ything に入っていない時は、届いたリンクか電話番号を入れて「次へ」を押します。",
-       "「アカウントを消す」を押します。",
-       "「アカウントを消しますか？」と出たら「消す」を押します。",
-       "縁ything のアカウントはその場で消えます。独壇場の分も、1日以内に自動で消えます。"
+       "下の「アカウントを消す」を押します。マイページが開きます。",
+       "「アカウント」の中の「アカウントを消す」を押します。",
+       "「アカウントを消しますか」と出たら「消す」を押します。その場で消えます。",
+       "使っていた端末が手元に無い時は、「IDで入る」で入ってから消せます。IDを決めていない時は、partners@kai-lab.jp へ、使っていた名前を書いてメールしてください。"
       ]
      },
      {
       "h": "消える物",
       "li": [
-       "名前とアイコンの写し・ユーザーの番号・入場券",
-       "コメント（字と声）・投票・❤",
-       "ポイントの控え・チャンネル登録",
-       "作った切り抜き・録った音・リミックス",
-       "見た記録・設定"
+       "名前・年れい・ID とパスワード・入場券",
+       "演じた声と映像・声を字にした物",
+       "書いた台本と、付いた絵",
+       {"a": "uta", "t": "歌・演奏・書いた歌詞と、曲に出ていた名前（ほかの人の音が入った曲は、あなたの分だけを抜いて残ります）"},
+       "反応・お気に入り・お知らせ・作った劇団",
+       {"a": "katana", "t": "プロフィールに飾った一本（形と、付けた名）"},
+       "ほかの人の劇で相手役に使われていた、あなたの声（お手本の声に替わります）"
       ]
      },
      {
       "h": "残る物と残る期間",
       "li": [
-       "通報の記録：安全のために残し、1年たったら消します。",
-       "提供して渡したデータ：名前と番号を伏せたまま残ります（伏せてあるので、どなたの物か分からず、戻せません）。",
+       "通報の記録（通報された声も）：安全のために残し、1年たったら消します。",
        "作った人へ送ったご意見：もう送った物として残ります。",
-       "お金を払った記録：帳簿として残ります（今はベータで、払う所はまだありません）。"
+       {"a": "game", "t": "ゲームの順位と、ゲームで送った声：独壇場のアカウントとは別の物なので残ります。消したい時は partners@kai-lab.jp へメールしてください。"},
+       "あなたの台本をほかの人が演じた劇：その人の劇なので残ります。書いた人の名前は出ません。",
+       "ほかの人が動画にして自分の端末に保存した物：独壇場からは消せません。",
+       {"a": "uta", "t": "ほかの人が伴奏として自分の端末に持ち帰った音：独壇場からは消せません。"},
+       {"a": "uta", "t": "故障にそなえた歌の写し：14日たったら消します。"}
       ]
      }
     ]
@@ -90,35 +89,32 @@
     ]
    }
   ],
-  "kesu": "アカウントを消す（縁ything）",
+  "kesu": "アカウントを消す",
   "anzen": "子どもの安全の決まり",
   "lang": "日本語"
  },
  "en": {
   "title": "Privacy Policy",
-  "ban": "Version 1.2 (November 30, 2026)",
-  "mae": "DOKUDAN is a live streaming space made by KAI Lab Japan. You sign in with your Enything (Enishi) account. This page explains, in plain words, what DOKUDAN collects, how it is used, and how to delete it.",
+  "ban": "Version 2.0 (December 25, 2026)",
+  "mae": "DOKUDAN is a voice acting site made by KAI Lab Japan. You only pick a name to start. This page explains, in plain words, what DOKUDAN collects, how it is used, and how to delete it.",
   "sections": [
    {
     "h": "What we collect and why",
     "li": [
-     "Your Enything sign-in: to tell who you are. Your name and icon come from your Enything profile. Your phone number is not passed to DOKUDAN.",
-     "Comment text: to deliver it to people in the stream. When auto translation is on, it is sent to a translation service (an outside AI service) to be translated.",
-     "Stream video and voice: only streamed to viewers, never saved. Only clips you make yourself are kept.",
-     "One still image of a stream (the card picture): the server keeps only the latest one in memory to show it in the list. It is not saved and disappears when the stream ends.",
-     "Votes, hearts and points: to show game results. Points are a beta mark and cannot be exchanged for money.",
-     "Sounds in Turn Sessions and the Sound Plaza: sounds you record are used only within the range you choose (only inside the session / also in the Plaza / nowhere). An inaudible mark is added to Plaza sounds.",
+     "Name and age: your name is shown on your plays and scripts. It does not have to be your real name. Your age group is used to check whether you are 18 or older and is never shown to others. We do not ask for your phone number or email address.",
+     "ID and password (only if you set them): so you can use the same name on your other devices. The password is stored only in a form that cannot be turned back.",
+     "A marker kept on your device (such as a cookie): so you stay signed in under the same name the next time you open the site.",
+     {"a": "uta", "t": "Unfinished song recordings: kept only on this device. They are gone once you add them to a song or delete them."},
+     "Your recorded voice (and video, if you choose to show your face): so everyone can listen. Nobody else can hear it until you post it. You choose how it may be used and can change it later. Recordings you do not post are deleted after about a day.",
+     "Text made from your voice: to show the lines as text. This is done on our own machine.",
+     "Scripts you write: so everyone can perform them. If you describe a picture you would like, that description and the script text are sent to an outside AI service that draws the picture. Your name is not sent.",
+     {"a": "uta", "t": "Songs: what you sing or play and the lyrics you write are shared with people who can see that song, and are used as the backing track for people who join it. Nobody else can hear a recording until you add it to a song. The rules for songs are linked at the bottom of the songs page."},
+     "Reactions, favorites, troupes and notices: so you can pick up where you left off.",
+     {"a": "game", "t": "Games: the name you enter in a game, your score, and any voice you choose to send are shown in that game's ranking and voice list. They are not linked to your DOKUDAN name. When you cast a spell by voice, your browser's own speech recognition is used."},
+     {"a": "katana", "t": "My One Blade: what you forge stays on this device. Only when you choose to show a blade on your profile do we keep its shape and the name you gave it, so that it can be displayed there."},
+     "Translated lines: when translation is on, the text of a line is sent to an outside AI service to be translated.",
      "Reports: for safety. A reported person disappears from the reporter's screen, and the report is kept.",
-     "Try it (Demo): you can try every feature without signing in. Points and channel subscriptions are kept only in a trial record, are never sent to Enything, and are erased completely after 1 hour. Paid features are not available."
-    ]
-   },
-   {
-    "h": "Contributing data only when you tap",
-    "li": [
-     "If you choose to cooperate, your conversations (voice and text) have names and other details removed, and are kept in a form that can be used for many purposes — including building AI, language research, and material for music — and delivered to those who need them. The proceeds go back to the people who cooperated as thank-you points.",
-     "We use them only after you see the list on screen (comment text, stream voice and captions, votes, and sounds you put in the Sound Plaza as \"All\") and tap \"Approve\". You approve only once; we show the explanation again only when its content changes.",
-     "You can still watch without tapping (joining in and thank-you points are only for people who approve). You can turn cooperation off any time.",
-     "Names and numbers are masked by machine before use."
+     {"a": "uta", "t": "Reports about songs: the person does not disappear from your screen. Our staff check the song or lyrics you reported and decide."}
     ]
    },
    {
@@ -133,46 +129,48 @@
     "h": "Safety",
     "li": [
      "Everything is encrypted in transit (https).",
-     "The microphone and camera are opened only when you use them to stream or in a Turn Session.",
-     "Anyone can report bad behavior (viewers too)."
+     "The microphone opens only after you press Start to perform. The camera opens only if you choose to show your face.",
+     "Anyone can report something bad."
     ]
    },
    {
     "id": "kesu",
     "h": "How to delete your account and data",
     "li": [
-     "This section explains how to delete your account and data for the app \"DOKUDAN\" (独壇場), made by KAI Lab Japan.",
-     "Your DOKUDAN account is linked to your Enything account. When you delete your Enything account, your DOKUDAN data is deleted too.",
-     "Anything used in Try it (Demo) is erased automatically after 1 hour, with no steps needed."
+     "This section explains how to delete your account and data for \"DOKUDAN\" (独壇場), made by KAI Lab Japan."
     ],
     "bu": [
      {
       "h": "Steps",
       "ol": [
-       "Tap \"Delete account (Enything)\" below. Enything's deletion page opens (inside the app, \"Delete account\" in Enything's settings does the same).",
-       "If you are not signed in to Enything, enter the link you received or your phone number and tap \"Next\".",
-       "Tap \"Delete account\".",
-       "When \"Delete your account?\" appears, tap \"Delete\".",
-       "Your Enything account is deleted right away. Your DOKUDAN data is deleted automatically within 1 day."
+       "Tap \"Delete account\" below. My page opens.",
+       "Under \"Account\", tap \"Delete account\".",
+       "When \"Delete your account?\" appears, tap \"Delete\". It is deleted right away.",
+       "If you no longer have the device you used, sign in with your ID and delete it from there. If you never set an ID, email partners@kai-lab.jp with the name you used."
       ]
      },
      {
       "h": "What is deleted",
       "li": [
-       "Copies of your name and icon, your user ID, and sign-in tickets",
-       "Comments (text and voice), votes and ❤",
-       "Point records and channel subscriptions",
-       "Clips you made, sounds you recorded, and remixes",
-       "Viewing history and settings"
+       "Your name, age group, ID and password, and sign-in tickets",
+       "Your recorded voice and video, and the text made from them",
+       "Scripts you wrote and their pictures",
+       {"a": "uta", "t": "Your singing, playing and lyrics, and your name on songs (a song that includes other people's recordings stays, without yours)"},
+       "Reactions, favorites, notices and troupes you made",
+       {"a": "katana", "t": "The blades shown on your profile (their shape and the name you gave)"},
+       "Your voice used as a partner in other people's plays (replaced by a sample voice)"
       ]
      },
      {
       "h": "What is kept, and for how long",
       "li": [
-       "Report records: kept for safety and deleted after 1 year.",
-       "Data you contributed: kept with names and numbers masked (because it is masked, it cannot be traced back to you or returned).",
+       "Report records (including the reported voice): kept for safety and deleted after 1 year.",
        "Feedback you sent to the makers: kept as already-sent messages.",
-       "Payment records: kept as accounting records (during the beta there is nothing to pay for yet)."
+       {"a": "game", "t": "Game rankings and voices you sent in a game: separate from your DOKUDAN account, so they stay. Email partners@kai-lab.jp if you want them removed."},
+       "Plays other people performed from your script: they belong to those people and stay. Your name is not shown.",
+       "Videos other people saved to their own devices: we cannot delete these.",
+       {"a": "uta", "t": "Backing tracks other people saved to their own devices: we cannot delete these."},
+       {"a": "uta", "t": "Safety copies of songs in case of a breakdown: deleted after 14 days."}
       ]
      }
     ]
@@ -185,7 +183,7 @@
     ]
    }
   ],
-  "kesu": "Delete account (Enything)",
+  "kesu": "Delete account",
   "anzen": "Child Safety Standards",
   "lang": "English"
  }

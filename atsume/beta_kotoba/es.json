@@ -223,34 +223,27 @@
       "small": "DOKUDAN",
       "name": "DOKUDAN",
       "short": "DOKUDAN",
-      "card": "Si tu frase hace reír, vale oro. Directos y clips.",
-      "atama_alt": "DOKUDAN: tu mejor frase se lleva el protagonismo.",
-      "hitokoto": "Si tu frase hace reír, vale oro.<br>Directos y clips.",
+      "card": "Lee una frase y la voz de alguien te responde. Un lugar para jugar actuando con la voz.",
+      "atama_alt": "DOKUDAN",
+      "hitokoto": "Lee una frase y la voz de alguien te responde.<br>Un lugar para jugar actuando con la voz.",
       "photos": [
         [
-          "Viendo un directo en DOKUDAN: botones de me gusta, comentarios y puntos",
-          "Mira y comenta",
-          "Elige tu idioma y los comentarios se traducen solos"
+          "Pantalla de actuación de DOKUDAN: tu frase y el botón de grabar",
+          "Lee tu frase",
+          "La voz de tu pareja responde y la obra continúa"
         ],
         [
-          "Pantalla de clips de DOKUDAN",
-          "Clips",
-          "Tus momentos más graciosos se guardan"
+          "Lista de guiones de DOKUDAN",
+          "Elige un guion",
+          "Romance, comedia, amistad y más; unos 2 minutos cada uno"
         ]
       ],
       "handy": [
-        "¿Quieres destacar con una frase ingeniosa? (Tus mejores frases se convierten en clips.)",
-        "¿Quieres ver directos de gente que habla otros idiomas? (Los comentarios se traducen solos.)",
-        "¿Quieres jugar en grupo? (Fiestas de aventura: voten y luchen en equipo.)"
+        "¿Quieres probar a actuar? (Solo tienes que leer la frase en pantalla.)",
+        "¿Quieres actuar con alguien? (La voz de otra persona hace el otro papel.)",
+        "¿Quieres que alguien interprete lo que escribes? (Escribe un guion y otros lo actúan.)"
       ],
-      "ask": "Mantén la app instalada 14 días. Mira un directo, escribe un comentario y, si algo parece raro, avísanos con el botón de comentarios de la app.",
-      "tok": {
-        "b": "Ventaja exclusiva de DOKUDAN: Puntos Beta y Ranking Beta",
-        "p": [
-          "Cuanto más juegues, más Puntos Beta ganarás y aparecerás en el Ranking Beta. Los mejores testers empezarán con un rango más alto cuando la app salga oficialmente."
-        ],
-        "chui": "Los puntos son solo para quienes aceptan compartir sus datos de uso. No hay recompensa en dinero. Los puntos se reinician cuando termina la beta."
-      }
+      "ask": "Interpreta una obra en el navegador o en la app y, si algo parece raro, avísanos con el botón de comentarios. Si te uniste a la prueba de Android, mantén la app instalada 14 días."
     }
   },
   "faq_h": "Preguntas frecuentes",

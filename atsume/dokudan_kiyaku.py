@@ -3,8 +3,7 @@
   - 言葉は独壇場の正本 C:/cl/haishin/static/anzen.json・privacy.json を一字も変えずに docs/dokudan/static/ へ写す（このスクリプトが写す）。
   - 頁の作り（言葉の紙を読んで並べる）は正本 static/anzen.html・privacy.html と同じ。見た目だけ公式サイト（seihin.css）の型。
   - 住所：https://kailab.co.jp/dokudan/anzen/ ・ /dokudan/privacy/（英語は ?lang=en。無い時はブラウザの言葉、合わなければ en＝正本と同じ）。
-  - 消すボタンの先は KESU_URL＝公式サイトの「縁ything のアカウントの消し方」の頁 /enything/kesu/（2026-11-29 主任・縁ything主任）。
-    その頁もここで作る（ENYTHING_KESU）。②のボタンの先（縁ything の消す頁）は公開の住所が届くまで準備中（ENYTHING_KESU_BUTTON）。
+  - 消すボタンの先は KESU_URL＝独壇場のマイページ。縁ything のアカウントの消し方の頁（/enything/kesu/）もここで作る（ENYTHING_KESU）。②のボタンの先（縁ything の消す頁）は公開の住所が届くまで準備中（ENYTHING_KESU_BUTTON）。
 """
 from __future__ import annotations
 
@@ -17,8 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "dokudan"
 SEIHON = Path(r"C:\cl\haishin\static")
 
-# 縁ything の「アカウントを消す」頁（正本では中継の /k/kesu）。末尾に kesu?lang=xx が付く。
-KESU_URL = "../../enything/"
+KESU_URL = "https://dokudan.kailab.co.jp/#account"   # 独壇場のマイページ（2026-12-25 独立）
 
 STYLE = """
 .dk-top{background:#0d2843;color:#fff}
@@ -83,6 +81,8 @@ SHIRI = """</main>
   $('#dai').textContent = d.title;
   $('#ban').textContent = d.ban;
   $('#mae').textContent = d.mae;
+  /* 部品ごとの行は {{a, t}} の形。会社のサイトでは全部出す */
+  d.sections.forEach((s) => [s, ...(s.bu || [])].forEach((x) => {{ ['li', 'ol'].forEach((k) => {{ if (x[k]) x[k] = x[k].map((y) => y.t || y); }}); }}));
   const ul = (a) => (a && a.length ? `<ul>${{a.map((x) => `<li>${{esc(x)}}</li>`).join('')}}</ul>` : '');
   const ol = (a) => `<ol>${{a.map((x) => `<li>${{esc(x)}}</li>`).join('')}}</ol>`;
   $('#naka').innerHTML = d.sections.map((s) => `<section${{s.id ? ` id="${{esc(s.id)}}"` : ''}}><h2>${{esc(s.h)}}</h2>${{ul(s.li)}}${{(s.bu || []).map((b) => `<h3>${{esc(b.h)}}</h3>${{b.ol ? ol(b.ol) : ul(b.li)}}`).join('')}}</section>`).join('');
@@ -99,16 +99,16 @@ SHIRI = """</main>
 
 PAGES = {
     "anzen": {
-        "title": "Child Safety Standards", "v": "1",
+        "title": "Child Safety Standards", "v": "2",
         "shita": '  <a class="pp" id="pp" href="../privacy/"></a>\n  <a class="modoru" href="../../beta/#dokudan">独壇場 DOKUDAN</a>\n',
         "naka_js": "  $('#pp').textContent = d.privacy;\n  $('#pp').href = '../privacy/?lang=' + lang;",
     },
     "privacy": {
-        "title": "Privacy Policy", "v": "3",
+        "title": "Privacy Policy", "v": "4",
         "shita": '  <a class="kesu" id="ks" href="#"></a>\n  <a class="modoru" id="az" href="../anzen/"></a>\n  <a class="modoru" href="../../beta/#dokudan">独壇場 DOKUDAN</a>\n',
         "naka_js": ("  const EN = %s;\n"
                     "  $('#ks').textContent = '🗑 ' + d.kesu;\n"
-                    "  $('#ks').href = EN + 'kesu/?lang=' + lang;\n"
+                    "  $('#ks').href = EN;\n"
                     "  const kesuSetsu = document.getElementById('kesu');\n"
                     "  if (kesuSetsu) kesuSetsu.appendChild($('#ks'));\n"
                     "  $('#az').textContent = '🛡 ' + d.anzen;\n"

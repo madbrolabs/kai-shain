@@ -109,7 +109,12 @@
     "babel": {
       "small": "BABEL",
       "name": "Babel",
-      "yurai": [["NAME STORY", "In the old story, the Tower of Babel scattered the world’s languages. Babel puts them back together."]],
+      "yurai": [
+        [
+          "NAME STORY",
+          "In the old story, the Tower of Babel scattered the world’s languages. Babel puts them back together."
+        ]
+      ],
       "short": "Babel",
       "card": "An interpreter app: speak, and the other person reads it in their language — instantly.",
       "tag_ios": "iPhone app coming soon · browser version available",
@@ -157,7 +162,12 @@
     "enishi": {
       "small": "ENYTHING",
       "name": "Enything",
-      "yurai": [["NAME STORY", "A pun: “en” (縁, enishi) is the Japanese word for the invisible bond between people, and Enything sounds like “anything.” Anyone, any language, one bond."]],
+      "yurai": [
+        [
+          "NAME STORY",
+          "A pun: “en” (縁, enishi) is the Japanese word for the invisible bond between people, and Enything sounds like “anything.” Anyone, any language, one bond."
+        ]
+      ],
       "short": "Enything",
       "start_note": "Once installed, tap “Start (Beta)” to begin. No invitation or key is needed.",
       "data_note": "Once installed, turn on “Help build conversation data (earn points)” in Settings. During the beta, these are recorded as beta points and become a bonus in the full release.",
@@ -197,7 +207,16 @@
     "kotodama": {
       "small": "KOTODAMA",
       "name": "Kotodama (Recorder)",
-      "yurai": [["NAME STORY", "Kotodama (言霊) means “the soul of words.” In Japan, words are said to carry a spirit: say it out loud, and it comes true. So we keep every single word."], ["BENTEN", "Benten is Benzaiten, the Japanese goddess of eloquence, wisdom and music, and one of the Seven Lucky Gods. The perfect name for an AI that talks and helps you work."]],
+      "yurai": [
+        [
+          "NAME STORY",
+          "Kotodama (言霊) means “the soul of words.” In Japan, words are said to carry a spirit: say it out loud, and it comes true. So we keep every single word."
+        ],
+        [
+          "BENTEN",
+          "Benten is Benzaiten, the Japanese goddess of eloquence, wisdom and music, and one of the Seven Lucky Gods. The perfect name for an AI that talks and helps you work."
+        ]
+      ],
       "short": "Kotodama",
       "join_note": "Kotodama uses the Enything tester group. If you have already joined the Enything, Babel or DOKUDAN group, skip step 1 and go to step 2.",
       "card": "A recording app for meetings and on-site talks, part of our meeting-notes system.",
@@ -225,36 +244,34 @@
       "join_note": "DOKUDAN uses the Enything tester group. If you have already joined the Enything or Babel group, skip step 1 and go to step 2.",
       "small": "DOKUDAN",
       "name": "DOKUDAN",
-      "yurai": [["NAME STORY", "From the Japanese dokudanjō (独壇場): “a stage that’s all yours.”"]],
+      "yurai": [
+        [
+          "NAME STORY",
+          "From the Japanese dokudanjō (独壇場): “a stage that’s all yours.”"
+        ]
+      ],
       "short": "DOKUDAN",
-      "card": "When your one-liner gets laughs, it pays off. Live streams and clips.",
-      "atama_alt": "DOKUDAN — your best line takes center stage.",
-      "hitokoto": "When your one-liner gets laughs, it pays off.<br>Live streams and clips.",
+      "card": "Read a line, and someone's voice answers. Play by acting with your voice.",
+      "atama_alt": "DOKUDAN",
+      "hitokoto": "Read a line, and someone's voice answers.<br>A place to play by acting with your voice.",
       "photos": [
         [
-          "Watching a DOKUDAN stream: like, comment and points buttons",
-          "Watch and comment",
-          "Choose your language and comments are translated automatically"
+          "Performing screen in DOKUDAN: your line and the record button",
+          "Read your line",
+          "Your partner's voice answers, and the play goes on"
         ],
         [
-          "DOKUDAN clips screen",
-          "Clips",
-          "Your funniest moments are saved"
+          "List of scripts in DOKUDAN",
+          "Pick a script",
+          "Romance, comedy, friendship and more, about 2 minutes each"
         ]
       ],
       "handy": [
-        "Want to stand out with a funny line? (Your best lines become clips.)",
-        "Want to watch streamers who speak other languages? (Comments are translated automatically.)",
-        "Want to play together? (Adventure parties — vote and battle as a team.)"
+        "Want to try acting? (Just read the line on the screen.)",
+        "Want to act with someone? (Someone else's voice plays the other part.)",
+        "Want your words performed? (Write a script, and others act it out.)"
       ],
-      "ask": "Keep the app installed for 14 days. Watch one stream, post one comment, and if anything seems off, tell us with the feedback button in the app.",
-      "tok": {
-        "b": "DOKUDAN-only perk: Beta Points and Beta Ranking",
-        "p": [
-          "The more you play, the more Beta Points you earn, and you'll appear on the Beta Ranking. Top testers start at a higher rank when the app officially launches."
-        ],
-        "chui": "Points are only for testers who agree to share usage data. There is no cash reward. Points reset when the beta ends."
-      }
+      "ask": "Perform one play in your browser or the app, and if anything seems off, tell us with the feedback button. If you joined the Android test, please keep the app installed for 14 days."
     }
   },
   "faq_h": "FAQ",

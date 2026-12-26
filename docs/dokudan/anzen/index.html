@@ -48,7 +48,7 @@
 (async () => {
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const $ = (s) => document.querySelector(s);
-  const all = await fetch('../static/anzen.json?v=1', { cache: 'no-store' }).then((r) => r.json());
+  const all = await fetch('../static/anzen.json?v=2', { cache: 'no-store' }).then((r) => r.json());
   const q = new URLSearchParams(location.search);
   const want = (q.get('lang') || (navigator.language || 'en')).split('-')[0];
   const lang = all[want] ? want : 'en';
@@ -59,6 +59,8 @@
   $('#dai').textContent = d.title;
   $('#ban').textContent = d.ban;
   $('#mae').textContent = d.mae;
+  /* 部品ごとの行は {a, t} の形。会社のサイトでは全部出す */
+  d.sections.forEach((s) => [s, ...(s.bu || [])].forEach((x) => { ['li', 'ol'].forEach((k) => { if (x[k]) x[k] = x[k].map((y) => y.t || y); }); }));
   const ul = (a) => (a && a.length ? `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
   const ol = (a) => `<ol>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`;
   $('#naka').innerHTML = d.sections.map((s) => `<section${s.id ? ` id="${esc(s.id)}"` : ''}><h2>${esc(s.h)}</h2>${ul(s.li)}${(s.bu || []).map((b) => `<h3>${esc(b.h)}</h3>${b.ol ? ol(b.ol) : ul(b.li)}`).join('')}</section>`).join('');

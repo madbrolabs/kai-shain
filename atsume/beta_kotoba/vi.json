@@ -223,34 +223,27 @@
       "small": "DOKUDAN",
       "name": "DOKUDAN",
       "short": "DOKUDAN",
-      "card": "Câu nói gây cười cũng thành tiền. Livestream và clip.",
-      "atama_alt": "DOKUDAN — câu nói gây cười trở thành nhân vật chính.",
-      "hitokoto": "Câu nói gây cười cũng thành tiền.<br>Nơi chơi livestream và xem clip.",
+      "card": "Đọc một câu thoại, giọng của ai đó sẽ đáp lại. Nơi vui chơi bằng cách diễn xuất với giọng nói.",
+      "atama_alt": "DOKUDAN",
+      "hitokoto": "Đọc một câu thoại, giọng của ai đó sẽ đáp lại.<br>Nơi vui chơi bằng cách diễn xuất với giọng nói.",
       "photos": [
         [
-          "Đang xem livestream trên DOKUDAN: nút thích, bình luận và điểm",
-          "Xem và bình luận",
-          "Chọn ngôn ngữ là bình luận được dịch tự động"
+          "Màn hình diễn của DOKUDAN: câu thoại của bạn và nút ghi âm",
+          "Đọc câu thoại của bạn",
+          "Giọng của bạn diễn đáp lại và vở kịch tiếp tục"
         ],
         [
-          "Màn hình clip của DOKUDAN",
-          "Clip",
-          "Những khoảnh khắc gây cười được lưu lại"
+          "Danh sách kịch bản của DOKUDAN",
+          "Chọn kịch bản",
+          "Tình cảm, hài, tình bạn..., mỗi vở khoảng 2 phút"
         ]
       ],
       "handy": [
-        "Muốn nổi bật bằng một câu nói hài hước (câu gây cười sẽ thành clip)",
-        "Muốn xem livestream của người nói ngôn ngữ khác (bình luận được dịch tự động)",
-        "Muốn chơi cùng mọi người (tiệc phiêu lưu — bỏ phiếu và cùng chiến đấu)"
+        "Muốn thử diễn xuất (chỉ cần đọc câu thoại trên màn hình)",
+        "Muốn diễn cùng ai đó (giọng của người khác sẽ đóng vai còn lại)",
+        "Muốn có người diễn lời thoại của mình (viết kịch bản, người khác sẽ diễn)"
       ],
-      "ask": "Giữ ứng dụng trong máy 14 ngày, xem một livestream, viết một bình luận, và nếu thấy chỗ nào lạ, hãy cho chúng tôi biết bằng nút góp ý trong ứng dụng.",
-      "tok": {
-        "b": "Quyền lợi riêng của DOKUDAN: Điểm Beta và Bảng xếp hạng Beta",
-        "p": [
-          "Càng chơi nhiều, bạn càng tích được nhiều Điểm Beta và có tên trên Bảng xếp hạng Beta. Những người dẫn đầu sẽ bắt đầu ở hạng cao hơn khi ứng dụng ra mắt chính thức."
-        ],
-        "chui": "Chỉ những người đồng ý chia sẻ dữ liệu sử dụng mới nhận được điểm. Không có thưởng bằng tiền. Điểm sẽ được đặt lại khi beta kết thúc."
-      }
+      "ask": "Hãy diễn một vở trên trình duyệt hoặc trong ứng dụng, và nếu thấy chỗ nào lạ, hãy cho chúng tôi biết bằng nút góp ý. Nếu bạn tham gia thử nghiệm Android, vui lòng giữ ứng dụng trong máy 14 ngày."
     }
   },
   "faq_h": "Câu hỏi thường gặp",

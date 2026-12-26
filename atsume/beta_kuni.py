@@ -61,9 +61,10 @@ APPS = {
         "play": "https://play.google.com/apps/testing/jp.madbrolab.dokudan", "play_open": True,   # 2026-11-29 10:49 公開（独壇場主任）
         "group_app": "enishi",   # 集まりのボタンの名前は縁ything の物（行き先が enishi-testers なので）
         "ios": "https://testflight.apple.com/join/tHW7aBAE", "ios_open": True,   # 2026-12-01 開け直し
-        "web": "https://galleria.tail26f071.ts.net:8443/k/d/",   # ブラウザ版（funnel で外に出ている入口・主任の紙のとおり。ts.net を出すのはここだけ）
-        "thumb": "img/beta/dokudan_feature.jpg", "atama": "img/beta/dokudan_feature.jpg",
-        "photos": ["img/beta/dokudan_g2.jpg", "img/beta/dokudan_g3.jpg"], "gamen": "gamen",
+        "web": "https://dokudan.kailab.co.jp/", "web_saki": True,   # ブラウザ版（2026-12-25 会社のサーバーへ）。いちばん先に出す
+        "kyouryoku": False,   # データの話は出さない（社長の決め 2026-12-25）
+        "thumb": "img/beta/dokudan_dai.jpg", "atama": "img/beta/dokudan_dai.jpg",
+        "photos": ["img/beta/dokudan_e1.jpg", "img/beta/dokudan_e2.jpg"], "gamen": "gamen",
     },
 }
 JUN_APP = ["babel", "enishi", "kotodama", "dokudan"]
@@ -665,13 +666,14 @@ def tsukuru(l, T, langs, style):
             if A["ios_open"]:   # iPhone の流れ（リンク→TestFlight→受け入れる→インストール）
                 steps.append(f'<li><b>{e(J["ios_b"].replace("{n}", nums.pop(0)))}</b><span>{e(J["ios_span"])}</span><a class="btn" href="{A["ios"]}" target="_blank" rel="noopener">{e(J["btn_ios"])}</a></li>')
             if A.get("web"):   # ブラウザで遊ぶ
-                steps.append(f'<li><b>{e(J["web_b"])}</b><span>{e(J["web_span"])}</span><a class="btn" href="{A["web"]}" target="_blank" rel="noopener">{e(J["btn_web"])}</a></li>')
+                steps.insert(0 if A.get("web_saki") else len(steps), f'<li{" value=0 style=list-style:none" if A.get("web_saki") else ""}><b>{e(J["web_b"])}</b><span>{e(J["web_span"])}</span><a class="btn" href="{A["web"]}" target="_blank" rel="noopener">{e(J["btn_web"])}</a></li>')
             chui = e(J["nissuu"].replace("{tester}", J["btn_tester"])) + "<br>" + e(J["chui_work"]) + ("<br>" + R(C["join_note"]) if C.get("join_note") else "")
             ka = T.get(f"{key}_apk") if A.get("apk") else None
             apk = (f'\n<div class="apk-michi"><p>{e(ka["lead"])}</p><a class="btn s" href="../../{A["apk"]}">{e(ka["btn"])}</a>'
                    f'<p class="chui">{e(ka["te"])}</p></div>') if ka else ""   # Play が使えない人向けの、apk を直接入れる道
             st = f'<p class="hajime">{e(C["start_note"])}</p>\n' if C.get("start_note") else ""   # 入れた後の始め方（②の後の一行）
-            st += f'<p class="hajime">{e(J["kyouryoku"])}</p>\n'   # 協力するとポイント（2026-12-01 社長の決め・参加の手順のすぐ後）
+            if A.get("kyouryoku", True):
+                st += f'<p class="hajime">{e(J["kyouryoku"])}</p>\n'   # 協力するとポイント（2026-12-01 社長の決め・参加の手順のすぐ後）
             if A.get("set"):   # 言霊だけ／言霊＋弁天のセットを選んで、ベータの受け口へ（協力して無料で使う形）
                 st += (f'<div class="set-erabi"><p class="hajime"><b>{e(J["set_b"])}</b> {e(J["set_span"])}</p>'
                        f'<div class="nara"><a class="btn" href="{e(A["set"])}kotodama" target="_blank" rel="noopener">{e(J["btn_set_dake"])}</a>'

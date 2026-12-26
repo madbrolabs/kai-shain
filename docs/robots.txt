@@ -1,3 +1,5 @@
 User-agent: *
 Disallow: /shiryou/
 Disallow: /mihon/
+
+Sitemap: https://kailab.co.jp/sitemap.xml
