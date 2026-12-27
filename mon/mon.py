@@ -42,6 +42,20 @@ JOUTAI = NAISHO / "mon_joutai.json"
 KENPIN = NAISHO / "kenpin.json"  # 主任が見た版の控え（kenpin.py だけが書く）{"倉庫#番号": {"sha","hi"}}
 UKETSUKE = "KAI社員ページ"  # 知らせの受け持ち。毎日読まれている頼み帳（2026-12-27 ソフト開発課の帳は16件とも未読だった）
 GITHUB_NA = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})")
+PJ = None  # プロジェクトページ（project.py）。付いていれば、その表のソフト（参加用の写し・新しい企画）も一緒に集める
+
+
+def pj_tsunagu() -> None:
+    """プロジェクトページの部品をつなぐ（門番と、主任の道具 kenpin.py から）。無くても、ほかは動く。"""
+    global PJ
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        os.environ.setdefault("KAI_NAISHO", str(NAISHO))
+        import project
+        project.M = sys.modules[__name__]
+        PJ = project
+    except Exception as e:
+        log(f"プロジェクトページをつなげませんでした {e!r}")
 
 
 def log(s: str) -> None:
@@ -60,7 +74,7 @@ def kagi() -> dict:
 def kaihatsu() -> list[dict]:
     st = json.loads((NAISHO / "settei.json").read_text(encoding="utf-8"))
     return [dict(s["kaihatsu"], id=s["id"], namae=s["namae"]) for s in st["soft"] if s.get("kaihatsu")] \
-        + list(st.get("kaihatsu_hoka", []))
+        + list(st.get("kaihatsu_hoka", [])) + (PJ.kaihatsu() if PJ else [])
 
 
 def onaji(a: str, b: str) -> bool:
@@ -169,6 +183,40 @@ def heya_shiraseru(github: str, hon: str) -> str:
     return kekka
 
 
+def shachou_shiraseru(dai: str, hon: str) -> None:
+    """社長の1対1の LINE へ、弁天から短く知らせる。送れなければ頼み帳へ。"""
+    if os.environ.get("KAI_MON_SHIKEN") == "1":
+        log(f"（試験）社長へ：{hon}")
+        return
+    try:
+        r = subprocess.run([TANOMI_PY, "-I", "-X", "utf8", HEYA_PY, dai, "-"], input=hon.encode("utf-8"), capture_output=True, timeout=90, creationflags=NO_WINDOW)
+        kekka = "ok" if r.returncode == 0 else r.stdout.decode("utf-8", "replace").strip()[-120:] or "送れません"
+    except Exception as e:
+        kekka = f"送れません（{type(e).__name__}）"
+    log(f"社長への知らせ → {kekka}")
+    if kekka != "ok":
+        oshiraseru(f"社長の LINE へ知らせを送れませんでした（{kekka}）。送るはずだった文：{hito_no(hon, 600)}" + HITO_CHUUI)
+
+
+MEIBO = Path(r"C:\Users\hiroy\Claude\主任名簿.json")
+
+
+def okosu(ate: str) -> None:
+    """受け持ちの主任の部屋が開いていれば、決まった一言で起こす（外の人の文は入れない）。そのソフトの主任が閉じていれば、社員ページの主任を。"""
+    if os.environ.get("KAI_MON_SHIKEN") == "1":
+        return
+    try:
+        import heya_pipe
+        sid = {x.get("anken"): x.get("session_id") for x in rj(MEIBO, {}).get("shunin", [])}
+        for a in dict.fromkeys([ate or UKETSUKE, UKETSUKE]):
+            r = heya_pipe.todokeru(sid[a], f"【社員ページの門番・自動】人が出した案が届きました。頼み帳「{UKETSUKE}」の未読を読み、手引き「主任向け_仮の更新の出し方」の4で、中身を読んで確かめてください。", "社員ページの門番")[0] if sid.get(a) else "nashi"
+            log(f"主任の部屋を起こした（{a}・{r}）")
+            if r == "todoita":
+                return
+    except Exception as e:
+        log(f"主任の部屋を起こせませんでした {e!r}")
+
+
 def shoutai_bun(repos: list[str]) -> str:
     """招待を出した時に、本人の LINE へ送る文。"""
     hi = dt.datetime.now(JST) + dt.timedelta(days=7)
@@ -267,7 +315,7 @@ def shoutai_dame(repo: str) -> str:
     g = gh("api", f"repos/{OWNER}/{repo}", "--jq", "[.private,.has_pages]|@csv")
     if g.returncode or g.stdout.strip() != "true,false":
         return "入れた物がそのまま公開される倉庫か、確かめられない倉庫です"
-    if not next((s.get("renshuu") for s in kaihatsu() if s.get("repo") == repo), False):  # 本物は、本流へ直接入れられない守りがある時だけ
+    if not next((s.get("renshuu") or s.get("utsushi") for s in kaihatsu() if s.get("repo") == repo), False):  # 本物は、本流へ直接入れられない守りがある時だけ（参加用の写しと新しい企画は、本物とつながっていないので招いてよい）
         g = gh("api", f"repos/{OWNER}/{repo}/branches/{honryuu(repo)}", "--jq", ".protected")
         if g.returncode or g.stdout.strip() != "true":
             return "招いた人が、社長の採用なしで本流へ入れられる倉庫です"
@@ -346,6 +394,9 @@ def atsumeru() -> dict:
         return _atsumeru()
 
 
+ATO: set = set()  # 裏で動かしている読み直し（途中で捨てられないように持つ）
+
+
 async def yominaoshi() -> None:
     """決めた後の読み直し。ここでつまずいても、決めた事は済んでいる（次の集めで追いつく）。"""
     try:
@@ -378,8 +429,10 @@ def _atsumeru() -> dict:
                     mita_sha = (hikae.get(f'{repo}#{p["number"]}') or {}).get("sha", "")
                     kenpin = bool(sha) and (mita_sha == sha or (uchi and "主任の検品済み" in labels and repo not in fuda_ng))  # kenpin_zumi と同じ決まり
                     ireta_hito = (p.get("mergedBy") or {}).get("login", "")
+                    if s.get("renshuu") and PJ and not kenpin and PJ.renshuu_jidou(repo, p):  # 練習は、形が合えば機械が通す
+                        p["state"] = "MERGED"
                     prs.append({
-                        "n": p["number"], "daimei": p["title"], "setsumei": body[:400],
+                        "n": p["number"], "daimei": p["title"], "setsumei": body[:1200],
                         "dare": (p.get("author") or {}).get("login", ""),
                         "joutai": JOUTAI_NA.get(p["state"], "kari"),
                         "hi": dt.datetime.fromisoformat((p.get("mergedAt") or p.get("closedAt") or p["createdAt"]).replace("Z", "+00:00")).astimezone(JST).strftime("%Y-%m-%d %H:%M"),
@@ -398,7 +451,7 @@ def _atsumeru() -> dict:
                                 soudan_.append(bun)
                             else:
                                 atarashii.append((s, bun))
-                    if ireta_hito and ireta_hito != OWNER and kid + "!ireta" not in mita:
+                    if ireta_hito and ireta_hito != OWNER and kid + "!ireta" not in mita and not (PJ and PJ.jiyuu_leader(repo, ireta_hito)):
                         mita.add(kid + "!ireta")
                         katte.append(f'{s["namae"]}：{hito_no(p["title"])}（{ireta_hito}・{repo} の {p["number"]} 番）')
             if s.get("shoutai") is True:
@@ -414,9 +467,16 @@ def _atsumeru() -> dict:
     shoutai_shirase = shoutai_miru(mae, out)
     out["mita"] = sorted(mita)
     wj(JOUTAI, out)
+    if PJ:
+        try:
+            PJ.atosagyou(out)
+        except Exception as e:
+            log(f"プロジェクトページの後の仕事でつまずき {e!r}")
     for s, bun in atarashii:
         oshiraseru("仮の更新が届きました。そのソフトの主任が中身を読んで検品してください（社員ページの主任は、検品が済むまで見届ける）。\n" + bun
-                   + "\n動かす前に中身を読む。出し方は手引き「主任向け_仮の更新の出し方」の4。検品が済むと、社長が管理画面で採用か見送りを決められます。" + HITO_CHUUI, s.get("ate", ""))
+                   + "\n動かす前に中身を読む。出し方は手引き「主任向け_仮の更新の出し方」の4。検品が済むと、社長が管理画面で（プロジェクトページのソフトは、リーダーがその頁で）採用か見送りを決められます。" + HITO_CHUUI, s.get("ate", ""))
+    for a in dict.fromkeys(s.get("ate", "") for s, _ in atarashii):
+        okosu(a)
     if soudan_:
         oshiraseru("主任からの相談が届きました。管理画面（デスクトップの近道「KAI 管理画面」）で、社長に採用か見送りを決めてもらってください。\n" + "\n".join(soudan_) + HITO_CHUUI)
     if katte:
@@ -801,10 +861,15 @@ async def kettei_suru(d: dict) -> tuple[dict, int]:
         g = await asyncio.to_thread(gh, "pr", "merge", n, "--repo", R, "--merge", "--match-head-commit", p["sha"])  # 見た版だけを入れる
     else:
         g = await asyncio.to_thread(gh, "pr", "close", n, "--repo", R, "--comment",
-                                    "社長の判断で、今回は見送りになりました。出してくださって、ありがとうございました。")
+                                    (PJ.na(d["kimeta"]) if PJ and d.get("kimeta") else "社長") + "の判断で、今回は見送りになりました。出してくださって、ありがとうございました。")
     if g.returncode:
         return {"ok": False, "err": g.stderr.strip()[-200:]}, 500
     log(f"{R}#{n} → {kettei}")
+    if PJ and PJ.pj_repo(s["repo"]) and p and not p.get("uchi"):  # プロジェクトページの案：記録・知らせはそちらで。読み直しは待たせない
+        await asyncio.to_thread(PJ.kimatta, s, int(n), p, kettei, d.get("kimeta", ""))
+        ATO.add(t := asyncio.create_task(yominaoshi()))
+        t.add_done_callback(ATO.discard)
+        return {"ok": True}, 200
     if kettei == "saiyou":
         await asyncio.to_thread(oshiraseru, f'社長が採用しました：{s["namae"]} の仮の更新 #{n}。GitHub の本線（{R}）に入りました。{s["namae"]}の主任は、作業場へ取り込んでください。', s.get("ate", ""))
     if p and not p.get("uchi"):
@@ -924,6 +989,12 @@ def main() -> None:
         kai_account_michi.tsukeru(app)
     except Exception as e:
         log(f"KAIアカウントの道を付けられませんでした {e!r}")
+    pj_tsunagu()
+    try:  # アドオン：プロジェクトページ（project.py・/kai/project/・表と記録＝内緒の場所/project）。試しの住所（tameshi_url）の番もする
+        if PJ:
+            PJ.tsukeru(app, sys.modules[__name__])
+    except Exception as e:
+        log(f"プロジェクトページを付けられませんでした {e!r}")
     try:  # アドオン：ID とパスワードの入口（kai.py・/kai/・ID の表＝内緒の場所/kai_id.json・入/切＝内緒の場所/kai_id_settei.json）。亀井ページより先に付ける
         import kai
         kai.tsukeru(app)

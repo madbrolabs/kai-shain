@@ -2,10 +2,12 @@
 
 使い方:
   python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py miru  <倉庫> <番号>          今の版と、変わったファイルを出す（動かさない・書かない）
-  python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py sumi  <倉庫> <番号> <版>     読んだ版を検品済みにする（版は miru で出た物）
+  python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py sumi  <倉庫> <番号> <版> [確かめた事の文のファイル]     読んだ版を検品済みにする（版は miru で出た物）
+      （プロジェクトページの倉庫 kai-… では文が要る。「主任の AI が確かめた事」として、本人とリーダーが読む。動いたか・気をつける所を1〜2文で。決める人の LINE へも知らせる）
   python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py modosu <倉庫> <番号>         検品を取り消す
   python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py naoshi <倉庫> <番号> <文のファイル>  直してほしい所を、GitHub の更新にコメントで書き、出した人の LINE の部屋へも知らせる
       （文は本人が読む。ていねいに・何をどう直すかを番号で。中の話や置き場は書かない。LINE には頭の600字まで）
+  python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py ireta <倉庫> <番号>          採用された案を、主任が本物に入れて出した後に押す（頁に「本物に入りました」と出て、本人へ知らせる）
 決まり：動かす前に、gh pr diff で中身を全部読む（miru の一覧は名前だけ）。鍵・外への送信・ファイルの消し込み・自動で動く仕掛け（.github）が足されていないかを見る。
 控えは <内緒の場所>/kenpin.json。GitHub の札「主任の検品済み」は見た目だけで、社員ページの門番はこの控えを見る。
 """
@@ -22,6 +24,7 @@ args = sys.argv[1:]
 sys.argv[1:] = [os.environ["KAI_NAISHO"]] if os.environ.get("KAI_NAISHO") else []
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mon  # noqa: E402
+mon.pj_tsunagu()
 
 FUDA = "主任の検品済み"
 
@@ -34,7 +37,7 @@ def pr(repo: str, n: int) -> dict:
 
 
 def main(a: list[str]) -> int:
-    if len(a) < 3 or a[0] not in ("miru", "sumi", "modosu", "naoshi") or not a[2].isdigit() or (a[0] in ("sumi", "naoshi") and len(a) != 4):
+    if len(a) < 3 or a[0] not in ("miru", "sumi", "modosu", "naoshi", "ireta") or not a[2].isdigit() or (a[0] == "naoshi" and len(a) != 4) or (a[0] == "sumi" and len(a) not in (4, 5)):
         print(__doc__)
         return 2
     shu, repo, n = a[0], a[1], int(a[2])
@@ -42,6 +45,14 @@ def main(a: list[str]) -> int:
         print("社員ページに載っていない倉庫です：" + repo)
         return 1
     kid = f"{repo}#{n}"
+    P = mon.PJ.pj_repo(repo) if mon.PJ else None  # プロジェクトページのソフトなら、その表の1件
+    if shu == "ireta":
+        try:
+            print(mon.PJ.ireta(P, n) if P else "プロジェクトページの倉庫ではありません：" + repo)
+            return 0 if P else 1
+        except ValueError as e:
+            print(e)
+            return 1
     if shu == "modosu":
         h = mon.rj(mon.KENPIN, {})
         h.pop(kid, None)
@@ -60,7 +71,9 @@ def main(a: list[str]) -> int:
         if g.returncode:
             print("GitHub に書けませんでした：" + g.stderr.strip()[-160:])
             return 1
-        kekka = mon.heya_shiraseru(dare, f'出してくださった更新「{mon.kirei(p["title"], 60)}」を読みました。直してほしい所があります。\n{bun[:600]}{"…（続きは下のページ）" if len(bun) > 600 else ""}\n{p["url"]}')
+        if P:
+            mon.PJ.kotoba_tasu(P["id"], n, "shunin", bun[:600], p["headRefOid"])
+        kekka = mon.heya_shiraseru(dare, f'出してくださった更新「{mon.kirei(p["title"], 60)}」を読みました。直してほしい所があります。\n{bun[:600]}{"…（続きは下のページ）" if len(bun) > 600 else ""}\n{mon.PJ.an_url(P["id"], n) if P else p["url"]}')
         print(f"GitHub に書きました：{kid}\nLINE の部屋：" + {"": f"{dare} さんの部屋は登録がありません", "ok": "送りました"}.get(kekka, kekka))
         return 0
     sha = p["headRefOid"]
@@ -85,6 +98,10 @@ def main(a: list[str]) -> int:
     if not re.fullmatch(r"[0-9a-f]{40}", a[3]) or a[3] != sha:
         print(f"見た版と今の版が違います。もう一度 miru で読み直してください（今の版 {sha}）")
         return 1
+    mita = Path(a[4]).read_text(encoding="utf-8-sig").strip() if len(a) == 5 else ""
+    if P and not mita:
+        print("プロジェクトページの倉庫です。「主任の AI が確かめた事」の文のファイルも付けてください")
+        return 1
     h = mon.rj(mon.KENPIN, {})
     h[kid] = {"sha": sha, "hi": mon.ima()}
     mon.wj(mon.KENPIN, h)
@@ -92,6 +109,10 @@ def main(a: list[str]) -> int:
     if g.returncode:
         print("控えは書きました。GitHub の札だけ付けられませんでした：" + g.stderr.strip()[-160:])
     mon.log(f"検品済み {kid} {sha[:7]}")
+    if P:
+        mon.PJ.kenpin_go(repo, n, mita, p["title"], (p.get("author") or {}).get("login", ""))
+        print(f"検品済みにして、決める人へ知らせました：{kid} {sha[:7]}")
+        return 0
     mon.oshiraseru(f'検品が済みました：{mon.hito_no(p["title"])}（{kid}）。社長に、管理画面（デスクトップの近道「KAI 管理画面」）で採用か見送りを決めてもらってください。')
     print(f"検品済みにしました：{kid} {sha[:7]}")
     return 0

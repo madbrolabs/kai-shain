@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>プロジェクト｜KAI Lab</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1f24;--sub:#5d626b;--line:#e0dbd0;--acc:#1f6f5c;--acc2:#e4f0eb;--on:#fff;--ki:#ffd23f;--ki2:#3a1d00;--warn:#9a4b16;--warn2:#fbeadd}
+@media (prefers-color-scheme:dark){:root{--bg:#15171b;--card:#1e2127;--ink:#e9eaec;--sub:#a5abb5;--line:#343943;--acc:#5cc3a6;--acc2:#1d322c;--on:#0d1f1a;--warn:#f0a66c;--warn2:#3a281b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ki);outline-offset:2px}
+main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:24px;line-height:1.4;margin:4px 0 14px}
+h2{font-size:17px;margin:30px 0 10px}
+.modoru{border:0;background:none;color:var(--acc);padding:8px 0;min-height:44px}
+.bt{border:1px solid var(--acc);background:var(--acc);color:var(--on);border-radius:12px;padding:10px 20px;min-height:48px;font-weight:700}
+.bt.s{background:none;color:var(--acc)}
+.bt.w{border-color:var(--line);background:none;color:var(--ink);font-weight:400}
+.bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.bts:empty{display:none}
+.machi{display:block;width:100%;text-align:left;background:var(--ki);color:var(--ki2);border:0;border-radius:16px;padding:16px 20px;margin:0 0 10px}
+.machi b{display:block;font-size:20px;line-height:1.45}
+.tana{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pj{text-align:left;padding:0;border:1px solid var(--line);background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pj img,.kao img{display:block;width:100%;aspect-ratio:16/8.4;object-fit:cover}
+.pj .n{padding:12px 16px 14px;flex:1;display:flex;flex-direction:column;width:100%}
+.pj .n b{font-size:18px}.pj .n span{color:var(--sub);font-size:14px;line-height:1.6}
+.pj .sh{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pj.yo>img,.pj.yo>.nashi{filter:grayscale(.8);opacity:.6}
+.pj .f,.f{display:inline-block;font-size:13px;line-height:1.7;border-radius:99px;padding:1px 11px;background:var(--acc2);color:var(--acc)}
+.pj .f.h,.f.h{background:none;border:1px solid var(--line);color:var(--sub)}
+.pj .f.k,.f.k{background:var(--ki);color:var(--ki2)}
+.f.d{background:var(--warn2);color:var(--warn)}
+.kao{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:center}
+.kao img{border-radius:14px}
+.kao h1{margin:0 0 4px}.kao p{margin:0 0 10px;color:var(--sub)}
+.hito{font-size:15px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.hako{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 10px}
+ol.jun{list-style:none;margin:0;padding:0;counter-reset:j}
+ol.jun li{counter-increment:j;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+ol.jun li:first-child{border-top:0;padding-top:0}ol.jun li:last-child{padding-bottom:0}
+ol.jun li::before{content:counter(j);width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--on);font-weight:700;display:grid;place-items:center}
+ol.jun .bt{margin-top:8px}
+.gyou{display:flex;width:100%;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 8px;min-height:56px}
+.gyou>span:first-child{flex:1}.gyou small{display:block;color:var(--sub);font-size:13px}
+.zen{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px}
+.zen figure{margin:0}.zen figcaption{font-weight:700;margin-bottom:6px}
+ul.n{margin:0;padding-left:1.3em}
+.michi{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 18px;padding:0;font-size:14px}
+.michi li{border-radius:99px;border:1px solid var(--line);padding:2px 12px;color:var(--sub)}
+.michi li.z{background:var(--acc2);color:var(--acc);border-color:transparent}
+.michi li.i{background:var(--ki);color:var(--ki2);border-color:transparent;font-weight:700}
+textarea,select{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px}
+.sub{color:var(--sub);font-size:14px;margin:0 0 10px}
+@media (max-width:620px){.kao{grid-template-columns:1fr;gap:12px}h1{font-size:22px}.bts .bt{flex:1 1 40%}}
+a{color:var(--acc)}
+a.machi,a.pj,a.gyou,a.modoru,a.bt{text-decoration:none}a.pj,a.gyou{color:inherit}a.modoru,a.bt{display:inline-flex;align-items:center}a.bt{justify-content:center}
+a:focus-visible,input:focus-visible{outline:3px solid var(--ki);outline-offset:2px}
+.nashi{display:grid;place-items:center;aspect-ratio:16/8.4;background:var(--acc2);color:var(--acc);font-size:46px;font-weight:700}
+.kao .nashi{border-radius:14px}
+input[type=text],input[type=password],input[type=search]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px}
+label.y{display:block;margin:0 0 12px}label.y>b{display:block;margin-bottom:4px;font-size:15px}
+.er{color:var(--warn);font-weight:700;margin:10px 0 0;white-space:pre-line}.er:empty{display:none}
+.oy{margin:10px 0 0;color:var(--acc);font-weight:700}
+div.machi .bts{margin-top:10px}div.machi .bt{border-color:var(--ki2);background:var(--ki2);color:var(--ki)}div.machi .bt.w{background:none;color:var(--ki2)}
+.zen img{display:block;width:100%;max-height:70vh;object-fit:contain;object-position:top left;border-radius:14px}
+.era{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 12px}.era label{display:flex;align-items:center;gap:8px;min-height:44px}.era input{width:20px;height:20px;accent-color:var(--acc)}
+.ue{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:-8px 0 6px}.ue a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.bt[disabled]{opacity:.55;cursor:default}
+.kakusu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+p.b{white-space:pre-line;margin:0}
+</style></head><body>
+<main id="m"></main>
+<script>
+const JN={kakunin:["確認中","h"],machi:["返事待ち","k"],naoshi:["直しの途中","d"],saiyou:["採用",""],miokuri:["見送り","h"],torikeshi:["採用の取り消し","h"]};
+let D=null, S={f:"",q:"",zenbu:0,er:"",oy:"",ki:""}, SM={};
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pj=id=>D.project.find(x=>x.id===id), fuda=j=>`<span class="f ${JN[j][1]}">${JN[j][0]}</span>`;
+const e=(p,c)=>p.e?`<img src="e/${p.id}.jpg" alt="">`:`<div class="nashi" aria-hidden="true">${esc([...p.na][0])}</div>`;
+const ue=`<div class="ue"><a href="/kai/shain/">← 社員ページ</a><button class="modoru" data-do="tobu">アイディアと新しい企画 ↓</button></div>`;
+const shita=()=>(S.oy?`<p class="oy" role="status">${esc(S.oy)}</p>`:"")+`<p class="er" role="alert">${esc(S.er)}</p>`;
+const gyou=a=>`<a class="gyou" href="#a=${a.p}.${a.n}"><span>${esc(a.dai)}<small>${esc(a.dare)}・${esc(hi(a.hi))}</small></span>${fuda(a.j)}</a>`;
+const hi=s=>{const m=String(s).match(/^\d+-(\d+)-(\d+)/);return m?`${+m[1]}月${+m[2]}日`:""};
+function michi(){const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^([pai])=(.+)$/);return m?[m[1],m[2]]:["",""]}
+
+function list(){
+  const o=D.ore, m=D.an.filter(a=>a.boku&&a.j==="machi"), j=D.an.filter(a=>a.jibun&&["kakunin","machi","naoshi"].includes(a.j)), r=D.project.find(p=>p.renshuu&&p.j==="ok");
+  const ue2=D.te.map(t=>`<div class="machi">${esc(t.dare)}が、やってみたいそうです<b>${esc(t.dai)}</b>${t.b?`<p class="b">「${esc(t.b)}」</p>`:""}<div class="bts"><button class="bt" data-do="te" data-id="${esc(t.id)}" data-k="ok">始めてもらう</button><button class="bt w" data-do="te" data-id="${esc(t.id)}" data-k="miokuri">見送る</button><a class="bt w" href="#i=${esc(t.fuda)}">中身を見る</a></div></div>`).join("")
+   +m.map(a=>`<a class="machi" href="#a=${a.p}.${a.n}">${esc(a.dare)}から、${esc(pj(a.p).na)}の案が届いています<b>${esc(a.dai)}</b></a>`).join("")
+   +(!o.renshuu&&r?`<a class="machi" href="#p=${r.id}">はじめに、1回だけ<b>送り方の練習をする</b></a>`:"");
+  return ue+ue2+(S.f==="kikaku"?"":shita())+(j.length?`<h2 style="margin-top:4px">自分の案</h2>`+j.map(gyou).join(""):"")
+  +`<h1 style="margin-top:${ue2||j.length?28:4}px">${o.shachou?"プロジェクト":"どれをやってみますか？"}</h1><div class="tana">`
+  +D.project.filter(p=>!p.renshuu).map(p=>{
+    const n=D.an.filter(a=>a.p===p.id&&a.j==="machi").length, ok=p.j==="ok", t=ok?"a":"div";
+    return `<${t} class="pj${ok?"":" yo"}"${ok?` href="#p=${p.id}"`:""}>${e(p)}<span class="n"><b>${esc(p.na)}</b><span>${esc(p.hito)}</span><span class="sh">${p.j==="tsukuru"?`<span class="f h">用意しています</span>`:!ok?`<span class="f h">準備中</span>`:p.haitta?`<span class="f">参加中</span>`:o.shachou?`<span class="f h">参加 ${p.naka.length}人</span>`:`<span class="f">参加できます</span>`}${n?`<span class="f k">返事待ち ${n}</span>`:""}<span>リーダー ${esc(p.leader)}</span></span></span></${t}>`}).join("")+`</div>`+ideaDan();
+}
+function ideaDan(){
+  return `<h1 id="idea" style="margin-top:40px">まだ始まっていないアイディア</h1>
+  ${S.f==="kikaku"?`<form class="hako" data-f="kikaku"><label class="y"><b>名前</b><input type="text" name="dai" maxlength="40" required></label><label class="y"><b>どんな物か</b><textarea name="bun" rows="3" maxlength="400" required></textarea></label>
+   <div class="era" role="radiogroup" aria-label="だれがやるか"><label><input type="radio" name="d" value="1" checked>自分でやりたい</label><label><input type="radio" name="d" value="">だれかにやってほしい</label></div>
+   <div class="bts" style="margin-top:0"><button class="bt">出す</button><button type="button" class="bt w" data-do="toji">やめる</button></div>${shita()}</form>`
+   :`<div class="bts" style="margin:0 0 14px"><button class="bt s" data-do="kikaku">新しい企画を出す</button></div>`}
+  <label><span class="kakusu">アイディアを探す</span><input type="search" id="q" placeholder="探す" value="${esc(S.q)}"></label><div id="il" style="margin-top:10px">${ideaL()}</div>`;
+}
+function ideaL(){
+  const q=S.q.trim().toLowerCase(), xs=D.idea.filter(x=>!q||(x.dai+x.hito+x.dare).toLowerCase().includes(q)), n=S.zenbu||q?xs.length:6;
+  return xs.slice(0,n).map(x=>`<a class="gyou" href="#i=${esc(x.id)}"><span>${esc(x.dai)}<small>${esc(x.hito.length>70?x.hito.slice(0,70)+"…":x.hito)}</small></span>${x.te==="machi"?`<span class="f k">返事待ち</span>`:""}</a>`).join("")
+   +(xs.length>n?`<div class="bts" style="margin-top:6px"><button class="bt w" data-do="zenbu">もっと見る（あと ${xs.length-n}）</button></div>`:xs.length?"":`<p class="sub">見つかりません。</p>`);
+}
+function ideaPage(id){
+  const x=D.idea.find(x=>x.id===id);
+  if(!x)return nai();
+  const d=(t,b)=>b?`<h2>${t}</h2><p class="b">${esc(b)}</p>`:"";
+  return `<a class="modoru" href="#">← プロジェクトの一覧</a><h1 style="margin-bottom:4px">${esc(x.dai)}</h1>${x.dare?`<p class="sub">${esc(x.dare)}のアイディア</p>`:""}<p class="b">${esc(x.hito)}</p>
+  ${d("今まで",x.imamade)}${d("これから",x.korekara)}${x.dekiru.length?`<h2>はじめの形で出来る事</h2><ul class="n">${x.dekiru.map(y=>`<li>${esc(y)}</li>`).join("")}</ul>`:""}
+  ${x.te==="machi"?`<p class="oy">「やってみたい」を送りました。加藤さんの返事を待っています。</p>`
+   :S.f==="yaru"?`<form class="hako" data-f="yaru" style="margin-top:20px"><label class="y"><b>ひとこと（なくてもよい）</b><textarea name="bun" rows="2" maxlength="200"></textarea></label><div class="bts" style="margin-top:0"><button class="bt">送る</button><button type="button" class="bt w" data-do="toji">やめる</button></div></form>`
+   :`<div class="bts"><button class="bt" data-do="${D.ore.shachou?"hajimeru":"yaru"}">${D.ore.shachou?"始める":"やってみたい"}</button>${x.shimau?`<button class="bt w" data-do="shimau" data-ki="本当にしまう">しまう</button>`:""}</div>`}${shita()}`;
+}
+const nai=()=>`<a class="modoru" href="#">← プロジェクトの一覧</a><p>見つかりません。もう始まったか、しまわれたのかもしれません。</p>`;
+
+function heya(id){
+  const p=pj(id), o=D.ore;if(!p||p.j!=="ok")return nai();
+  const as=D.an.filter(a=>a.p===p.id&&(!p.renshuu||a.jibun||o.shachou)), sumi=as.filter(a=>a.j==="saiyou"), ima=as.filter(a=>a.j!=="saiyou"), mada=!o.renshuu&&!p.renshuu&&!p.jiyuu, r=D.project.find(x=>x.renshuu);
+  const bt=o.shachou||p.haitta?"":mada?`<a class="bt" href="#p=${r?r.id:""}">先に、送り方の練習をする</a>`:`<button class="bt" data-do="hairu">${p.renshuu?"練習を始める":p.boku_leader?"始める":"参加する"}</button>`;
+  return `<a class="modoru" href="#">← プロジェクトの一覧</a>
+  <div class="kao"${p.renshuu?` style="display:block"`:""}>${p.renshuu?"":e(p)}<div><h1>${esc(p.na)}</h1><p>${esc(p.hito)}</p>
+   ${p.renshuu?"":`<div class="hito"><span>リーダー <b>${esc(p.leader)}</b></span>${p.naka.length?`<span>参加 ${p.naka.map(esc).join("、")}</span>`:""}</div>`}
+   <div class="bts">${bt}${p.asobu?`<a class="bt s" href="tamesu/${p.id}/0" target="_blank" rel="noopener">今の版を試す</a>`:""}${o.shachou&&!p.renshuu?`<button class="bt w" data-do="nin">リーダーを替える</button>`:""}</div></div></div>
+  ${S.f==="github"?`<form class="hako" data-f="hairu" style="margin-top:14px"><label class="y"><b>GitHub の名前</b><input type="text" name="github" maxlength="39" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><p class="sub">まだ持っていない人は、<a href="https://github.com/signup" target="_blank" rel="noopener">GitHub</a> で作ってください（無料）。</p><div class="bts" style="margin-top:0"><button class="bt">決める</button><button type="button" class="bt w" data-do="toji">やめる</button></div>${shita()}</form>`:""}
+  ${S.f==="nin"?`<form class="hako" data-f="nin" style="margin-top:14px"><label for="ld"><b>${esc(p.na)}のリーダー</b></label><select id="ld" name="id" style="margin-top:8px">${D.hito.map(h=>`<option value="${esc(h.id)}"${h.id===p.leader_id?" selected":""}>${esc(h.na)}</option>`).join("")}</select><p class="sub" style="margin-top:8px">リーダーは、届いた案の採用と見送りを決めます。社長は、採用をいつでも取り消せます。</p><div class="bts" style="margin-top:0"><button class="bt">決める</button><button type="button" class="bt w" data-do="toji">やめる</button></div></form>`:""}
+  ${S.f==="github"?"":shita()}
+  ${p.renshuu&&o.renshuu&&!o.shachou?`<div class="hako" style="margin-top:14px"><b>練習は終わりました。</b><div class="bts" style="margin-top:10px"><a class="bt" href="#">好きなソフトを選ぶ</a></div></div>`:""}
+  ${p.haitta&&!(p.renshuu&&o.renshuu)?`<h2>やり方</h2><div class="hako"><ol class="jun"><li><div>自分の AI に、この説明を渡す<br><button class="bt" data-do="kopi">説明をコピーする</button><div id="sm"></div></div></li>${p.renshuu
+    ?`<li><div>AI に、名前と一言を伝える</div></li><li><div>AI が送ると、数分で「練習は終わりました」に変わる</div></li>`
+    :p.jiyuu&&p.boku_leader?`<li><div>AI と話しながら、作って試す</div></li><li><div>ほかの人の案は、下の「届いた案」に並ぶ</div></li>`
+    :`<li><div>「こう変えたい」と AI に話して、作って試す</div></li><li><div>AI が送ると、下の「届いた案」に並ぶ</div></li>`}</ol>
+    ${p.shoutai&&p.shoutai.j==="kigire"?`<div class="bts"><button class="bt w" data-do="hairu">招待が切れています。出し直す</button></div>`:""}</div>`:""}
+  ${p.hoshii.length?`<h2>こんな案がほしい</h2><div class="hako"><ul class="n">${p.hoshii.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+  ${p.renshuu&&!ima.length?"":`<h2>届いた案</h2>${ima.length?ima.map(gyou).join(""):`<p class="sub">まだありません。</p>`}`}
+  ${sumi.length&&!p.renshuu?`<h2>採用された案</h2>${sumi.map(gyou).join("")}`:""}`;
+}
+function anPage(k){
+  const a=D.an.find(a=>`${a.p}.${a.n}`===k);if(!a)return `<a class="modoru" href="#">← プロジェクトの一覧</a><p>この案は、まだ届いていません。数分待って、開き直してください。</p>`;
+  const p=pj(a.p), i={kakunin:1,machi:2,naoshi:2}[a.j]??3;
+  const m=["送った",a.j==="kakunin"?(a.kawatta?"直した版を、主任の AI が確認中":"主任の AI が確認中"):"主任の AI が確かめた",a.j==="naoshi"?"直しの途中":`${a.kimeta||a.kimeru}の返事`,{miokuri:"見送り",torikeshi:"採用の取り消し"}[a.j]||"採用"];
+  const z=(w,t)=>a[w]?`<figure><figcaption>${t}</figcaption><img src="an/${a.p}/${a.n}/${w}.jpg?v=${a.sha.slice(0,8)}" alt="${t}の画面"></figure>`:"";
+  return `<a class="modoru" href="#p=${p.id}">← ${esc(p.na)}</a>
+  <h1 style="margin-bottom:4px">${esc(a.dai)}</h1><p class="sub">${esc(p.na)}・${esc(a.dare)}・${esc(hi(a.hi))}</p>
+  <ul class="michi">${m.map((x,n)=>`<li class="${n===i?"i":n<i?"z":""}"${n===i?` aria-current="step"`:""}>${esc(x)}</li>`).join("")}</ul>
+  ${a.mae||a.ato?`<div class="zen">${z("mae","前")}${z("ato","後")}</div>`:""}
+  <h2>変えた所</h2><ul class="n">${a.nani.map(x=>`<li>${esc(x)}</li>`).join("")||"<li>書かれていません</li>"}</ul>
+  ${a.mita&&a.j!=="kakunin"?`<h2>主任の AI が確かめた事</h2><p class="b">${esc(a.mita)}</p>`:""}
+  ${a.kotoba.length?`<h2>ひとこと</h2>${a.kotoba.map(k=>`<div class="hako"><b>${esc(k.d)}</b><p class="b">${esc(k.b)}</p></div>`).join("")}`:""}
+  ${a.j==="saiyou"&&a.honmono?`<p class="oy">${a.ireta?"本物に入りました。":"このあと、主任の AI が本物に入れます。"}</p>`:""}
+  <div class="bts">${a.tamesu?`<a class="bt s" href="tamesu/${a.p}/${a.n}" target="_blank" rel="noopener">試す</a>`:""}
+  ${a.boku?`<button class="bt" data-do="saiyou">採用する</button><button class="bt w" data-do="kotoba">ひとこと返す</button><button class="bt w" data-do="miokuri" data-ki="本当に見送る">見送る</button>`:""}
+  ${a.torikesu?`<button class="bt w" data-do="torikesu" data-ki="本当に取り消す">採用を取り消す</button>`:""}</div>
+  ${S.f==="kotoba"?`<form class="hako" data-f="hitokoto" style="margin-top:14px"><label for="ht"><b>${esc(a.dare)}へひとこと</b></label><textarea id="ht" name="bun" rows="3" maxlength="300" required style="margin-top:8px" placeholder="例：いいね。数字の色も金色にしてみて"></textarea><div class="bts" style="margin-top:10px"><button class="bt">送る</button><button type="button" class="bt w" data-do="toji">やめる</button></div></form>`:""}${shita()}`;
+}
+const login=()=>`<h1>プロジェクト</h1><form class="hako" data-f="login" style="max-width:420px"><label class="y"><b>ID</b><input type="text" name="id" autocomplete="username" autocapitalize="off" required></label><label class="y"><b>パスワード</b><input type="password" name="pw" autocomplete="current-password" required></label><button class="bt">入る</button>${shita()}</form>`;
+
+let FM=null;
+function kaku(top){
+  const [k,v]=michi(), f=document.activeElement, fid=f&&f.id;
+  $("#m").innerHTML=!D?login():k==="p"?heya(v):k==="a"?anPage(v):k==="i"?ideaPage(v):list();
+  document.title=(!D||!k?"プロジェクト":(k==="p"?pj(v)?.na:k==="a"?D.an.find(a=>`${a.p}.${a.n}`===v)?.dai:D.idea.find(x=>x.id===v)?.dai)||"プロジェクト")+"｜KAI Lab";
+  if(D&&k==="p"&&pj(v)?.haitta&&!SM[v])fetch(`api/setsumei/${v}`).then(r=>r.json()).then(j=>{if(j.ok)SM[v]=j.md}).catch(()=>{});
+  if(S.f&&S.f!==FM){const x=$("form textarea,form select,form input");x&&x.focus()}
+  else if(!top&&fid&&document.getElementById(fid))document.getElementById(fid).focus();
+  FM=S.f;
+  if(top)scrollTo(0,0);
+}
+async function yomu(shizuka){
+  try{
+    const r=await fetch("api/ichiran",{cache:"no-store"});
+    if(r.status===401){D=null;return kaku()}
+    const j=await r.json();
+    if(!j.ok)throw Error(j.naze);
+    D=j;if(!shizuka||!(S.f||S.ki||document.activeElement?.matches?.("input,textarea,select")))kaku();
+  }catch(x){if(!shizuka){$("#m").innerHTML=`<p class="er">${esc(/[ぁ-ん]/.test(x.message)?x.message:"いま開けません。少しして、もう一度どうぞ。")}</p>`}}
+}
+async function okuru(u,x){
+  S.er=S.oy="";document.querySelectorAll("button").forEach(b=>b.disabled=true);
+  let j;
+  try{const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json","X-KAI":"1"},body:JSON.stringify(x)});j=await r.json();
+    if(r.status===401&&!u.startsWith("/kai/api")){D=null;S.er="入り直してください。";kaku();return null}}
+  catch(e){j={ok:false,naze:"つながりませんでした。電波のよい所で、もう一度どうぞ。"}}
+  return j;
+}
+async function yaru(shu,x,oy,ato){
+  const mae={};document.querySelectorAll("form [name]").forEach(i=>{if(i.type!=="radio"||i.checked)mae[i.name]=i.value});
+  const j=await okuru("api/"+shu,x);if(!j)return;
+  if(!j.ok){S.er=j.naze||"うまくいきませんでした。";if(j.github)S.f="github";kaku();
+    document.querySelectorAll("form [name]").forEach(i=>{if(i.name in mae){if(i.type==="radio")i.checked=i.value===mae[i.name];else i.value=mae[i.name]}});return}
+  S.f="";S.ki="";S.oy=oy||"";await yomu();ato&&ato(j);
+}
+const iku=h=>{if(location.hash.slice(1)===h)return;TUGI=S.oy;location.hash=h};let TUGI="";
+addEventListener("hashchange",()=>{S.f=S.er=S.ki="";S.oy=TUGI;TUGI="";kaku(1);D&&yomu(1)});
+document.addEventListener("input",x=>{if(x.target.id==="q"){S.q=x.target.value;$("#il").innerHTML=ideaL()}});
+document.addEventListener("submit",async x=>{
+  x.preventDefault();const f=x.target, v=Object.fromEntries(new FormData(f)), [k,id]=michi();
+  switch(f.dataset.f){
+    case "login":{const j=await okuru("/kai/api/login",v);if(!j)return;S.er=j.ok?"":j.naze||"入れませんでした。";if(j.ok)return yomu();kaku();const i=$("[name=id]");i.value=v.id;$("[name=pw]").focus();return}
+    case "hairu":return yaru("hairu",{p:id,github:v.github},"招待を出しました。下の「やり方」の1から始めてください。");
+    case "nin":return yaru("leader",{p:id,id:v.id},"リーダーを決めました。");
+    case "kikaku":return yaru("kikaku",{dai:v.dai,bun:v.bun,jibun:!!v.d},v.d&&!D.ore.shachou?"出しました。加藤さんの返事を待っています。":"出しました。",j=>{if(j.p)iku("");else if(j.fuda)iku("i="+j.fuda)});
+    case "yaru":return yaru("yaru",{fuda:id,bun:v.bun});
+    case "hitokoto":{const [p,n]=id.split(".");return yaru("hitokoto",{p,n,bun:v.bun},"送りました。")}
+  }
+});
+document.addEventListener("click",async x=>{
+  const b=x.target.closest("button[data-do]");if(!b||b.disabled)return;
+  const d=b.dataset, [k,id]=michi(), [p,n]=id.split("."), a=k==="a"&&D.an.find(a=>`${a.p}.${a.n}`===id);
+  if(d.ki&&S.ki!==d.do){S.ki=d.do;b.textContent=d.ki;return}
+  switch(d.do){
+    case "toji":S.f=S.er="";return kaku();
+    case "kikaku":case "nin":case "yaru":case "kotoba":S.f=S.f===d.do?"":d.do;S.er=S.oy="";return kaku();
+    case "tobu":return $("#idea").scrollIntoView();
+    case "zenbu":S.zenbu=1;$("#il").innerHTML=ideaL();return;
+    case "hairu":if(!D.ore.github){S.f="github";S.er="";return kaku()}return yaru("hairu",{p:id},"招待を出しました。下の「やり方」の1から始めてください。");
+    case "hajimeru":return yaru("yaru",{fuda:id},"始めました。倉庫とページを用意しています（1分ほど）。",()=>iku(""));
+    case "te":return yaru("yaru_kettei",{id:d.id,kettei:d.k},d.k==="ok"?"始めてもらいます。倉庫とページを用意しています（1分ほど）。":"見送りました。");
+    case "shimau":return yaru("shimau",{fuda:id},"しまいました。",()=>iku(""));
+    case "saiyou":case "miokuri":return yaru(d.do,{p,n,sha:a.sha},d.do==="saiyou"?"採用しました。":"見送りました。");
+    case "torikesu":return yaru("torikesu",{p,n},"採用を取り消しました。");
+    case "kopi":{
+      const t=SM[id]||(await fetch(`api/setsumei/${id}`).then(r=>r.json()).catch(()=>({}))).md;
+      if(!t){S.er="説明を読めませんでした。もう一度押してください。";return kaku()}
+      try{await navigator.clipboard.writeText(t);b.textContent="コピーしました"}
+      catch(e){$("#sm").innerHTML=`<textarea rows="6" readonly style="margin-top:8px"></textarea>`;const q=$("#sm textarea");q.value=t;q.focus();q.select();b.textContent="下の文を、全部コピーしてください"}
+    }
+  }
+});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&D)yomu(1)});
+setInterval(()=>{if(!document.hidden&&D)yomu(1)},60000);
+yomu();
+</script></body></html>

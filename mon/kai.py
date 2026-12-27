@@ -381,8 +381,13 @@ def _yaritai_fuda(yr: dict) -> dict:
     return {str(f["id"]): f for f in yr.get("fuda", []) if f.get("id") and f.get("daimei")}
 
 
+def _yaritai_kikaku() -> dict:
+    """プロジェクトページから足したアイディア（project.py の kikaku.json）。だれでも見てよい物だけが入っている。"""
+    return _yaritai_fuda(_yaritai_json(naisho() / "project" / "kikaku.json", {}))
+
+
 def _yaritai_genpon() -> dict:
-    return _yaritai_fuda(_yaritai_json(naisho() / "yaritai" / "yaritai.json", {}))
+    return _yaritai_fuda(_yaritai_json(naisho() / "yaritai" / "yaritai.json", {})) | _yaritai_kikaku()
 
 
 def _yaritai_hako(a: dict) -> dict:
@@ -392,6 +397,7 @@ def _yaritai_hako(a: dict) -> dict:
 
 def _yaritai_mieru(hoka: dict, a: dict, genpon: dict) -> dict:
     fs = _yaritai_fuda(hoka.get("yaritai") or {})
+    fs = fs | {i: f for i, f in _yaritai_kikaku().items() if i in genpon}
     if a["kubun"] == "shachou":
         return {i: genpon[i] for i in fs if i in genpon}
     # 集める係と同じ出し分け。次の集計より先に札が非表示へ変わった場合も、手挙げと名簿は出さない。
@@ -773,6 +779,7 @@ def tsukeru(app) -> None:
             t = t.replace('const SHIN="";', "const SHIN=" + json.dumps(shin + "/kai/") + ";", 1)
         # 入口の中だけの札（社外秘の CM の見本・2026-11-30 社長）。公開の docs/shain には空の入れ物しか無い
         t = t.replace('const KAI_NOMI="";', "const KAI_NOMI=" + json.dumps(
+            '<a class="mazu" href="/kai/project/"><b>🛠 プロジェクト</b><span>好きなソフトを選んで、自分の AI と一緒に作る。アイディアと新しい企画もここから</span></a>'
             '<a class="mazu" href="/kai/cm/" style="border-color:#c62f3a"><b>🎬 CM の見本と感想（社外秘）</b>'
             '<span>作った CM の見本を見て、感想を書けます。特許の出願にかかわる中身のため、社外には出さないでください。</span></a>') + ";", 1)
         r = web.Response(text=t, content_type="text/html")
