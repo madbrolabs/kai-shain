@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>会議も商談も、録るだけで議事録に ｜ KAI Lab</title>
+<meta property="og:title" content="会議も商談も、録るだけで議事録に">
+<meta property="og:description" content="スマホのボタンを1つ押すだけ。話した事が文字になり、まとめが出来ます。">
+<link rel="icon" href="../img/kai_logo_s.png">
+<style>
+:root{--ink:#12233f;--paper:#f7f5ef;--panel:#eae5d8;--card:#fffefa;--line:#cbc3b0;--sub:#46536a;--red:#c2303a;--gold:#f2b33d;--pale:#c9d3e3}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 "Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+.top{background:var(--ink);color:var(--paper);padding:18px 0 44px}
+.top a{color:var(--pale);font-size:15px;text-decoration:none;display:inline-block;padding:8px 0}
+.top .ima{display:inline-block;margin-top:20px;border:1px solid var(--gold);color:var(--gold);border-radius:99px;font-size:14px;font-weight:700;padding:2px 14px}
+.top h1{font-size:clamp(30px,7.6vw,52px);line-height:1.35;font-weight:900;margin-top:14px}
+.top p.s{margin-top:14px;color:var(--pale)}
+.top .mada{margin-top:18px;border-left:4px solid var(--gold);padding-left:14px;font-weight:700}
+section{padding:46px 0 0}
+section:last-of-type{padding-bottom:56px}
+h2{font-size:clamp(23px,5.6vw,32px);line-height:1.45;font-weight:900}
+h2::before{content:"";display:block;width:44px;height:5px;background:var(--red);margin-bottom:14px}
+.tri{display:grid;gap:14px;margin-top:22px}
+.tri li{background:var(--card);border-top:4px solid var(--ink);padding:16px 18px 18px}
+.lab{font-size:14px;font-weight:700;color:var(--red)}
+.big{font-size:22px;font-weight:900;line-height:1.45}
+.step{margin-top:22px;display:grid;gap:10px;counter-reset:n}
+.step li{background:var(--card);padding:14px 18px 16px 66px;position:relative;counter-increment:n}
+.step li::before{content:counter(n);position:absolute;left:18px;top:8px;font-size:38px;font-weight:900;line-height:1.3;color:var(--red)}
+.step b{display:block;font-size:19px;line-height:1.5}
+.dare{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;background:var(--ink);color:var(--paper)}
+.dare.h{background:var(--gold);color:var(--ink)}
+.zu{margin:22px 0 0;background:#fff;border:1px solid var(--line)}
+.zu svg{display:block;width:100%;height:auto}
+.zu figcaption{padding:8px 14px 10px;font-size:14px;color:var(--sub);border-top:1px solid var(--line)}
+.goukei{margin-top:18px;font-weight:700}
+.goukei b{font-size:40px;line-height:1.2;color:var(--red);margin:0 6px}
+.kei{margin-top:10px;border-top:3px solid var(--ink)}
+.kei li{display:grid;grid-template-columns:1fr auto;gap:0 14px;border-bottom:1px solid var(--line);padding:9px 2px}
+.kei .s{grid-column:1;color:var(--sub);font-size:15px}
+.kei .m{grid-row:1/3;grid-column:2;align-self:center;font-weight:700;font-size:19px}
+.mi{margin-top:18px;display:grid;gap:10px}
+.mi li{background:var(--card);border-left:5px solid var(--red);padding:12px 16px 14px}
+.mi b{display:block;font-size:18px;line-height:1.5}
+.mi .ki{border-left-color:var(--gold)}
+.obi{margin-top:44px;background:var(--ink);color:var(--paper);padding:22px 22px 24px}
+.obi b{display:block;font-size:20px;line-height:1.55}
+.obi p{color:var(--pale);margin-top:6px;font-size:16px}
+.btn{display:block;text-align:center;margin:26px auto 0;max-width:360px;border:2px solid var(--ink);color:var(--ink);border-radius:99px;padding:12px 20px;font-weight:700;text-decoration:none}
+footer{text-align:center;color:var(--sub);font-size:14px;padding:26px 0 40px}
+@media (min-width:760px){.tri{grid-template-columns:repeat(3,1fr)}.step{grid-template-columns:repeat(5,1fr)}.step li{padding:16px 16px 20px}.step li::before{position:static;display:block}.mi{grid-template-columns:1fr 1fr}.futa{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}}
+.e{display:block;width:100%;height:auto;margin-top:22px}
+.e.h{margin-top:-20px}
+.na{margin-top:16px;font-size:15px;color:var(--pale)}
+.koe{margin-top:16px;font-size:20px;font-weight:800;line-height:1.6}
+.iru{margin-top:18px;border-top:3px solid var(--ink)}
+.iru li{border-bottom:1px solid var(--line);padding:12px 2px}
+.iru b{display:block;font-size:20px;line-height:1.5}
+.deki{margin-top:20px;border-top:3px solid var(--ink)}
+.deki li{border-bottom:1px solid var(--line);padding:12px 2px 14px;font-weight:700;font-size:18px;line-height:1.55}
+.deki span{display:table;margin-bottom:4px;font-size:13px;font-weight:700;padding:1px 10px;background:var(--gold);color:var(--ink)}
+.deki .t{background:var(--ink);color:var(--paper)}
+.deki .k{background:var(--panel);color:var(--sub)}
+.btn.k{background:var(--ink);color:var(--paper)}
+.btn+.btn{margin-top:12px}
+@media (min-width:760px){.step.y{grid-template-columns:repeat(4,1fr)}.e:not(.h){max-width:760px;margin-left:auto;margin-right:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+<a href="../">← 出来ること</a><br>
+<span class="ima">ベータ版を試しています</span>
+<h1>会議も商談も、<br>録るだけで議事録に</h1>
+<p class="s">スマホのボタンを1つ押すだけ。<br>話した事が文字になり、まとめが出来ます。</p>
+<p class="na">道具の名前：超議事録</p>
+</div></header>
+<main class="w">
+<img class="e h" src="../img/kaigi.jpg" alt="机の上のスマホで会議を録っている絵">
+
+<section>
+<h2>話した事が、残らない</h2>
+<p class="koe">「先週言ったじゃないですか」<br>「そう言いましたっけ？」</p>
+<p>メモに残るのは、書いた人の分だけ。会議は長く、細かい所は誰も覚えていません。</p>
+<img class="e" src="../img/giji_ima.jpg" alt="長い報告会議で、資料を前に疲れた顔の人たち">
+</section>
+
+<section>
+<h2>録ったら、まとめまで自動</h2>
+<ol class="step y">
+<li><span class="dare h">使う人</span><b>録る</b>相手にひと声かけて、ボタンを1回。</li>
+<li><span class="dare">自動</span><b>文字にする</b>話した言葉を、文字にします。</li>
+<li><span class="dare">自動</span><b>まとめる</b>AIが、要点・決まった事・宿題を書き出します。</li>
+<li><span class="dare h">使う人</span><b>確かめる</b>抜けが無いか、見て確かめます。</li>
+</ol>
+</section>
+
+<section>
+<h2>仕事が、こう変わります</h2>
+<img class="e" src="../img/giji_kimeru.jpg" alt="図面を囲んで、前向きに話を決めている人たち">
+<ul class="mi">
+<li class="ki"><b>会議が、決める場になる</b>聞き取りは記録に任せて、決める事に時間を使えます。</li>
+<li class="ki"><b>覚えておかなくていい</b>要る事は、後から見返せます。</li>
+<li class="ki"><b>言った・言わないが減る</b>話した事が、文字で残ります。</li>
+</ul>
+</section>
+
+<section>
+<h2>今の出来ぐあい</h2>
+<ul class="deki">
+<li><span>ベータ版で試しています</span>録音を、文字と議事録にする</li>
+<li><span class="t">作った側で試しています</span>記録に聞くと、答える</li>
+<li><span class="t">作った側で試しています</span>約束や言い忘れを、朝に知らせる</li>
+<li><span class="k">これから</span>話すだけで、報告書を作る</li>
+<li><span class="k">これから</span>工程表を、自動で直す</li>
+</ul>
+</section>
+
+<section>
+<h2>試すのに要る物</h2>
+<ul class="iru">
+<li><b>Android のスマホ</b>Android 13 以上です。iPhone は準備中です。</li>
+<li><b>Wi-Fi</b>録った声は、Wi-Fi につながった時に送ります。</li>
+<li><b>アカウント</b>初めての時に、メールアドレスで作ります。</li>
+</ul>
+<div class="obi"><b>まとめは、見て確かめてから<br>お使いください。</b><p>AIが作るので、聞き違いや抜けも出ます。</p></div>
+<a class="btn k" href="https://kailab.co.jp/kotodama/">試してみる（Android）</a>
+<p style="text-align:center;font-size:15px;color:var(--sub);margin-top:6px">アプリの名前は「言霊エンジン」です。</p>
+<a class="btn" href="../">← 出来ることへ戻る</a>
+</section>
+</main>
+<footer>KAI Lab（大阪）</footer>
+</body>
+</html>
