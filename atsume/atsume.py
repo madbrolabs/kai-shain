@@ -364,6 +364,7 @@ def hoka_no_mono(settei: dict) -> dict:
             t = json.loads(Path(yr).read_text(encoding="utf-8"))
             if t.get("fuda"):
                 o["yaritai"] = {"midashi": t.get("midashi", "やりたい人がいたら進めてね"), "hitokoto": t.get("hitokoto", ""),
+                                "shain_kakusu": t.get("shain_kakusu") or [],
                                 "fuda": [f for f in t["fuda"] if f.get("daimei")]}
         except Exception:
             pass
@@ -433,7 +434,12 @@ def shain_ban(data: dict, p: Path, shachou_dake: set[str]) -> None:
     if hoka.get("yaritai"):  # 特許の出願待ち・下書きの札は社長だけ（2026-12-06 社長・課長の頼み 1209-163459-33）
         yr = hoka["yaritai"]
         # 画面に出す項目だけ。特許の見立て（tokkyo_jiku）などは、画面に出ていなくても箱に入れない（2026-12-27）
-        hoka["yaritai"] = dict(yr, fuda=[{k: uchiwa_nuki(f[k]) for k in YARITAI_DASU if k in f} for f in yr.get("fuda", [])
+        fuse = [str(w) for w in yr.get("shain_kakusu", []) if w]  # 札は出してよいが、まだ出せない中身の行（言葉は内緒の札の表に書く。ここは公開の倉庫なので書かない）
+        def dasu(v):
+            if isinstance(v, list):
+                return uchiwa_nuki([x for x in v if not any(w in str(x) for w in fuse)])
+            return uchiwa_nuki("".join(b for b in re.split(r"(?<=[。\n])", v) if not any(w in b for w in fuse)) if isinstance(v, str) else v)
+        hoka["yaritai"] = dict({k: v for k, v in yr.items() if k != "shain_kakusu"}, fuda=[{k: dasu(f[k]) for k in YARITAI_DASU if k in f} for f in yr.get("fuda", [])
                                         if not re.search(r"出願待ち|特許の下書き|BB-002", str(f.get("dankai", ""))) and uchiwa_nuki(f.get("daimei", ""))])
     if "mon" in hoka:
         hoka["mon"] = {"url": hoka["mon"]["url"], "kagi": hoka["mon"]["_shain"], "dare": "shain"}
