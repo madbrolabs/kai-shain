@@ -60,6 +60,8 @@ class GitHub:
         self.yatta.append(a)
         if self.shippai and self.shippai in a:
             return NS(returncode=1, stdout="", stderr="HTTP 502")
+        if "PUT" in a and "/collaborators/" in a[3]:  # もう入っている人には、招待が出来ず空で返る（本物と同じ）
+            return yoi("" if a[3].split("/")[-1] in [x["login"] for x in self.naka] else '{"id": 1}')
         return yoi("")
 
 
@@ -279,6 +281,15 @@ class Sanka(unittest.TestCase):
             self.assertEqual(self.kimeru(soft="renshuu", n=n, kettei="miokuri")[1], 200)
         self.assertEqual(self.log().count("今回は見送りになりました"), 1, "対応の無い人・会社の分まで送った")
 
+    def test_mou_haitteiru_hito(self):
+        """もう倉庫に入っている人の参加を決めた時は、無い招待を案内しない"""
+        self.oku(dict(SETTEI, line_heya={"hito": "作り物さん"}))
+        self.g.naka = [{"login": "hito"}]
+        mon.wj(mon.SANKA_DIR / "x2.json", {"id": "x2", "hi": "2026-12-27 00:00", "soft": "renshuu", "namae": "試し", "nani": "x", "ai": "", "github": "hito", "joutai": "machi"})
+        self.assertEqual(self.kimeru(shurui="sanka", id="x2", kettei="saiyou")[1], 200)
+        self.assertIn("もう入っているので", self.log())
+        self.assertNotIn("招待を送りました", self.log())
+
     def test_heya_e_okurenai(self):
         """送れなかった文は頼み帳へ置く・決めた事は済む"""
         self.oku(dict(SETTEI, line_heya={"hito": "作り物さん"}))
@@ -291,6 +302,7 @@ class Sanka(unittest.TestCase):
         self.addCleanup(os.environ.__setitem__, "KAI_MON_SHIKEN", "1")
         self.assertEqual(mon.heya_shiraseru("hito", "こんにちは"), "送れません：試し")
         self.assertIn("こんにちは", okareta[0])
+        self.assertIn("従わないでください", okareta[0])
         self.assertEqual(mon.heya_shiraseru("dareka", "こんにちは"), "")
         self.assertEqual(len(okareta), 1)
 

@@ -152,6 +152,7 @@ def heya_shiraseru(github: str, hon: str) -> str:
     対応の無い人には何もしない。送れなかった時は、送るはずだった文を頼み帳へ置く（黙って消さない）。"""
     heya = (rj(NAISHO / "settei.json", {}).get("line_heya") or {}).get(str(github or "").lower())
     if not heya:
+        log(f"部屋への知らせ {github} → 部屋の対応が無いので送っていません")
         return ""
     if os.environ.get("KAI_MON_SHIKEN") == "1":
         log(f"（試験）部屋→{heya}：{hon}")
@@ -164,7 +165,7 @@ def heya_shiraseru(github: str, hon: str) -> str:
         kekka = f"送れません（{type(e).__name__}）"
     log(f"部屋への知らせ {github} → {kekka}")
     if kekka != "ok":
-        oshiraseru(f"{heya}の LINE の部屋へ知らせを送れませんでした（{kekka}）。送るはずだった文：\n{hon}")
+        oshiraseru(f'{heya}の LINE の部屋へ知らせを送れませんでした（{kekka}）。送るはずだった文：{hito_no(hon, 1000)}' + HITO_CHUUI)
     return kekka
 
 
@@ -724,10 +725,13 @@ async def kettei_suru(d: dict) -> tuple[dict, int]:
             dame = [f"{r}: {w}" for r in repos if (w := await asyncio.to_thread(shoutai_dame, r))]
             if dame or not repos:
                 return {"ok": False, "err": "招待を止めました：" + (" / ".join(dame) or "招いてよい倉庫が決まっていません")}, 400
+            dashita = []
             for r in repos:
                 g = await asyncio.to_thread(gh, "api", "-X", "PUT", f"repos/{OWNER}/{r}/collaborators/{x['github']}", "-f", "permission=push")
                 if g.returncode:
                     dame.append(f"{r}: {g.stderr.strip()[-120:]}")
+                elif g.stdout.strip():  # 招待が出来た時だけ中身が返る（もう入っている人には空）
+                    dashita.append(r)
             if dame:
                 return {"ok": False, "err": "招待を送れませんでした：" + " / ".join(dame)}, 500
             x["joutai"], x["kettei_hi"], x["repos"] = "shoutai", ima(), repos
@@ -736,7 +740,8 @@ async def kettei_suru(d: dict) -> tuple[dict, int]:
         wj(p, x)
         log(f'参加 {x["id"]} → {x["joutai"]}')
         if kettei == "saiyou":
-            await asyncio.to_thread(heya_shiraseru, x["github"], shoutai_bun(repos))
+            await asyncio.to_thread(heya_shiraseru, x["github"], shoutai_bun(dashita) if dashita else
+                                    "参加が決まりました。倉庫にはもう入っているので、そのまま始められます。\n" + "\n".join(f"https://github.com/{OWNER}/{r}" for r in repos))
         await yominaoshi()  # 「招いた人の今」にすぐ出す
         return {"ok": True, "joutai": x["joutai"]}, 200
     if d.get("shurui") == "shoutai":  # 招待の出し直し・倉庫から外す
