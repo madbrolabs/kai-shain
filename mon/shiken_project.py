@@ -1276,6 +1276,7 @@ def gamen(port):
     git("commit", "-qm", "1", cwd=t)
     mon.mirror = lambda s: t / ".git"
     sha = git("rev-parse", "HEAD", cwd=t).strip()
+    P.main_ban = lambda r: sha
     g.tsukuru("kai-issen", 1, sha, dai="結果の秒数を、大きくしました")
     g.an[sha] = {"mae.png": ("s1", gazou("#223")), "ato.png": ("s2", gazou("#a33"))}
     mon.atsumeru()
