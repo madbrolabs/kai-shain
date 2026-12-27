@@ -377,7 +377,8 @@ def fuda_misete() -> list[dict]:
 
 
 KAKITSUKE = re.compile(r"^(?:\s*(?:【[^】]{1,40}】|[（(][^（）()]{0,24}(?:磨き|社長|調べ|総務部|つながり|直し)[^（）()]{0,24}[）)]|磨き(?:[（(][^（）()]{0,24}[）)])?[：:]))+\s*")
-DASANAI = re.compile(r"データ協力|声の\s*AI\s*を作る材料|社内だけ")
+DASANAI = re.compile(r"データ協力|置き場の候補|声の\s*AI\s*を作る材料|社内だけ|総務部|利益|原価|稼ぎ口|有料|値段|月額|課金|先着|売りに出|預け[^。]*ポイント|ポイント[^。]*預け|(?:高く|文字を)[^。]{0,4}(?:買|売)|社長の(?:決め|払い|手が)|社長が(?:決め|使った)")
+KAKI_HI = re.compile(r"[（(][^（）()]*社長[^（）()]*\d[^（）()]*[）)]|[（(][^（）()]*[a-z]_[a-z][^（）()]*[）)]|[^。]*\.md[^。]*。?")  # 「（社長 2026-11-30）」・札の番号・社内の紙の名前
 
 
 def dekiru(f: dict) -> list[str]:
@@ -386,8 +387,8 @@ def dekiru(f: dict) -> list[str]:
     for l in f.get("dekiru") or []:
         t = re.sub(r"[（(][^（）()]*社長[^（）()]*[）)]", "", KAKITSUKE.sub("", str(l))).strip()
         if t and not DASANAI.search(str(l)):
-            out.append(t)
-    return out
+            out.append(KAKI_HI.sub("", t).strip())
+    return [x for x in out if x and not re.search(r"[a-z]_[a-z]", x)]
 
 
 def idea(a: dict) -> list[dict]:
@@ -402,7 +403,7 @@ def idea(a: dict) -> list[dict]:
         if i in hajimatta or i not in genpon or YARIKAKE.match(dankai) or re.search(r"出願待ち|特許の下書き|BB-002", dankai) or not f.get("daimei"):
             continue
         kata = f.get("dare_id")
-        out.append({"id": i, "dai": f["daimei"], "hito": f.get("hitokoto", ""), "imamade": f.get("imamade", ""), "korekara": f.get("korekara", ""),
+        out.append({"id": i, "dai": f["daimei"], **{k: KAKI_HI.sub("", str(f.get(m) or "")).strip() for k, m in (("hito", "hitokoto"), ("imamade", "imamade"), ("korekara", "korekara"))},
                     "dekiru": dekiru(f), "dare": na(kata) if kata else "", "te": te_.get(i, ""),
                     "shimau": bool(kata) and (a["kubun"] == "shachou" or kata == a["id"])})
     return out

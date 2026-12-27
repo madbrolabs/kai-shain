@@ -8,7 +8,8 @@
   設定＝内緒の場所/cloudflared/config.yml（トンネルの名前・鍵の置き場・道）。鍵（<トンネルの番号>.json）も同じ所。倉庫には入れない。
   ログ＝内緒の場所/cloudflared/tonneru.log（5MB を超えたら前の分を .1 へ回す）。cloudflared は来た人の道を書かない（loglevel info）。
 守り（通達 T1795712323）：管理画面（127.0.0.1:8807）は外へ出さない。設定の道に 8807 が入っていたら起こさない。
-  道は shain.kailab.co.jp → http://127.0.0.1:8802 の1本だけ。残りは 404（設定の最後の http_status:404）。
+  道は2本：shain.kailab.co.jp（社員ページ）と tameshi.kailab.co.jp（プロジェクトの「試す」。門番が住所を見て、ファイルだけ配る）。
+  行き先はどちらも http://127.0.0.1:8802 だけ。残りは 404（設定の最後の http_status:404）。
 """
 from __future__ import annotations
 

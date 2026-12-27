@@ -566,7 +566,7 @@ function dekiru(id){
     :k.tameshi==="page"?`<a class="bt" href="${esc(k.page)}" target="_blank" rel="noopener">開いて試す</a>`
     :k.tameshi==="pc"?`<a class="bt" href="${esc(tamesu(k))}" target="_blank" rel="noopener">試す</a>`
     :"";
-  return `<div class="dekiru">${t}${MON()?`<button class="bt s" id="sanka">開発に参加したい</button>`:""}<span class="s">${esc(k.setsumei||"")}</span></div>`;
+  return `<div class="dekiru">${t}${IDMODE?`<a class="bt s" href="/kai/project/">開発に参加したい</a>`:MON()?`<button class="bt s" id="sanka">開発に参加したい</button>`:""}<span class="s">${esc(k.setsumei||"")}</span></div>`;
 }
 // このPC（Tailscale の内側）では、門番の住所が内側の番地に引かれ、公開の置き場のページから門番を呼ぶと Chrome が
 // 「ローカルの相手」として止める（Local Network Access）。targetAddressSpace:"public" の試しは、内側なら知らせの窓を出さずに
