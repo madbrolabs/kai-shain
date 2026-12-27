@@ -8,7 +8,8 @@
   python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py naoshi <倉庫> <番号> <文のファイル>  直してほしい所を、GitHub の更新にコメントで書き、出した人の LINE の部屋へも知らせる
       （文は本人が読む。ていねいに・何をどう直すかを番号で。中の話や置き場は書かない。LINE には頭の600字まで）
   python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py ireta <倉庫> <番号>          採用された案を、主任が本物に入れて出した後に押す（頁に「本物に入りました」と出て、本人へ知らせる）
-  python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py main  <倉庫> <版>            プロジェクトページの倉庫で、人が本流へ直に入れた物を読み終わった（または元に戻した）時に押す。版＝いまの本流の版
+  python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py torikeshi <倉庫> <番号>      社長が採用を取り消したが自動で戻せなかった案を、主任が写しから戻した後に押す（取り消し済みと記し、本人へ知らせる）
+  python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py main  <倉庫> <版>            プロジェクトページの倉庫で、人が本流へ直に入れた物を読み、元に戻した時に押す（本人へ、枝からの出し直しを頼む）。版＝いまの本流の版
 決まり：動かす前に、gh pr diff で中身を全部読む（miru の一覧は名前だけ）。鍵・外への送信・ファイルの消し込み・自動で動く仕掛け（.github）が足されていないかを見る。
 控えは <内緒の場所>/kenpin.json。GitHub の札「主任の検品済み」は見た目だけで、社員ページの門番はこの控えを見る。
 """
@@ -50,14 +51,14 @@ def honryuu(repo: str, ban: str) -> int:
     n = len(mon.PJ.honryuu_mada(repo, xs))
     mon.PJ.honryuu_yonda(repo, xs)
     mon.log(f"本流を読んだ {repo} {ban[:7]}（直に入った物 {n}）")
-    print(f"本流を {ban[:7]} まで読んだと控えました（直に入った物 {n} 件）")
+    print(f"本流を {ban[:7]} まで読んだと控えました（直に入った物 {n} 件・出し直しを頼んだ案 {mon.PJ.soto_shiraseru(repo)} 件）")
     return 0
 
 
 def main(a: list[str]) -> int:
     if len(a) == 3 and a[0] == "main":
         return honryuu(a[1], a[2])
-    if len(a) < 3 or a[0] not in ("miru", "sumi", "modosu", "naoshi", "ireta") or not a[2].isdigit() or (a[0] == "naoshi" and len(a) != 4) or (a[0] == "sumi" and len(a) not in (4, 5)):
+    if len(a) < 3 or a[0] not in ("miru", "sumi", "modosu", "naoshi", "ireta", "torikeshi") or not a[2].isdigit() or (a[0] == "naoshi" and len(a) != 4) or (a[0] == "sumi" and len(a) not in (4, 5)):
         print(__doc__)
         return 2
     shu, repo, n = a[0], a[1], int(a[2])
@@ -66,9 +67,9 @@ def main(a: list[str]) -> int:
         return 1
     kid = f"{repo}#{n}"
     P = mon.PJ.pj_repo(repo) if mon.PJ else None  # プロジェクトページのソフトなら、その表の1件
-    if shu == "ireta":
+    if shu in ("ireta", "torikeshi"):
         try:
-            print(mon.PJ.ireta(P, n) if P else "プロジェクトページの倉庫ではありません：" + repo)
+            print((mon.PJ.ireta if shu == "ireta" else mon.PJ.modoshita)(P, n) if P else "プロジェクトページの倉庫ではありません：" + repo)
             return 0 if P else 1
         except ValueError as e:
             print(e)

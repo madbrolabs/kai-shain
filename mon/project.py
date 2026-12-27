@@ -243,6 +243,9 @@ def toosu(repo: str, n: int, k: str, kimeta: str, sha: str) -> str:
         rec = _y("an.json", {}).get(i) or {}
         if i in TOOSU or rec.get("kettei"):
             return "この案は、もう決まっています。画面を開き直してください。"
+        o = rec.get("oshita") or {}
+        if o and o["k"] != k and o["hi"] >= M.rj(M.JOUTAI, {}).get("tsukutta", ""):  # 前に押した分が GitHub で済んだか、まだ集め直していない
+            return "前に押した分を確かめています。3分ほどして、画面を開き直してください。"
         TOOSU.add(i)
         try:
             an_kaku(p["id"], n, oshita={"k": k, "kimeta": kimeta or shachou(), "sha": sha, "hi": M.ima()})
@@ -253,7 +256,7 @@ def toosu(repo: str, n: int, k: str, kimeta: str, sha: str) -> str:
 
 
 def tooshita(repo: str, n: int, dame: bool) -> None:
-    """伝え終わった。dame＝GitHub が断った（決まっていない）ので、控えを消す。"""
+    """伝え終わった。dame＝門番が GitHub へ伝える前に断ったので、控えを消す。GitHub のエラーでは消さない（中では済んでいる事があり、次に集めた時に続きをする）。"""
     p = pj_repo(repo)
     try:
         if dame:
@@ -270,7 +273,7 @@ def tsutawatta(x: dict, rec: dict) -> str:
 
 def jou(p: dict, x: dict, rec: dict, zumi: bool) -> str:
     """案の今：kakunin（主任が見ている）machi（返事待ち）naoshi（直しの途中）saiyou miokuri torikeshi
-    torisage（だれも決めていないのに閉じた＝本人の取り下げ）soto（だれも決めていないのに、本人が本流へ入れた）"""
+    torisage（だれも決めていないのに閉じた＝本人の取り下げ）soto（だれも決めていないのに、本人が本流へ入れた・ほかの案と一緒に入った）"""
     if rec.get("torikeshi"):
         return "torikeshi"
     if rec.get("kettei"):
@@ -281,7 +284,9 @@ def jou(p: dict, x: dict, rec: dict, zumi: bool) -> str:
         if x["joutai"] == "miokuri":
             return "torisage"
         ireta_ = x.get("ireta_hito")
-        return "saiyou" if ireta_ in (None, "", M.OWNER) or p.get("jiyuu") and (ireta_ != x.get("dare") or jiyuu_leader(p["repo"], ireta_)) else "soto"
+        if ireta_ in (None, "", M.OWNER):  # 見ていない版が会社の手で入った＝枝がつながった別の案の採用で、一緒に入った
+            return "saiyou" if zumi else "soto"
+        return "saiyou" if jiyuu_leader(p["repo"], ireta_) else "soto"
     if (rec.get("kotoba") or [{}])[-1].get("sha") == x.get("sha"):
         return "naoshi"
     return "machi" if zumi else "kakunin"
@@ -337,7 +342,8 @@ def an_misete(a: dict, p: dict, x: dict, rec: dict, j: str, yoi: bool) -> dict:
             "kimeru": na(kim), "boku": kim == boku and yoi, "kimeta": na(rec["kimeta"]) if rec.get("kimeta") else "",
             "kimeta_hi": str(rec.get("hi", ""))[:10], "ireta": bool(rec.get("ireta")), "honmono": bool(p.get("moto")),
             "tamesu": p.get("tameshi") == "shizuka" and (yoi or j == "saiyou" and M.kenpin_zumi(p["repo"], x["n"], x.get("sha", ""), x)),
-            "torikesu": a["kubun"] == "shachou" and j == "saiyou" and not p.get("renshuu")}
+            "issho": j == "soto" and x.get("ireta_hito") == M.OWNER, "modoshi": j == "saiyou" and bool(rec.get("modoshi")),
+            "torikesu": a["kubun"] == "shachou" and j == "saiyou" and not p.get("renshuu") and not rec.get("modoshi")}
 
 
 # ---------- 見せる物 ----------
@@ -574,10 +580,16 @@ def yobu() -> None:
     for p in [p for p in hyou() if p.get("j") == "ok"]:
         for i, shu in ((_y("kumi.json", {}).get(p["id"]) or {}).get("yobu") or {}).items():
             ore, naze = _y("hito.json", {}).get(i) or {}, ""
-            if ore.get("mada") and ikiteru(i):
+            if ikiteru(i) and (ore.get("mada") or not ore.get("github")):
+                if shu == "hajimari":  # 始まった事だけ、先に知らせる
+                    with JOU:
+                        k = _y("kumi.json", {})
+                        k[p["id"]]["yobu"][i] = ""
+                        _k("kumi.json", k)
+                    heya_e(i, f"「{p['na']}」が始まりました。" + ("リーダーをお願いします。" if i == leader(p["id"]) else "") + f"\nここから始められます：{TOBI}#p={p['id']}")
                 continue
             try:
-                if ore.get("github") and ikiteru(i):
+                if ikiteru(i):
                     shoutai_suru(p, ore["github"])
             except Exception as e:
                 naze = str(e)[:200] or repr(e)
@@ -684,7 +696,7 @@ def hairu(a: dict, pid: str, github: str = "", kakunin: bool = False) -> dict:
         M.oshiraseru(f"倉庫から外した人が、もう一度「参加する」を押しました：{na(i)}（{p['repo']}）。入れてよければ、管理画面の「招待を出し直す」を。")
         raise ValueError("このソフトには、いま参加できません。加藤さんに聞いてください。")
     github = str(github or "").strip().lstrip("@")
-    if not github or ima_ and (not mada or ore.get("renshuu")):  # 社長が確かめた名前・練習が済んだ名前は、本人は替えられない
+    if not github or ima_ and ore.get("renshuu"):  # 練習が済んだ名前は、本人は替えられない（それまでは直せる。直したら、社長がもう一度確かめる）
         github = ima_
     if not github:
         return {"ok": False, "github": True, "naze": "GitHub の名前を入れてください。"}
@@ -874,11 +886,29 @@ def torikesu(a: dict, pid: str, n) -> dict:
         raise PermissionError("採用の取り消しは、社長だけが出来ます。")
     if j != "saiyou" or p.get("renshuu"):
         raise ValueError("この案は、いま採用になっていません。画面を開き直してください。")
+    if rec.get("modoshi"):
+        raise ValueError("主任に、戻すよう知らせてあります。")
     R = f"{M.OWNER}/{p['repo']}"
-    g = M.gh("pr", "view", str(x["n"]), "--repo", R, "--json", "id", "--jq", ".id")
+    try:
+        g = _modosu(R, x["n"])
+    except subprocess.TimeoutExpired as e:  # GitHub では戻っているかもしれない
+        g = subprocess.CompletedProcess(e.cmd, 1, "", "時間切れ")
+    if g.returncode:
+        an_kaku(pid, n, modoshi=M.ima())
+        M.log(f"取り消せませんでした {R}#{n} {g.stderr.strip()[-200:]}")
+        M.oshiraseru(f"社長が採用を取り消しましたが、自動では戻せたか分かりません：{p['na']} の案 {x['n']} 番（{p['repo']}）。写しの本流を見て、まだ入っていれば手で戻し、戻ったら次を押してください：kenpin.py torikeshi {p['repo']} {x['n']}", p.get("ate", ""))
+        M.okosu(p.get("ate", ""), "社長が採用を取り消しました。", "写しから戻してください。")
+        raise ValueError("自動では戻せませんでした。主任の AI に、戻すよう知らせました。")
+    torikeshi_kaku(p, x, rec, a["id"])
+    return {"ok": True}
+
+
+def _modosu(R: str, n: int):
+    """入れた分を打ち消す更新を作って、入れる。"""
+    g = M.gh("pr", "view", str(n), "--repo", R, "--json", "id", "--jq", ".id")
     if g.returncode == 0:
         g = M.gh("api", "graphql", "-f", "query=mutation($i:ID!,$t:String!){revertPullRequest(input:{pullRequestId:$i,title:$t}){revertPullRequest{number}}}", "-f", "i=" + g.stdout.strip(),
-                 "-f", f"t=取り消し：{x['n']} 番", "--jq", ".data.revertPullRequest.revertPullRequest.number")
+                 "-f", f"t=取り消し：{n} 番", "--jq", ".data.revertPullRequest.revertPullRequest.number")
     m = g.stdout.strip()
     if g.returncode == 0 and m.isdigit():
         for _ in range(5):  # 出来てすぐは、入れられるかの計算が済んでいない事がある
@@ -890,17 +920,26 @@ def torikesu(a: dict, pid: str, n) -> dict:
             M.gh("pr", "close", m, "--repo", R)
     else:
         g.returncode = g.returncode or 1
-    if g.returncode:
-        M.log(f"取り消せませんでした {R}#{n} {g.stderr.strip()[-200:]}")
-        M.oshiraseru(f"社長が採用を取り消そうとしましたが、自動では戻せませんでした：{p['na']} の案 {x['n']} 番（{p['repo']}）。手で戻してください。", p.get("ate", ""))
-        raise ValueError("後の更新と重なっていて、自動では戻せませんでした。主任に、戻すよう知らせました。")
-    an_kaku(pid, n, torikeshi=M.ima())
-    dare = github_no(x.get("dare", ""))
-    kiroku(p, n, x, dare, a["id"], "torikeshi")
-    honnin_e(x, f"{p['na']}の「{M.kirei(x['daimei'], 60)}」は、採用を一度取り消しました。\n{an_url(pid, n)}")
+    return g
+
+
+def torikeshi_kaku(p: dict, x: dict, rec: dict, dare_shi: str) -> None:
+    """取り消しが済んだ、と記して知らせる。"""
+    n = x["n"]
+    an_kaku(p["id"], n, torikeshi=M.ima(), modoshi="")
+    kiroku(p, n, x, github_no(x.get("dare", "")), dare_shi, "torikeshi")
+    honnin_e(x, f"{p['na']}の「{M.kirei(x['daimei'], 60)}」は、採用を一度取り消しました。\n{an_url(p['id'], n)}")
     if p.get("moto"):
-        M.oshiraseru(f"社長が採用を取り消しました：{p['na']} の案 {x['n']} 番。" + ("本物からも外してください。" if rec.get("ireta") else "まだ本物に入れていなければ、入れないでください。"), p.get("ate", ""))
-    return {"ok": True}
+        M.oshiraseru(f"社長が採用を取り消しました：{p['na']} の案 {n} 番。" + ("本物からも外してください。" if rec.get("ireta") else "まだ本物に入れていなければ、入れないでください。"), p.get("ate", ""))
+
+
+def modoshita(p: dict, n: int) -> str:
+    """社長が取り消した案を、主任が手で戻した後（kenpin.py torikeshi から）。"""
+    _, x, rec, _, _ = an_ima(p["id"], n)
+    if not rec.get("modoshi"):
+        raise ValueError("社長が取り消しを押した案ではありません")
+    torikeshi_kaku(p, x, rec, shachou())
+    return "取り消し済みと記して、本人へ知らせました"
 
 
 def ireta(p: dict, n: int) -> str:
@@ -908,6 +947,8 @@ def ireta(p: dict, n: int) -> str:
     rec = _y("an.json", {}).get(kid(p["id"], n)) or {}
     if not p.get("moto") or rec.get("kettei") != "saiyou" or rec.get("torikeshi"):
         raise ValueError("採用になっている案ではありません")
+    if rec.get("modoshi"):
+        raise ValueError("社長が取り消した案です。写しから戻して、kenpin.py torikeshi を押してください")
     if rec.get("ireta"):
         return "もう記してあります"
     an_kaku(p["id"], n, ireta=M.ima())
@@ -965,13 +1006,13 @@ def renshuu_owari(dare: str) -> None:
 
 
 def meibo_ok(f: dict, login: str) -> bool:
-    """練習で足した名簿の1枚（meibo/<自分の GitHub の名前>.md）が、短い1〜3行だけか。見えない字・リンク・長い文・番号があれば、機械は通さない。
+    """練習で足した名簿の1枚（meibo/<自分の GitHub の名前>.md）が、直した後も全部で1〜3行の短い物か。見えない字・リンク・長い文・番号があれば、機械は通さない。
     次に練習する人の AI も読む倉庫なので、指図の置き場にさせない。"""
     if f.get("filename", "").lower() != f"meibo/{login.lower()}.md" or f.get("status") not in ("added", "modified") or not 1 <= f.get("additions", 0) <= 3 or f.get("deletions", 0) > 3:
         return False
     patch = f.get("patch") or ""
     tasu = [l[1:].removesuffix("\r") for l in patch.split("\n")[1:] if l.startswith("+")]
-    if not patch.startswith("@@") or len(tasu) != f["additions"] or not any(l.strip() for l in tasu):
+    if not re.match(r"@@ -\d+(?:,\d+)? \+1(?:,[1-3])? @@", patch) or len(tasu) != f["additions"] or not any(l.strip() for l in tasu):
         return False
     return not any(len(l) > 60 or any(unicodedata.category(c)[0] == "C" or unicodedata.category(c) in ("Zl", "Zp") for c in l)
                    or re.search(r"https?:|www\.|[<>\[\]`@]|\d{4,}", re.sub(r"\d{4}[-/]\d{1,2}[-/]\d{1,2}", "", l)) for l in tasu)
@@ -998,18 +1039,16 @@ def renshuu_jidou(repo: str, p: dict) -> bool:
             return False
         if honryuu_mada(repo) or toosu(repo, int(n), "saiyou", "shunin", sha):
             return False
-        dame = False
         try:
             g = M.gh("pr", "merge", n, "--repo", R, "--merge", "--match-head-commit", sha)
-            dame = g.returncode != 0
-            if dame:
+            if g.returncode:
                 M.log(f"練習の更新を入れられませんでした {repo}#{n} {g.stderr.strip()[-160:]}")
                 an_kaku(x["id"], n, kikai_ng=sha)
                 return False
             an_kaku(x["id"], n, mita="名簿に足せました。")
             kimatta({"project": x["id"], "namae": x["na"], "repo": repo}, int(n), {"daimei": p["title"], "dare": login, "url": p.get("url", "")}, "saiyou", "shunin")
         finally:
-            tooshita(repo, int(n), dame)
+            tooshita(repo, int(n), False)
     except Exception as e:
         M.log(f"練習の更新を機械で見られませんでした {e!r}")
         return False
@@ -1051,6 +1090,26 @@ def honryuu_yonda(repo: str, xs: list[dict]) -> None:
                 _k("honryuu.json", h)
 
 
+def main_ban(repo: str) -> str:
+    """本流の今の版。GitHub に名前で聞く（このPCの写しは枝の大文字と小文字を見分けないので、Main という枝を送られると取り違える）。"""
+    g = M.gh("api", f"repos/{M.OWNER}/{repo}/git/ref/heads/main", "--jq", ".object.sha")
+    if g.returncode or not re.fullmatch(r"[0-9a-f]{40}", g.stdout.strip()):
+        raise RuntimeError(f"{repo} の本流の版を聞けませんでした：" + g.stderr.strip()[-160:])
+    return g.stdout.strip()
+
+
+def soto_shiraseru(repo: str) -> int:
+    """本流を主任が読み終わった時：返事の前に自分で入れた案の本人へ、出し直しを1回だけ頼む。"""
+    p, kazu = pj_repo(repo), 0
+    for x in prs(p):
+        rec = _y("an.json", {}).get(kid(p["id"], x["n"])) or {}
+        if x.get("ireta_hito") != M.OWNER and not rec.get("soto") and ima_no(p, x, rec)[0] == "soto":
+            an_kaku(p["id"], x["n"], soto=M.ima())
+            honnin_e(x, f"{p['na']}の「{M.kirei(x['daimei'], 60)}」は、返事の前に本流へ入っていました。お手数ですが、新しい枝から、もう一度送ってください。\nGitHub の画面の緑の「Merge」のボタンは、押さなくて大丈夫です。\n{an_url(p['id'], x['n'])}")
+            kazu += 1
+    return kazu
+
+
 def honryuu_miru(p: dict) -> None:
     """集める係から：人が直に入れた物があれば、1回だけ知らせる。"""
     xs = honryuu_ugoki(p["repo"])
@@ -1065,8 +1124,8 @@ def honryuu_miru(p: dict) -> None:
         x["shiraseta"] = w[0]["id"]
         _k("honryuu.json", h)
     R = f"{M.OWNER}/{p['repo']}"
-    M.oshiraseru(f"{p['na']}の本流に、採用を通らずに入った物があります（{p['repo']}・{'、'.join(dict.fromkeys((y.get('actor') or {}).get('login', '') for y in w))}）。中身を読み、要らなければ元に戻してください。\n"
-                 f"中身：gh api repos/{R}/compare/{w[-1]['before']}...main\n読み終わったら：kenpin.py main {p['repo']} <いまの本流の版>\nそれまで、このソフトの検品・「今の版を試す」・写しの更新は止まります。本人には、枝から出し直してもらってください。", p.get("ate", ""))
+    M.oshiraseru(f"{p['na']}の本流に、採用を通らずに入った物があります（{p['repo']}・{'、'.join(dict.fromkeys((y.get('actor') or {}).get('login', '') for y in w))}）。中身を読み、いったん元に戻してください（検品を通っていないため）。\n"
+                 f"中身：gh api repos/{R}/compare/{w[-1]['before']}...main\n読み終わったら：kenpin.py main {p['repo']} <いまの本流の版>\nそれまで、このソフトの検品・「今の版を試す」・写しの更新は止まります。押すと、本人へ「もう一度、枝から送ってください」と知らせます。", p.get("ate", ""))
     M.okosu(p.get("ate", ""), "本流に、採用を通らずに入った物があります。", "中身を読んでください。")
 
 
@@ -1149,9 +1208,11 @@ def katazuke_zenbu(p: dict) -> None:
 
 def hirou(j: dict) -> None:
     """拾い直し：決めを GitHub へ伝えた所で止まった案（時間切れ・門番の起こし直し）の続き。見送りの後に本人が開き直した案は、決めを空に戻す。"""
-    for p in [p for p in hyou() if p.get("j") == "ok"]:
+    furui = {s["id"] for s in j.get("soft", []) if s.get("furui")}  # 一覧を読めず、前の物を使い回している倉庫
+    for p in [p for p in hyou() if p.get("j") == "ok" and sid(p) not in furui]:
         for x in prs(p, j):
-            i = kid(p["id"], x["n"])
+            i, zumi = kid(p["id"], x["n"]), M.kenpin_zumi(p["repo"], x["n"], x.get("sha", ""), x)
+            hiraita, dare_ireta = False, github_no(x.get("ireta_hito", ""))
             with JOU:
                 rec = _y("an.json", {}).get(i) or {}
                 if i in TOOSU:
@@ -1160,14 +1221,30 @@ def hirou(j: dict) -> None:
                     if rec["kettei"] == "miokuri" and x["joutai"] == "kari" and rec.get("hi", "9") < j["tsukutta"]:  # 決めた後に集めた一覧で、まだ開いている＝開き直した
                         an_kaku(p["id"], x["n"], kettei="", kimeta="", oshita=None, hiraita=M.ima())
                         M.log(f"見送った案が開き直された {i}")
-                    continue
-                if tsutawatta(x, rec):
+                        hiraita = zumi
+                    if not hiraita:
+                        continue
+                elif tsutawatta(x, rec):
                     k, dare = x["joutai"], rec["oshita"]["kimeta"]
-                elif p.get("moto") and x["joutai"] == "saiyou" and x.get("ireta_hito") == M.OWNER:  # 主任が GitHub の画面から入れた
+                elif x["joutai"] == "saiyou" and x.get("ireta_hito") == M.OWNER and zumi and not p.get("renshuu"):  # 主任が GitHub の画面から入れた
                     k, dare = "saiyou", "shunin"
+                elif x["joutai"] == "saiyou" and x.get("ireta_hito") == M.OWNER and not rec.get("issho"):  # ほかの案と一緒に入った（検品していないので、採用にしない）
+                    an_kaku(p["id"], x["n"], issho=M.ima())
+                    M.log(f"ほかの案と一緒に入った {i}")
+                    continue
+                elif x["joutai"] == "saiyou" and jiyuu_leader(p["repo"], x.get("ireta_hito", "")):  # 新しい企画で、リーダーが入れた。後でリーダーが替わっても、採用のまま
+                    k, dare = "saiyou", dare_ireta
+                    if x.get("dare") == x["ireta_hito"]:
+                        an_kaku(p["id"], x["n"], kettei=k, kimeta=dare, hi=M.ima())
+                        kiroku(p, x["n"], x, dare, dare, k)
+                        continue
                 else:
                     continue
-                TOOSU.add(i)
+                if not hiraita:
+                    TOOSU.add(i)
+            if hiraita:  # 中身は前のまま＝検品は済んでいるので、決める人へもう一度知らせる
+                kenpin_go(p["repo"], x["n"], rec.get("mita", ""), x["daimei"], x.get("dare", ""))
+                continue
             try:
                 M.log(f"決めの続きをする {i} {k}")
                 kimatta({"project": p["id"], "namae": p["na"], "repo": p["repo"]}, x["n"], x, k, dare)
@@ -1232,6 +1309,7 @@ def tameshi_basho(p: dict, sha: str) -> Path:
 
 
 TORIDASU = threading.Lock()
+IMA_BAN: dict = {}  # 「今の版」を続けて開いた時に使い回す（ソフト → (時刻, 置き場)）
 
 
 def tameshi_dasu(pid: str, n: int) -> str:
@@ -1243,17 +1321,18 @@ def tameshi_dasu(pid: str, n: int) -> str:
     x = next((x for x in prs(p) if x["n"] == n), None) if n else None
     if n and (not x or not (M.kenpin_zumi(p["repo"], n, x.get("sha", ""), x))):
         raise ValueError("主任の AI が確かめ終わると、試せるようになります。")
-    if n and (tameshi_basho(p, x["sha"]) / "_yoi").exists():
-        b = tameshi_basho(p, x["sha"])
-    else:
-        with TORIDASU:
-            m = M.mirror(s)
-            r = subprocess.run(["git", "--git-dir", str(m), "rev-parse", "--verify", x["sha"] + "^{commit}" if n else "HEAD"], capture_output=True, text=True, creationflags=M.NO_WINDOW, timeout=60)
-            sha = r.stdout.strip()
-            if r.returncode or (n and sha != x["sha"]):
-                raise ValueError("その版を取り出せませんでした。少しして、もう一度どうぞ。")
-            if not n and honryuu_mada(p["repo"]):  # 取り寄せた後に聞く（聞いた後に入った物は、まだ取り寄せていない）
+    t, b = IMA_BAN.get(pid, (0, None)) if not n else (time.time(), tameshi_basho(p, x["sha"]))
+    if not b or time.time() - t > 60 or not (b / "_yoi").exists():
+        if not TORIDASU.acquire(timeout=20):  # 並んで待たせると、門番のほかの仕事まで止まる
+            raise ValueError("いま用意しています。少しして、もう一度どうぞ。")
+        try:
+            sha = x["sha"] if n else main_ban(p["repo"])
+            if not n and honryuu_mada(p["repo"]):  # 版を決めた後に聞く（この後に入った物は、出す版には入っていない）
                 raise ValueError("今の版は、主任の AI が確かめています。少しして、もう一度どうぞ。")
+            m = M.mirror(s)
+            r = subprocess.run(["git", "--git-dir", str(m), "rev-parse", "--verify", sha + "^{commit}"], capture_output=True, text=True, creationflags=M.NO_WINDOW, timeout=60)
+            if r.returncode or r.stdout.strip() != sha:
+                raise ValueError("その版を取り出せませんでした。少しして、もう一度どうぞ。")
             b = tameshi_basho(p, sha)
             if not (b / "_yoi").exists():
                 r = subprocess.run(["git", "-c", "core.autocrlf=false", "--git-dir", str(m), "archive", "--format=zip", sha], capture_output=True, creationflags=M.NO_WINDOW, timeout=300)
@@ -1268,6 +1347,10 @@ def tameshi_dasu(pid: str, n: int) -> str:
                 for f in [f for f in b.rglob("*") if f.suffix.lower() in (".gz", ".br") and f.is_file() and f.with_suffix("").exists()]:
                     f.unlink()  # 横に a.js.gz があると、aiohttp は a.js の代わりにそちらを渡す（主任が読んだ物と違う中身が開く）
                 (b / "_yoi").write_text(M.ima(), encoding="utf-8")
+            if not n:
+                IMA_BAN[pid] = (time.time(), b)
+        finally:
+            TORIDASU.release()
     for f in (d() / "tameshi").iterdir():  # 2週間さわっていない版は片付ける
         if f != b and f.is_dir() and time.time() - max(f.stat().st_mtime, (f / "_yoi").stat().st_mtime if (f / "_yoi").exists() else 0) > 14 * 86400:
             shutil.rmtree(f, ignore_errors=True)
@@ -1411,8 +1494,12 @@ def tsukeru(app, mon_) -> None:
         return r
 
     async def tamesu(req):
-        if not kai.hito(req):
+        a = kai.hito(req)
+        if not a:
             raise web.HTTPFound("/kai/project/")
+        if kai.tomari("tamesu:" + a["id"], 10, 60, 30):
+            return kabuse(web.Response(status=429, text="続けて開きすぎです。少し待ってください。"))
+        kai.sippai("tamesu:" + a["id"])
         try:
             u = await asyncio.to_thread(tameshi_dasu, req.match_info["pid"], int(req.match_info["n"]))
         except (ValueError, OSError, RuntimeError, subprocess.TimeoutExpired) as e:

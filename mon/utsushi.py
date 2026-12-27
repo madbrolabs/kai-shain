@@ -107,7 +107,7 @@ def tomeru(p: dict) -> str:
         raise RuntimeError("採用された案を GitHub に聞けませんでした：" + g.stderr.strip()[-160:])
     an = P._y("an.json", {})
     nokori = [f"{p['id']}#{x['number']}" for x in json.loads(g.stdout or "[]") if (x.get("author") or {}).get("login") != M.OWNER and (x.get("mergedBy") or {}).get("login") == M.OWNER
-              and not {"ireta", "torikeshi"} & {k for k, v in (an.get(f"{p['id']}#{x['number']}") or {}).items() if v}]
+              and not {"ireta", "torikeshi", "issho"} & {k for k, v in (an.get(f"{p['id']}#{x['number']}") or {}).items() if v}]
     if nokori:
         return "採用した案がまだ本物に入っていないので、写しはそのままにしました（" + "、".join(nokori) + "）"
     if P.honryuu_mada(p["repo"]):
@@ -141,10 +141,12 @@ def koushin(pid: str) -> str:
         w.parent.mkdir(parents=True, exist_ok=True)
         git("clone", "-q", f"https://github.com/{R}.git", str(w))
     git("fetch", "-q", "origin", cwd=w)
-    naze = tomeru(p)  # 取り寄せた後に聞く。この後に入った採用は、送る時に GitHub が断るので消えない
+    ban = P.main_ban(p["repo"])  # origin/main は使わない（Main という枝を送られると、このPCでは取り違える）
+    git("fetch", "-q", "origin", ban, cwd=w)
+    naze = tomeru(p)  # 版を決めた後に聞く。この後に入った採用は、送る時に GitHub が断るので消えない
     if naze:
         return naze
-    git("reset", "-q", "--hard", "origin/main", cwd=w)
+    git("reset", "-q", "--hard", ban, cwd=w)
     aru = {x for x in git("ls-files", "-z", cwd=w).stdout.decode("utf-8").split("\0") if x}
     for f in aru - naka.keys():
         (w / f).unlink(missing_ok=True)
@@ -179,8 +181,12 @@ def mainichi(ima) -> None:
             naze = ""
             M.log("写し " + koushin(p["id"]))
             if mada(p["id"]):  # 採用したのに本物に入らないと、写しも古いまま止まる。1日1回、受け持ちの主任へ
-                M.oshiraseru(f"採用された案が、まだ本物に入っていません：{p['na']}（{'、'.join(k.split('#')[1] + ' 番' for k in mada(p['id']))}）。本物に入れて、kenpin.py ireta {p['repo']} <番号> を押してください。それまで参加用の写しは古いままです。", p.get("ate", ""))
-                M.okosu(p.get("ate", ""), "採用された案が、まだ本物に入っていません。", "本物へ入れてください。")
+                an = P._y("an.json", {})
+                M.oshiraseru("\n".join(b for b in ((f"{w}：{p['na']}（{'、'.join(k.split('#')[1] + ' 番' for k in ks)}）。{doushite}" if ks else "") for w, doushite, ks in (
+                    ("採用された案が、まだ本物に入っていません", f"本物に入れて、kenpin.py ireta {p['repo']} <番号> を押してください。", [k for k in mada(p["id"]) if not an[k].get("modoshi")]),
+                    ("社長が取り消した案が、まだ写しから戻っていません", f"写しから戻して、kenpin.py torikeshi {p['repo']} <番号> を押してください。本物には入れないでください。", [k for k in mada(p["id"]) if an[k].get("modoshi")]))) if b)
+                             + "\nそれまで参加用の写しは古いままです。", p.get("ate", ""))
+                M.okosu(p.get("ate", ""), "採用か取り消しの後の仕事が、まだ済んでいない案があります。", "頼み帳を見て、済ませてください。")
         except Exception as e:
             naze = str(e)[:600]
             M.log(f"写しを新しく出来ませんでした {p['id']} {naze}")

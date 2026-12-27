@@ -321,10 +321,16 @@ def ses_hito(tok: str) -> dict | None:
 
 def kuki(req) -> str:
     """入った印。前の名前の物は、試しの住所（人の作った画面が動く所）を開くまでの間だけ使える。"""
-    tok = req.cookies.get(KUKI, "")
-    if not tok and req.cookies.get(MAE_KUKI) and not _rj(naisho() / "project" / "hyou.json", {}).get("tameshi_url"):
-        tok = req.cookies[MAE_KUKI]
+    tok = _kuki(req, KUKI)
+    if not tok and _kuki(req, MAE_KUKI) and not _rj(naisho() / "project" / "hyou.json", {}).get("tameshi_url"):
+        tok = _kuki(req, MAE_KUKI)
     return tok
+
+
+def _kuki(req, na: str) -> str:
+    """名前がぴったり同じ札だけを読む。aiohttp の req.cookies は、別の札の値の中の「 名前=…」まで拾うので、試しの住所の画面にすり替えられる。2つ以上あれば、無い扱い。"""
+    xs = [c.partition("=")[2].strip(" \t").strip('"') for h in req.headers.getall("Cookie", []) for c in h.split(";") if c.partition("=")[0].strip(" \t") == na]
+    return xs[0] if len(xs) == 1 else ""
 
 
 def kuki_oku(r, tok: str) -> None:
@@ -529,7 +535,8 @@ def yaritai_uketsuke(a: dict, i: str, shu: str, hitokoto: str) -> tuple[dict, in
               "fuda": i, "shurui": shu, "kai_id": a["id"], "namae": namae, "hitokoto": hitokoto,
               "joutai": "machi", "kettei_hi": None}
         _wj(_yaritai_te_d() / f'{te["id"]}.json', te)
-        bun = f'「{YARITAI_SHURUI[shu]}」が届きました：{namae}さん（{f["daimei"]}）。管理画面で決めてください。'
+        from mon import HITO_CHUUI, hito_no  # 題は参加者が付けた物もある
+        bun = f'「{YARITAI_SHURUI[shu]}」が届きました：{namae}さん（{hito_no(f["daimei"], 60)}）。管理画面で決めてください。' + HITO_CHUUI
         return {"ok": True, "joutai": "machi"}, 200, bun
 
 
@@ -759,7 +766,7 @@ def tsukeru(app) -> None:
     async def tsukekae(req, handler):
         """前の名前の印で入っている人に、新しい名前の印を渡す（入り直さなくてよいように）。"""
         r = await handler(req)
-        if req.cookies.get(MAE_KUKI) and not req.cookies.get(KUKI) and not r.prepared and KUKI not in r.cookies and hito(req):
+        if _kuki(req, MAE_KUKI) and not _kuki(req, KUKI) and not r.prepared and KUKI not in r.cookies and hito(req):
             kuki_oku(r, kuki(req))
         return r
     app.middlewares.append(tsukekae)

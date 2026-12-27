@@ -438,13 +438,13 @@ def _atsumeru() -> dict:
     hikae = rj(KENPIN, {})
     for s in kaihatsu():
         repo = s.get("repo")
-        prs = []
+        prs, furui = [], False
         if repo:
             r = gh("pr", "list", "--repo", f"{OWNER}/{repo}", "--state", "all", "--limit", "100", "--json",
                    "number,title,body,author,state,createdAt,mergedAt,closedAt,url,labels,headRefName,headRefOid,baseRefName,mergedBy")
             if r.returncode:
                 log(f"{repo} の一覧を読めませんでした: {r.stderr[-200:]}")
-                prs = next((x["prs"] for x in mae.get("soft", []) if x["id"] == s["id"]), [])
+                prs, furui = next((x["prs"] for x in mae.get("soft", []) if x["id"] == s["id"]), []), True
             else:
                 for p in json.loads(r.stdout or "[]"):
                     labels = [l["name"] for l in p.get("labels", [])]
@@ -481,7 +481,7 @@ def _atsumeru() -> dict:
             if s.get("shoutai") is True:
                 shitsumon += shitsumon_miru(s, mita)
         out["soft"].append({"id": s["id"], "namae": s["namae"], "repo": repo or "", "prs": prs,
-                            "tameshi": s.get("tameshi", "")})
+                            "tameshi": s.get("tameshi", ""), **({"furui": True} if furui else {})})
     out["todoita"] = todoita()
     for x in out["todoita"]:
         if x["id"] not in mita:
@@ -904,7 +904,7 @@ async def kettei_suru(d: dict) -> tuple[dict, int]:
                 log(f"{R}#{n} → {kettei}")
                 await asyncio.to_thread(PJ.kimatta, s, int(n), p, kettei, d.get("kimeta", ""))
         finally:
-            await asyncio.to_thread(PJ.tooshita, s["repo"], int(n), bool(dame))
+            await asyncio.to_thread(PJ.tooshita, s["repo"], int(n), bool(dame) and dame[1] != 500)
         if dame:
             return dame
         if d.get("kimeta"):  # プロジェクトページから：読み直しは待たせない
