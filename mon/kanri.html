@@ -62,7 +62,7 @@ function api(p, body){
                                : {headers:{"X-Kanri":TOKEN}, cache:"no-store"})
     .then(function(r){ return r.json().catch(function(){ return {ok:false, err:"答えが読めません（" + r.status + "）"}; }); });
 }
-var JI = {haitta:["saiyou","入っている"], machi:["machi","招待の返事待ち"], kigire:["miokuri","期限切れ"]};
+var JI = {haitta:["saiyou","入っている"], machi:["machi","招待の返事待ち"], kigire:["machi","期限切れ"]};
 var JN = {kari:"仮", saiyou:"採用済み", miokuri:"見送り"}, JS = {machi:"返事待ち", shoutai:"招待済み", miokuri:"見送り"};
 var J = null;
 function mittsu(p){
@@ -130,8 +130,10 @@ function kaku(){
     return "<div class='ichi' data-shurui='sanka' data-id='" + esc(x.id) + "' data-github='" + esc(x.github || "") + "'><span class='hi'>" + esc(String(x.hi || "").replace("T", " ")) + "</span><div><span class='fuda " + esc(x.joutai) + "'>" + esc(JS[x.joutai] || x.joutai) + "</span>"
       + "<b class='dai'>" + esc(x.namae) + "さん</b> <span class='hi'>（" + esc(na[x.soft] || x.soft) + "・使うAI：" + esc(x.ai || "未記入") + (x.github ? "・GitHub：" + esc(x.github) : "") + "）</span></div>"
       + "<div>" + esc(x.nani) + "</div>" + (x.renraku ? "<div class='hi'>連絡先：" + esc(x.renraku) + "</div>" : "")
-      + botan({}, x.joutai === "machi" ? ["saiyou", "招待する"] : null) + "</div>";
+      + botan({}, x.joutai === "machi" ? ["saiyou", "招待する"] : kieta(x) ? ["saiyou", "もう一度招待する"] : null) + "</div>";
   };
+  // 招待済みなのに、GitHub に招待も参加も残っていない人（出し直しでつまずいた時・取り消した後）
+  function kieta(x){ return x.joutai === "shoutai" && x.github && !(j.shoutai || []).some(function(y){ return y.github.toLowerCase() === x.github.toLowerCase(); }); }
   var kt = j.kamei, html = "";
   html += dan("d-kousin", "届いた更新（仮の更新）", "みんなが出した仮の更新です。主任が中身を見て「検品済み」になると、採用を押せます。「採用」で GitHub の本線に入り、そのソフトの主任へ知らせが届きます。",
               rows.filter(function(p){ return p.joutai === "kari"; }), rows.filter(function(p){ return p.joutai !== "kari"; }), prIchi);
@@ -200,23 +202,25 @@ function yomu(){
 }
 var KAKU = {pr:{saiyou:"この更新を採用して、本物に入れますか？", miokuri:"この更新を見送りますか？"},
             todoita:{saiyou:"この相談を採用にしますか？（主任へ知らせが届きます）", miokuri:"この相談を見送りますか？"},
-            sanka:{saiyou:"この人を招待しますか？（GitHub の招待が届きます）", miokuri:"この希望を見送りますか？"},
-            shoutai:{saiyou:"招待を出し直しますか？（本人に GitHub から新しいメールが届き、7日で切れます）", miokuri:"この人の招待を取り消す、または倉庫から外しますか？"},
+            sanka:{miokuri:"この希望を見送りますか？"},
             yaritai:{ok:"この希望を承認しますか？", miokuri:"この希望を見送りますか？",
                      hazusu:"この人を参加者から外しますか？", leader_hazusu:"この人をリーダーから外して、募集に戻しますか？"},
             kamei:{irete:"本番に入れるよう、その部屋の主任へ知らせます。よろしいですか？", miokuri:"見送りにします。よろしいですか？"}};
 $("#naka").addEventListener("click", function(e){
   var b = e.target.closest("button[data-k]"); if(!b) return;
   var c = b.closest(".ichi"), s = c.dataset.shurui, k = b.dataset.k;
-  if(!confirm((KAKU[s] || {})[k] || "よろしいですか？")) return;
+  var toi = (KAKU[s] || {})[k] || "よろしいですか？";
+  if(s === "shoutai") toi = c.dataset.github + " さん（" + c.dataset.repo + "）\n\n" + b.textContent + "：よろしいですか？" + (k === "saiyou" ? "\n本人に GitHub から新しいメールが届き、7日で切れます。" : "");
+  var gna = "";
+  if(s === "sanka" && k === "saiyou"){   // 送り先の名前を必ず見せて、その場で直せるようにする
+    gna = (prompt("この GitHub の名前に招待を送ります。違っていたら、直してください。", c.dataset.github || "") || "").trim();
+    if(!gna) return;
+  } else if(!confirm(toi)) return;
   var body = {shurui:s, kettei:k};
   if(s === "pr"){ body.soft = c.dataset.soft; body.n = +c.dataset.n; body.sha = c.dataset.sha; }
   else if(s === "shoutai"){ body.repo = c.dataset.repo; body.github = c.dataset.github; } else if(s === "kamei"){ body.i = +c.dataset.i; } else { body.id = c.dataset.id; }
   if(s === "yaritai" && c.dataset.fuda){ body.fuda = c.dataset.fuda; body.kai_id = b.dataset.kaiId; }
-  if(s === "sanka" && k === "saiyou" && !c.dataset.github){
-    body.github = (prompt("GitHub の名前が書かれていません。本人に聞いて、ここに入れてください。") || "").trim();
-    if(!body.github) return;
-  }
+  if(gna) body.github = gna;
   c.querySelectorAll("button").forEach(function(x){ x.disabled = true; });
   function dame(err){
     c.querySelector(".err").textContent = "出来ませんでした：" + err;

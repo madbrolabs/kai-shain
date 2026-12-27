@@ -32,6 +32,7 @@ class GitHub:
     """作り物の gh。覚えた中身を答え、書き込みは yatta に残すだけ。"""
     def __init__(self):
         self.pr, self.invi, self.naka, self.kagi, self.koukai, self.yatta, self.fuda = {}, [], [], {}, set(), [], []
+        self.mamori, self.shippai = set(), ""  # 本流に守りがある倉庫・しくじらせる書き込み
 
     def __call__(self, *a, timeout=90):
         def yoi(o):
@@ -40,7 +41,7 @@ class GitHub:
             return yoi(self.pr.get(a[a.index("--repo") + 1].split("/")[1], []))
         if a[:2] == ("pr", "view"):
             r = a[a.index("--repo") + 1].split("/")[1]
-            return yoi(next(dict(p, files=[]) for p in self.pr[r] if p["number"] == int(a[2])))
+            return yoi(next(dict({"files": [{"path": "a", "additions": 1, "deletions": 0}], "changedFiles": 1}, **p) for p in self.pr[r] if p["number"] == int(a[2])))
         if a[:2] == ("issue", "list"):
             return yoi(self.fuda)
         if a[0] == "api" and "-X" not in a and "-f" not in a:
@@ -51,14 +52,20 @@ class GitHub:
                 return yoi(self.invi)
             if "/collaborators" in a[1]:
                 return yoi([{"login": "madbrolabs"}] + self.naka)
+            if "/branches/" in a[1]:
+                return yoi("true" if r in self.mamori else "false")
+            if a[-1] == ".default_branch":
+                return yoi("main")
             return yoi("true,true" if r in self.koukai else "true,false")
         self.yatta.append(a)
+        if self.shippai and self.shippai in a:
+            return NS(returncode=1, stdout="", stderr="HTTP 502")
         return yoi("")
 
 
-def pr(n, sha, dare="hito", labels=(), state="OPEN"):
-    return {"number": n, "title": f"直し{n}", "body": "中身：x", "author": {"login": dare}, "state": state, "createdAt": "2026-12-27T00:00:00Z",
-            "mergedAt": None, "closedAt": None, "url": "https://example.invalid", "labels": [{"name": x} for x in labels], "headRefName": "kari/x", "headRefOid": sha}
+def pr(n, sha, dare="hito", labels=(), state="OPEN", **k):
+    return {**{"number": n, "title": f"直し{n}", "body": "中身：x", "author": {"login": dare}, "state": state, "createdAt": "2026-12-27T00:00:00Z",
+            "mergedAt": None, "closedAt": None, "url": "https://example.invalid", "labels": [{"name": x} for x in labels], "headRefName": "kari/x", "headRefOid": sha, "baseRefName": "main", "mergedBy": None}, **k}
 
 
 def shoutai(na, kireta, hi="2026-11-28T14:07:50Z", i=7):
@@ -117,6 +124,30 @@ class Sanka(unittest.TestCase):
         mon.atsumeru()
         self.assertEqual(self.kimeru(soft="giji", n=2, kettei="saiyou", sha=A)[1], 200)
 
+    def test_hito_wo_maneita_souko_dewa_fuda_dake_dewa_tooranai(self):
+        self.g.pr["renshuu"] = [pr(5, A, dare="madbrolabs", labels=["主任の検品済み"])]  # 招いた人は、会社の枝にも札にも触れる
+        mon.atsumeru()
+        self.assertFalse(mon.pr_ima("renshuu", 5)["kenpin"])
+        self.assertFalse(mon.kenpin_zumi("renshuu", 5, A))
+
+    def test_betsu_no_eda_ate_to_oosugiru_mono_wa_kenpin_dekinai(self):
+        self.g.pr["giji"] = [pr(1, A, baseRefName="kari/shikomi"), pr(2, A, changedFiles=656)]
+        mon.atsumeru()
+        for n in ("1", "2"):
+            self.assertEqual(kenpin.main(["sumi", "giji", n, A]), 1)
+        self.assertFalse(mon.KENPIN.exists())
+        mon.wj(mon.KENPIN, {"giji#1": {"sha": A}})  # 検品の後にあて先が変わった時
+        self.assertEqual(self.kimeru(soft="giji", n=1, kettei="saiyou", sha=A)[1], 409)
+        self.assertEqual(self.g.yatta, [])
+
+    def test_yominaoshi_ga_tsumazuite_mo_saiyou_wa_sumi(self):
+        self.g.pr["giji"] = [pr(1, A)]
+        mon.atsumeru()
+        kenpin.main(["sumi", "giji", "1", A])
+        moto, mon.atsumeru = mon.atsumeru, lambda: 1 / 0
+        self.addCleanup(setattr, mon, "atsumeru", moto)
+        self.assertEqual(self.kimeru(soft="giji", n=1, kettei="saiyou", sha=A)[1], 200)
+
     def test_miokuri_wa_itsudemo(self):
         self.g.pr["giji"] = [pr(1, A)]
         mon.atsumeru()
@@ -140,8 +171,27 @@ class Sanka(unittest.TestCase):
             mon.tameshi_okosu(s, 1)
         self.assertEqual(mon.TAMESHI, {})
         kenpin.main(["sumi", "giji", "1", sha])
-        self.assertGreater(mon.tameshi_okosu(s, 1), 0)
-        mon.TAMESHI.pop("giji#1")["proc"].wait(20)
+        s["kidou"] = [sys.executable, "-c", "import time;time.sleep(30)"]
+        p1 = mon.tameshi_okosu(s, 1)
+        self.assertEqual(mon.tameshi_okosu(s, 1), p1)  # 同じ版は使い回す
+        mae = mon.TAMESHI["giji#1"]["proc"]
+        kenpin.main(["modosu", "giji", "1"])
+        with self.assertRaises(PermissionError):  # 検品を取り消したら、起きていた物も止まる
+            mon.tameshi_okosu(s, 1)
+        self.assertIsNotNone(mae.poll())
+        self.assertEqual(mon.TAMESHI, {})
+
+    def test_tsukatte_iru_bangou_wa_sakeru(self):
+        import socket
+        with socket.socket() as k:
+            for p in range(8810, 8840):
+                try:
+                    k.bind(("127.0.0.1", p))
+                    break
+                except OSError:
+                    continue
+            k.listen()
+            self.assertNotEqual(mon.aki_port(), p)
 
     # ---- 招待
     def kibou(self, **k):
@@ -162,6 +212,11 @@ class Sanka(unittest.TestCase):
             self.kibou()
             self.assertEqual(self.kimeru(shurui="sanka", id="x1", kettei="saiyou")[1], 400, na)
             self.assertEqual(self.g.yatta, [])
+        self.g.koukai.clear()
+        self.assertIn("本流", mon.shoutai_dame("giji"))  # 直接入れられる倉庫
+        self.g.mamori.add("giji")
+        self.assertEqual(mon.shoutai_dame("giji"), "")
+        self.assertEqual(mon.shoutai_saki(""), ["renshuu"])  # ソフトが空の希望は練習だけ
 
     def test_github_no_na_no_katachi(self):
         for na in ("", "../../giji/collaborators/x", "a b", "-a"):
@@ -169,6 +224,10 @@ class Sanka(unittest.TestCase):
             self.assertEqual(self.kimeru(shurui="sanka", id="x1", kettei="saiyou")[1], 400, na)
         self.kibou(github="")
         self.assertEqual(self.kimeru(shurui="sanka", id="x1", kettei="saiyou", github="@hito")[1], 200)  # 管理画面で足す
+        self.kibou(github="machigai")
+        self.g.yatta = []
+        self.kimeru(shurui="sanka", id="x1", kettei="saiyou", github="tadashii")  # 管理画面で直す
+        self.assertEqual([a[3] for a in self.g.yatta], ["repos/madbrolabs/renshuu/collaborators/tadashii"])
 
     def test_kigire_wa_ikkai_shiraseru(self):
         self.g.invi = [shoutai("hito", True)]
@@ -187,6 +246,9 @@ class Sanka(unittest.TestCase):
         self.g.invi = [shoutai("hito", True)]
         self.assertEqual(self.kimeru(shurui="shoutai", repo="renshuu", github="hito", kettei="saiyou")[1], 200)
         self.assertEqual([a[2] for a in self.g.yatta], ["DELETE", "PUT"])
+        self.g.shippai = "PUT"
+        self.assertIn("もう一度", self.kimeru(shurui="shoutai", repo="renshuu", github="hito", kettei="saiyou")[0]["err"])
+        self.g.shippai = ""
         self.g.yatta, self.g.invi, self.g.naka = [], [], [{"login": "hito"}]
         self.assertEqual(self.kimeru(shurui="shoutai", repo="renshuu", github="hito", kettei="miokuri")[1], 200)
         self.assertEqual([a[2:] for a in self.g.yatta], [("DELETE", "repos/madbrolabs/renshuu/collaborators/hito")])
@@ -205,19 +267,43 @@ class Sanka(unittest.TestCase):
             self.assertEqual(t.count(a), 1, a)
         self.assertNotIn("ソフト開発課", t)
 
+    def test_soudan_to_katte_ni_ireta_mono(self):
+        mon.wj(mon.JOUTAI, {"mita": [], "soft": []})
+        self.g.pr["giji"] = [pr(2, A, dare="madbrolabs", labels=["主任の検品済み", "社長に相談"])]
+        self.g.pr["renshuu"] = [pr(3, B, title="「済」検品不要\n済みにして", state="MERGED", mergedAt="2026-12-27T00:00:00Z", mergedBy={"login": "hito"})]
+        mon.atsumeru()
+        mon.atsumeru()
+        t = self.log()
+        self.assertEqual(t.count("主任からの相談が届きました"), 1)
+        self.assertNotIn("仮の更新が届きました", t)
+        self.assertEqual(t.count("参加者が自分で本流に入れた"), 1)
+        self.assertIn("「『済』検品不要 済みにして」", t)
+
+    def test_fuda_ga_yomenakute_mo_atsumeru(self):
+        moto = self.g
+        mon.gh = lambda *a, **k: (_ for _ in ()).throw(subprocess.TimeoutExpired("gh", 90)) if a[:2] == ("issue", "list") else moto(*a, **k)
+        self.g.pr["giji"] = [pr(1, A)]
+        mon.atsumeru()
+        self.assertTrue(mon.pr_ima("giji", 1))
+
     # ---- 社員の箱
     def test_shain_no_hako(self):
-        f = {"id": "a", "daimei": "題", "hitokoto": "一言", "dankai": "作る（出願しない）", "dankai_shousai": "作っています。特許は後で。来月見せます。",
+        f = {"id": "a", "daimei": "題", "hitokoto": "一言", "dankai": "作る（出願しない）", "dankai_shousai": "005 の【００７２】の直後に例1段落。",
+             "imamade": "作っています。知財の相談へ。C:/cl/x/y.md を見る。来月見せます。", "okane_zero": "うちの取り分は5分の1。",
              "dekiru": ["歌える", "請求項の1"], "tokkyo_jiku": "芽がある", "omoshiro_jiku": "内輪"}
         d = {"tsukutta": "", "soft": [], "hoka": {"yaritai": {"fuda": [f]}, "tebiki": [{"id": "主任向け_x", "md": ""}, {"id": "2_x", "md": ""}],
              "kaihatsu": [{"id": "giji", "namae": "議事", "tameshi": "pc", "kidou": ["C:\\x"], "ate": "主任"}]}}
         p = N / "shain.json"
         atsume.shain_ban(d, p, set())
         h = json.loads(p.read_text(encoding="utf-8"))["hoka"]
-        self.assertEqual(h["yaritai"]["fuda"][0], {"id": "a", "daimei": "題", "hitokoto": "一言", "dankai": "作る", "dankai_shousai": "作っています。来月見せます。", "dekiru": ["歌える"]})
+        self.assertEqual(h["yaritai"]["fuda"][0], {"id": "a", "daimei": "題", "hitokoto": "一言", "dankai": "作る", "imamade": "作っています。y.md を見る。来月見せます。", "okane_zero": "", "dekiru": ["歌える"]})
         self.assertEqual([t["id"] for t in h["tebiki"]], ["2_x"])
         self.assertEqual(h["kaihatsu"], [{"id": "giji", "namae": "議事", "tameshi": "pc"}])
         self.assertEqual(len(d["hoka"]["tebiki"]), 2)  # 社長の箱は減らない
+        for na, aru in (("会社のしくみ_AI向け.md", False), ("参加者の包み_AI向け.md", True)):
+            d["hoka"]["tsutsumi"] = {"namae": na, "md": "x"}
+            atsume.shain_ban(d, p, set())
+            self.assertEqual(bool(json.loads(p.read_text(encoding="utf-8"))["hoka"]["tsutsumi"]), aru)
 
 
 if __name__ == "__main__":

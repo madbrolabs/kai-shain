@@ -33,7 +33,7 @@ main{max-width:900px;margin:0 auto;padding:16px}
 .card .ima{font-size:13px;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;color:var(--sub)}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
 .tabs button{white-space:nowrap;font-size:14px}
-.ichi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.ichi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;min-width:0;overflow-wrap:anywhere}
 .ichi .hi{font-size:12px;color:var(--sub)}
 .ichi .moto{font-size:11px;color:var(--sub);float:right;display:flex;gap:6px;align-items:center}
 .ichi .gb{font-size:11px;padding:0 7px;border-radius:99px;line-height:1.7;color:var(--sub)}
@@ -472,7 +472,7 @@ function ichiran(push=1){
   const fudaL=xs=>`<div class="yaru">${xs.map(([k,n,t,u])=>u?`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(t)}</span></a>`:`<a href="#" data-y="${esc(k)}"><b>${esc(n)}</b><span>${esc(t)}</span></a>`).join("")}</div>`;
   const yarukoto=b=>b.ari?`<a class="mazu bu-yaru" href="#" data-y="busho:${esc(b.id)}"><b>📋 ${esc(b.namae)}のやる事一覧</b><span>開くたびに、いちばん新しい一覧が出ます</span></a>`:"";
   const BU=buList(); if(!BU.some(b=>b.id===BU_IMA))BU_IMA=BU[0].id;
-  const naka=b=>b.id==="kaihatsuka"?`<p class="bu-s">ソフトごとの部屋です。開くと、そのソフトが何か・何と何の組み合わせか・入れ方・使い方が見られます。どの部屋からも「試す」「開発に参加したい」ができます。「テスト中」の印のソフトは、部屋の「✍ 感想を書く」から感想を送れます。</p>
+  const naka=b=>b.id==="kaihatsuka"?`<p class="bu-s">ソフトごとの部屋です。開くと、そのソフトが何か・何と何の組み合わせか・入れ方・使い方が見られます。試せるソフトは部屋の「試す」から。どの部屋からも「開発に参加したい」ができます。「テスト中」の印のソフトは、部屋の「✍ 感想を書く」から感想を送れます。</p>
     <div class="heya">${rooms}${KIROKU_MISERU&&D.lab_dameshi.length?`<div class="card" data-i="lab"><h2>ラボ全体の心得</h2><p class="hk">どのソフトにも通じる、ダメ出しから学んだ決まり</p><div class="kazu"><span>心得 ${D.lab_dameshi.length}</span></div></div>`:""}</div>
     <div id="bu-irig"></div>${yarukoto(b)}${dougu.length?`<h3 class="bu-h">開発の道具</h3>${fudaL(dougu)}`:""}${yaritaiDan(H)}`
     :b.id==="eigyoubu"?`${yarukoto(b)}<h3 class="bu-h">資料</h3>${fudaL(eigyouFuda)}`:yarukoto(b);
@@ -672,8 +672,8 @@ function sanka(h){
     if(!v("namae")||!v("nani")){er.textContent="お名前と、やってみたい事を書いてください。";return}
     e.target.disabled=true;e.target.textContent="送っています…";
     try{await monni("sanka",{soft:h.id,namae:v("namae"),nani:v("nani"),ai:v("ai"),github:v("github"),renraku:v("renraku")});
-      box.innerHTML=`<h3>届きました！</h3><div>社長に知らせました。決まったら連絡が届きます。待つ間に、部屋の「試す」や「はじめての人の入口」をどうぞ。</div>`}
-    catch(x){er.textContent="送れませんでした："+x.message+"（このPCの入口が眠っているかもしれません。少しして、もう一度どうぞ）";e.target.disabled=false;e.target.textContent="送る"}
+      box.innerHTML=`<h3>届きました！</h3><div>社長に知らせました。決まったら連絡が届きます。待つ間に、「はじめての人の入口」をどうぞ。</div>`}
+    catch(x){er.textContent="送れませんでした："+x.message+(x instanceof TypeError?"（会社の入口につながりません。少しして、もう一度どうぞ）":"");e.target.disabled=false;e.target.textContent="送る"}
   };
 }
 const JN={kari:"仮",saiyou:"採用済み",miokuri:"見送り"};
@@ -755,7 +755,7 @@ function tsutsumi(push=1){
   <div class="md" id="tsu-md"></div>`;
   const namae=()=>$("#namae").value.replace(/[「」『』*`#<>]/g,"").trim().replace(/さん$/,"");
   const bun=()=>tsutsumiYomikae(t.md,namae());
-  const kaku=()=>{$("#tsu-md").innerHTML=md(bun());try{localStorage.setItem("kai_namae",namae())}catch(e){}};
+  const kaku=()=>{$("#tsu-md").innerHTML=md(bun());kopiBotan();try{localStorage.setItem("kai_namae",namae())}catch(e){}};
   kaku();$("#namae").oninput=kaku;
   const iru=()=>{if(namae())return true;$("#kopi-k").textContent="先にお名前を入れてください。";$("#namae").focus();return false};
   $("#modoru").onclick=()=>ichiran(1);

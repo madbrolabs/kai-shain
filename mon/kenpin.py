@@ -4,7 +4,7 @@
   python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py miru  <倉庫> <番号>          今の版と、変わったファイルを出す（動かさない・書かない）
   python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py sumi  <倉庫> <番号> <版>     読んだ版を検品済みにする（版は miru で出た物）
   python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py modosu <倉庫> <番号>         検品を取り消す
-決まり：動かす前に中身を全部読む。鍵・外への送信・ファイルの消し込み・自動で動く仕掛け（.github）が足されていないかを見る。
+決まり：動かす前に、gh pr diff で中身を全部読む（miru の一覧は名前だけ）。鍵・外への送信・ファイルの消し込み・自動で動く仕掛け（.github）が足されていないかを見る。
 控えは <内緒の場所>/kenpin.json。GitHub の札「主任の検品済み」は見た目だけで、社員ページの門番はこの控えを見る。
 """
 from __future__ import annotations
@@ -25,7 +25,7 @@ FUDA = "主任の検品済み"
 
 
 def pr(repo: str, n: int) -> dict:
-    g = mon.gh("pr", "view", str(n), "--repo", f"{mon.OWNER}/{repo}", "--json", "title,author,state,headRefOid,files,url")
+    g = mon.gh("pr", "view", str(n), "--repo", f"{mon.OWNER}/{repo}", "--json", "title,author,state,headRefOid,files,changedFiles,baseRefName,url")
     if g.returncode:
         raise SystemExit("読めませんでした：" + g.stderr.strip()[-200:])
     return json.loads(g.stdout)
@@ -49,13 +49,23 @@ def main(a: list[str]) -> int:
         return 0
     p = pr(repo, n)
     sha = p["headRefOid"]
+    dame = []
+    if p["baseRefName"] != mon.honryuu(repo):  # 別の枝あてだと、その枝に仕込んだ物が差分に出ないまま動く
+        dame.append(f'あて先が本流ではありません（{p["baseRefName"]}）。本流あてに直してもらってください')
+    if p["changedFiles"] != len(p["files"]):
+        dame.append(f'変わったファイルが {p["changedFiles"]} 枚あり、ここには {len(p["files"])} 枚しか出せません。小さく分けて出し直してもらってください')
     if shu == "miru":
-        print(f'{kid} {p["title"]}（{(p.get("author") or {}).get("login", "")}・{p["state"]}）\n版 {sha}\n{p["url"]}')
+        print(f'{kid} {mon.hito_no(p["title"])}（{(p.get("author") or {}).get("login", "")}・{p["state"]}・あて先 {p["baseRefName"]}・{p["changedFiles"]} 枚）\n版 {sha}\n{p["url"]}')
+        for x in dame:
+            print("★検品済みに出来ません：" + x)
         for f in p.get("files", []):
             print(f'  +{f["additions"]} -{f["deletions"]} {f["path"]}' + ("  ← 自動で動く仕掛け。よく読む" if f["path"].startswith(".github/") else ""))
         return 0
     if p["state"] != "OPEN":
         print("もう閉じている更新です")
+        return 1
+    if dame:
+        print("検品済みに出来ません：" + " / ".join(dame))
         return 1
     if not re.fullmatch(r"[0-9a-f]{40}", a[3]) or a[3] != sha:
         print(f"見た版と今の版が違います。もう一度 miru で読み直してください（今の版 {sha}）")
@@ -67,7 +77,7 @@ def main(a: list[str]) -> int:
     if g.returncode:
         print("控えは書きました。GitHub の札だけ付けられませんでした：" + g.stderr.strip()[-160:])
     mon.log(f"検品済み {kid} {sha[:7]}")
-    mon.oshiraseru(f'検品が済みました：{p["title"]}（{kid}）。社長に、管理画面（デスクトップの近道「KAI 管理画面」）で採用か見送りを決めてもらってください。')
+    mon.oshiraseru(f'検品が済みました：{mon.hito_no(p["title"])}（{kid}）。社長に、管理画面（デスクトップの近道「KAI 管理画面」）で採用か見送りを決めてもらってください。')
     print(f"検品済みにしました：{kid} {sha[:7]}")
     return 0
 

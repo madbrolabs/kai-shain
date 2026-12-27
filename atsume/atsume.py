@@ -383,18 +383,22 @@ def hoka_no_mono(settei: dict) -> dict:
     return o
 
 
-YARITAI_DASU = ("id", "daimei", "hitokoto", "imamade", "korekara", "dekiru", "okane_zero", "okane_kakeru", "dankai", "dankai_shousai", "dare")
+YARITAI_DASU = ("id", "daimei", "hitokoto", "imamade", "korekara", "dekiru", "okane_zero", "okane_kakeru", "dankai", "dare")  # dankai_shousai は社内の部屋どうしのやり取りの記録なので出さない
 KAIHATSU_DASU = ("id", "namae", "repo", "tameshi", "apk", "page", "setsumei", "renshuu")
 
 
-def tokkyo_nuki(v):
-    """社員の版：特許の話が混じる文だけを抜く（並びは、その行ごと抜く）。"""
+# 特許の言い換え・割合の数字・社内の置き場（札の文に混じる物）
+UCHIWA = re.compile(TOKKYO.pattern + r"|知財|芽：|三者委員会|次の相談へ|窓口の相談|US ?\d{6,}|【[0-9０-９]{4}】|段落|取り分|うちがいただく|還元|指示書|local_|課長へ", re.I)
+
+
+def uchiwa_nuki(v):
+    """社員の版：特許や社内の話が混じる文だけを抜く（並びは、その行ごと抜く）。PCの中の場所は名前だけ残す。"""
     if isinstance(v, list):
-        return [x for x in v if not TOKKYO.search(str(x))]
-    if not isinstance(v, str) or not TOKKYO.search(v):
+        return [uchiwa_nuki(x) for x in v if not UCHIWA.search(str(x))]
+    if not isinstance(v, str):
         return v
-    v = re.sub(r"（[^（）]*）", lambda m: "" if TOKKYO.search(m.group(0)) else m.group(0), v)
-    return "".join(b for b in re.split(r"(?<=[。\n])", v) if not TOKKYO.search(b)).strip()
+    v = re.sub(r"（[^（）]*）", lambda m: "" if UCHIWA.search(m.group(0)) else m.group(0), v)
+    return BASHO.sub(r"\1", "".join(b for b in re.split(r"(?<=[。\n])", v) if not UCHIWA.search(b))).strip()
 
 
 def shain_ban(data: dict, p: Path, shachou_dake: set[str]) -> None:
@@ -416,20 +420,21 @@ def shain_ban(data: dict, p: Path, shachou_dake: set[str]) -> None:
                      "kobanashi": [x for x in h["kobanashi"] if kokai(x)], "dameshi": [],
                      # 仕事の歴の見出しは社長の版だけ（まだ出願していない仕組みの中身が混じるため・特許部 2026-12-09）
                      "susumi": [x for x in h["susumi"] if x.get("moto") != "仕事の歴" and ok(x)],
-                     "houkoku": [x for x in h["houkoku"] if ok(x)],
-                     "commit": [x for x in h["commit"] if ok(x)]})
+                     "houkoku": [], "commit": []})  # 画面でも隠している記録なので、箱にも入れない（2026-12-27）
     hoka = {k: v for k, v in data.get("hoka", {}).items()}
     if "kaihatsu" in hoka:
         hoka["kaihatsu"] = [{k: s[k] for k in KAIHATSU_DASU if k in s} for s in hoka["kaihatsu"] if s.get("id") not in shachou_dake]
     if "tebiki" in hoka:  # 主任（社内の AI）向けの手引きは、参加する人の画面に出さない（2026-12-27）
         hoka["tebiki"] = [t for t in hoka["tebiki"] if not t["id"].startswith("主任向け")]
+    if not str((hoka.get("tsutsumi") or {}).get("namae", "参加者の包み")).startswith("参加者の包み"):  # 社内の AI 向けの包みは渡さない
+        hoka["tsutsumi"] = None
     if "shoukai" in hoka:
         hoka["shoukai"] = {k: v for k, v in hoka["shoukai"].items() if k not in shachou_dake}
     if hoka.get("yaritai"):  # 特許の出願待ち・下書きの札は社長だけ（2026-12-06 社長・課長の頼み 1209-163459-33）
         yr = hoka["yaritai"]
         # 画面に出す項目だけ。特許の見立て（tokkyo_jiku）などは、画面に出ていなくても箱に入れない（2026-12-27）
-        hoka["yaritai"] = dict(yr, fuda=[{k: tokkyo_nuki(f[k]) for k in YARITAI_DASU if k in f} for f in yr.get("fuda", [])
-                                        if not re.search(r"出願待ち|特許の下書き|BB-002", str(f.get("dankai", "")))])
+        hoka["yaritai"] = dict(yr, fuda=[{k: uchiwa_nuki(f[k]) for k in YARITAI_DASU if k in f} for f in yr.get("fuda", [])
+                                        if not re.search(r"出願待ち|特許の下書き|BB-002", str(f.get("dankai", ""))) and uchiwa_nuki(f.get("daimei", ""))])
     if "mon" in hoka:
         hoka["mon"] = {"url": hoka["mon"]["url"], "kagi": hoka["mon"]["_shain"], "dare": "shain"}
     p.write_text(json.dumps({"tsukutta": data["tsukutta"], "soft": soft, "lab_dameshi": [], "hoka": hoka},
