@@ -144,6 +144,37 @@ def oshiraseru(text: str, ate: str = "", dake: bool = False) -> None:
     # 課長室への報告帳へ書くのは 2026-12-02 社長の決めで廃止（門番の知らせ）
 
 
+HEYA_PY = r"C:\cl\gijiroku\addons\A7_daicho\line\benten_line_okuru.py"  # 弁天の「連絡専用の部屋」へ送る道具
+
+
+def heya_shiraseru(github: str, hon: str) -> str:
+    """参加している人の LINE の部屋へ、弁天から短く知らせる。人と部屋の対応は settei.json の line_heya {"GitHub の名前（小文字）": "部屋の名前"}。
+    対応の無い人には何もしない。送れなかった時は、送るはずだった文を頼み帳へ置く（黙って消さない）。"""
+    heya = (rj(NAISHO / "settei.json", {}).get("line_heya") or {}).get(str(github or "").lower())
+    if not heya:
+        return ""
+    if os.environ.get("KAI_MON_SHIKEN") == "1":
+        log(f"（試験）部屋→{heya}：{hon}")
+        return "ok"
+    try:
+        r = subprocess.run([TANOMI_PY, "-I", "-X", "utf8", HEYA_PY, "", "-", "--heya", heya], input=hon.encode("utf-8"),
+                           capture_output=True, timeout=90, creationflags=NO_WINDOW)
+        kekka = "ok" if r.returncode == 0 else r.stdout.decode("utf-8", "replace").strip()[-120:] or "送れません"
+    except Exception as e:
+        kekka = f"送れません（{type(e).__name__}）"
+    log(f"部屋への知らせ {github} → {kekka}")
+    if kekka != "ok":
+        oshiraseru(f"{heya}の LINE の部屋へ知らせを送れませんでした（{kekka}）。送るはずだった文：\n{hon}")
+    return kekka
+
+
+def shoutai_bun(repos: list[str]) -> str:
+    """招待を出した時に、本人の LINE へ送る文。"""
+    hi = dt.datetime.now(JST) + dt.timedelta(days=7)
+    return ("GitHub の招待を送りました。\n" + "\n".join(f"https://github.com/{OWNER}/{r}/invitations" for r in repos)
+            + f"\nGitHub にログインした状態でこのページを開き、緑のボタン（Accept invitation）を押すと入れます。{hi.month}月{hi.day}日までに押してください。開けない時は、ここに書いてください。")
+
+
 JOUTAI_NA = {"OPEN": "kari", "MERGED": "saiyou", "CLOSED": "miokuri"}
 TODOITA_DIR = NAISHO / "todoita"
 TODOITA_KETTEI = TODOITA_DIR / "_kettei.json"
@@ -279,6 +310,8 @@ def shoutai_miru(mae: dict, out: dict) -> list[str]:
             mita.add(k)
             shiraseru.append(f'{x["github"]}さん（{x["repo"]}）の招待が' + ("切れています。社長に、管理画面の「招待を出し直す」を押してもらってください。" if shu == "kigire"
                              else f'{x["kigen"]} に切れます。本人に、GitHub から来たメールの「招待を受ける」を押すよう声をかけてください。'))
+            if shu == "mousugu":
+                heya_shiraseru(x["github"], f'GitHub の招待が、もうすぐ（{x["kigen"][5:]}）切れます。\nhttps://github.com/{OWNER}/{x["repo"]}/invitations\nこのページを開いて、緑のボタン（Accept invitation）を押してください。うまくいかない時は、ここに書いてください。')
     out["shoutai"], out["shoutai_mita"] = ima_, sorted(mita)
     return shiraseru
 
@@ -702,6 +735,8 @@ async def kettei_suru(d: dict) -> tuple[dict, int]:
             x["joutai"], x["kettei_hi"] = "miokuri", ima()
         wj(p, x)
         log(f'参加 {x["id"]} → {x["joutai"]}')
+        if kettei == "saiyou":
+            await asyncio.to_thread(heya_shiraseru, x["github"], shoutai_bun(repos))
         await yominaoshi()  # 「招いた人の今」にすぐ出す
         return {"ok": True, "joutai": x["joutai"]}, 200
     if d.get("shurui") == "shoutai":  # 招待の出し直し・倉庫から外す
@@ -729,6 +764,8 @@ async def kettei_suru(d: dict) -> tuple[dict, int]:
                 kieta = "古い招待は消えましたが、新しい招待を送れていません。この画面のまま、もう一度押してください。" if a[1] == "PUT" and len(yaru) > 1 else ""
                 return {"ok": False, "err": kieta + g.stderr.strip()[-200:]}, 500
         log(f'招待 {r} {na} → {"出し直し" if kettei == "saiyou" else "外した"}')
+        if kettei == "saiyou":
+            await asyncio.to_thread(heya_shiraseru, na, shoutai_bun([r]))
         await yominaoshi()
         return {"ok": True}, 200
     if d.get("shurui") == "todoita":  # 倉庫の無い案件の相談：決めを残し、その主任へ知らせる
@@ -748,8 +785,8 @@ async def kettei_suru(d: dict) -> tuple[dict, int]:
     if not s or not s.get("repo") or not n.isdigit():
         return {"ok": False, "err": "nai"}, 404
     R = f'{OWNER}/{s["repo"]}'
+    p = pr_ima(s["repo"], int(n))
     if kettei == "saiyou":
-        p = pr_ima(s["repo"], int(n))
         if not p or not kenpin_zumi(s["repo"], int(n), p.get("sha", ""), p):
             return {"ok": False, "err": "まだ主任の検品が済んでいません（検品の後に中身が変わった時も、もう一度要ります）"}, 409
         if d.get("sha") != p["sha"]:
@@ -765,6 +802,9 @@ async def kettei_suru(d: dict) -> tuple[dict, int]:
     log(f"{R}#{n} → {kettei}")
     if kettei == "saiyou":
         await asyncio.to_thread(oshiraseru, f'社長が採用しました：{s["namae"]} の仮の更新 #{n}。GitHub の本線（{R}）に入りました。{s["namae"]}の主任は、作業場へ取り込んでください。', s.get("ate", ""))
+    if p and not p.get("uchi"):
+        await asyncio.to_thread(heya_shiraseru, p.get("dare", ""), f'「{s["namae"]}」に出してくださった更新「{kirei(p.get("daimei"), 60)}」は、' + (
+            "採用になりました。本線に入れました。ありがとうございました。" if kettei == "saiyou" else "今回は見送りになりました。出してくださって、ありがとうございました。") + f'\n{p.get("url", "")}')
     await yominaoshi()
     return {"ok": True}, 200
 

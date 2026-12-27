@@ -4,6 +4,8 @@
   python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py miru  <倉庫> <番号>          今の版と、変わったファイルを出す（動かさない・書かない）
   python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py sumi  <倉庫> <番号> <版>     読んだ版を検品済みにする（版は miru で出た物）
   python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py modosu <倉庫> <番号>         検品を取り消す
+  python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py naoshi <倉庫> <番号> <文のファイル>  直してほしい所を、GitHub の更新にコメントで書き、出した人の LINE の部屋へも知らせる
+      （文は本人が読む。ていねいに・何をどう直すかを番号で。中の話や置き場は書かない。LINE には頭の600字まで）
 決まり：動かす前に、gh pr diff で中身を全部読む（miru の一覧は名前だけ）。鍵・外への送信・ファイルの消し込み・自動で動く仕掛け（.github）が足されていないかを見る。
 控えは <内緒の場所>/kenpin.json。GitHub の札「主任の検品済み」は見た目だけで、社員ページの門番はこの控えを見る。
 """
@@ -32,7 +34,7 @@ def pr(repo: str, n: int) -> dict:
 
 
 def main(a: list[str]) -> int:
-    if len(a) < 3 or a[0] not in ("miru", "sumi", "modosu") or not a[2].isdigit() or (a[0] == "sumi" and len(a) != 4):
+    if len(a) < 3 or a[0] not in ("miru", "sumi", "modosu", "naoshi") or not a[2].isdigit() or (a[0] in ("sumi", "naoshi") and len(a) != 4):
         print(__doc__)
         return 2
     shu, repo, n = a[0], a[1], int(a[2])
@@ -48,6 +50,19 @@ def main(a: list[str]) -> int:
         print("検品を取り消しました：" + kid)
         return 0
     p = pr(repo, n)
+    if shu == "naoshi":
+        bun = Path(a[3]).read_text(encoding="utf-8-sig").strip()
+        dare = (p.get("author") or {}).get("login", "")
+        if not bun or p["state"] != "OPEN":
+            print("文が空か、もう閉じている更新です")
+            return 1
+        g = mon.gh("pr", "comment", str(n), "--repo", f"{mon.OWNER}/{repo}", "--body", bun + "\n\n（加藤の助手の AI より）")
+        if g.returncode:
+            print("GitHub に書けませんでした：" + g.stderr.strip()[-160:])
+            return 1
+        kekka = mon.heya_shiraseru(dare, f'出してくださった更新「{mon.kirei(p["title"], 60)}」を読みました。直してほしい所があります。\n{bun[:600]}{"…（続きは下のページ）" if len(bun) > 600 else ""}\n{p["url"]}')
+        print(f"GitHub に書きました：{kid}\nLINE の部屋：" + {"": f"{dare} さんの部屋は登録がありません", "ok": "送りました"}.get(kekka, kekka))
+        return 0
     sha = p["headRefOid"]
     dame = []
     if p["baseRefName"] != mon.honryuu(repo):  # 別の枝あてだと、その枝に仕込んだ物が差分に出ないまま動く

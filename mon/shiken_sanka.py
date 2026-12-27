@@ -255,6 +255,45 @@ class Sanka(unittest.TestCase):
         for d in ({"repo": "giji", "github": "hito"}, {"repo": "renshuu", "github": "madbrolabs"}):
             self.assertEqual(self.kimeru(shurui="shoutai", kettei="miokuri", **d)[1], 404)
 
+    # ---- 本人の LINE の部屋へ
+    def test_heya_e_shiraseru(self):
+        self.oku(dict(SETTEI, line_heya={"hito": "作り物さん"}))
+        self.g.invi = [shoutai("Hito", True)]
+        self.assertEqual(self.kimeru(shurui="shoutai", repo="renshuu", github="Hito", kettei="saiyou")[1], 200)
+        self.assertIn("部屋→作り物さん：GitHub の招待を送りました。\nhttps://github.com/madbrolabs/renshuu/invitations", self.log())
+        t = mon.dt.datetime.now(mon.dt.timezone.utc) - mon.dt.timedelta(days=6)
+        self.g.invi = [shoutai("hito", False, t.strftime("%Y-%m-%dT%H:%M:%SZ"), i=9)]
+        self.g.pr["renshuu"] = [pr(1, A), pr(2, B), pr(3, A, dare="madbrolabs"), pr(4, A, dare="hoka")]
+        mon.atsumeru()
+        mon.atsumeru()
+        self.assertEqual(self.log().count("もうすぐ"), 1)
+        f = N / "naoshi.txt"
+        f.write_text("1. 題を直してください", encoding="utf-8")
+        self.assertEqual(kenpin.main(["naoshi", "renshuu", "1", str(f)]), 0)
+        self.assertIn(("pr", "comment", "1"), [a[:3] for a in self.g.yatta])
+        self.assertIn("直してほしい所があります。\n1. 題を直してください", self.log())
+        self.assertEqual(kenpin.main(["sumi", "renshuu", "1", A]), 0)
+        self.assertEqual(self.kimeru(soft="renshuu", n=1, sha=A, kettei="saiyou")[1], 200)
+        self.assertIn("更新「直し1」は、採用になりました", self.log())
+        for n in (2, 3, 4):
+            self.assertEqual(self.kimeru(soft="renshuu", n=n, kettei="miokuri")[1], 200)
+        self.assertEqual(self.log().count("今回は見送りになりました"), 1, "対応の無い人・会社の分まで送った")
+
+    def test_heya_e_okurenai(self):
+        """送れなかった文は頼み帳へ置く・決めた事は済む"""
+        self.oku(dict(SETTEI, line_heya={"hito": "作り物さん"}))
+        d = N / "heya.py"
+        d.write_text("import sys\nsys.stdin.buffer.read()\nsys.stdout.reconfigure(encoding='utf-8')\nprint('送れません：試し')\nsys.exit(1)\n", encoding="utf-8")
+        okareta, moto = [], (mon.HEYA_PY, mon.oshiraseru)
+        self.addCleanup(lambda: (setattr(mon, "HEYA_PY", moto[0]), setattr(mon, "oshiraseru", moto[1])))
+        mon.HEYA_PY, mon.oshiraseru = str(d), lambda text, *a, **k: okareta.append(text)
+        os.environ["KAI_MON_SHIKEN"] = "0"
+        self.addCleanup(os.environ.__setitem__, "KAI_MON_SHIKEN", "1")
+        self.assertEqual(mon.heya_shiraseru("hito", "こんにちは"), "送れません：試し")
+        self.assertIn("こんにちは", okareta[0])
+        self.assertEqual(mon.heya_shiraseru("dareka", "こんにちは"), "")
+        self.assertEqual(len(okareta), 1)
+
     # ---- 知らせ
     def test_shirase_wa_shain_page_to_shunin(self):
         self.g.pr["giji"] = [pr(1, A)]
