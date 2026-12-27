@@ -53,7 +53,7 @@ def fairu(fid: str, rel: str) -> Path | None:
         return None
     base = (naisho() / "eigyou" / "kakushi" / fid).resolve()
     rel = rel or t.get("hiraku") or ""
-    if not rel or "\\" in rel or ".." in rel.split("/"):
+    if not rel or "\\" in rel or ":" in rel or rel.startswith("/") or ".." in rel.split("/"):
         return None
     p = (base / rel).resolve()
     return p if p.is_file() and base in p.parents else None

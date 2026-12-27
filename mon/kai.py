@@ -788,6 +788,8 @@ def tsukeru(app) -> None:
         tail = req.match_info.get("tail", "")
         if req.match_info["d"] == "shain" and tail != "kidou_logo.js":
             return nai()
+        if "\\" in tail or ":" in tail or tail.startswith("/"):  # Windows は、よその機械の共有の道を resolve() だけで開きに行く（1本で門番が20秒止まる）。先に断る
+            return nai()
         p = (moto / tail).resolve()
         try:
             p.relative_to(moto.resolve())
