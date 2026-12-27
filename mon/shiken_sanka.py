@@ -286,6 +286,22 @@ class Sanka(unittest.TestCase):
         mon.atsumeru()
         self.assertTrue(mon.pr_ima("giji", 1))
 
+    def test_todokanakatta_shirase_wa_okurinaosu(self):
+        os.environ["KAI_MON_SHIKEN"] = "0"  # 本物の道を通す。置く道具は作り物
+        self.addCleanup(os.environ.__setitem__, "KAI_MON_SHIKEN", "1")
+        d = N / "oku.py"
+        d.write_text("import sys,pathlib\np=pathlib.Path(sys.argv[0]).with_name('oku.log')\np.write_text((p.read_text('utf-8') if p.exists() else '')+sys.argv[2]+'|'+sys.argv[4]+'\\n','utf-8')\n", encoding="utf-8")
+        moto = mon.TANOMI, mon.TANOMI_PY
+        self.addCleanup(lambda: (setattr(mon, "TANOMI", moto[0]), setattr(mon, "TANOMI_PY", moto[1])))
+        mon.TANOMI, mon.TANOMI_PY = str(d), str(N / "nai.exe")
+        mon.oshiraseru("こんにちは", "議事の主任")
+        self.assertEqual(len(mon.rj(mon.TAMARI, [])), 2)
+        mon.TANOMI_PY = moto[1]
+        mon.atsumeru()
+        mon.atsumeru()
+        self.assertEqual((N / "oku.log").read_text(encoding="utf-8").splitlines(), ["KAI社員ページ|【社員ページの門番より】こんにちは", "議事の主任|【社員ページの門番より】こんにちは"])
+        self.assertEqual(mon.rj(mon.TAMARI, None), [])
+
     # ---- 社員の箱
     def test_shain_no_hako(self):
         f = {"id": "a", "daimei": "題", "hitokoto": "一言", "dankai": "作る（出願しない）", "dankai_shousai": "005 の【００７２】の直後に例1段落。",

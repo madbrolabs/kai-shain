@@ -109,13 +109,25 @@ def gh(*args: str, timeout: int = 90) -> subprocess.CompletedProcess:
                           env=gh_env(), creationflags=NO_WINDOW, timeout=timeout)
 
 
-TANOMI_PY = r"C:\Users\hiroy\AppData\Roaming\uv\python\cpython-3.11.18-windows-x86_64-none\python.exe"
+TANOMI_PY = str(Path(sys.executable).with_name("python.exe"))  # 門番と同じ Python。uv の Python は、タスクから起きた門番には見えない事がある（2026-12-27 に知らせが1件届かなかった）
 TANOMI = r"C:\Users\hiroy\Claude\頼み帳\tanomi.py"
+TAMARI = NAISHO / "shirase_tamari.json"  # 届かなかった知らせ [[宛先, 文]]。次に集める時に送り直す
+TAMARI_JOU = threading.Lock()
 
 
-def oshiraseru(text: str, ate: str = "") -> None:
-    """知らせを頼み帳へ置く。いつも社員ページの主任（UKETSUKE）へ。ate（そのソフトの主任の帳）があれば、そこへも。"""
-    for a in dict.fromkeys([UKETSUKE, ate or UKETSUKE]):
+def tamari_okuru() -> None:
+    """届かなかった知らせを、もう一度送る（また駄目なら、たまりに戻る）。"""
+    with TAMARI_JOU:
+        t = rj(TAMARI, [])
+        if t:
+            wj(TAMARI, [])
+    for a, text in t:
+        oshiraseru(text, a, dake=True)
+
+
+def oshiraseru(text: str, ate: str = "", dake: bool = False) -> None:
+    """知らせを頼み帳へ置く。いつも社員ページの主任（UKETSUKE）へ。ate（そのソフトの主任の帳）があれば、そこへも。dake なら ate だけへ。"""
+    for a in [ate] if dake else dict.fromkeys([UKETSUKE, ate or UKETSUKE]):
         if os.environ.get("KAI_MON_SHIKEN") == "1":  # 試験の時は知らせず、ログにだけ残す
             log(f"（試験）知らせ→{a}：{text}")
             continue
@@ -124,9 +136,11 @@ def oshiraseru(text: str, ate: str = "") -> None:
                                capture_output=True, text=True, encoding="utf-8", errors="replace",
                                timeout=60, creationflags=NO_WINDOW)
             if r.returncode:
-                log(f"頼み帳（{a}）へ置けませんでした {r.stderr.strip()[-200:]}")
+                raise RuntimeError(r.stderr.strip()[-200:])
         except Exception as e:
-            log(f"頼み帳（{a}）へ置けませんでした {e!r}")
+            log(f"頼み帳（{a}）へ置けませんでした。次に集める時に送り直します {e!r}")
+            with TAMARI_JOU:
+                wj(TAMARI, rj(TAMARI, []) + [[a, text]])
     # 課長室への報告帳へ書くのは 2026-12-02 社長の決めで廃止（門番の知らせ）
 
 
@@ -294,6 +308,7 @@ ATSUME_JOU = threading.Lock()
 def atsumeru() -> dict:
     """各ソフトの仮の更新（プルリクエスト）を集める。3分ごとの係と、押した後の読み直しが重ならないよう、1本ずつ。"""
     with ATSUME_JOU:
+        tamari_okuru()
         return _atsumeru()
 
 
