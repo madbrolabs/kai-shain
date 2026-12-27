@@ -48,6 +48,8 @@ class GitHub:
             r = a[1].split("/")[2]
             if a[1].endswith("/actions/secrets"):
                 return yoi(str(self.kagi.get(r, 0)))
+            if a[1].endswith("/actions/permissions"):
+                return yoi("false")
             if "/invitations" in a[1]:
                 return yoi(self.invi)
             if "/collaborators" in a[1]:

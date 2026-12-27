@@ -8,6 +8,7 @@
   python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py naoshi <倉庫> <番号> <文のファイル>  直してほしい所を、GitHub の更新にコメントで書き、出した人の LINE の部屋へも知らせる
       （文は本人が読む。ていねいに・何をどう直すかを番号で。中の話や置き場は書かない。LINE には頭の600字まで）
   python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py ireta <倉庫> <番号>          採用された案を、主任が本物に入れて出した後に押す（頁に「本物に入りました」と出て、本人へ知らせる）
+  python -I -X utf8 C:/cl/kai_shain_honban/mon/kenpin.py main  <倉庫> <版>            プロジェクトページの倉庫で、人が本流へ直に入れた物を読み終わった（または元に戻した）時に押す。版＝いまの本流の版
 決まり：動かす前に、gh pr diff で中身を全部読む（miru の一覧は名前だけ）。鍵・外への送信・ファイルの消し込み・自動で動く仕掛け（.github）が足されていないかを見る。
 控えは <内緒の場所>/kenpin.json。GitHub の札「主任の検品済み」は見た目だけで、社員ページの門番はこの控えを見る。
 """
@@ -36,7 +37,26 @@ def pr(repo: str, n: int) -> dict:
     return json.loads(g.stdout)
 
 
+def honryuu(repo: str, ban: str) -> int:
+    """人が直に入れた物を読んだ、と控える。読んだ版が、いまの本流の版と同じ時だけ。"""
+    if not (mon.PJ and mon.PJ.pj_repo(repo)):
+        print("プロジェクトページの倉庫ではありません：" + repo)
+        return 1
+    xs = mon.PJ.honryuu_ugoki(repo)
+    g = mon.gh("api", f"repos/{mon.OWNER}/{repo}/git/ref/heads/main", "--jq", ".object.sha")
+    if g.returncode or g.stdout.strip() != ban:
+        print(f"読んだ版と、いまの本流の版が違います（いま {g.stdout.strip() or '読めません'}）")
+        return 1
+    n = len(mon.PJ.honryuu_mada(repo, xs))
+    mon.PJ.honryuu_yonda(repo, xs)
+    mon.log(f"本流を読んだ {repo} {ban[:7]}（直に入った物 {n}）")
+    print(f"本流を {ban[:7]} まで読んだと控えました（直に入った物 {n} 件）")
+    return 0
+
+
 def main(a: list[str]) -> int:
+    if len(a) == 3 and a[0] == "main":
+        return honryuu(a[1], a[2])
     if len(a) < 3 or a[0] not in ("miru", "sumi", "modosu", "naoshi", "ireta") or not a[2].isdigit() or (a[0] == "naoshi" and len(a) != 4) or (a[0] == "sumi" and len(a) not in (4, 5)):
         print(__doc__)
         return 2
@@ -82,6 +102,12 @@ def main(a: list[str]) -> int:
         dame.append(f'あて先が本流ではありません（{p["baseRefName"]}）。本流あてに直してもらってください')
     if p["changedFiles"] != len(p["files"]):
         dame.append(f'変わったファイルが {p["changedFiles"]} 枚あり、ここには {len(p["files"])} 枚しか出せません。小さく分けて出し直してもらってください')
+    if P:  # 本流に直に入った物は、この案の差分には出ない。先に読む
+        try:
+            if mon.PJ.honryuu_mada(repo):
+                dame.append("本流に、採用を通らずに入った物があります。先に読んで、kenpin.py main で控えてください（知らせは頼み帳）")
+        except RuntimeError as e:
+            dame.append(str(e))
     if shu == "miru":
         print(f'{kid} {mon.hito_no(p["title"])}（{(p.get("author") or {}).get("login", "")}・{p["state"]}・あて先 {p["baseRefName"]}・{p["changedFiles"]} 枚）\n版 {sha}\n{p["url"]}')
         for x in dame:
@@ -110,8 +136,7 @@ def main(a: list[str]) -> int:
         print("控えは書きました。GitHub の札だけ付けられませんでした：" + g.stderr.strip()[-160:])
     mon.log(f"検品済み {kid} {sha[:7]}")
     if P:
-        mon.PJ.kenpin_go(repo, n, mita, p["title"], (p.get("author") or {}).get("login", ""))
-        print(f"検品済みにして、決める人へ知らせました：{kid} {sha[:7]}")
+        print(f'検品済みにしました：{kid} {sha[:7]}\n' + mon.PJ.kenpin_go(repo, n, mita, p["title"], (p.get("author") or {}).get("login", "")))
         return 0
     mon.oshiraseru(f'検品が済みました：{mon.hito_no(p["title"])}（{kid}）。社長に、管理画面（デスクトップの近道「KAI 管理画面」）で採用か見送りを決めてもらってください。')
     print(f"検品済みにしました：{kid} {sha[:7]}")

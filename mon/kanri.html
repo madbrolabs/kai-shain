@@ -232,7 +232,7 @@ $("#naka").addEventListener("click", function(e){
   }).catch(function(){ dame("門番につながりません。"); });
 });
 var KAI_KAKU = {saihakkou:"この ID のパスワードを作り直しますか？（今のパスワードと、入ったままの端末は使えなくなります）",
-                teishi:"この ID を止めますか？（入ったままの端末も切れます）", modosu:"この ID を戻しますか？", hakkou:"この ID を発行しますか？"};
+                teishi:"この ID を止めますか？（入ったままの端末も切れ、GitHub の倉庫からも外れます）", modosu:"この ID を戻しますか？", hakkou:"この ID を発行しますか？"};
 $("#naka").addEventListener("click", function(e){
   var b = e.target.closest("button[data-kai]"); if(!b) return;
   var k = b.dataset.kai, body = {shu:k};
@@ -243,7 +243,8 @@ $("#naka").addEventListener("click", function(e){
   b.disabled = true;
   api("kai_id", body).then(function(j){
     if(!j.ok){ b.disabled = false; $("#kai-err").textContent = "出来ませんでした：" + (j.err || ""); return; }
-    return yomu().then(function(){ if(j.pw){ $("#pw-mise").innerHTML = "<div class='pwmise'>ID <b>" + esc(body.id) + "</b> の初めのパスワード：<code>" + esc(j.pw) + "</code><br>"
+    return yomu().then(function(){ if(j.nokori && j.nokori.length) $("#kai-err").textContent = "ID は止めました。GitHub の倉庫から外せなかった所があります：" + j.nokori.join("、") + "。下の「招いた人の今」から外してください。";
+      if(j.pw){ $("#pw-mise").innerHTML = "<div class='pwmise'>ID <b>" + esc(body.id) + "</b> の初めのパスワード：<code>" + esc(j.pw) + "</code><br>"
       + "この画面を読み直すと、もう出ません（内緒の場所の secret/kai_id_shoki.json にも書きました）。本人に渡し、入ったら「パスワードを変える」で替えてもらってください。</div>";
       $("#d-kai-id").scrollIntoView({block:"start"}); } });
   });

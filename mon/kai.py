@@ -41,7 +41,8 @@ from urllib.parse import urlsplit
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parent / "docs"
 JST = dt.timezone(dt.timedelta(hours=9))
-KUKI = "kai_s"
+KUKI = "__Host-kai_s"  # 頭の __Host- は「この住所だけ・道は /」の印。同じ kailab.co.jp の下の別の住所（試し）から、すり替えられない
+MAE_KUKI = "kai_s"  # 2026-12-28 までの名前。試しの住所を開くまでの間だけ読み、新しい名前に付け替える
 NAGASA_HI = 180
 ID_KATACHI = re.compile(r"[a-z0-9_]{2,24}")
 PW_MIN = 8
@@ -318,11 +319,23 @@ def ses_hito(tok: str) -> dict | None:
             "shoki": bool(a.get("shoki"))}
 
 
+def kuki(req) -> str:
+    """入った印。前の名前の物は、試しの住所（人の作った画面が動く所）を開くまでの間だけ使える。"""
+    tok = req.cookies.get(KUKI, "")
+    if not tok and req.cookies.get(MAE_KUKI) and not _rj(naisho() / "project" / "hyou.json", {}).get("tameshi_url"):
+        tok = req.cookies[MAE_KUKI]
+    return tok
+
+
+def kuki_oku(r, tok: str) -> None:
+    r.set_cookie(KUKI, tok, max_age=NAGASA_HI * 86400, path="/", httponly=True, secure=True, samesite="Lax")
+
+
 def hito(req) -> dict | None:
     """札から入っている人。iri が切れていれば None。"""
     if not iri():
         return None
-    return ses_hito(req.cookies.get(KUKI, ""))
+    return ses_hito(kuki(req))
 
 
 def dare_namae(dare: str) -> str | None:
@@ -742,6 +755,15 @@ def kansou_kanri() -> list[dict]:
 def tsukeru(app) -> None:
     from aiohttp import web
 
+    @web.middleware
+    async def tsukekae(req, handler):
+        """前の名前の印で入っている人に、新しい名前の印を渡す（入り直さなくてよいように）。"""
+        r = await handler(req)
+        if req.cookies.get(MAE_KUKI) and not req.cookies.get(KUKI) and not r.prepared and KUKI not in r.cookies and hito(req):
+            kuki_oku(r, kuki(req))
+        return r
+    app.middlewares.append(tsukekae)
+
     def nai():
         return web.Response(status=404, text="404 Not Found")
 
@@ -838,15 +860,16 @@ def tsukeru(app) -> None:
         tok = ses_tsukuru(i, req.headers.get("User-Agent", ""))
         log(f"入った {i}")
         r = jres({"ok": True, "namae": a["namae"], "kubun": a.get("kubun", "shain"), "shoki": bool(a.get("shoki"))})
-        r.set_cookie(KUKI, tok, max_age=NAGASA_HI * 86400, path="/kai", httponly=True, secure=True, samesite="Lax")
+        kuki_oku(r, tok)
         return r
 
     async def logout(req):
         if not shirushi(req):
             return jres({"ok": False, "naze": "印がありません"}, 403)
-        ses_kesu(tok=req.cookies.get(KUKI, "") or None)
+        ses_kesu(tok=kuki(req) or None)
         r = jres({"ok": True})
-        r.del_cookie(KUKI, path="/kai")
+        r.del_cookie(KUKI, path="/", secure=True, httponly=True, samesite="Lax")
+        r.del_cookie(MAE_KUKI, path="/kai")
         return r
 
     async def ore(req):
@@ -950,7 +973,7 @@ def tsukeru(app) -> None:
         if nokori:
             return jres({"ok": False, "naze": f"間違いが続いたので、少し止めています。{(nokori + 59) // 60}分ほど待ってください。"}, 429)
         ok, naze = await asyncio.to_thread(pw_kaeru, a["id"], str(x.get("mae", ""))[:PW_MAX], str(x.get("ato", ""))[:PW_MAX + 1],
-                                           req.cookies.get(KUKI, ""))
+                                           kuki(req))
         if not ok:
             if naze.startswith("今のパスワード"):
                 sippai(k)

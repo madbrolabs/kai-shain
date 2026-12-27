@@ -11,7 +11,8 @@
   - kae＝置きかえ。数が合わなければ止まる（本物の形が変わった合図）
   - hyou.json の yoshi_ji＝どこに出てもよい字（会社の公開の連絡先など。見る前に消す）
   - 写す物の字を全部見て、鍵・社内の道・特許の話などが1つでもあれば止まる。読んで問題ない物だけ yoshi に「道:種類」で書く
-守り：採用した案が、まだ本物に入っていない（kenpin.py ireta が済んでいない）間は、写しを新しくしない＝採用した物を消さない。履歴は書き換えない（force しない）。
+守り：採用した案が、まだ本物に入っていない（kenpin.py ireta が済んでいない）間は、写しを新しくしない＝採用した物を消さない（控えだけでなく、送る直前に GitHub にも聞く）。
+      人が本流へ直に入れた物を、主任がまだ読んでいない間も新しくしない。履歴は書き換えない（force しない）。
 """
 from __future__ import annotations
 
@@ -99,6 +100,21 @@ def mada(pid: str) -> list[str]:
     return [k for k, x in P._y("an.json", {}).items() if k.startswith(pid + "#") and x.get("kettei") == "saiyou" and not x.get("torikeshi") and not x.get("ireta")]
 
 
+def tomeru(p: dict) -> str:
+    """送る直前に GitHub へ直に聞く：採用が入ったばかり・控えが抜けた案があれば、わけを返す（控えだけを見ると、採用した中身を消してしまう事がある）。"""
+    g = M.gh("pr", "list", "--repo", f"{M.OWNER}/{p['repo']}", "--state", "merged", "--limit", "100", "--json", "number,author,mergedBy")
+    if g.returncode:
+        raise RuntimeError("採用された案を GitHub に聞けませんでした：" + g.stderr.strip()[-160:])
+    an = P._y("an.json", {})
+    nokori = [f"{p['id']}#{x['number']}" for x in json.loads(g.stdout or "[]") if (x.get("author") or {}).get("login") != M.OWNER and (x.get("mergedBy") or {}).get("login") == M.OWNER
+              and not {"ireta", "torikeshi"} & {k for k, v in (an.get(f"{p['id']}#{x['number']}") or {}).items() if v}]
+    if nokori:
+        return "採用した案がまだ本物に入っていないので、写しはそのままにしました（" + "、".join(nokori) + "）"
+    if P.honryuu_mada(p["repo"]):
+        raise RuntimeError("人が本流へ直に入れた物を、まだ読んでいません。読んだら kenpin.py main で控えてください")
+    return ""
+
+
 def koushin(pid: str) -> str:
     """写しを、本物の今に合わせる。戻り＝一言。だめなら RuntimeError。"""
     p = P.pj(pid)
@@ -119,11 +135,15 @@ def koushin(pid: str) -> str:
     g = M.gh("api", f"repos/{R}", "--jq", ".private")
     if g.returncode or g.stdout.strip() != "true":
         raise RuntimeError("写しの倉庫が非公開になっていません。何も送っていません")
+    P.shikake_kiru(R)
     w = P.d() / "utsushi" / pid
     if not (w / ".git").exists():
         w.parent.mkdir(parents=True, exist_ok=True)
         git("clone", "-q", f"https://github.com/{R}.git", str(w))
     git("fetch", "-q", "origin", cwd=w)
+    naze = tomeru(p)  # 取り寄せた後に聞く。この後に入った採用は、送る時に GitHub が断るので消えない
+    if naze:
+        return naze
     git("reset", "-q", "--hard", "origin/main", cwd=w)
     aru = {x for x in git("ls-files", "-z", cwd=w).stdout.decode("utf-8").split("\0") if x}
     for f in aru - naka.keys():
@@ -158,6 +178,9 @@ def mainichi(ima) -> None:
         try:
             naze = ""
             M.log("写し " + koushin(p["id"]))
+            if mada(p["id"]):  # 採用したのに本物に入らないと、写しも古いまま止まる。1日1回、受け持ちの主任へ
+                M.oshiraseru(f"採用された案が、まだ本物に入っていません：{p['na']}（{'、'.join(k.split('#')[1] + ' 番' for k in mada(p['id']))}）。本物に入れて、kenpin.py ireta {p['repo']} <番号> を押してください。それまで参加用の写しは古いままです。", p.get("ate", ""))
+                M.okosu(p.get("ate", ""), "採用された案が、まだ本物に入っていません。", "本物へ入れてください。")
         except Exception as e:
             naze = str(e)[:600]
             M.log(f"写しを新しく出来ませんでした {p['id']} {naze}")

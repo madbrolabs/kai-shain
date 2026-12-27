@@ -112,9 +112,9 @@ if ID:
     if pw:
         s, b, hd = req("/kai/api/login", {"id": ID, "pw": pw}, {"X-KAI": "1"})
         sc = hd.get("Set-Cookie", "") if hd else ""
-        ok(f"{ID} で入れる（札は HttpOnly・Secure・道 /kai）", s == 200 and all(x in sc for x in ("HttpOnly", "Secure", "Path=/kai")))
+        ok(f"{ID} で入れる（札は HttpOnly・Secure・この住所だけ）", s == 200 and all(x in sc for x in ("HttpOnly", "Secure", "__Host-kai_s=")))
         if s == 200 and "kai_s=" in sc:
-            H = {"X-KAI": "1", "Cookie": "kai_s=" + sc.split("kai_s=")[1].split(";")[0]}
+            H = {"X-KAI": "1", "Cookie": "__Host-kai_s=" + sc.split("kai_s=")[1].split(";")[0]}
             s, b, _ = req("/kai/api/hako", h=H)
             ok("箱が来る", s == 200 and len(b) > 1000)
             if json.loads(req("/kai/api/ore", h=H)[1] or b"{}").get("kubun") != "shachou":

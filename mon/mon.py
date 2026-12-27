@@ -91,9 +91,20 @@ def dare(k: str) -> str | None:
     return None
 
 
+def yomu(p: Path) -> str:
+    """紙を読む。だれかが置きかえている一瞬は Windows が断るので、少し待ってやり直す（読めない＝空、と取り違えない）。"""
+    for i in range(20):
+        try:
+            return p.read_text(encoding="utf-8")
+        except PermissionError:
+            if i == 19:
+                raise
+            time.sleep(0.05)
+
+
 def rj(p: Path, d):
     try:
-        return json.loads(p.read_text(encoding="utf-8"))
+        return json.loads(yomu(p))
     except Exception:
         return d
 
@@ -102,7 +113,14 @@ def wj(p: Path, o) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     t = p.with_suffix(f"{p.suffix}.{secrets.token_hex(4)}.tmp")  # 同時に書いても取り合わない
     t.write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding="utf-8")
-    t.replace(p)
+    for i in range(20):  # Windows では、だれかが読んでいる最中の置きかえが断られる。少し待ってやり直す
+        try:
+            t.replace(p)
+            return
+        except PermissionError:
+            if i == 19:
+                raise
+            time.sleep(0.05)
 
 
 # ---------- GitHub（gh）----------
@@ -201,15 +219,16 @@ def shachou_shiraseru(dai: str, hon: str) -> None:
 MEIBO = Path(r"C:\Users\hiroy\Claude\主任名簿.json")
 
 
-def okosu(ate: str) -> None:
+def okosu(ate: str, nani: str = "人が出した案が届きました。", yaru: str = "手引き「主任向け_仮の更新の出し方」の4で、中身を読んで確かめてください。") -> None:
     """受け持ちの主任の部屋が開いていれば、決まった一言で起こす（外の人の文は入れない）。そのソフトの主任が閉じていれば、社員ページの主任を。"""
     if os.environ.get("KAI_MON_SHIKEN") == "1":
+        log(f"（試験）起こす→{ate}：{nani}")
         return
     try:
         import heya_pipe
         sid = {x.get("anken"): x.get("session_id") for x in rj(MEIBO, {}).get("shunin", [])}
         for a in dict.fromkeys([ate or UKETSUKE, UKETSUKE]):
-            r = heya_pipe.todokeru(sid[a], f"【社員ページの門番・自動】人が出した案が届きました。頼み帳「{UKETSUKE}」の未読を読み、手引き「主任向け_仮の更新の出し方」の4で、中身を読んで確かめてください。", "社員ページの門番")[0] if sid.get(a) else "nashi"
+            r = heya_pipe.todokeru(sid[a], f"【社員ページの門番・自動】{nani}頼み帳「{UKETSUKE}」の未読を読み、{yaru}", "社員ページの門番")[0] if sid.get(a) else "nashi"
             log(f"主任の部屋を起こした（{a}・{r}）")
             if r == "todoita":
                 return
@@ -315,17 +334,21 @@ def shoutai_dame(repo: str) -> str:
     g = gh("api", f"repos/{OWNER}/{repo}", "--jq", "[.private,.has_pages]|@csv")
     if g.returncode or g.stdout.strip() != "true,false":
         return "入れた物がそのまま公開される倉庫か、確かめられない倉庫です"
-    if not next((s.get("renshuu") or s.get("utsushi") for s in kaihatsu() if s.get("repo") == repo), False):  # 本物は、本流へ直接入れられない守りがある時だけ（参加用の写しと新しい企画は、本物とつながっていないので招いてよい）
+    if next((s.get("renshuu") or s.get("utsushi") for s in kaihatsu() if s.get("repo") == repo), False):  # 参加用の写しと新しい企画：本物とつながっていないので招いてよい。ただし、招いた人の仕掛けが会社の枠で動かないように、自動の仕掛けは切っておく
+        g = gh("api", f"repos/{OWNER}/{repo}/actions/permissions", "--jq", ".enabled")
+        if g.returncode or g.stdout.strip() != "false":
+            return "自動の仕掛け（GitHub Actions）が切れていない倉庫です"
+    else:  # 本物は、本流へ直接入れられない守りがある時だけ
         g = gh("api", f"repos/{OWNER}/{repo}/branches/{honryuu(repo)}", "--jq", ".protected")
         if g.returncode or g.stdout.strip() != "true":
             return "招いた人が、社長の採用なしで本流へ入れられる倉庫です"
     return ""
 
 
-def shoutai_ima() -> list[dict]:
-    """招いてよい倉庫ごとに、だれが入っているか・招待が待ちか期限切れか（GitHub にそのまま聞く）。"""
+def shoutai_ima(repos: list[str]) -> list[dict]:
+    """その倉庫に、だれが入っているか・招待が待ちか期限切れか（GitHub にそのまま聞く）。"""
     out = []
-    for r in shoutai_saki():
+    for r in repos:
         a = gh("api", f"repos/{OWNER}/{r}/collaborators?per_page=100")
         b = gh("api", f"repos/{OWNER}/{r}/invitations?per_page=100")
         if a.returncode or b.returncode:
@@ -344,14 +367,15 @@ def shoutai_ima() -> list[dict]:
 
 
 def shoutai_miru(mae: dict, out: dict) -> list[str]:
-    """招待の今を一覧に載せ、もうすぐ切れる・切れた時に1回だけ知らせる文を返す。読めない時は前の一覧のまま。"""
-    out["shoutai"], out["shoutai_mita"] = mae.get("shoutai", []), mae.get("shoutai_mita", [])
-    try:
-        ima_ = shoutai_ima()
-    except Exception as e:
-        log(f"招待の今を読めませんでした {e!r}")
-        return []
-    mita, shiraseru = set(out["shoutai_mita"]), []
+    """招待の今を一覧に載せ、もうすぐ切れる・切れた時に1回だけ知らせる文を返す。読めない倉庫は、その倉庫だけ前の一覧のまま。"""
+    ima_ = []
+    for r in shoutai_saki():
+        try:
+            ima_ += shoutai_ima([r])
+        except Exception as e:
+            log(f"招待の今を読めませんでした {r} {e!r}")
+            ima_ += [x for x in mae.get("shoutai", []) if x["repo"] == r]
+    mita, shiraseru = set(mae.get("shoutai_mita", [])), []
     for x in ima_:
         shu = "kigire" if x["joutai"] == "kigire" else "mousugu" if x.get("mousugu") else ""
         k = f'{x["repo"]}/{x.get("id")}/{shu}'
@@ -437,7 +461,7 @@ def _atsumeru() -> dict:
                         "joutai": JOUTAI_NA.get(p["state"], "kari"),
                         "hi": dt.datetime.fromisoformat((p.get("mergedAt") or p.get("closedAt") or p["createdAt"]).replace("Z", "+00:00")).astimezone(JST).strftime("%Y-%m-%d %H:%M"),
                         "sha": sha, "uchi": uchi, "fuda_kenpin": "主任の検品済み" in labels, "url": p["url"],
-                        "kenpin": kenpin, "saki": p.get("baseRefName", ""),
+                        "kenpin": kenpin, "saki": p.get("baseRefName", ""), "ireta_hito": ireta_hito,
                         "kawatta": bool(mita_sha) and mita_sha != sha and p["state"] == "OPEN",  # 検品の後に中身が変わった
                         "soudan": "社長に相談" in labels, "ireta": "主任が入れた" in labels,
                         **mittsu(body),
@@ -451,7 +475,7 @@ def _atsumeru() -> dict:
                                 soudan_.append(bun)
                             else:
                                 atarashii.append((s, bun))
-                    if ireta_hito and ireta_hito != OWNER and kid + "!ireta" not in mita and not (PJ and PJ.jiyuu_leader(repo, ireta_hito)):
+                    if ireta_hito and ireta_hito != OWNER and kid + "!ireta" not in mita and not (PJ and PJ.pj_repo(repo)):  # プロジェクトページの倉庫は、本流の見張り（project.py の honryuu_mada）が知らせる
                         mita.add(kid + "!ireta")
                         katte.append(f'{s["namae"]}：{hito_no(p["title"])}（{ireta_hito}・{repo} の {p["number"]} 番）')
             if s.get("shoutai") is True:
@@ -467,11 +491,6 @@ def _atsumeru() -> dict:
     shoutai_shirase = shoutai_miru(mae, out)
     out["mita"] = sorted(mita)
     wj(JOUTAI, out)
-    if PJ:
-        try:
-            PJ.atosagyou(out)
-        except Exception as e:
-            log(f"プロジェクトページの後の仕事でつまずき {e!r}")
     for s, bun in atarashii:
         oshiraseru("仮の更新が届きました。そのソフトの主任が中身を読んで検品してください（社員ページの主任は、検品が済むまで見届ける）。\n" + bun
                    + "\n動かす前に中身を読む。出し方は手引き「主任向け_仮の更新の出し方」の4。検品が済むと、社長が管理画面で（プロジェクトページのソフトは、リーダーがその頁で）採用か見送りを決められます。" + HITO_CHUUI, s.get("ate", ""))
@@ -485,6 +504,11 @@ def _atsumeru() -> dict:
         oshiraseru("\n".join(shoutai_shirase))
     if shitsumon:
         oshiraseru("参加している人が、仕事の札に書きました。読んで、札に返事をしてください。\n" + "\n".join(shitsumon) + HITO_CHUUI)
+    if PJ:  # 時間のかかる仕事なので、知らせを出し終わってから（途中で門番が止まっても、知らせは消えない）
+        try:
+            PJ.atosagyou(out)
+        except Exception as e:
+            log(f"プロジェクトページの後の仕事でつまずき {e!r}")
     return out
 
 
@@ -809,7 +833,7 @@ async def kettei_suru(d: dict) -> tuple[dict, int]:
         if r not in shoutai_saki() or not GITHUB_NA.fullmatch(na) or na == OWNER:
             return {"ok": False, "err": "nai"}, 404
         try:
-            aru = [x for x in await asyncio.to_thread(shoutai_ima) if x["repo"] == r and x["github"].lower() == na.lower()]
+            aru = [x for x in await asyncio.to_thread(shoutai_ima, [r]) if x["github"].lower() == na.lower()]
         except Exception as e:
             return {"ok": False, "err": str(e)}, 500
         if kettei == "saiyou":
@@ -829,6 +853,8 @@ async def kettei_suru(d: dict) -> tuple[dict, int]:
                 kieta = "古い招待は消えましたが、新しい招待を送れていません。この画面のまま、もう一度押してください。" if a[1] == "PUT" and len(yaru) > 1 else ""
                 return {"ok": False, "err": kieta + g.stderr.strip()[-200:]}, 500
         log(f'招待 {r} {na} → {"出し直し" if kettei == "saiyou" else "外した"}')
+        if PJ:
+            await asyncio.to_thread(PJ.kanri_shoutai, r, na, kettei == "saiyou")
         if kettei == "saiyou":
             await asyncio.to_thread(heya_shiraseru, na, shoutai_bun([r]))
         await yominaoshi()
@@ -851,25 +877,46 @@ async def kettei_suru(d: dict) -> tuple[dict, int]:
         return {"ok": False, "err": "nai"}, 404
     R = f'{OWNER}/{s["repo"]}'
     p = pr_ima(s["repo"], int(n))
-    if kettei == "saiyou":
-        if not p or not kenpin_zumi(s["repo"], int(n), p.get("sha", ""), p):
-            return {"ok": False, "err": "まだ主任の検品が済んでいません（検品の後に中身が変わった時も、もう一度要ります）"}, 409
-        if d.get("sha") != p["sha"]:
-            return {"ok": False, "err": "この画面を開いた後に中身が変わりました。「GitHub から読み直す」を押してください"}, 409
-        if not p.get("saki") or p["saki"] != await asyncio.to_thread(honryuu, s["repo"]):
-            return {"ok": False, "err": "本流あてではない更新なので、採用できません。主任に出し直してもらってください"}, 409
-        g = await asyncio.to_thread(gh, "pr", "merge", n, "--repo", R, "--merge", "--match-head-commit", p["sha"])  # 見た版だけを入れる
-    else:
-        g = await asyncio.to_thread(gh, "pr", "close", n, "--repo", R, "--comment",
-                                    (PJ.na(d["kimeta"]) if PJ and d.get("kimeta") else "社長") + "の判断で、今回は見送りになりました。出してくださって、ありがとうございました。")
-    if g.returncode:
-        return {"ok": False, "err": g.stderr.strip()[-200:]}, 500
-    log(f"{R}#{n} → {kettei}")
-    if PJ and PJ.pj_repo(s["repo"]) and p and not p.get("uchi"):  # プロジェクトページの案：記録・知らせはそちらで。読み直しは待たせない
-        await asyncio.to_thread(PJ.kimatta, s, int(n), p, kettei, d.get("kimeta", ""))
-        ATO.add(t := asyncio.create_task(yominaoshi()))
-        t.add_done_callback(ATO.discard)
+
+    async def tsutaeru() -> tuple[dict, int] | None:
+        """GitHub へ伝える。だめなら（わけ, 番号）。"""
+        if kettei == "saiyou":
+            if not p or not kenpin_zumi(s["repo"], int(n), p.get("sha", ""), p):
+                return {"ok": False, "err": "まだ主任の検品が済んでいません（検品の後に中身が変わった時も、もう一度要ります）"}, 409
+            if d.get("sha") != p["sha"]:
+                return {"ok": False, "err": "この画面を開いた後に中身が変わりました。「GitHub から読み直す」を押してください"}, 409
+            if not p.get("saki") or p["saki"] != await asyncio.to_thread(honryuu, s["repo"]):
+                return {"ok": False, "err": "本流あてではない更新なので、採用できません。主任に出し直してもらってください"}, 409
+            g = await asyncio.to_thread(gh, "pr", "merge", n, "--repo", R, "--merge", "--match-head-commit", p["sha"])  # 見た版だけを入れる
+        else:
+            g = await asyncio.to_thread(gh, "pr", "close", n, "--repo", R, "--comment",
+                                        (PJ.na(d["kimeta"]) if PJ and d.get("kimeta") else "社長") + "の判断で、今回は見送りになりました。出してくださって、ありがとうございました。")
+        return ({"ok": False, "err": g.stderr.strip()[-200:]}, 500) if g.returncode else None
+
+    if PJ and PJ.pj_repo(s["repo"]) and p and not p.get("uchi"):  # プロジェクトページの案：控え・記録・知らせはそちらで
+        w = await asyncio.to_thread(PJ.toosu, s["repo"], int(n), kettei, d.get("kimeta", ""), p.get("sha", ""))
+        if w:
+            return {"ok": False, "err": w}, 409
+        dame = None
+        try:  # 途中で時間切れになった時は、GitHub では済んだかもしれないので「押した」控えを残す（次に集める時に続きをする）
+            dame = await tsutaeru()
+            if not dame:
+                log(f"{R}#{n} → {kettei}")
+                await asyncio.to_thread(PJ.kimatta, s, int(n), p, kettei, d.get("kimeta", ""))
+        finally:
+            await asyncio.to_thread(PJ.tooshita, s["repo"], int(n), bool(dame))
+        if dame:
+            return dame
+        if d.get("kimeta"):  # プロジェクトページから：読み直しは待たせない
+            ATO.add(t := asyncio.create_task(yominaoshi()))
+            t.add_done_callback(ATO.discard)
+        else:
+            await yominaoshi()
         return {"ok": True}, 200
+    dame = await tsutaeru()
+    if dame:
+        return dame
+    log(f"{R}#{n} → {kettei}")
     if kettei == "saiyou":
         await asyncio.to_thread(oshiraseru, f'社長が採用しました：{s["namae"]} の仮の更新 #{n}。GitHub の本線（{R}）に入りました。{s["namae"]}の主任は、作業場へ取り込んでください。', s.get("ate", ""))
     if p and not p.get("uchi"):

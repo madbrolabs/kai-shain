@@ -110,7 +110,15 @@ def tsukuru(port: int, *, log, kousin_yomu, sanka_yomu, kettei_suru, atsumeru) -
                 return web.json_response({"ok": True, "pw": await asyncio.to_thread(ka.saihakkou, i)})
             if shu in ("teishi", "modosu"):
                 await asyncio.to_thread(ka.teishi, i, shu == "teishi")
-                return web.json_response({"ok": True})
+                nokori = []
+                if shu == "teishi":  # 社員ページだけでなく、GitHub の倉庫からも外す
+                    import project
+                    try:
+                        nokori = await asyncio.to_thread(project.hazusu, i)
+                    except Exception as e:
+                        log(f"ID を止めた後、倉庫から外せませんでした {i} {e!r}")
+                        nokori = ["（確かめられませんでした）"]
+                return web.json_response({"ok": True, "nokori": nokori})
         except ValueError as e:
             return web.json_response({"ok": False, "err": str(e)}, status=400)
         return web.json_response({"ok": False, "err": "形が違います"}, status=400)
@@ -159,11 +167,11 @@ def tsukuru(port: int, *, log, kousin_yomu, sanka_yomu, kettei_suru, atsumeru) -
             if not ka:
                 return web.json_response({"ok": False, "err": "ID の入口がありません"}, status=404)
             try:
-                t = next((x for x in await asyncio.to_thread(ka._yaritai_te) if x["id"] == d.get("id")), None)
-                await asyncio.to_thread(ka.yaritai_kettei, d)
-                if k == "ok" and t:  # OK が出た企画は、プロジェクトページで始まる（倉庫とページが出来る）
+                if k in ("ok", "miokuri"):  # OK が出た企画は、プロジェクトページで始まる（倉庫とページが出来る）
                     import project
-                    await asyncio.to_thread(project.hajimeru, t["fuda"], t["kai_id"])
+                    await asyncio.to_thread(project.yaru_kettei, str(d.get("id", "")), k)
+                else:
+                    await asyncio.to_thread(ka.yaritai_kettei, d)
                 o, s = {"ok": True}, 200
             except ValueError as e:
                 o, s = {"ok": False, "err": str(e)}, 400
