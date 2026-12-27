@@ -2,7 +2,7 @@
 （通達 T1795712323 2026-11-27「なんで同じクライアントで使いまわしちゃうの？ 手抜き、怠慢一切禁止」）
 
 - 門番（mon.py）が同じ中で起こす。聞くのは 127.0.0.1:8807（KAI_KANRI_PORT）だけ。トンネル（Tailscale）にも公開の置き場（GitHub Pages）にも載せない。
-- ここでだけ出来る事：仮の更新の採用／見送り・主任からの相談の採用／見送り・参加の希望の招待／見送り・お客（亀井さんたち）の案の入れて／見送り。
+- ここでだけ出来る事：仮の更新の採用／見送り（採用は主任が見た版だけ）・招待の出し直し／倉庫から外す・主任からの相談の採用／見送り・参加の希望の招待／見送り・お客（亀井さんたち）の案の入れて／見送り。
   社員ページの ID（kai.py）の発行・止める・戻す・パスワードの作り直し（作った時だけ、初めのパスワードをこの画面に1回出す）。
   テスト中のアプリの感想を読む（写真は /kansou_fairu/ でこの画面の中だけに出す）。
   中身（GitHub への merge・close・招待、主任への知らせ）は前と同じ関数（mon.kettei_suru・kamei.kettei）を呼ぶだけ。
@@ -89,7 +89,7 @@ def tsukuru(port: int, *, log, kousin_yomu, sanka_yomu, kettei_suru, atsumeru) -
                 log(f"管理画面：やりたい札を読めませんでした {e!r}")
                 yaritai = {"err": "やりたい札を読み込めませんでした。"}
         return web.json_response({"ok": True, "tsukutta": j.get("tsukutta", ""), "soft": j.get("soft", []),
-                                  "todoita": j.get("todoita", []), "sanka": await asyncio.to_thread(sanka_yomu),
+                                  "todoita": j.get("todoita", []), "shoutai": j.get("shoutai", []), "sanka": await asyncio.to_thread(sanka_yomu),
                                   "kamei": kt, "kyaku_na": kyaku_na, "kai_id": kai_id, "kansou": kansou,
                                   "kai_iri": bool(ka and ka.iri()), "yaritai": yaritai})
 
@@ -149,9 +149,11 @@ def tsukuru(port: int, *, log, kousin_yomu, sanka_yomu, kettei_suru, atsumeru) -
             log(f"管理画面：お客の案 {d.get('i')} → {k} {'OK' if ok else e}")
             return web.json_response({"ok": ok, "err": e}, status=200 if ok else 400)
         if shurui == "pr":
-            o, s = await kettei_suru({"soft": d.get("soft"), "n": d.get("n"), "kettei": k})
+            o, s = await kettei_suru({"soft": d.get("soft"), "n": d.get("n"), "kettei": k, "sha": d.get("sha")})
         elif shurui in ("todoita", "sanka"):
-            o, s = await kettei_suru({"shurui": shurui, "id": d.get("id"), "kettei": k})
+            o, s = await kettei_suru({"shurui": shurui, "id": d.get("id"), "kettei": k, "github": d.get("github")})
+        elif shurui == "shoutai":
+            o, s = await kettei_suru({"shurui": shurui, "repo": d.get("repo"), "github": d.get("github"), "kettei": k})
         elif shurui == "yaritai":
             ka = kai_mod()
             if not ka:

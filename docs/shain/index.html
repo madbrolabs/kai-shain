@@ -625,7 +625,7 @@ function dekiru(id){
   const t=k.tameshi==="apk"?`<a class="bt" href="${esc(k.apk)}" target="_blank" rel="noopener">スマホに入れて試す</a>`
     :k.tameshi==="page"?`<a class="bt" href="${esc(k.page)}" target="_blank" rel="noopener">開いて試す</a>`
     :k.tameshi==="pc"?`<a class="bt" href="${esc(tamesu(k))}" target="_blank" rel="noopener">試す</a>`
-    :`<button class="bt" disabled>試す（用意しています）</button>`;
+    :"";
   return `<div class="dekiru">${t}${MON()?`<button class="bt s" id="sanka">開発に参加したい</button>`:""}<span class="s">${esc(k.setsumei||"")}</span></div>`;
 }
 // このPC（Tailscale の内側）では、門番の住所が内側の番地に引かれ、公開の置き場のページから門番を呼ぶと Chrome が
@@ -658,11 +658,11 @@ async function monni(path,body){
 function sanka(h){
   const sb=$("#sanka"), box=document.createElement("div");
   box.className="ichi form";
-  box.innerHTML=`<h3>「${esc(h.namae)}」の開発に参加したい</h3><p class="hi">送ると社長に届きます。社長が決めたら、会社の GitHub への招待が届きます。</p>
+  box.innerHTML=`<h3>「${esc(h.namae)}」の開発に参加したい</h3><p class="hi">送ると社長に届きます。社長が決めたら、まず <b>練習の倉庫</b> への招待が、GitHub からメールで届きます。<b>7日で切れる</b>ので、届いたら早めに「招待を受ける」を押してください。</p>
   <label>お名前</label><input name="namae" maxlength="40">
   <label>やってみたい事（ふつうの言葉でOK）</label><textarea name="nani" maxlength="600" placeholder="例：画面の文字を大きくしたい／お客様の言葉を増やしたい"></textarea>
   <label>使っている AI（Claude・ChatGPT・Gemini など）</label><input name="ai" maxlength="80">
-  <label>GitHub の名前（あれば。招待が早くなります）</label><input name="github" maxlength="40">
+  <label>GitHub の名前（招待を送るのに要ります。まだ無ければ、作ってから送ってください）</label><input name="github" maxlength="40">
   <label>連絡先（あれば）</label><input name="renraku" maxlength="120">
   <div class="kou"><button class="bt" data-o="1">送る</button><button class="bt s" data-o="0">やめる</button></div><div class="err"></div>`;
   sb.closest(".dekiru").after(box);sb.disabled=true;
@@ -696,10 +696,10 @@ async function kousin(push=1){
   rows.sort(jun);soudan.sort(jun);sumi.sort((a,b)=>String(b.hi).localeCompare(String(a.hi)));
   const k=id=>KH(id)||{id};
   const ichi=p=>`<div class="ichi${p.soudan||p.todoita?" soudan":""}" ${p.todoita?`data-t="${esc(p.id)}"`:`data-s="${esc(p.soft)}" data-n="${p.n}"`}><span class="hi">${esc(p.hi)}</span>
-    <div><span class="fuda ${p.joutai}">${JN[p.joutai]||p.joutai}</span>${p.soudan||p.todoita?`<span class="fuda soudan">社長に相談</span>`:""}${p.kenpin?`<span class="fuda kenpin">主任の検品済み</span>`:""}<b>${esc(p.namae)}</b>：${esc(p.daimei)}${p.dare?`<span class="hi">（${esc(p.dare)}さん）</span>`:""}</div>
+    <div><span class="fuda ${p.joutai}">${JN[p.joutai]||p.joutai}</span>${p.soudan||p.todoita?`<span class="fuda soudan">社長に相談</span>`:""}${p.kenpin?`<span class="fuda kenpin">主任の検品済み</span>`:!p.todoita&&p.joutai==="kari"?`<span class="fuda">主任の検品待ち</span>`:""}<b>${esc(p.namae)}</b>：${esc(p.daimei)}${p.dare?`<span class="hi">（${esc(p.dare)}さん）</span>`:""}</div>
     ${p.naiyou||p.yoi||p.abunai?`<div class="mittsu">${p.naiyou?`<b>中身</b><span>${esc(p.naiyou)}</span>`:""}${p.yoi?`<b>良い所</b><span>${esc(p.yoi)}</span>`:""}${p.abunai?`<b>危ない所</b><span>${esc(p.abunai)}</span>`:""}</div>`
       :p.setsumei?`<div class="hi" style="font-size:13px">${esc(p.setsumei.split(/\n/).find(l=>l.trim()&&!l.startsWith("#"))||"")}</div>`:""}
-    <div class="kou">${!p.todoita&&k(p.soft).tameshi==="pc"&&p.joutai==="kari"?`<a class="bt s" href="${esc(tamesu(k(p.soft),p.n))}" target="_blank" rel="noopener">この更新を試す</a>`:""}${p.url?`<a class="bt s" href="${esc(p.url)}" target="_blank" rel="noopener">中身を見る</a>`:""}</div></div>`;
+    <div class="kou">${!p.todoita&&k(p.soft).tameshi==="pc"&&p.joutai==="kari"&&p.kenpin?`<a class="bt s" href="${esc(tamesu(k(p.soft),p.n))}" target="_blank" rel="noopener">この更新を試す</a>`:""}${p.url?`<a class="bt s" href="${esc(p.url)}" target="_blank" rel="noopener">中身を見る</a>`:""}</div></div>`;
   let html=`<div id="gfuda"></div>`;
   if(soudan.length)html+=`<h2 class="kou-h">社長に相談</h2><div class="kou-s">各主任が「社長に決めてほしい」と出した案です。</div>`+soudan.map(ichi).join("");
   html+=`<h2 class="kou-h">みんなの仮の更新</h2>`+(rows.length?rows.map(ichi).join("")
@@ -731,35 +731,25 @@ async function kopii(s,k){const ok="コピーしました。AI に貼り付け�
 function kopiBotan(){M.querySelectorAll(".kopi-b").forEach(b=>b.onclick=()=>{const k=document.createElement("span");k.className="kopi-k";
   const blk=b.parentNode;blk.querySelector(".kopi-k")?.remove();b.after(k);let s=blk.querySelector("pre").textContent;
   // ⑤ 会社に参加：1回のコピーで、頼みの文＋会社のしくみ（AI に渡す包み）まで写す（2026-11-27 社長）
-  if(blk.classList.contains("sanka")&&D&&D.hoka&&D.hoka.tsutsumi)s+="\n\n---\n\n（ここから下が「会社のしくみ」です）\n\n"+tsutsumiYomikae(D.hoka.tsutsumi.md,get("kai_namae")||"");
+  if(blk.classList.contains("sanka")&&D&&D.hoka&&D.hoka.tsutsumi)s+="\n\n---\n\n（ここから下が「KAI Lab での作り方」です）\n\n"+tsutsumiYomikae(D.hoka.tsutsumi.md,get("kai_namae")||"");
   kopii(s,k)})}
 // スマホのブラウザはファイルの保存が出来ない事がある（2026-11-25 社長）→ 画面で開いて「全部コピー」を主にする
-// 包みの原本は社長と AI の約束のまま。社員が使う時は「全体の決まり」の中の「社長」を使い手の名前に読み替える
-// （日付つきのいきさつ＝（2026-…社長「…」）は社長の言葉なので残す）。原本（ai_norikae）は書き換えない。
+// 包みの原本（ai_norikae の「参加者の包み」）は参加する人のために書いた1枚。ここでは使い手の名前だけを足す
 function tsutsumiYomikae(src,na){
   const dare=na?`${na}さん`:"あなたの使い手";
-  const a=src.indexOf("\n# 全体の決まり"),b=src.indexOf("\n# 役目の型",a+1);
-  let s=src;
-  if(a>=0&&b>a){
-    const kae=x=>x.split("社長").join(dare);
-    const mid=src.slice(a,b).split(/(（[^（）]*）)/).map(x=>/^（/.test(x)?(/20\d\d-\d\d-\d\d/.test(x)?x:kae(x)):kae(x)).join("");
-    s=src.slice(0,a)+mid+src.slice(b);
-  }
   const head=`## この包みを使う人（いちばん先に読む）
-- あなたの使い手は **${dare}** です。KAI Lab の社員で、社長ではありません。${na?"":"最初に使い手の名前を聞いて、以後はその名前で呼んでください。"}
-- 「全体の決まり」の約束（説明のしかた・聞く事と聞かない事・報告のしかた・やらない事）は、${dare}との約束です。そこに出てくる「社長」は${dare}に置き換えてあります。
-- それ以外の所の「社長」は、会社の社長（創始者）の事です。${dare}が出した「仮の更新」は、主任が検品して、社長が採用すると本物になります。
-- 日付つきのいきさつ（「2026-11-24 社長『…』」など）は、決まりが出来た理由の記録で、社長が言った言葉です。${dare}が言った事ではありません。
+- あなたの使い手は **${dare}** です。KAI Lab のソフトを一緒に作る人で、社長ではありません。${na?"":"最初に使い手の名前を聞いて、以後はその名前で呼んでください。"}
+- ${dare}が出した「仮の更新」は、主任が検品して、社長が採用すると本物になります。
 `;
-  const k=s.indexOf("\n## ");
-  return k>=0?s.slice(0,k+1)+head+"\n"+s.slice(k+1):head+"\n"+s;
+  const k=src.indexOf("\n## ");
+  return k>=0?src.slice(0,k+1)+head+"\n"+src.slice(k+1):head+"\n"+src;
 }
 function tsutsumi(push=1){
   const t=D.hoka.tsutsumi;if(!t)return ichiran(0);
   iku({v:"tsutsumi"},push);window.scrollTo(0,0);
   let na="";try{na=localStorage.getItem("kai_namae")||""}catch(e){}
   M.innerHTML=`<div class="mae"><button id="modoru">← 部屋の一覧</button></div><div class="mi"><h1>AI に渡す包み</h1></div>
-  <p style="color:var(--sub);margin:0 0 10px">① あなたのお名前を入れる → ②「全部コピー」→ ③ 自分の AI（Claude・Gemini・Grok など）の入力欄に貼り付け。会社のしくみが、<b>あなた用</b>に書き換わって AI に伝わります（AI があなたを社長と勘違いしないように）。（版 ${esc(t.ban)}）</p>
+  <p style="color:var(--sub);margin:0 0 10px">① あなたのお名前を入れる → ②「全部コピー」→ ③ 自分の AI（Claude・Gemini・Grok など）の入力欄に貼り付け。KAI Lab での作り方が、<b>あなた用</b>になって AI に伝わります。（版 ${esc(t.ban)}）</p>
   <div class="tsutsumi-n"><label for="namae">あなたのお名前</label><input id="namae" maxlength="20" placeholder="例：山田" autocomplete="name" value="${esc(na)}"></div>
   <div class="tsutsumi-b"><button id="kopi" class="shu">全部コピー</button><button id="hozon">ファイルで保存（パソコン向け）</button><span id="kopi-k"></span></div>
   <div class="md" id="tsu-md"></div>`;
@@ -784,7 +774,7 @@ function md(t,kata){
   while(i<L.length){
     const l=L[i];
     if(/^```/.test(l)){const sk=l.slice(3).trim()==="sanka"&&!!(D&&D.hoka&&D.hoka.tsutsumi),b=[];i++;while(i<L.length&&!/^```/.test(L[i]))b.push(L[i++]);i++;
-      o.push(`<div class="kopi-blk${sk?" sanka":""}"><button class="kopi-b">コピー</button><pre>${esc(b.join("\n"))}</pre>${sk?`<div class="sanka-n">押すと、この文と「会社のしくみ」がいっしょにコピーされます</div>`:""}</div>`);continue}
+      o.push(`<div class="kopi-blk${sk?" sanka":""}"><button class="kopi-b">コピー</button><pre>${esc(b.join("\n"))}</pre>${sk?`<div class="sanka-n">押すと、この文と「KAI Lab での作り方」がいっしょにコピーされます</div>`:""}</div>`);continue}
     if(/^#{1,4} /.test(l)){const n=l.match(/^#+/)[0].length;o.push(`<h${n}>${il(l.slice(n+1))}</h${n}>`);i++;continue}
     if(/^\|/.test(l)){const rs=[];while(i<L.length&&/^\|/.test(L[i]))rs.push(L[i++]);
       const c=r=>r.replace(/^\||\|$/g,"").split("|").map(x=>x.trim());

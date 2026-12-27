@@ -383,6 +383,20 @@ def hoka_no_mono(settei: dict) -> dict:
     return o
 
 
+YARITAI_DASU = ("id", "daimei", "hitokoto", "imamade", "korekara", "dekiru", "okane_zero", "okane_kakeru", "dankai", "dankai_shousai", "dare")
+KAIHATSU_DASU = ("id", "namae", "repo", "tameshi", "apk", "page", "setsumei", "renshuu")
+
+
+def tokkyo_nuki(v):
+    """社員の版：特許の話が混じる文だけを抜く（並びは、その行ごと抜く）。"""
+    if isinstance(v, list):
+        return [x for x in v if not TOKKYO.search(str(x))]
+    if not isinstance(v, str) or not TOKKYO.search(v):
+        return v
+    v = re.sub(r"（[^（）]*）", lambda m: "" if TOKKYO.search(m.group(0)) else m.group(0), v)
+    return "".join(b for b in re.split(r"(?<=[。\n])", v) if not TOKKYO.search(b)).strip()
+
+
 def shain_ban(data: dict, p: Path, shachou_dake: set[str]) -> None:
     """社員の版：エピソード（小話・ダメ出しと学び・ラボの心得）と、思い・決まった事・採らなかった案は社長だけ（「〜_小話.md」の思い・小話は社員にも出す）。
     進み・出来た事・工事日誌は、内輪や特許の話が混じる行を落として出す。"""
@@ -406,12 +420,15 @@ def shain_ban(data: dict, p: Path, shachou_dake: set[str]) -> None:
                      "commit": [x for x in h["commit"] if ok(x)]})
     hoka = {k: v for k, v in data.get("hoka", {}).items()}
     if "kaihatsu" in hoka:
-        hoka["kaihatsu"] = [s for s in hoka["kaihatsu"] if s.get("id") not in shachou_dake]
+        hoka["kaihatsu"] = [{k: s[k] for k in KAIHATSU_DASU if k in s} for s in hoka["kaihatsu"] if s.get("id") not in shachou_dake]
+    if "tebiki" in hoka:  # 主任（社内の AI）向けの手引きは、参加する人の画面に出さない（2026-12-27）
+        hoka["tebiki"] = [t for t in hoka["tebiki"] if not t["id"].startswith("主任向け")]
     if "shoukai" in hoka:
         hoka["shoukai"] = {k: v for k, v in hoka["shoukai"].items() if k not in shachou_dake}
     if hoka.get("yaritai"):  # 特許の出願待ち・下書きの札は社長だけ（2026-12-06 社長・課長の頼み 1209-163459-33）
         yr = hoka["yaritai"]
-        hoka["yaritai"] = dict(yr, fuda=[f for f in yr.get("fuda", [])
+        # 画面に出す項目だけ。特許の見立て（tokkyo_jiku）などは、画面に出ていなくても箱に入れない（2026-12-27）
+        hoka["yaritai"] = dict(yr, fuda=[{k: tokkyo_nuki(f[k]) for k in YARITAI_DASU if k in f} for f in yr.get("fuda", [])
                                         if not re.search(r"出願待ち|特許の下書き|BB-002", str(f.get("dankai", "")))])
     if "mon" in hoka:
         hoka["mon"] = {"url": hoka["mon"]["url"], "kagi": hoka["mon"]["_shain"], "dare": "shain"}

@@ -16,6 +16,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import secrets
 import subprocess
 import sys
@@ -36,6 +37,9 @@ YURUSU = {"https://kailab.co.jp", "https://www.kailab.co.jp",  # 公式の住所
 TAMESHI_DIR = NAISHO / "tameshi"
 SANKA_DIR = NAISHO / "sanka"
 JOUTAI = NAISHO / "mon_joutai.json"
+KENPIN = NAISHO / "kenpin.json"  # 主任が見た版の控え（kenpin.py だけが書く）{"倉庫#番号": {"sha","hi"}}
+UKETSUKE = "KAI社員ページ"  # 知らせの受け持ち。毎日読まれている頼み帳（2026-12-27 ソフト開発課の帳は16件とも未読だった）
+GITHUB_NA = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})")
 
 
 def log(s: str) -> None:
@@ -107,21 +111,20 @@ TANOMI_PY = r"C:\Users\hiroy\AppData\Roaming\uv\python\cpython-3.11.18-windows-x
 TANOMI = r"C:\Users\hiroy\Claude\頼み帳\tanomi.py"
 
 
-def oshiraseru(text: str) -> None:
-    """社長の決めが要る知らせ：受付の【課長】ソフト開発課の頼み帳へ1件置く（社長の決め 2026-11-29「受付は3つ」）。
-    前はお屋敷へ送っていたが、お屋敷は休止中で届かなかった（2026-12-09 に直した）。"""
-    if os.environ.get("KAI_MON_SHIKEN") == "1":  # 試験の時は知らせず、ログにだけ残す
-        log(f"（試験）知らせ：{text}")
-        return
-    try:
-        r = subprocess.run([TANOMI_PY, "-I", "-X", "utf8", TANOMI, "oku", "ソフト開発課", "KAI社員ページ",
-                            "【社員ページの門番より・社長の決めが要る物】" + text],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace",
-                           timeout=60, creationflags=NO_WINDOW)
-        if r.returncode:
-            log(f"頼み帳へ置けませんでした {r.stderr.strip()[-200:]}")
-    except Exception as e:
-        log(f"頼み帳へ置けませんでした {e!r}")
+def oshiraseru(text: str, ate: str = "") -> None:
+    """知らせを頼み帳へ置く。いつも社員ページの主任（UKETSUKE）へ。ate（そのソフトの主任の帳）があれば、そこへも。"""
+    for a in dict.fromkeys([UKETSUKE, ate or UKETSUKE]):
+        if os.environ.get("KAI_MON_SHIKEN") == "1":  # 試験の時は知らせず、ログにだけ残す
+            log(f"（試験）知らせ→{a}：{text}")
+            continue
+        try:
+            r = subprocess.run([TANOMI_PY, "-I", "-X", "utf8", TANOMI, "oku", a, "社員ページの門番", "【社員ページの門番より】" + text],
+                               capture_output=True, text=True, encoding="utf-8", errors="replace",
+                               timeout=60, creationflags=NO_WINDOW)
+            if r.returncode:
+                log(f"頼み帳（{a}）へ置けませんでした {r.stderr.strip()[-200:]}")
+        except Exception as e:
+            log(f"頼み帳（{a}）へ置けませんでした {e!r}")
     # 課長室への報告帳へ書くのは 2026-12-02 社長の決めで廃止（門番の知らせ）
 
 
@@ -172,18 +175,109 @@ def todoita() -> list[dict]:
     return out
 
 
+def pr_ima(repo: str, n: int) -> dict | None:
+    """集めておいた一覧から、その仮の更新を1つ。"""
+    return next((p for s in rj(JOUTAI, {}).get("soft", []) if s.get("repo") == repo for p in s.get("prs", []) if p["n"] == int(n)), None)
+
+
+def kenpin_zumi(repo: str, n: int, sha: str, p: dict | None = None) -> bool:
+    """その版（sha）を主任が見たか。控え（kenpin.json）と版まで同じ時だけ。
+    会社のアカウントが出した物（主任の案）は、GitHub の札でもよい。人が出した物は札だけでは通さない＝札は自分で付けられるため。"""
+    if not sha:
+        return False
+    if (rj(KENPIN, {}).get(f"{repo}#{n}") or {}).get("sha") == sha:
+        return True
+    p = p or pr_ima(repo, n)
+    return bool(p and p.get("uchi") and p.get("fuda_kenpin") and p.get("sha") == sha)
+
+
+def shoutai_saki(soft: str = "") -> list[str]:
+    """人を招いてよい倉庫：settei.json で shoutai が true の物だけ（書いていなければ招かない）。soft を渡すと、そのソフトと練習だけ。"""
+    return [s["repo"] for s in kaihatsu() if s.get("repo") and s.get("shoutai") is True and (not soft or s["id"] == soft or s.get("renshuu"))]
+
+
+def shoutai_dame(repo: str) -> str:
+    """招くと事故になる倉庫なら、わけを返す。招いた人は書き込めるので、配る鍵のある倉庫・入れるとそのまま公開される倉庫には招かない。
+    確かめられない時も招かない。"""
+    g = gh("api", f"repos/{OWNER}/{repo}/actions/secrets", "--jq", ".total_count")
+    if g.returncode or g.stdout.strip() != "0":
+        return "配る鍵が入っているか、確かめられない倉庫です" if g.returncode else "配る鍵が入っている倉庫です"
+    g = gh("api", f"repos/{OWNER}/{repo}", "--jq", "[.private,.has_pages]|@csv")
+    if g.returncode or g.stdout.strip() != "true,false":
+        return "入れた物がそのまま公開される倉庫か、確かめられない倉庫です"
+    return ""
+
+
+def shoutai_ima() -> list[dict]:
+    """招いてよい倉庫ごとに、だれが入っているか・招待が待ちか期限切れか（GitHub にそのまま聞く）。"""
+    out = []
+    for r in shoutai_saki():
+        a = gh("api", f"repos/{OWNER}/{r}/collaborators?per_page=100")
+        b = gh("api", f"repos/{OWNER}/{r}/invitations?per_page=100")
+        if a.returncode or b.returncode:
+            raise RuntimeError(f"{r} の招待を読めませんでした: {(a.stderr + b.stderr).strip()[-160:]}")
+        for x in json.loads(a.stdout or "[]"):
+            if x["login"] != OWNER:
+                out.append({"repo": r, "github": x["login"], "joutai": "haitta", "hi": ""})
+        for x in json.loads(b.stdout or "[]"):
+            t = dt.datetime.fromisoformat(x["created_at"].replace("Z", "+00:00")).astimezone(JST)
+            hi7 = t + dt.timedelta(days=7)  # GitHub の招待は7日で切れる
+            out.append({"repo": r, "github": (x.get("invitee") or {}).get("login", ""), "id": x["id"], "hi": f"{t:%Y-%m-%d %H:%M}",
+                        "kigen": f"{hi7:%Y-%m-%d %H:%M}",
+                        "joutai": "kigire" if x.get("expired") else "machi",
+                        "mousugu": not x.get("expired") and hi7 - dt.datetime.now(JST) < dt.timedelta(days=2)})
+    return out
+
+
+def shoutai_miru(mae: dict, out: dict) -> None:
+    """招待の今を一覧に載せ、もうすぐ切れる・切れた時に1回だけ知らせる。読めない時は前の一覧のまま。"""
+    out["shoutai"], out["shoutai_mita"] = mae.get("shoutai", []), mae.get("shoutai_mita", [])
+    try:
+        ima_ = shoutai_ima()
+    except Exception as e:
+        log(f"招待の今を読めませんでした {e!r}")
+        return
+    mita, shiraseru = set(out["shoutai_mita"]), []
+    for x in ima_:
+        shu = "kigire" if x["joutai"] == "kigire" else "mousugu" if x.get("mousugu") else ""
+        k = f'{x["repo"]}/{x.get("id")}/{shu}'
+        if shu and k not in mita:
+            mita.add(k)
+            shiraseru.append(f'{x["github"]}さん（{x["repo"]}）の招待が' + ("切れています。社長に、管理画面の「招待を出し直す」を押してもらってください。" if shu == "kigire"
+                             else f'{x["kigen"]} に切れます。本人に、GitHub から来たメールの「招待を受ける」を押すよう声をかけてください。'))
+    out["shoutai"], out["shoutai_mita"] = ima_, sorted(mita)
+    if shiraseru:
+        oshiraseru("\n".join(shiraseru))
+
+
+def shitsumon_miru(s: dict, mita: set) -> list[str]:
+    """人を招いた倉庫に、参加者が書いた仕事の札（Issue）。新しい物だけ返す。"""
+    g = gh("issue", "list", "--repo", f'{OWNER}/{s["repo"]}', "--state", "open", "--limit", "50", "--json", "number,title,author")
+    if g.returncode:
+        log(f'{s["repo"]} の仕事の札を読めませんでした: {g.stderr[-160:]}')
+        return []
+    out = []
+    for x in json.loads(g.stdout or "[]"):
+        dare_, kid = (x.get("author") or {}).get("login", ""), f'{s["repo"]}!{x["number"]}'
+        if dare_ != OWNER and kid not in mita:
+            mita.add(kid)
+            out.append(f'{s["namae"]}：{kirei(x["title"], 120)}（{dare_}・札 {x["number"]}）')
+    return out
+
+
 def atsumeru() -> dict:
     """各ソフトの仮の更新（プルリクエスト）を集める。"""
     mae = rj(JOUTAI, {})
     mita = set(mae.get("mita", []))
     out = {"tsukutta": ima(), "soft": [], "mita": sorted(mita)}
-    atarashii = []
+    atarashii, soudan_, shitsumon = [], [], []  # 新しい仮の更新＝（ソフト, 文）／主任からの相談／参加者の仕事の札
+    hikae = rj(KENPIN, {})
     for s in kaihatsu():
         repo = s.get("repo")
         prs = []
         if repo:
             r = gh("pr", "list", "--repo", f"{OWNER}/{repo}", "--state", "all", "--limit", "100", "--json",
-                   "number,title,body,author,state,createdAt,mergedAt,closedAt,url,labels,headRefName")
+                   "number,title,body,author,state,createdAt,mergedAt,closedAt,url,labels,headRefName,headRefOid")
             if r.returncode:
                 log(f"{repo} の一覧を読めませんでした: {r.stderr[-200:]}")
                 prs = next((x["prs"] for x in mae.get("soft", []) if x["id"] == s["id"]), [])
@@ -191,12 +285,16 @@ def atsumeru() -> dict:
                 for p in json.loads(r.stdout or "[]"):
                     labels = [l["name"] for l in p.get("labels", [])]
                     body = (p.get("body") or "").strip()
+                    sha, uchi = p.get("headRefOid", ""), (p.get("author") or {}).get("login", "") == OWNER
+                    mita_sha = (hikae.get(f'{repo}#{p["number"]}') or {}).get("sha", "")
                     prs.append({
                         "n": p["number"], "daimei": p["title"], "setsumei": body[:400],
                         "dare": (p.get("author") or {}).get("login", ""),
                         "joutai": JOUTAI_NA.get(p["state"], "kari"),
                         "hi": dt.datetime.fromisoformat((p.get("mergedAt") or p.get("closedAt") or p["createdAt"]).replace("Z", "+00:00")).astimezone(JST).strftime("%Y-%m-%d %H:%M"),
-                        "kenpin": "主任の検品済み" in labels, "url": p["url"],
+                        "sha": sha, "uchi": uchi, "fuda_kenpin": "主任の検品済み" in labels, "url": p["url"],
+                        "kenpin": bool(sha) and (mita_sha == sha or (uchi and "主任の検品済み" in labels)),  # kenpin_zumi と同じ決まり
+                        "kawatta": bool(mita_sha) and mita_sha != sha and p["state"] == "OPEN",  # 検品の後に中身が変わった
                         "soudan": "社長に相談" in labels, "ireta": "主任が入れた" in labels,
                         **mittsu(body),
                     })
@@ -204,7 +302,9 @@ def atsumeru() -> dict:
                     if kid not in mita:
                         mita.add(kid)
                         if p["state"] == "OPEN" and mae:  # 初回の読み込みでは鳴らさない
-                            atarashii.append(f'{s["namae"]}：{p["title"]}（{(p.get("author") or {}).get("login", "")}）')
+                            atarashii.append((s, f'{s["namae"]}：{p["title"]}（{(p.get("author") or {}).get("login", "")}・{repo} の {p["number"]} 番）'))
+            if s.get("shoutai") is True:
+                shitsumon += shitsumon_miru(s, mita)
         out["soft"].append({"id": s["id"], "namae": s["namae"], "repo": repo or "", "prs": prs,
                             "tameshi": s.get("tameshi", "")})
     out["todoita"] = todoita()
@@ -212,11 +312,17 @@ def atsumeru() -> dict:
         if x["id"] not in mita:
             mita.add(x["id"])
             if not x["sumi"] and not x.get("kettei") and mae:
-                atarashii.append(f'{x["namae"]}の主任から相談：{x["daimei"]}')
+                soudan_.append(f'{x["namae"]}の主任から相談：{x["daimei"]}')
+    shoutai_miru(mae, out)
     out["mita"] = sorted(mita)
     wj(JOUTAI, out)
-    if atarashii:
-        oshiraseru("仮の更新が届きました。管理画面（デスクトップの近道「KAI 管理画面」）で、採用か見送りを決めてください。\n" + "\n".join(atarashii))
+    for s, bun in atarashii:
+        oshiraseru("仮の更新が届きました。そのソフトの主任が中身を読んで検品してください（社員ページの主任は、検品が済むまで見届ける）。\n" + bun
+                   + "\n動かす前に中身を読む。出し方は手引き「主任向け_仮の更新の出し方」の4。検品が済むと、社長が管理画面で採用か見送りを決められます。", s.get("ate", ""))
+    if soudan_:
+        oshiraseru("主任からの相談が届きました。管理画面（デスクトップの近道「KAI 管理画面」）で、社長に採用か見送りを決めてもらってください。\n" + "\n".join(soudan_))
+    if shitsumon:
+        oshiraseru("参加している人が、仕事の札に書きました。読んで、札に返事をしてください。\n" + "\n".join(shitsumon))
     return out
 
 
@@ -277,11 +383,18 @@ def tameshi_okosu(s: dict, n: int) -> int:
         t["saigo"] = time.time()
         return t["port"]
     m = mirror(s)
+    ban = "HEAD"
+    if n:  # 人が出した物は、このPCでそのまま動く。主任が見た版と同じ物だけを起こす（2026-12-27）
+        r = subprocess.run(["git", "--git-dir", str(m), "rev-parse", "--verify", f"refs/pull/{n}/head"],
+                           capture_output=True, text=True, creationflags=NO_WINDOW, timeout=60)
+        ban = r.stdout.strip()
+        if r.returncode or not kenpin_zumi(s["repo"], n, ban):
+            raise PermissionError("この更新は、まだ主任の検品が済んでいません。済むと試せるようになります。")
     d = tameshi_dir(s, n)
     if d.exists():
         subprocess.run(["git", "--git-dir", str(m), "worktree", "remove", "--force", str(d)], capture_output=True, creationflags=NO_WINDOW)
     subprocess.run(["git", "--git-dir", str(m), "worktree", "prune"], capture_output=True, creationflags=NO_WINDOW)
-    r = subprocess.run(["git", "--git-dir", str(m), "worktree", "add", "-f", "--detach", str(d), f"refs/pull/{n}/head" if n else "HEAD"],
+    r = subprocess.run(["git", "--git-dir", str(m), "worktree", "add", "-f", "--detach", str(d), ban],
                        capture_output=True, text=True, creationflags=NO_WINDOW, timeout=300)
     if r.returncode:
         raise RuntimeError("仮の更新を取り出せませんでした: " + r.stderr[-200:])
@@ -359,6 +472,8 @@ async def t_iriguchi(req: web.Request) -> web.StreamResponse:
     if n or not s.get("port"):
         try:
             port = await asyncio.to_thread(tameshi_okosu, s, int(n or 0))
+        except PermissionError as e:
+            return web.Response(text=str(e), status=403)
         except Exception as e:
             return web.Response(text=f"試しの部屋を用意できませんでした：{e}", status=500)
         if not await matsu_port(port):
@@ -464,9 +579,11 @@ async def api_sanka(req: web.Request) -> web.StreamResponse:
          "github": kirei(d.get("github"), 40).lstrip("@"), "renraku": kirei(d.get("renraku"), 120), "joutai": "machi"}
     if not x["namae"] or not x["nani"]:
         return jres(req, {"ok": False, "err": "tarinai"}, 400)
+    if x["github"] and not GITHUB_NA.fullmatch(x["github"]):
+        return jres(req, {"ok": False, "err": "GitHub の名前は、英語の字と数字とハイフンだけです"}, 400)
     wj(SANKA_DIR / f'{x["id"]}.json', x)
     namae = next((s["namae"] for s in kaihatsu() if s["id"] == x["soft"]), x["soft"])
-    await asyncio.to_thread(oshiraseru, f'「開発に参加したい」が届きました：{x["namae"]}さん（{namae}・使うAI {x["ai"] or "未記入"}）\nやりたい事：{x["nani"]}\n管理画面（デスクトップの近道「KAI 管理画面」）で、招待するか決めてください。')
+    await asyncio.to_thread(oshiraseru, f'「開発に参加したい」が届きました：{x["namae"]}さん（{namae}・使うAI {x["ai"] or "未記入"}）\nやりたい事：{x["nani"]}\n管理画面（デスクトップの近道「KAI 管理画面」）で、招待するか社長に決めてもらってください。')
     log(f'参加の希望 {x["id"]} {x["soft"]}')
     return jres(req, {"ok": True})
 
@@ -487,10 +604,13 @@ async def kettei_suru(d: dict) -> tuple[dict, int]:
         if not x:
             return {"ok": False, "err": "nai"}, 404
         if kettei == "saiyou":
-            if not x.get("github"):
-                return {"ok": False, "err": "GitHub の名前が書かれていないので、招待を送れません"}, 400
-            repos = [s["repo"] for s in kaihatsu() if s.get("repo") and (s["id"] == x["soft"] or s.get("renshuu"))]
-            dame = []
+            x["github"] = x.get("github") or kirei(d.get("github"), 40).lstrip("@")
+            if not GITHUB_NA.fullmatch(x["github"]):
+                return {"ok": False, "err": "GitHub の名前が無いか、形が違うので、招待を送れません"}, 400
+            repos = shoutai_saki(x["soft"])
+            dame = [f"{r}: {w}" for r in repos if (w := await asyncio.to_thread(shoutai_dame, r))]
+            if dame or not repos:
+                return {"ok": False, "err": "招待を止めました：" + (" / ".join(dame) or "招いてよい倉庫が決まっていません")}, 400
             for r in repos:
                 g = await asyncio.to_thread(gh, "api", "-X", "PUT", f"repos/{OWNER}/{r}/collaborators/{x['github']}", "-f", "permission=push")
                 if g.returncode:
@@ -503,6 +623,32 @@ async def kettei_suru(d: dict) -> tuple[dict, int]:
         wj(p, x)
         log(f'参加 {x["id"]} → {x["joutai"]}')
         return {"ok": True, "joutai": x["joutai"]}, 200
+    if d.get("shurui") == "shoutai":  # 招待の出し直し・倉庫から外す
+        r, na = str(d.get("repo", "")), str(d.get("github", ""))
+        if r not in shoutai_saki() or not GITHUB_NA.fullmatch(na) or na == OWNER:
+            return {"ok": False, "err": "nai"}, 404
+        try:
+            aru = [x for x in await asyncio.to_thread(shoutai_ima) if x["repo"] == r and x["github"].lower() == na.lower()]
+        except Exception as e:
+            return {"ok": False, "err": str(e)}, 500
+        if kettei == "saiyou":
+            w = await asyncio.to_thread(shoutai_dame, r)
+            if w:
+                return {"ok": False, "err": "招待を止めました：" + w}, 400
+            if any(x["joutai"] == "haitta" for x in aru):
+                return {"ok": False, "err": "もう入っています"}, 400
+        yaru = [["-X", "DELETE", f'repos/{OWNER}/{r}/invitations/{x["id"]}'] for x in aru if x.get("id")]  # 古い招待を先に消す
+        if kettei == "saiyou":
+            yaru.append(["-X", "PUT", f"repos/{OWNER}/{r}/collaborators/{na}", "-f", "permission=push"])
+        elif any(x["joutai"] == "haitta" for x in aru):
+            yaru.append(["-X", "DELETE", f"repos/{OWNER}/{r}/collaborators/{na}"])
+        for a in yaru:
+            g = await asyncio.to_thread(gh, "api", *a)
+            if g.returncode:
+                return {"ok": False, "err": g.stderr.strip()[-200:]}, 500
+        log(f'招待 {r} {na} → {"出し直し" if kettei == "saiyou" else "外した"}')
+        await asyncio.to_thread(atsumeru)
+        return {"ok": True}, 200
     if d.get("shurui") == "todoita":  # 倉庫の無い案件の相談：決めを残し、その主任へ知らせる
         tid = str(d.get("id", ""))
         x = next((t for t in todoita() if t["id"] == tid and not t["sumi"]), None)
@@ -521,7 +667,12 @@ async def kettei_suru(d: dict) -> tuple[dict, int]:
         return {"ok": False, "err": "nai"}, 404
     R = f'{OWNER}/{s["repo"]}'
     if kettei == "saiyou":
-        g = await asyncio.to_thread(gh, "pr", "merge", n, "--repo", R, "--merge")
+        p = pr_ima(s["repo"], int(n))
+        if not p or not kenpin_zumi(s["repo"], int(n), p.get("sha", ""), p):
+            return {"ok": False, "err": "まだ主任の検品が済んでいません（検品の後に中身が変わった時も、もう一度要ります）"}, 409
+        if d.get("sha") != p["sha"]:
+            return {"ok": False, "err": "この画面を開いた後に中身が変わりました。「GitHub から読み直す」を押してください"}, 409
+        g = await asyncio.to_thread(gh, "pr", "merge", n, "--repo", R, "--merge", "--match-head-commit", p["sha"])  # 見た版だけを入れる
     else:
         g = await asyncio.to_thread(gh, "pr", "close", n, "--repo", R, "--comment",
                                     "社長の判断で、今回は見送りになりました。出してくださって、ありがとうございました。")
@@ -529,7 +680,7 @@ async def kettei_suru(d: dict) -> tuple[dict, int]:
         return {"ok": False, "err": g.stderr.strip()[-200:]}, 500
     log(f"{R}#{n} → {kettei}")
     if kettei == "saiyou":
-        await asyncio.to_thread(oshiraseru, f'社長が採用しました：{s["namae"]} の仮の更新 #{n}。GitHub の本線（{R}）に入りました。{s["namae"]}の主任は、作業場へ取り込んでください。')
+        await asyncio.to_thread(oshiraseru, f'社長が採用しました：{s["namae"]} の仮の更新 #{n}。GitHub の本線（{R}）に入りました。{s["namae"]}の主任は、作業場へ取り込んでください。', s.get("ate", ""))
     await asyncio.to_thread(atsumeru)
     return {"ok": True}, 200
 

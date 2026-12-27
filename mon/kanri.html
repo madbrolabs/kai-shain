@@ -62,6 +62,7 @@ function api(p, body){
                                : {headers:{"X-Kanri":TOKEN}, cache:"no-store"})
     .then(function(r){ return r.json().catch(function(){ return {ok:false, err:"答えが読めません（" + r.status + "）"}; }); });
 }
+var JI = {haitta:["saiyou","入っている"], machi:["machi","招待の返事待ち"], kigire:["miokuri","期限切れ"]};
 var JN = {kari:"仮", saiyou:"採用済み", miokuri:"見送り"}, JS = {machi:"返事待ち", shoutai:"招待済み", miokuri:"見送り"};
 var J = null;
 function mittsu(p){
@@ -71,7 +72,7 @@ function mittsu(p){
 }
 function botan(data, oshi, miokuri){
   return "<div class='kou'>" + (data.url ? "<a href='" + esc(data.url) + "' target='_blank' rel='noopener'>中身を見る（GitHub）</a>" : "")
-    + (oshi ? "<button data-k='" + oshi[0] + "'>" + oshi[1] + "</button><button class='s' data-k='miokuri'>" + (miokuri || "見送り") + "</button>" : "")
+    + (oshi ? (oshi[0] ? "<button data-k='" + oshi[0] + "'>" + oshi[1] + "</button>" : "") + "<button class='s' data-k='miokuri'>" + (miokuri || "見送り") + "</button>" : "")
     + "</div><div class='err'></div>";
 }
 function dan(id, dai, setsu, machi, sumi, ichi){
@@ -117,26 +118,35 @@ function kaku(){
   var jun = function(a, b){ return String(b.hi).localeCompare(String(a.hi)); };
   rows.sort(jun); soudan.sort(jun);
   var prIchi = function(p){
-    var d = p.shurui === "todoita" ? "data-shurui='todoita' data-id='" + esc(p.id) + "'" : "data-shurui='pr' data-soft='" + esc(p.soft) + "' data-n='" + p.n + "'";
+    var mada = p.shurui === "pr" && !p.kenpin;   // 主任が見ていない物は、採用を出さない（見送りだけ）
+    var d = p.shurui === "todoita" ? "data-shurui='todoita' data-id='" + esc(p.id) + "'" : "data-shurui='pr' data-soft='" + esc(p.soft) + "' data-n='" + p.n + "' data-sha='" + esc(p.sha || "") + "'";
     return "<div class='ichi' " + d + "><span class='hi'>" + esc(p.hi) + "</span><div><span class='fuda " + esc(p.joutai) + "'>" + esc(JN[p.joutai] || p.joutai) + "</span>"
-      + (p.kenpin ? "<span class='fuda saiyou'>主任の検品済み</span>" : "") + "<b class='dai'>" + esc(p.namae) + "：" + esc(p.daimei) + "</b>"
+      + (p.kenpin ? "<span class='fuda saiyou'>主任の検品済み</span>" : p.shurui === "pr" && p.joutai === "kari" ? "<span class='fuda machi'>" + (p.kawatta ? "検品の後に中身が変わった（もう一度検品）" : "主任の検品待ち") + "</span>" : "") + "<b class='dai'>" + esc(p.namae) + "：" + esc(p.daimei) + "</b>"
       + (p.dare ? " <span class='hi'>（" + esc(p.dare) + "さん）</span>" : p.shunin ? " <span class='hi'>（" + esc(p.shunin) + "）</span>" : "") + "</div>"
-      + mittsu(p) + botan(p, p.joutai === "kari" ? ["saiyou", "採用"] : null) + "</div>";
+      + mittsu(p) + botan(p, p.joutai !== "kari" ? null : mada ? ["", ""] : ["saiyou", "採用"]) + "</div>";
   };
   var sk = j.sanka || [];
   var skIchi = function(x){
-    return "<div class='ichi' data-shurui='sanka' data-id='" + esc(x.id) + "'><span class='hi'>" + esc(String(x.hi || "").replace("T", " ")) + "</span><div><span class='fuda " + esc(x.joutai) + "'>" + esc(JS[x.joutai] || x.joutai) + "</span>"
+    return "<div class='ichi' data-shurui='sanka' data-id='" + esc(x.id) + "' data-github='" + esc(x.github || "") + "'><span class='hi'>" + esc(String(x.hi || "").replace("T", " ")) + "</span><div><span class='fuda " + esc(x.joutai) + "'>" + esc(JS[x.joutai] || x.joutai) + "</span>"
       + "<b class='dai'>" + esc(x.namae) + "さん</b> <span class='hi'>（" + esc(na[x.soft] || x.soft) + "・使うAI：" + esc(x.ai || "未記入") + (x.github ? "・GitHub：" + esc(x.github) : "") + "）</span></div>"
       + "<div>" + esc(x.nani) + "</div>" + (x.renraku ? "<div class='hi'>連絡先：" + esc(x.renraku) + "</div>" : "")
       + botan({}, x.joutai === "machi" ? ["saiyou", "招待する"] : null) + "</div>";
   };
   var kt = j.kamei, html = "";
-  html += dan("d-kousin", "届いた更新（仮の更新）", "みんなが出した仮の更新です。「採用」で GitHub の本線に入り、そのソフトの主任へ知らせが届きます。",
+  html += dan("d-kousin", "届いた更新（仮の更新）", "みんなが出した仮の更新です。主任が中身を見て「検品済み」になると、採用を押せます。「採用」で GitHub の本線に入り、そのソフトの主任へ知らせが届きます。",
               rows.filter(function(p){ return p.joutai === "kari"; }), rows.filter(function(p){ return p.joutai !== "kari"; }), prIchi);
   html += dan("d-soudan", "主任からの相談", "各主任が「社長に決めてほしい」と出した案です。",
               soudan.filter(function(p){ return p.joutai === "kari"; }), soudan.filter(function(p){ return p.joutai !== "kari"; }), prIchi);
-  html += dan("d-sanka", "開発に参加したい人", "「招待する」で、その人の GitHub へ会社の倉庫の招待が届きます。",
+  html += dan("d-sanka", "開発に参加したい人", "「招待する」で、その人の GitHub へ練習の倉庫などの招待が届きます（7日で切れます）。配る鍵のある倉庫・そのまま公開される倉庫には招きません。",
               sk.filter(function(x){ return x.joutai === "machi"; }), sk.filter(function(x){ return x.joutai !== "machi"; }), skIchi);
+  var si = j.shoutai || [];
+  html += "<section id='d-shoutai'><h2>招いた人の今</h2><p class='setsu'>GitHub の会社の倉庫に入っている人と、招待の今です。</p>"
+    + (si.length ? si.map(function(x){
+      var f = JI[x.joutai] || ["machi", x.joutai];
+      return "<div class='ichi' data-shurui='shoutai' data-repo='" + esc(x.repo) + "' data-github='" + esc(x.github) + "'><div><span class='fuda " + f[0] + "'>" + f[1] + "</span><b class='dai'>" + esc(x.github) + "</b> <span class='hi'>（"
+        + esc(x.repo) + (x.kigen ? "・" + (x.joutai === "kigire" ? "切れた時 " : "切れる時 ") + esc(x.kigen) : "") + "）</span></div>"
+        + "<div class='kou'>" + (x.joutai === "haitta" ? "" : "<button data-k='saiyou'>招待を出し直す</button>") + "<button class='s' data-k='miokuri'>" + (x.joutai === "haitta" ? "倉庫から外す" : "招待を取り消す") + "</button></div><div class='err'></div></div>";
+    }).join("") : "<div class='kara'>まだだれも招いていません。</div>") + "</section>";
   html += yaritaiDan(j.yaritai);
   if(kt){
     var kIchi = function(x){
@@ -191,6 +201,7 @@ function yomu(){
 var KAKU = {pr:{saiyou:"この更新を採用して、本物に入れますか？", miokuri:"この更新を見送りますか？"},
             todoita:{saiyou:"この相談を採用にしますか？（主任へ知らせが届きます）", miokuri:"この相談を見送りますか？"},
             sanka:{saiyou:"この人を招待しますか？（GitHub の招待が届きます）", miokuri:"この希望を見送りますか？"},
+            shoutai:{saiyou:"招待を出し直しますか？（本人に GitHub から新しいメールが届き、7日で切れます）", miokuri:"この人の招待を取り消す、または倉庫から外しますか？"},
             yaritai:{ok:"この希望を承認しますか？", miokuri:"この希望を見送りますか？",
                      hazusu:"この人を参加者から外しますか？", leader_hazusu:"この人をリーダーから外して、募集に戻しますか？"},
             kamei:{irete:"本番に入れるよう、その部屋の主任へ知らせます。よろしいですか？", miokuri:"見送りにします。よろしいですか？"}};
@@ -199,8 +210,13 @@ $("#naka").addEventListener("click", function(e){
   var c = b.closest(".ichi"), s = c.dataset.shurui, k = b.dataset.k;
   if(!confirm((KAKU[s] || {})[k] || "よろしいですか？")) return;
   var body = {shurui:s, kettei:k};
-  if(s === "pr"){ body.soft = c.dataset.soft; body.n = +c.dataset.n; } else if(s === "kamei"){ body.i = +c.dataset.i; } else { body.id = c.dataset.id; }
+  if(s === "pr"){ body.soft = c.dataset.soft; body.n = +c.dataset.n; body.sha = c.dataset.sha; }
+  else if(s === "shoutai"){ body.repo = c.dataset.repo; body.github = c.dataset.github; } else if(s === "kamei"){ body.i = +c.dataset.i; } else { body.id = c.dataset.id; }
   if(s === "yaritai" && c.dataset.fuda){ body.fuda = c.dataset.fuda; body.kai_id = b.dataset.kaiId; }
+  if(s === "sanka" && k === "saiyou" && !c.dataset.github){
+    body.github = (prompt("GitHub の名前が書かれていません。本人に聞いて、ここに入れてください。") || "").trim();
+    if(!body.github) return;
+  }
   c.querySelectorAll("button").forEach(function(x){ x.disabled = true; });
   function dame(err){
     c.querySelector(".err").textContent = "出来ませんでした：" + err;
