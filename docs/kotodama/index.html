@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>言霊エンジン（Android）のダウンロード</title>
-<meta name="description" content="声を字にする「言霊エンジン」（Android・ベータ）をダウンロードして入れる">
+<title>言霊エンジン：受付をお休みしています</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="言霊エンジンの受付はお休みしています。「超議事録」という名前で、新しい版を準備しています。">
 <link rel="alternate" hreflang="ja" href="https://kailab.co.jp/kotodama/">
 <link rel="alternate" hreflang="en" href="https://kailab.co.jp/en/kotodama/">
 <link rel="alternate" hreflang="x-default" href="https://kailab.co.jp/kotodama/">
@@ -46,73 +47,29 @@
   <div class="kao">
     <img src="icon.svg" alt="">
     <div>
-      <h1><span data-en="Kotodama Engine (Android)">言霊エンジン（Android）</span><span class="tk" data-en="Patent pending">特許出願中</span></h1>
-      <p class="aikotoba" data-en="Turns your voice into text — beta">話した声を、そのまま字に。ベータ版</p>
+      <h1><span data-en="Kotodama Engine">言霊エンジン</span><span class="tk" data-en="Patent pending">特許出願中</span></h1>
+      <p class="aikotoba" data-en="Turns your voice into text">話した声を、そのまま字に。</p>
     </div>
   </div>
 
-  <!-- Android：ボタン1つで落とす -->
-  <section class="card" id="android" hidden>
-    <a class="btn" href="kotodama.apk" download="kotodama.apk" data-en="Download Kotodama Engine (Android)">言霊エンジン（Android）をダウンロード</a>
-    <p class="han" id="han"></p>
-    <h2 data-en="How to install">入れ方</h2>
-    <ol id="tejun"></ol>
-    <p class="tsugi" data-en="After installation, open Kotodama Engine and follow the on-screen instructions to get started.">入れたら言霊エンジンを開き、画面の案内に沿って利用を始めてください。</p>
-  </section>
-
-  <!-- パソコン：スマホで読む QR -->
-  <section class="card" id="pc" hidden>
-    <h2 data-en="Scan with your phone camera">スマホのカメラで読んでください</h2>
-    <div class="qr" id="qr"></div>
-    <p class="chui" data-en="Open it on an Android phone to get the download button.">Android のスマホで開くと、ダウンロードのボタンが出ます。</p>
-    <p class="chui"><a href="kotodama.apk" download="kotodama.apk" data-en="Save the apk to this computer">このパソコンに apk を保存する</a></p>
-  </section>
-
-  <!-- iPhone：まだ -->
-  <section class="card" id="ios" hidden>
-    <h2 data-en="For iPhone">iPhone の方へ</h2>
-    <p data-en="See the beta guide for the iPhone TestFlight beta.">iPhone の TestFlight ベータは、参加案内をご覧ください。</p>
-    <a class="btn" href="../beta/#kotodama" data-en="Back to the beta page">ベータの頁へ</a>
+  <!-- 2026-12-27 受付とダウンロードをお休み -->
+  <section class="card">
+    <h2 data-en="Sign-ups are paused">いまは受付をお休みしています</h2>
+    <p data-en="We are preparing a new version under the name “Chogijiroku.”">「超議事録」という名前で、新しい版を準備しています。</p>
   </section>
 
   <p style="text-align:center;margin:28px 0 0"><a class="btn" id="fuguai" href="../fuguai/?soft=kotodama" data-en="Report a bug">🛠 不具合の報告</a></p>
   <p class="chui"><a href="privacy.html" data-en="Privacy policy (Japanese)">プライバシーポリシー</a> · <a href="kesu.html" data-en="How to leave the beta or close your account (Japanese)">ベータをやめる・退会する方法</a></p>
   <p class="chui" style="margin-top:28px"><a href="../beta/#kotodama" data-en="Back to the beta page">← ベータの頁へ戻る</a></p>
 </main>
-<script src="../babel/qrcode.js"></script>
 <script>
 (function () {
   var en = !/^ja\b/i.test(navigator.language || 'ja');
-  var L = function (ja, e) { return en ? e : ja; };
   if (en) {
     document.documentElement.lang = 'en';
-    document.title = 'Kotodama Engine (Android) download';
+    document.title = 'Kotodama Engine: sign-ups are paused';
     document.querySelectorAll('[data-en]').forEach(function (e) { e.textContent = e.getAttribute('data-en'); });
     document.getElementById('fuguai').href = '../fuguai/?soft=kotodama&lang=en';
-  }
-  var ua = navigator.userAgent || '';
-  var android = /Android/i.test(ua);
-  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  document.getElementById(android ? 'android' : ios ? 'ios' : 'pc').hidden = false;
-
-  // 入れ方（バベルの公式版の頁と同じ書き方）
-  var TEJUN = [
-    L('上の青いボタンを押します。', 'Tap the blue button above.'),
-    L('ダウンロードが終わったら、画面に出る知らせからファイルを開きます。', 'When the download finishes, open the file from the message on screen.'),
-    L('初めての時だけ、ブラウザからのインストールを許可するか聞かれます。設定の画面で「この提供元のアプリを許可」をオンにして戻ります。', 'The first time only, Android asks whether to allow installs from your browser. Turn on permission for this source in Settings and go back.'),
-    L('インストールを押し、終わったら開きます。', 'Tap install, then open Kotodama Engine.')
-  ];
-  var ol = document.getElementById('tejun');
-  TEJUN.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
-
-  fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
-    var mb = (v.size / 1048576).toFixed(1);
-    document.getElementById('han').textContent = L('版 ' + v.version_name + '・' + mb + ' MB・Android 13 以上', 'Version ' + v.version_name + ' · ' + mb + ' MB · Android 13 or later');
-  }).catch(function () {});
-
-  if (!android && !ios && window.qrcode) {
-    var q = qrcode(0, 'M'); q.addData(location.origin + location.pathname); q.make();
-    document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
   }
 })();
 </script>

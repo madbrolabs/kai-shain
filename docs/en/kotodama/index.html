@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kotodama Engine (Android) download</title>
-<meta name="description" content="Download and install “Kotodama Engine” (Android, beta), which turns your voice into text">
+<title>Kotodama Engine: sign-ups are paused</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Sign-ups for Kotodama Engine are paused. We are preparing a new version under the name “Chogijiroku.”">
 <link rel="alternate" hreflang="ja" href="https://kailab.co.jp/kotodama/">
 <link rel="alternate" hreflang="en" href="https://kailab.co.jp/en/kotodama/">
 <link rel="alternate" hreflang="x-default" href="https://kailab.co.jp/kotodama/">
@@ -47,36 +48,15 @@
   <div class="kao">
     <img src="../../kotodama/icon.svg" alt="">
     <div>
-      <h1>Kotodama Engine (Android)<span class="tk">Patent pending</span></h1>
-      <p class="aikotoba">Turns your voice into text — beta</p>
+      <h1>Kotodama Engine<span class="tk">Patent pending</span></h1>
+      <p class="aikotoba">Turns your voice into text</p>
       <p class="yurai" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;opacity:.8"><b style="font-size:10.5px;letter-spacing:.08em;margin-right:6px">NAME STORY</b>Kotodama (言霊) means “the soul of words.” In Japan, words are said to carry a spirit: say it out loud, and it comes true. So we keep every single word.</p>
     </div>
   </div>
 
-  <section class="card" id="android" hidden>
-    <a class="btn" href="../../kotodama/kotodama.apk" download="kotodama.apk">Download Kotodama Engine (Android)</a>
-    <p class="han" id="han"></p>
-    <h2>How to install</h2>
-    <ol>
-      <li>Tap the blue button above.</li>
-      <li>When the download finishes, open the file from the message on screen.</li>
-      <li>The first time only, Android asks whether to allow installs from your browser. Turn on permission for this source in Settings and go back.</li>
-      <li>Tap install, then open Kotodama Engine.</li>
-    </ol>
-    <p class="tsugi">After installation, open Kotodama Engine and follow the on-screen instructions to get started.</p>
-  </section>
-
-  <section class="card" id="pc" hidden>
-    <h2>Scan with your phone camera</h2>
-    <div class="qr" id="qr"></div>
-    <p class="chui">Open it on an Android phone to get the download button.</p>
-    <p class="chui"><a href="../../kotodama/kotodama.apk" download="kotodama.apk">Save the apk to this computer</a></p>
-  </section>
-
-  <section class="card" id="ios" hidden>
-    <h2>For iPhone</h2>
-    <p>See the beta guide for the iPhone TestFlight beta.</p>
-    <a class="btn" href="../beta/#kotodama">Back to the beta page</a>
+  <section class="card">
+    <h2>Sign-ups are paused</h2>
+    <p>We are preparing a new version under the name “Chogijiroku.”</p>
   </section>
 
   <p style="text-align:center;margin:28px 0 0"><a class="btn" href="../fuguai/?soft=kotodama">🛠 Report a bug</a></p>
@@ -88,22 +68,5 @@
   </section>
   <p class="chui" style="margin-top:28px"><a href="../beta/#kotodama">← Back to the beta page</a></p>
 </main>
-<script src="../../babel/qrcode.js"></script>
-<script>
-(function () {
-  var ua = navigator.userAgent || '';
-  var android = /Android/i.test(ua);
-  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  document.getElementById(android ? 'android' : ios ? 'ios' : 'pc').hidden = false;
-  fetch('../../kotodama/version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
-    var mb = (v.size / 1048576).toFixed(1);
-    document.getElementById('han').textContent = 'Version ' + v.version_name + ' · ' + mb + ' MB · Android 13 or later';
-  }).catch(function () {});
-  if (!android && !ios && window.qrcode) {
-    var q = qrcode(0, 'M'); q.addData(location.origin + location.pathname); q.make();
-    document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
-  }
-})();
-</script>
 </body>
 </html>

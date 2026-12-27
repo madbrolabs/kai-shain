@@ -96,6 +96,8 @@ async def main():
                                   deviceScaleFactor=2 if mob else 1, mobile=mob)
                         for kind, url in (("matome", (ROOT / "docs" / ("beta" if l == "ja" else "en/beta") / "index.html").as_uri()),
                                           ("group", GROUP + f"?hl={l}"), ("login", TESTER + f"?hl={l}")):
+                            if sys.argv[1:] and kind not in sys.argv[1:]:   # 種類を渡すと、その写真だけ撮る（例：matome）
+                                continue
                             await cmd("Network.clearBrowserCookies")
                             await cmd("Page.navigate", url=url)
                             await asyncio.sleep(6)

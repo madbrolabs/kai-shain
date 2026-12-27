@@ -63,7 +63,7 @@
       "从 Google Play <b>安装应用</b>。"
     ],
     "ios_h": "iPhone",
-    "ios": "通过 Apple 的 TestFlight 参加。在各应用的介绍里打开 iPhone 链接 → 安装“TestFlight” → 点“接受” → “安装”。Kotodama、Babel 现已开放；DOKUDAN 可在 iPhone 浏览器中直接使用；Enything 的 iPhone 版即将推出。",
+    "ios": "通过 Apple 的 TestFlight 参加。在各应用的介绍里打开 iPhone 链接 → 安装“TestFlight” → 点“接受” → “安装”。Babel 现已开放；DOKUDAN 可在 iPhone 浏览器中直接使用；Enything 的 iPhone 版即将推出。",
     "notes": [
       "公司或学校的 Google 账号可能无法打开。请使用个人 Google 账号（Gmail）。",
       "照片中的应用界面为日语。如果 Google Play 提示您所在的国家或地区无法使用，请发邮件至 <a href='mailto:partners@kai-lab.jp'>partners@kai-lab.jp</a>。"
@@ -196,6 +196,7 @@
       "small": "KOTODAMA",
       "name": "Kotodama（录音君）",
       "short": "Kotodama",
+      "yasumi": {"tag": "新版本准备中", "p": "目前暂停报名。我们正在以“超议事录”的名称准备新版本。"},
       "join_note": "Kotodama 使用 Enything 的测试者群组。已加入 Enything、Babel 或 DOKUDAN 群组的人，可跳过 ①，直接进行 ②。",
       "card": "录下会议和现场的声音，是我们会议纪要系统的录音应用。",
       "hitokoto": "录下会议和现场声音的录音应用。<br>用手机录下来，谈话就会变成文字保存。",
@@ -259,7 +260,7 @@
     ],
     [
       "iPhone 也能参加吗？",
-      "可以。Kotodama、Babel 可以通过 Apple 的 TestFlight 在 iPhone 上参加，请使用各应用介绍里的 iPhone 链接。DOKUDAN 可在 iPhone 浏览器中直接使用。Enything 的 iPhone 版即将推出，届时会在本页面通知。Babel 在 iPhone 上也可以使用网页版（<a href='{R}tsuuyaku.html'>详情，日语</a>）。"
+      "可以。Babel 可以通过 Apple 的 TestFlight 在 iPhone 上参加，请使用该应用介绍里的 iPhone 链接。DOKUDAN 可在 iPhone 浏览器中直接使用。Enything 的 iPhone 版即将推出，届时会在本页面通知。Babel 在 iPhone 上也可以使用网页版（<a href='{R}tsuuyaku.html'>详情，日语</a>）。"
     ],
     [
       "每个应用都要分别报名吗？",
@@ -307,6 +308,7 @@
     "note": "仅用于内测通知，可随时退订。",
     "app_h": "通过邮件接收 {app} 的通知",
     "app_p_soon": "开始报名后，会发邮件通知您。",
+    "app_p_yasumi": {"kotodama": "新版本开始报名后，会发邮件通知您。"},
     "app_p_ios": "iPhone 版（TestFlight）开始报名后，会发邮件通知您。",
     "app_p_open": "有新版本等消息时，会发邮件通知您。",
     "app": {
@@ -521,7 +523,7 @@
         {
           "h": "iPhone 通过“TestFlight”参加",
           "p": [
-            "Kotodama、Babel 也可以在 iPhone 上参加。需要使用 Apple 的“TestFlight”应用。DOKUDAN 可在 iPhone 浏览器中直接使用。",
+            "Babel 也可以在 iPhone 上参加。需要使用 Apple 的“TestFlight”应用。DOKUDAN 可在 iPhone 浏览器中直接使用。",
             "请用下方按钮，在 iPhone 上打开想参加的应用的链接。"
           ],
           "b": [

@@ -47,12 +47,9 @@ APPS = {
     },
     "kotodama": {
         "group": "https://groups.google.com/g/enishi-testers",   # 言霊は enishi/babel の集まりで通る（主任 2026-11-29）
-        "play": "https://play.google.com/apps/testing/jp.madbro.rokuon", "play_open": True,   # 2026-11-29 審査が通り公開（言霊主任）
+        "play": "", "play_open": False,   # 2026-12-27 社長の決め：受付をお休み（「超議事録」の新しい版を準備中）。前のリンクは C:/cl/kai_shain_kyoudou/_bak/kotodama_yasumi_1227/atsume/beta_kuni.py
         "group_app": "enishi",   # 集まりのボタンの名前は縁ything の物（行き先が enishi-testers なので）
-        "apk": "kotodama/",   # Play が使えない人向けに apk を直接入れる道（docs/kotodama/・2026-11-29 社長の命）
-        "store": "https://play.google.com/store/apps/details?id=jp.madbro.rokuon",   # ③ 入れる（2026-12-01）
-        "ios": "https://testflight.apple.com/join/b6f8wJzv", "ios_open": True,   # 2026-12-01 開け直し
-        "set": "https://script.google.com/macros/s/AKfycbxzen36HQUvBWqnFNVxDuV0dNLDNtW-0fRuG0dqPhna8DrfKk20iX1nx-0iVl_JdLlW/exec?p=rokuon&erabi=muryou&set=",   # 言霊のベータの受け口（協力して無料で使う形・set=kotodama / kotodama_benten・2026-12-02 社長の決め）
+        "ios": "", "ios_open": False,
         "thumb": "img/beta/kotodama_1.jpg",
         "photos": ["img/beta/kotodama_g1.jpg", "img/beta/kotodama_g2.jpg"], "gamen": "gamen hiroi",
     },
@@ -177,7 +174,7 @@ def app_p(key, t):
     """各アプリの節の登録の欄の一言（まだ開いていない物を先に）。"""
     A = APPS[key]
     if not A["play_open"]:
-        return t["app_p_soon"]
+        return t.get("app_p_yasumi", {}).get(key) or t["app_p_soon"]
     if A["ios"] and not A["ios_open"]:
         return t["app_p_ios"]
     return t["app_p_open"]
@@ -404,7 +401,7 @@ def hajimete_page(l, T, style):
     beta = "../"
     names = T["touroku"]["p_mada_app"]
     hiraki = [k for k in JUN_APP if APPS[k]["play_open"]]
-    mada_ios = [names[k] for k in JUN_APP if not APPS[k]["ios_open"] and k != "babel"]
+    mada_ios = [names[k] for k in JUN_APP if not APPS[k]["ios_open"] and k not in ("babel", "kotodama")]
 
     def btns(keys):
         out = []
@@ -640,6 +637,9 @@ def tsukuru(l, T, langs, style):
             tags.append(("ok", T["tag_ios_open"]))
         else:
             tags.append(("jb", C.get("tag_ios") or T["tag_ios_soon"]))
+        ya = C.get("yasumi")   # 受付をお休み中の物の札と一言（json の apps.<アプリ>.yasumi）
+        if ya and not A["play_open"]:
+            tags = [("jb", ya["tag"])]
         tags.append(("tk", T["tag_patent"]))   # 特許出願中（4アプリとも出願済み・2026-12-02 社長の決め）
         tg = "".join(f'<span class="fu {c}">{e(t)}</span>' for c, t in tags)
         figs = "".join(
@@ -684,7 +684,8 @@ def tsukuru(l, T, langs, style):
             join = (f'<div class="sanka">\n<details>\n<summary>{e(J["summary"].replace("{app}", C["short"]))}</summary>\n<div class="te">\n<ol>\n'
                     + "\n".join(steps) + f'\n</ol>\n{st}<p class="chui">{chui}</p>{apk}\n</div>\n</details>\n</div>')
         else:
-            join = f'<div class="sanka"><div class="mada"><span class="fu jb">{e(T["mada_tag"])}</span><p>{e(T["mada_p"])}</p></div></div>'
+            join = f'<div class="sanka"><div class="mada"><span class="fu jb">{e(T["mada_tag"])}</span><p>{e(ya["p"] if ya else T["mada_p"])}</p></div></div>'
+        onegai = f'<p class="onegai"><b>{e(T["ask_label"])}</b>{e(C["ask"])}</p>\n' if A["play_open"] else ""   # 受付前の物には、テスターへのお願いを出さない
         a_html.append(f"""<section class="app" id="{key}">
 <h2><small>{e(C["small"])}</small>{e(C["name"])}</h2>{"".join('<p class="yurai" style="font-size:12.5px;line-height:1.6;margin:4px 0 10px;opacity:.8"><b style="font-size:10.5px;letter-spacing:.08em;margin-right:6px">' + e(lb) + '</b>' + e(tx) + '</p>' for lb, tx in C.get("yurai", []))}
 <div class="yoko">{tg}</div>
@@ -694,8 +695,7 @@ def tsukuru(l, T, langs, style):
 </div>
 <h3>{e(T["handy_h"])}</h3>
 {handy}
-<p class="onegai"><b>{e(T["ask_label"])}</b>{e(C["ask"])}</p>
-{tok}{join}
+{onegai}{tok}{join}
 {touroku_form(t, key, key)}
 </section>""")
 

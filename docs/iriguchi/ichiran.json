@@ -36,7 +36,7 @@
   {
    "id": "gijiroku",
    "namae": "超議事録",
-   "hitokoto": "言霊エンジン＋弁天。話すだけで、会議の記録が残ります（ここで入れるのは言霊エンジン）",
+   "hitokoto": "言霊エンジン＋弁天。話すだけで、会議の記録が残ります",
    "fuda": "議",
    "tesuto": true,
    "shunin": "超議事録",
@@ -52,10 +52,8 @@
    },
    "android": {
     "kata": "play",
-    "package": "jp.madbro.rokuon",
-    "sanka": "https://play.google.com/apps/internaltest/4699793368375773401",
-    "onaji_kagi": true,
-    "settei_link": "rokuon://setup?u={u}&k={k}&d={d}"
+    "jumbi": true,
+    "jumbi_wake": "新しい版を準備しています"
    },
    "iphone": {
     "kata": "web",

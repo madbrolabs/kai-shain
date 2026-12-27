@@ -63,7 +63,7 @@
       "<b>Cài ứng dụng</b> từ Google Play."
     ],
     "ios_h": "iPhone",
-    "ios": "Tham gia qua TestFlight của Apple. Trong phần của từng ứng dụng, mở liên kết iPhone → cài “TestFlight” → bấm “Chấp nhận” → “Cài đặt”. Kotodama và Babel đã mở; DOKUDAN dùng được ngay trên trình duyệt của iPhone; bản iPhone của Enything sắp ra mắt.",
+    "ios": "Tham gia qua TestFlight của Apple. Trong phần của từng ứng dụng, mở liên kết iPhone → cài “TestFlight” → bấm “Chấp nhận” → “Cài đặt”. Babel đã mở; DOKUDAN dùng được ngay trên trình duyệt của iPhone; bản iPhone của Enything sắp ra mắt.",
     "notes": [
       "Tài khoản Google của công ty hoặc trường học có thể không mở được. Vui lòng dùng tài khoản Google cá nhân (Gmail).",
       "Màn hình ứng dụng trong ảnh là tiếng Nhật. Nếu Google Play báo ứng dụng không có ở quốc gia của bạn, hãy gửi email tới <a href='mailto:partners@kai-lab.jp'>partners@kai-lab.jp</a>."
@@ -196,6 +196,7 @@
       "small": "KOTODAMA",
       "name": "Kotodama (Máy ghi âm)",
       "short": "Kotodama",
+      "yasumi": {"tag": "Đang chuẩn bị phiên bản mới", "p": "Hiện chúng tôi tạm ngừng nhận đăng ký. Chúng tôi đang chuẩn bị phiên bản mới với tên “Chogijiroku”."},
       "join_note": "Kotodama dùng chung nhóm thử nghiệm của Enything. Nếu bạn đã tham gia nhóm Enything, Babel hoặc DOKUDAN, hãy bỏ qua ① và làm ②.",
       "card": "Ứng dụng ghi âm cuộc họp và trao đổi tại hiện trường, thuộc hệ thống biên bản họp của chúng tôi.",
       "hitokoto": "Ứng dụng ghi âm cuộc họp và trao đổi tại hiện trường.<br>Chỉ cần ghi âm bằng điện thoại, cuộc nói chuyện được lưu lại thành chữ.",
@@ -259,7 +260,7 @@
     ],
     [
       "Tôi có tham gia bằng iPhone được không?",
-      "Có. Kotodama và Babel có thể tham gia trên iPhone qua TestFlight của Apple — hãy dùng liên kết iPhone trong phần của từng ứng dụng. DOKUDAN dùng được ngay trên trình duyệt của iPhone. Bản iPhone của Enything sắp ra mắt, chúng tôi sẽ thông báo trên trang này. Babel cũng dùng được trên iPhone dưới dạng bản trình duyệt (<a href='{R}tsuuyaku.html'>chi tiết, tiếng Nhật</a>)."
+      "Có. Babel có thể tham gia trên iPhone qua TestFlight của Apple — hãy dùng liên kết iPhone trong phần của ứng dụng này. DOKUDAN dùng được ngay trên trình duyệt của iPhone. Bản iPhone của Enything sắp ra mắt, chúng tôi sẽ thông báo trên trang này. Babel cũng dùng được trên iPhone dưới dạng bản trình duyệt (<a href='{R}tsuuyaku.html'>chi tiết, tiếng Nhật</a>)."
     ],
     [
       "Có phải đăng ký riêng cho từng ứng dụng không?",
@@ -307,6 +308,7 @@
     "note": "Chỉ dùng để gửi tin beta. Bạn có thể dừng bất cứ lúc nào.",
     "app_h": "Nhận tin {app} qua email",
     "app_p_soon": "Khi bắt đầu nhận đăng ký, chúng tôi sẽ báo qua email.",
+    "app_p_yasumi": {"kotodama": "Khi bắt đầu nhận đăng ký cho phiên bản mới, chúng tôi sẽ báo qua email."},
     "app_p_ios": "Khi bản iPhone (TestFlight) bắt đầu nhận đăng ký, chúng tôi sẽ báo qua email.",
     "app_p_open": "Khi có phiên bản mới, chúng tôi sẽ báo qua email.",
     "app": {
@@ -521,7 +523,7 @@
         {
           "h": "Trên iPhone, tham gia bằng “TestFlight”",
           "p": [
-            "Kotodama và Babel cũng tham gia được trên iPhone. Bạn sẽ dùng ứng dụng “TestFlight” của Apple. DOKUDAN dùng được ngay trên trình duyệt của iPhone.",
+            "Babel cũng tham gia được trên iPhone. Bạn sẽ dùng ứng dụng “TestFlight” của Apple. DOKUDAN dùng được ngay trên trình duyệt của iPhone.",
             "Hãy dùng các nút bên dưới để mở liên kết của ứng dụng muốn tham gia trên iPhone."
           ],
           "b": [
