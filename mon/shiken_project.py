@@ -1187,8 +1187,8 @@ class Michi(Moto):
                     self.assertEqual(x.status, 404)
                 # 前の名前の印：試しの住所を開くまでは使えて、新しい名前に付け替わる。開いた後は使えない（すり替えられるので）
                 h = P._y("hyou.json", {})
-                for url, st in (("", 200), (h["tameshi_url"], 401)):
-                    P._k("hyou.json", dict(h, tameshi_url=url))
+                for url, made, st in (("", "", 200), (h["tameshi_url"], "2099-01-01", 200), (h["tameshi_url"], "2026-01-01", 401), (h["tameshi_url"], "", 401)):
+                    P._k("hyou.json", dict(h, tameshi_url=url, mae_kuki_made=made))
                     async with s.get(u + "/kai/project/api/ichiran", headers={"Cookie": "kai_s=" + k}) as x:
                         c = x.cookies.get("__Host-kai_s")
                         self.assertEqual((x.status, bool(c)), (st, st == 200))

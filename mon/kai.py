@@ -320,10 +320,12 @@ def ses_hito(tok: str) -> dict | None:
 
 
 def kuki(req) -> str:
-    """入った印。前の名前の物は、試しの住所（人の作った画面が動く所）を開くまでの間だけ使える。"""
+    """入った印。前の名前の物は、試しの住所（人の作った画面が動く所）を開くまで・開いた後は hyou.json の mae_kuki_made の日の前まで使える（その間に新しい名前へ替わる）。"""
     tok = _kuki(req, KUKI)
-    if not tok and _kuki(req, MAE_KUKI) and not _rj(naisho() / "project" / "hyou.json", {}).get("tameshi_url"):
-        tok = _kuki(req, MAE_KUKI)
+    if not tok and _kuki(req, MAE_KUKI):
+        h = _rj(naisho() / "project" / "hyou.json", {})
+        if not h.get("tameshi_url") or f"{dt.datetime.now(JST):%Y-%m-%d}" < str(h.get("mae_kuki_made", "")):
+            tok = _kuki(req, MAE_KUKI)
     return tok
 
 
