@@ -63,7 +63,7 @@
       "<b>Install the app</b> from Google Play."
     ],
     "ios_h": "iPhone",
-    "ios": "We use Apple's TestFlight. In each app's section, open the iPhone link → install “TestFlight” → tap “Accept” → “Install.” Kotodama, Babel and DOKUDAN are open now; Enything's iPhone version is coming soon.",
+    "ios": "We use Apple's TestFlight. In each app's section, open the iPhone link → install “TestFlight” → tap “Accept” → “Install.” Kotodama and Babel are open now. DOKUDAN works in your iPhone's browser, and Enything's iPhone version is coming soon.",
     "notes": [
       "Work or school Google accounts may not work. Please use a personal Google account (Gmail).",
       "The app screens in the photos are in Japanese. If Google Play says an app isn't available in your country, email us at <a href='mailto:partners@kai-lab.jp'>partners@kai-lab.jp</a>."
@@ -241,6 +241,7 @@
       "ask": "Keep the app installed for 14 days. Tap the record button once during a meeting. Afterwards, read the summary you receive, and if anything is unclear, send us a note from “Suggestions” in the app."
     },
     "dokudan": {
+      "tag_ios": "iPhone: use it in your browser",
       "join_note": "DOKUDAN uses the Enything tester group. If you have already joined the Enything or Babel group, skip step 1 and go to step 2.",
       "small": "DOKUDAN",
       "name": "DOKUDAN",
@@ -286,7 +287,7 @@
     ],
     [
       "Can I join on iPhone?",
-      "Yes. Kotodama, Babel and DOKUDAN can be joined on iPhone with Apple's TestFlight — use the iPhone link in each app's section. Enything's iPhone version is coming soon; we'll announce it on this page. Babel can also be used on iPhone as a browser version (<a href='{R}tsuuyaku.html'>details, in Japanese</a>)."
+      "Yes. Kotodama and Babel can be joined on iPhone with Apple's TestFlight — use the iPhone link in each app's section. DOKUDAN works in your iPhone's browser, with nothing to install. Enything's iPhone version is coming soon; we'll announce it on this page. Babel can also be used on iPhone as a browser version (<a href='{R}tsuuyaku.html'>details, in Japanese</a>)."
     ],
     [
       "Do I need to sign up separately for each app?",
@@ -550,7 +551,7 @@
         {
           "h": "On iPhone, join with “TestFlight”",
           "p": [
-            "Kotodama, Babel and DOKUDAN can be joined on iPhone. You'll use Apple's “TestFlight” app.",
+            "Kotodama and Babel can be joined on iPhone. You'll use Apple's “TestFlight” app. DOKUDAN works right in your iPhone's browser.",
             "Open the link for the app you want on your iPhone with the buttons below."
           ],
           "b": [
@@ -586,7 +587,7 @@
       "login": "Enter your Gmail address here and tap “Next” (1). No Gmail yet? You can make one for free with “Create account” (2).",
       "matome": "The same buttons are also in the “Join them all” box on the beta page (1: group, 2: become a tester)."
     },
-    "mada_sep": ", ",
+    "mada_sep": " and ",
     "e_alt": {
       "group": "Google Groups page (when not signed in)",
       "login": "Google sign-in screen",

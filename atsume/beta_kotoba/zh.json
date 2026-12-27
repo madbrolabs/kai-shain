@@ -63,7 +63,7 @@
       "从 Google Play <b>安装应用</b>。"
     ],
     "ios_h": "iPhone",
-    "ios": "通过 Apple 的 TestFlight 参加。在各应用的介绍里打开 iPhone 链接 → 安装“TestFlight” → 点“接受” → “安装”。Kotodama、Babel、DOKUDAN 现已开放；Enything 的 iPhone 版即将推出。",
+    "ios": "通过 Apple 的 TestFlight 参加。在各应用的介绍里打开 iPhone 链接 → 安装“TestFlight” → 点“接受” → “安装”。Kotodama、Babel 现已开放；DOKUDAN 可在 iPhone 浏览器中直接使用；Enything 的 iPhone 版即将推出。",
     "notes": [
       "公司或学校的 Google 账号可能无法打开。请使用个人 Google 账号（Gmail）。",
       "照片中的应用界面为日语。如果 Google Play 提示您所在的国家或地区无法使用，请发邮件至 <a href='mailto:partners@kai-lab.jp'>partners@kai-lab.jp</a>。"
@@ -219,6 +219,7 @@
       "ask": "安装后保留 14 天，在会议或商谈中按一次录音按钮。结束后看看收到的摘要，如有不清楚的地方，请通过应用内的“改进建议”告诉我们。"
     },
     "dokudan": {
+      "tag_ios": "iPhone：可用浏览器",
       "join_note": "DOKUDAN 使用 Enything 的测试者群组。已加入 Enything 或 Babel 群组的人，可跳过 ①，直接进行 ②。",
       "small": "DOKUDAN",
       "name": "DOKUDAN（独坛场）",
@@ -258,7 +259,7 @@
     ],
     [
       "iPhone 也能参加吗？",
-      "可以。Kotodama、Babel、DOKUDAN 可以通过 Apple 的 TestFlight 在 iPhone 上参加，请使用各应用介绍里的 iPhone 链接。Enything 的 iPhone 版即将推出，届时会在本页面通知。Babel 在 iPhone 上也可以使用网页版（<a href='{R}tsuuyaku.html'>详情，日语</a>）。"
+      "可以。Kotodama、Babel 可以通过 Apple 的 TestFlight 在 iPhone 上参加，请使用各应用介绍里的 iPhone 链接。DOKUDAN 可在 iPhone 浏览器中直接使用。Enything 的 iPhone 版即将推出，届时会在本页面通知。Babel 在 iPhone 上也可以使用网页版（<a href='{R}tsuuyaku.html'>详情，日语</a>）。"
     ],
     [
       "每个应用都要分别报名吗？",
@@ -520,7 +521,7 @@
         {
           "h": "iPhone 通过“TestFlight”参加",
           "p": [
-            "Kotodama、Babel、DOKUDAN 也可以在 iPhone 上参加。需要使用 Apple 的“TestFlight”应用。",
+            "Kotodama、Babel 也可以在 iPhone 上参加。需要使用 Apple 的“TestFlight”应用。DOKUDAN 可在 iPhone 浏览器中直接使用。",
             "请用下方按钮，在 iPhone 上打开想参加的应用的链接。"
           ],
           "b": [

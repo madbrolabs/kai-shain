@@ -60,7 +60,7 @@ APPS = {
         "group": "https://groups.google.com/g/enishi-testers",   # 言霊・独壇場は enishi/babel の集まりで通る（主任 2026-11-29）
         "play": "https://play.google.com/apps/testing/jp.madbrolab.dokudan", "play_open": True,   # 2026-11-29 10:49 公開（独壇場主任）
         "group_app": "enishi",   # 集まりのボタンの名前は縁ything の物（行き先が enishi-testers なので）
-        "ios": "https://testflight.apple.com/join/tHW7aBAE", "ios_open": True,   # 2026-12-01 開け直し
+        "ios": "https://testflight.apple.com/join/tHW7aBAE", "ios_open": False,   # 2026-12-27 リンクが切れた（404）。アプリを作り直すまで iPhone はブラウザ版だけ（独壇場主任）
         "web": "https://dokudan.kailab.co.jp/", "web_saki": True,   # ブラウザ版（2026-12-25 会社のサーバーへ）。いちばん先に出す
         "kyouryoku": False,   # データの話は出さない（社長の決め 2026-12-25）
         "thumb": "img/beta/dokudan_dai.jpg", "atama": "img/beta/dokudan_dai.jpg",

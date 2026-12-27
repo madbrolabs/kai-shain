@@ -63,7 +63,7 @@
       "<b>Cài ứng dụng</b> từ Google Play."
     ],
     "ios_h": "iPhone",
-    "ios": "Tham gia qua TestFlight của Apple. Trong phần của từng ứng dụng, mở liên kết iPhone → cài “TestFlight” → bấm “Chấp nhận” → “Cài đặt”. Kotodama, Babel và DOKUDAN đã mở; bản iPhone của Enything sắp ra mắt.",
+    "ios": "Tham gia qua TestFlight của Apple. Trong phần của từng ứng dụng, mở liên kết iPhone → cài “TestFlight” → bấm “Chấp nhận” → “Cài đặt”. Kotodama và Babel đã mở; DOKUDAN dùng được ngay trên trình duyệt của iPhone; bản iPhone của Enything sắp ra mắt.",
     "notes": [
       "Tài khoản Google của công ty hoặc trường học có thể không mở được. Vui lòng dùng tài khoản Google cá nhân (Gmail).",
       "Màn hình ứng dụng trong ảnh là tiếng Nhật. Nếu Google Play báo ứng dụng không có ở quốc gia của bạn, hãy gửi email tới <a href='mailto:partners@kai-lab.jp'>partners@kai-lab.jp</a>."
@@ -219,6 +219,7 @@
       "ask": "Giữ ứng dụng trong máy 14 ngày, hãy chạm nút ghi âm một lần trong một cuộc họp. Xong rồi xem bản tóm tắt nhận được, nếu có chỗ khó hiểu, hãy góp ý một câu qua mục “Đề xuất cải tiến” trong ứng dụng."
     },
     "dokudan": {
+      "tag_ios": "iPhone: dùng trên trình duyệt",
       "join_note": "DOKUDAN dùng chung nhóm thử nghiệm của Enything. Nếu bạn đã tham gia nhóm Enything hoặc Babel, hãy bỏ qua ① và làm ②.",
       "small": "DOKUDAN",
       "name": "DOKUDAN",
@@ -258,7 +259,7 @@
     ],
     [
       "Tôi có tham gia bằng iPhone được không?",
-      "Có. Kotodama, Babel và DOKUDAN có thể tham gia trên iPhone qua TestFlight của Apple — hãy dùng liên kết iPhone trong phần của từng ứng dụng. Bản iPhone của Enything sắp ra mắt, chúng tôi sẽ thông báo trên trang này. Babel cũng dùng được trên iPhone dưới dạng bản trình duyệt (<a href='{R}tsuuyaku.html'>chi tiết, tiếng Nhật</a>)."
+      "Có. Kotodama và Babel có thể tham gia trên iPhone qua TestFlight của Apple — hãy dùng liên kết iPhone trong phần của từng ứng dụng. DOKUDAN dùng được ngay trên trình duyệt của iPhone. Bản iPhone của Enything sắp ra mắt, chúng tôi sẽ thông báo trên trang này. Babel cũng dùng được trên iPhone dưới dạng bản trình duyệt (<a href='{R}tsuuyaku.html'>chi tiết, tiếng Nhật</a>)."
     ],
     [
       "Có phải đăng ký riêng cho từng ứng dụng không?",
@@ -520,7 +521,7 @@
         {
           "h": "Trên iPhone, tham gia bằng “TestFlight”",
           "p": [
-            "Kotodama, Babel và DOKUDAN cũng tham gia được trên iPhone. Bạn sẽ dùng ứng dụng “TestFlight” của Apple.",
+            "Kotodama và Babel cũng tham gia được trên iPhone. Bạn sẽ dùng ứng dụng “TestFlight” của Apple. DOKUDAN dùng được ngay trên trình duyệt của iPhone.",
             "Hãy dùng các nút bên dưới để mở liên kết của ứng dụng muốn tham gia trên iPhone."
           ],
           "b": [
@@ -556,7 +557,7 @@
       "login": "Nhập địa chỉ Gmail ở đây và bấm “Tiếp theo” (1). Chưa có Gmail? Bạn có thể tạo miễn phí bằng “Tạo tài khoản” (2).",
       "matome": "Ô “Tham gia tất cả” trên trang beta cũng có các nút giống vậy (1: nhóm, 2: trở thành người thử nghiệm)."
     },
-    "mada_sep": ", ",
+    "mada_sep": " và ",
     "e_alt": {
       "group": "Trang Google Groups (khi chưa đăng nhập)",
       "login": "Màn hình đăng nhập Google",
