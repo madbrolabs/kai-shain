@@ -97,6 +97,7 @@ function list(){
 }
 function ideaDan(){
   return `<h1 id="idea" style="margin-top:40px">まだ始まっていないアイディア</h1>
+  <p class="sub">部外秘です。社外の人に話さない・見せないでください。</p>
   ${S.f==="kikaku"?`<form class="hako" data-f="kikaku"><label class="y"><b>名前</b><input type="text" name="dai" maxlength="40" value="${esc(S.ka?.dai)}" required></label><label class="y"><b>どんな物か</b><textarea name="bun" rows="3" maxlength="400" required>${esc(S.ka?.bun)}</textarea></label>
    <div class="era" role="radiogroup" aria-label="だれがやるか"><label><input type="radio" name="d" value="1"${S.ka?.d===""?"":" checked"}>自分でやりたい</label><label><input type="radio" name="d" value=""${S.ka?.d===""?" checked":""}>だれかにやってほしい</label></div>
    <div class="bts" style="margin-top:0"><button class="bt">出す</button><button type="button" class="bt w" data-do="toji">やめる</button></div>${shita()}</form>`
@@ -112,7 +113,7 @@ function ideaPage(id){
   const x=D.idea.find(x=>x.id===id);
   if(!x)return nai();
   const d=(t,b)=>b?`<h2>${t}</h2><p class="b">${esc(b)}</p>`:"";
-  return `<a class="modoru" href="#">← プロジェクトの一覧</a><h1 style="margin-bottom:4px">${esc(x.dai)}</h1>${x.dare?`<p class="sub">${esc(x.dare)}のアイディア</p>`:""}<p class="b">${esc(x.hito)}</p>
+  return `<a class="modoru" href="#">← プロジェクトの一覧</a><h1 style="margin-bottom:4px">${esc(x.dai)}</h1>${x.dare?`<p class="sub">${esc(x.dare)}のアイディア</p>`:""}<p class="sub">部外秘です。社外の人に話さない・見せないでください。</p><p class="b">${esc(x.hito)}</p>
   ${d("今まで",x.imamade)}${d("これから",x.korekara)}${x.dekiru.length?`<h2>はじめの形で出来る事</h2><ul class="n">${x.dekiru.slice(0,S.motto===id?999:5).map(y=>`<li>${esc(y)}</li>`).join("")}</ul>${x.dekiru.length>5&&S.motto!==id?`<div class="bts" style="margin-top:6px"><button class="bt w" data-do="motto">もっと見る（あと ${x.dekiru.length-5}）</button></div>`:""}`:""}
   ${x.te==="machi"?`<p class="oy">「やってみたい」を送りました。加藤さんの返事を待っています。</p>`
    :S.f==="yaru"?`<form class="hako" data-f="yaru" style="margin-top:20px"><label class="y"><b>ひとこと（なくてもよい）</b><textarea name="bun" rows="2" maxlength="200"></textarea></label><div class="bts" style="margin-top:0"><button class="bt">送る</button><button type="button" class="bt w" data-do="toji">やめる</button></div></form>`

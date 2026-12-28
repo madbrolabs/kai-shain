@@ -613,7 +613,7 @@ class Utsushi(Moto):
         moto, utsushi.koushin = utsushi.koushin, lambda i: yonda.append(i) or "ok"
         try:
             for h in (3, 5, 6):
-                utsushi.mainichi(mon.dt.datetime(2026, 12, 28, h, tzinfo=mon.JST))
+                utsushi.mainichi(mon.dt.datetime(2099, 12, 28, h, tzinfo=mon.JST))   # 集める係が本当の今日の分を先に済ませる事があるので、来ない日を使う
         finally:
             utsushi.koushin = moto
         self.assertEqual(yonda, ["issen", "hivot"])
@@ -943,7 +943,7 @@ class Ana(Moto):
         utsushi.tsunagu(mon)
         P.an_kaku("issen", 1, kettei="saiyou")
         for d_, h in ((28, 5), (28, 9), (29, 5)):
-            utsushi.mainichi(mon.dt.datetime(2026, 12, d_, h, tzinfo=mon.JST))
+            utsushi.mainichi(mon.dt.datetime(2099, 12, d_, h, tzinfo=mon.JST))
         self.assertEqual(self.log().count("知らせ→剣ゲーム2：採用された案が、まだ本物に入っていません"), 2)
 
     def test_utsushi_wo_okuru_mae_ni_kiku(self):

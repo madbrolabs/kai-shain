@@ -372,7 +372,7 @@ function yaritaiDan(H){
     ${f.okane_zero||f.okane_kakeru?`<div class="yd">お金</div><dl class="ykk">${f.okane_zero?`<dt>0円の道</dt><dd>${esc(f.okane_zero)}</dd>`:""}${f.okane_kakeru?`<dt>かける時</dt><dd>${esc(f.okane_kakeru)}</dd>`:""}</dl>`:""}
     ${f.dankai?`<div class="yd">今の段階</div><span class="ydan">${esc(f.dankai)}</span>${f.dankai_shousai?` <span class="hk">${esc(f.dankai_shousai)}</span>`:""}`:""}
     <div class="ydare"><p class="y-note">ID で入ると、プロジェクトのページで手を挙げられます</p></div></div>`;
-  return `<section class="yaritai"><h2 class="ym">${esc(Y.midashi||"やりたい人がいたら進めてね")}</h2>${Y.hitokoto?`<p class="ys">${esc(Y.hitokoto)}</p>`:""}<div class="yfuda">${fs.map(fuda).join("")}</div></section>`;
+  return `<section class="yaritai"><h2 class="ym">${esc(Y.midashi||"やりたい人がいたら進めてね")}</h2>${Y.hitokoto?`<p class="ys">${esc(Y.hitokoto)}</p>`:""}<p class="ys">部外秘です。社外の人に話さない・見せないでください。</p><div class="yfuda">${fs.map(fuda).join("")}</div></section>`;
 }
 // 一覧の頭を2つの課に大きく分ける（2026-11-28 社長「営業部とソフトウェア開発課は…デカデカとね、分けてほしい」）
 // 課の名前とやる事一覧は門番の表 busho.json から（表に部署を1行足すと、ここにも課が1つ増える）。合言葉の入口では表が無いので、名前だけの2つ
