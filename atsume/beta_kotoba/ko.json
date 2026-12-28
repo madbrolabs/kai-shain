@@ -64,7 +64,7 @@
       "Google Play에서 <b>앱을 설치</b>합니다."
     ],
     "ios_h": "iPhone",
-    "ios": "Babel과 Enything의 iPhone 버전은 준비 중이며, 시작되면 메일로 알려 드립니다. DOKUDAN은 설치 없이 iPhone 브라우저에서 바로 쓸 수 있습니다.",
+    "ios": "Apple의 TestFlight로 참여합니다. 각 앱 소개에서 iPhone 링크 열기 → ‘TestFlight’ 설치 → ‘수락’ → ‘설치’. Babel은 지금 참여할 수 있습니다. DOKUDAN은 iPhone 브라우저에서 바로 쓸 수 있고, Enything의 iPhone 버전은 곧 열립니다.",
     "notes": [
       "회사나 학교의 Google 계정으로는 열리지 않을 수 있습니다. 개인 Google 계정(Gmail)을 이용해 주세요.",
       "사진 속 앱 화면은 일본어입니다. Google Play에서 해당 국가에서는 사용할 수 없다고 나오면 <a href='mailto:partners@kai-lab.jp'>partners@kai-lab.jp</a>로 메일을 보내 주세요."
@@ -269,7 +269,7 @@
     ],
     [
       "iPhone으로도 참여할 수 있나요?",
-      "DOKUDAN은 설치 없이 iPhone 브라우저에서 바로 쓸 수 있습니다. Babel과 Enything의 iPhone 버전은 준비 중입니다. 이 페이지에 메일 주소를 등록해 두시면 시작될 때 알려 드립니다."
+      "네. Babel은 Apple의 TestFlight로 iPhone에서도 참여할 수 있습니다. 앱 소개의 iPhone 링크를 이용해 주세요. DOKUDAN은 iPhone 브라우저에서 바로 쓸 수 있습니다. Enything의 iPhone 버전은 준비 중이며 곧 이 페이지에서 알려 드립니다."
     ],
     [
       "앱마다 따로 신청해야 하나요?",
@@ -532,10 +532,20 @@
       ],
       "iphone": [
         {
-          "h": "iPhone을 쓰시는 분께",
+          "h": "iPhone은 ‘TestFlight’로 참여합니다",
           "p": [
-            "{mada}의 iPhone 버전은 준비 중입니다. 시작되면 메일로 알려 드립니다.",
-            "DOKUDAN은 지금 바로 iPhone 브라우저에서 즐길 수 있습니다. 설치할 것은 없습니다."
+            "Babel은 iPhone에서도 참여할 수 있습니다. Apple의 ‘TestFlight’ 앱을 사용합니다. DOKUDAN은 iPhone 브라우저에서 바로 쓸 수 있습니다.",
+            "아래 버튼으로 참여하고 싶은 앱의 링크를 iPhone에서 열어 주세요."
+          ],
+          "b": [
+            "ios"
+          ]
+        },
+        {
+          "h": "‘TestFlight’를 설치하고 수락합니다",
+          "p": [
+            "링크 열기 → ‘TestFlight’ 설치 → ‘수락’ → ‘설치’ 순서로 누릅니다.",
+            "{mada}의 iPhone 버전은 준비 중입니다. 시작되면 메일로 알려 드립니다."
           ],
           "b": [
             "dokudan_web",

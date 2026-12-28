@@ -63,7 +63,7 @@
       "<b>Cài ứng dụng</b> từ Google Play."
     ],
     "ios_h": "iPhone",
-    "ios": "Bản iPhone của Babel và Enything đang được chuẩn bị; khi mở, chúng tôi sẽ báo qua email. DOKUDAN dùng được ngay trên trình duyệt của iPhone, không cần cài đặt.",
+    "ios": "Tham gia qua TestFlight của Apple. Trong phần của từng ứng dụng, mở liên kết iPhone → cài “TestFlight” → bấm “Chấp nhận” → “Cài đặt”. Babel đã mở; DOKUDAN dùng được ngay trên trình duyệt của iPhone; bản iPhone của Enything sắp ra mắt.",
     "notes": [
       "Tài khoản Google của công ty hoặc trường học có thể không mở được. Vui lòng dùng tài khoản Google cá nhân (Gmail).",
       "Màn hình ứng dụng trong ảnh là tiếng Nhật. Nếu Google Play báo ứng dụng không có ở quốc gia của bạn, hãy gửi email tới <a href='mailto:partners@kai-lab.jp'>partners@kai-lab.jp</a>."
@@ -268,7 +268,7 @@
     ],
     [
       "Tôi có tham gia bằng iPhone được không?",
-      "DOKUDAN dùng được ngay trên trình duyệt của iPhone, không cần cài đặt. Bản iPhone của Babel và Enything đang được chuẩn bị; hãy để lại email trên trang này, chúng tôi sẽ báo khi mở."
+      "Có. Babel có thể tham gia trên iPhone qua TestFlight của Apple — hãy dùng liên kết iPhone trong phần của ứng dụng này. DOKUDAN dùng được ngay trên trình duyệt của iPhone. Bản iPhone của Enything sắp ra mắt, chúng tôi sẽ thông báo trên trang này."
     ],
     [
       "Có phải đăng ký riêng cho từng ứng dụng không?",
@@ -531,10 +531,20 @@
       ],
       "iphone": [
         {
-          "h": "Nếu bạn dùng iPhone",
+          "h": "Trên iPhone, tham gia bằng “TestFlight”",
           "p": [
-            "Bản iPhone của Babel, Enything và DOKUDAN đang được chuẩn bị. Chúng tôi sẽ báo qua email khi mở.",
-            "Bạn có thể chơi DOKUDAN ngay bây giờ trên trình duyệt của iPhone, không cần cài gì."
+            "Babel cũng tham gia được trên iPhone. Bạn sẽ dùng ứng dụng “TestFlight” của Apple. DOKUDAN dùng được ngay trên trình duyệt của iPhone.",
+            "Hãy dùng các nút bên dưới để mở liên kết của ứng dụng muốn tham gia trên iPhone."
+          ],
+          "b": [
+            "ios"
+          ]
+        },
+        {
+          "h": "Cài “TestFlight” và chấp nhận",
+          "p": [
+            "Mở liên kết → cài “TestFlight” → bấm “Chấp nhận” → “Cài đặt”.",
+            "Bản iPhone của {mada} đang được chuẩn bị. Chúng tôi sẽ báo qua email khi mở."
           ],
           "b": [
             "dokudan_web",

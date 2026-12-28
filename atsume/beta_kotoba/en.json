@@ -63,7 +63,7 @@
       "<b>Install the app</b> from Google Play."
     ],
     "ios_h": "iPhone",
-    "ios": "iPhone versions of Babel and Enything are coming soon — we'll email you when they open. DOKUDAN works in your iPhone's browser, with nothing to install.",
+    "ios": "We use Apple's TestFlight. In each app's section, open the iPhone link → install “TestFlight” → tap “Accept” → “Install.” Babel is open now. DOKUDAN works in your iPhone's browser, and Enything's iPhone version is coming soon.",
     "notes": [
       "Work or school Google accounts may not work. Please use a personal Google account (Gmail).",
       "The app screens in the photos are in Japanese. If Google Play says an app isn't available in your country, email us at <a href='mailto:partners@kai-lab.jp'>partners@kai-lab.jp</a>."
@@ -294,7 +294,7 @@
     ],
     [
       "Can I join on iPhone?",
-      "You can play DOKUDAN right now in your iPhone's browser, with nothing to install. The iPhone versions of Babel and Enything are coming soon; leave your email address on this page and we'll let you know when they open."
+      "Yes. Babel can be joined on iPhone with Apple's TestFlight — use the iPhone link in its section. DOKUDAN works in your iPhone's browser, with nothing to install. Enything's iPhone version is coming soon; we'll announce it on this page."
     ],
     [
       "Do I need to sign up separately for each app?",
@@ -559,10 +559,20 @@
       ],
       "iphone": [
         {
-          "h": "If you use an iPhone",
+          "h": "On iPhone, join with “TestFlight”",
           "p": [
-            "The iPhone apps for Babel, Enything and DOKUDAN are coming soon. We'll email you when they open.",
-            "You can play DOKUDAN right now in your iPhone's browser. There's nothing to install."
+            "Babel can be joined on iPhone. You'll use Apple's “TestFlight” app. DOKUDAN works right in your iPhone's browser.",
+            "Open the link for the app you want on your iPhone with the buttons below."
+          ],
+          "b": [
+            "ios"
+          ]
+        },
+        {
+          "h": "Install “TestFlight” and accept",
+          "p": [
+            "Open the link → install “TestFlight” → tap “Accept” → tap “Install.”",
+            "The iPhone versions of Enything and DOKUDAN are coming soon. We'll email you when they open."
           ],
           "b": [
             "dokudan_web",

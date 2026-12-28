@@ -63,7 +63,7 @@
       "从 Google Play <b>安装应用</b>。"
     ],
     "ios_h": "iPhone",
-    "ios": "Babel 和 Enything 的 iPhone 版正在准备中，开放后会发邮件通知您。DOKUDAN 可在 iPhone 浏览器中直接使用，无需安装。",
+    "ios": "通过 Apple 的 TestFlight 参加。在各应用的介绍里打开 iPhone 链接 → 安装“TestFlight” → 点“接受” → “安装”。Babel 现已开放；DOKUDAN 可在 iPhone 浏览器中直接使用；Enything 的 iPhone 版即将推出。",
     "notes": [
       "公司或学校的 Google 账号可能无法打开。请使用个人 Google 账号（Gmail）。",
       "照片中的应用界面为日语。如果 Google Play 提示您所在的国家或地区无法使用，请发邮件至 <a href='mailto:partners@kai-lab.jp'>partners@kai-lab.jp</a>。"
@@ -268,7 +268,7 @@
     ],
     [
       "iPhone 也能参加吗？",
-      "DOKUDAN 现在就可以在 iPhone 浏览器中直接使用，无需安装。Babel 和 Enything 的 iPhone 版正在准备中；在本页登记邮箱，开放后我们会通知您。"
+      "可以。Babel 可以通过 Apple 的 TestFlight 在 iPhone 上参加，请使用该应用介绍里的 iPhone 链接。DOKUDAN 可在 iPhone 浏览器中直接使用。Enything 的 iPhone 版即将推出，届时会在本页面通知。"
     ],
     [
       "每个应用都要分别报名吗？",
@@ -531,10 +531,20 @@
       ],
       "iphone": [
         {
-          "h": "使用 iPhone 的朋友",
+          "h": "iPhone 通过“TestFlight”参加",
           "p": [
-            "{mada}的 iPhone 版正在准备中，开始后会用邮件通知您。",
-            "DOKUDAN 现在就可以在 iPhone 浏览器中玩，无需安装。"
+            "Babel 也可以在 iPhone 上参加。需要使用 Apple 的“TestFlight”应用。DOKUDAN 可在 iPhone 浏览器中直接使用。",
+            "请用下方按钮，在 iPhone 上打开想参加的应用的链接。"
+          ],
+          "b": [
+            "ios"
+          ]
+        },
+        {
+          "h": "安装“TestFlight”并接受",
+          "p": [
+            "打开链接 → 安装“TestFlight” → 点“接受” → 点“安装”。",
+            "{mada}的 iPhone 版正在准备中，开始后会用邮件通知您。"
           ],
           "b": [
             "dokudan_web",

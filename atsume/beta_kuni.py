@@ -34,7 +34,7 @@ APPS = {
         "group": "https://groups.google.com/g/babel-testers",
         "play": "https://play.google.com/apps/testing/jp.madbro.ribaberu", "play_open": True,
         "store": "https://play.google.com/store/apps/details?id=jp.madbro.ribaberu",   # ③ 入れる（2026-12-01 開け直し）
-        "ios": "https://testflight.apple.com/join/3MZ5USfk", "ios_open": False,   # 2026-12-28 参加リンクが 404（組みが期限切れ・一般への配信は保留）。前の文は C:/cl/kai_shain_kyoudou/_bak/babel_iphone_yasumi_1228
+        "ios": "https://testflight.apple.com/join/3MZ5USfk", "ios_open": True,   # 1.0.11 で開け直し（期限は組みから90日。切れる前に新しい組みを上げる）
         "thumb": "img/p/tsuuyaku_1.jpg",
         "photos": ["img/beta/babel_i1.jpg", "img/beta/babel_i2.jpg", "img/beta/babel_i3.jpg"], "gamen": "gamen",
     },
