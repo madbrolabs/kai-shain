@@ -34,9 +34,9 @@ APPS = {
         "group": "https://groups.google.com/g/babel-testers",
         "play": "https://play.google.com/apps/testing/jp.madbro.ribaberu", "play_open": True,
         "store": "https://play.google.com/store/apps/details?id=jp.madbro.ribaberu",   # ③ 入れる（2026-12-01 開け直し）
-        "ios": "https://testflight.apple.com/join/3MZ5USfk", "ios_open": True,   # 2026-12-01 開け直し
+        "ios": "https://testflight.apple.com/join/3MZ5USfk", "ios_open": False,   # 2026-12-28 参加リンクが 404（組みが期限切れ・一般への配信は保留）。前の文は C:/cl/kai_shain_kyoudou/_bak/babel_iphone_yasumi_1228
         "thumb": "img/p/tsuuyaku_1.jpg",
-        "photos": ["img/beta/babel_g1.jpg", "img/beta/babel_g2.jpg", "img/beta/babel_g3.jpg"], "gamen": "gamen",
+        "photos": ["img/beta/babel_i1.jpg", "img/beta/babel_i2.jpg", "img/beta/babel_i3.jpg"], "gamen": "gamen",
     },
     "enishi": {
         "group": "https://groups.google.com/g/enishi-testers",
@@ -401,7 +401,7 @@ def hajimete_page(l, T, style):
     beta = "../"
     names = T["touroku"]["p_mada_app"]
     hiraki = [k for k in JUN_APP if APPS[k]["play_open"]]
-    mada_ios = [names[k] for k in JUN_APP if not APPS[k]["ios_open"] and k not in ("babel", "kotodama")]
+    mada_ios = [names[k] for k in JUN_APP if not APPS[k]["ios_open"] and k != "kotodama"]
 
     def btns(keys):
         out = []
@@ -413,6 +413,8 @@ def hajimete_page(l, T, style):
                 out += [f'<a class="btn s" href="{root}{APPS[k]["apk"]}">{E(T[f"{k}_apk"]["btn"])}</a>' for k in hiraki if APPS[k].get("apk") and T.get(f"{k}_apk")]
             elif b == "ios":   # iPhone（TestFlight）の開いている物
                 out += [f'<a class="btn" href="{APPS[k]["ios"]}" target="_blank" rel="noopener">{E(H["b_ios"].replace("{app}", names[k]))}</a>' for k in JUN_APP if APPS[k]["ios_open"]]
+            elif b == "dokudan_web":   # iPhone はブラウザ版だけ
+                out.append(f'<a class="btn" href="https://dokudan.kailab.co.jp/?k=site" target="_blank" rel="noopener">{E(H["b_dokudan_web"])}</a>')
             elif b == "beta":
                 out.append(f'<a class="btn s" href="{beta}">{E(H["b_beta"])}</a>')
             elif b == "touroku":

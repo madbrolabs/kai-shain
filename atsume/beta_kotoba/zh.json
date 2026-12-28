@@ -63,7 +63,7 @@
       "从 Google Play <b>安装应用</b>。"
     ],
     "ios_h": "iPhone",
-    "ios": "通过 Apple 的 TestFlight 参加。在各应用的介绍里打开 iPhone 链接 → 安装“TestFlight” → 点“接受” → “安装”。Babel 现已开放；DOKUDAN 可在 iPhone 浏览器中直接使用；Enything 的 iPhone 版即将推出。",
+    "ios": "Babel 和 Enything 的 iPhone 版正在准备中，开放后会发邮件通知您。DOKUDAN 可在 iPhone 浏览器中直接使用，无需安装。",
     "notes": [
       "公司或学校的 Google 账号可能无法打开。请使用个人 Google 账号（Gmail）。",
       "照片中的应用界面为日语。如果 Google Play 提示您所在的国家或地区无法使用，请发邮件至 <a href='mailto:partners@kai-lab.jp'>partners@kai-lab.jp</a>。"
@@ -111,13 +111,12 @@
       "name": "Babel（巴别）",
       "short": "Babel",
       "card": "同声传译应用：您说的话，对方立刻用自己的语言看到。",
-      "tag_ios": "iPhone 应用即将推出 · 可用网页版",
       "hitokoto": "您说的话，对方立刻用自己的语言看到。<br>我们的口号：“让世界合而为一”。",
       "photos": [
         [
-          "Babel 界面：日语和英语的句子以相同编号并排显示",
+          "应用界面：日语和英语的句子，意思相同的词语颜色相同",
           "一开口，译文马上出现",
-          "上下编号相同的句子相互对应"
+          "意思相同的词语用相同颜色标出"
         ],
         [
           "Babel 客人界面：客人的语言显示在上方",
@@ -125,19 +124,19 @@
           "面对面，各自读自己的语言"
         ],
         [
-          "Babel 出示二维码的界面（二维码已模糊处理）",
-          "出示二维码即可连接",
+          "与客人连接的界面：二维码和 6 位数字输入框（二维码已模糊处理）",
+          "用二维码和数字连接",
           "客人无需安装应用（照片中的二维码已模糊处理）"
         ]
       ],
       "handy": [
         [
           "来店或来访的客人是外国人时",
-          "说话后译文马上出现，上下以相同编号并排，即使听不懂也能看出“哪句对哪句”。不慌不忙，照常洽谈。"
+          "说话后译文马上出现，意思相同的词语用相同颜色标出，即使听不懂也能看出“哪个对哪个”。不慌不忙，照常洽谈。"
         ],
         [
           "对方没有安装应用时",
-          "只要出示二维码就能连接。对方用手机相机扫一下，就能用自己的语言阅读。"
+          "请对方用手机相机扫描二维码。对方的屏幕上会出现 6 位数字，在您这边输入后就能连接。对方可以用自己的语言阅读。"
         ],
         [
           "面对面交谈时",
@@ -151,7 +150,13 @@
           "正式发布后，将为您提供高级翻译的“免费试用期”（时长确定后另行通知）。"
         ]
       },
-      "join_note": "也有不经过 Google Play 安装的官方版：<a href='{R}babel/'>下载官方版（Android）</a>／iPhone 和电脑请使用网页版：<a href='{R}tsuuyaku.html'>了解详情</a>（日语）"
+      "join_note": "也有不经过 Google Play 安装的官方版：<a href='{R}babel/'>下载官方版（Android）</a>（日语）",
+      "yurai": [
+        [
+          "应用名称",
+          "安装后的名称是“和製双方向翻訳道具壱式”（英文：Two-way Translation Tool）。Babel 是以前的名称。"
+        ]
+      ]
     },
     "enishi": {
       "small": "ENYTHING",
@@ -196,7 +201,10 @@
       "small": "KOTODAMA",
       "name": "Kotodama（录音君）",
       "short": "Kotodama",
-      "yasumi": {"tag": "新版本准备中", "p": "目前暂停报名。我们正在以“超议事录”的名称准备新版本。"},
+      "yasumi": {
+        "tag": "新版本准备中",
+        "p": "目前暂停报名。我们正在以“超议事录”的名称准备新版本。"
+      },
       "join_note": "Kotodama 使用 Enything 的测试者群组。已加入 Enything、Babel 或 DOKUDAN 群组的人，可跳过 ①，直接进行 ②。",
       "card": "录下会议和现场的声音，是我们会议纪要系统的录音应用。",
       "hitokoto": "录下会议和现场声音的录音应用。<br>用手机录下来，谈话就会变成文字保存。",
@@ -260,7 +268,7 @@
     ],
     [
       "iPhone 也能参加吗？",
-      "可以。Babel 可以通过 Apple 的 TestFlight 在 iPhone 上参加，请使用该应用介绍里的 iPhone 链接。DOKUDAN 可在 iPhone 浏览器中直接使用。Enything 的 iPhone 版即将推出，届时会在本页面通知。Babel 在 iPhone 上也可以使用网页版（<a href='{R}tsuuyaku.html'>详情，日语</a>）。"
+      "DOKUDAN 现在就可以在 iPhone 浏览器中直接使用，无需安装。Babel 和 Enything 的 iPhone 版正在准备中；在本页登记邮箱，开放后我们会通知您。"
     ],
     [
       "每个应用都要分别报名吗？",
@@ -308,7 +316,9 @@
     "note": "仅用于内测通知，可随时退订。",
     "app_h": "通过邮件接收 {app} 的通知",
     "app_p_soon": "开始报名后，会发邮件通知您。",
-    "app_p_yasumi": {"kotodama": "新版本开始报名后，会发邮件通知您。"},
+    "app_p_yasumi": {
+      "kotodama": "新版本开始报名后，会发邮件通知您。"
+    },
     "app_p_ios": "iPhone 版（TestFlight）开始报名后，会发邮件通知您。",
     "app_p_open": "有新版本等消息时，会发邮件通知您。",
     "app": {
@@ -521,31 +531,20 @@
       ],
       "iphone": [
         {
-          "h": "iPhone 通过“TestFlight”参加",
+          "h": "使用 iPhone 的朋友",
           "p": [
-            "Babel 也可以在 iPhone 上参加。需要使用 Apple 的“TestFlight”应用。DOKUDAN 可在 iPhone 浏览器中直接使用。",
-            "请用下方按钮，在 iPhone 上打开想参加的应用的链接。"
+            "{mada}的 iPhone 版正在准备中，开始后会用邮件通知您。",
+            "DOKUDAN 现在就可以在 iPhone 浏览器中玩，无需安装。"
           ],
           "b": [
-            "ios"
-          ]
-        },
-        {
-          "h": "安装“TestFlight”并接受",
-          "p": [
-            "打开链接 → 安装“TestFlight” → 点“接受” → 点“安装”。",
-            "{mada}的 iPhone 版正在准备中，开始后会用邮件通知您。"
-          ],
-          "b": [
+            "dokudan_web",
             "touroku"
           ]
         },
         {
-          "h": "完成了，谢谢您",
+          "h": "请告诉我们您的感想",
           "p": [
-            "请保持安装 14 天，时不时用一用。14 天从您参加的那天开始计算。",
-            "协助数据制作即可获得积分。积分的计算方式也还在一起测试中。",
-            "意见请发至 partners@kai-lab.jp。"
+            "发现的问题或不好用的地方，请发至 partners@kai-lab.jp。谢谢您！"
           ],
           "b": [
             "beta",
@@ -565,7 +564,8 @@
       "login": "Google 登录画面",
       "matome": "测试页面的“一起参加”方框"
     },
-    "b_ios": "{app}：用 iPhone 打开"
+    "b_ios": "{app}：用 iPhone 打开",
+    "b_dokudan_web": "用浏览器打开 DOKUDAN"
   },
   "kotodama_apk": {
     "lead": "无法使用 Google Play 的用户，也可以直接安装。",

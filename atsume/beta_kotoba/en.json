@@ -63,7 +63,7 @@
       "<b>Install the app</b> from Google Play."
     ],
     "ios_h": "iPhone",
-    "ios": "We use Apple's TestFlight. In each app's section, open the iPhone link → install “TestFlight” → tap “Accept” → “Install.” Babel is open now. DOKUDAN works in your iPhone's browser, and Enything's iPhone version is coming soon.",
+    "ios": "iPhone versions of Babel and Enything are coming soon — we'll email you when they open. DOKUDAN works in your iPhone's browser, with nothing to install.",
     "notes": [
       "Work or school Google accounts may not work. Please use a personal Google account (Gmail).",
       "The app screens in the photos are in Japanese. If Google Play says an app isn't available in your country, email us at <a href='mailto:partners@kai-lab.jp'>partners@kai-lab.jp</a>."
@@ -111,19 +111,22 @@
       "name": "Babel",
       "yurai": [
         [
+          "APP NAME",
+          "On your phone, look for “Two-way Translation Tool” (icon label: “Translator”). Babel is the name we used before."
+        ],
+        [
           "NAME STORY",
           "In the old story, the Tower of Babel scattered the world’s languages. Babel puts them back together."
         ]
       ],
       "short": "Babel",
       "card": "An interpreter app: speak, and the other person reads it in their language — instantly.",
-      "tag_ios": "iPhone app coming soon · browser version available",
       "hitokoto": "Speak, and the other person reads it in their own language — instantly.<br>Our motto: “Bring the world together.”",
       "photos": [
         [
-          "Babel screen: Japanese and English lines shown side by side with matching numbers",
+          "App screen: Japanese and English lines, with matching words in the same color",
           "Speak, and the translation appears",
-          "Lines with the same number match up"
+          "Words with the same meaning share the same color"
         ],
         [
           "Babel guest screen: the guest's language is on top",
@@ -131,19 +134,19 @@
           "Face to face, each person reads their own"
         ],
         [
-          "Babel screen showing a QR code (blurred in this photo)",
-          "Connect with just a QR code",
+          "App screen for connecting with a guest: a QR code and a box for the 6-digit number (QR blurred)",
+          "Connect with a QR code and a number",
           "Guests don't need to install anything (the QR code is blurred here)"
         ]
       ],
       "handy": [
         [
           "A customer or visitor speaks another language",
-          "The translation appears right away, and both versions are lined up with matching numbers, so you can tell what goes with what. Keep the conversation going without panic."
+          "The translation appears right away, and words with the same meaning are marked in the same color, so you can tell what goes with what. Keep the conversation going without panic."
         ],
         [
           "The other person doesn't have the app",
-          "Just show a QR code. They scan it with their phone camera and read everything in their own language."
+          "Have them scan your QR code with their phone camera. A 6-digit number appears on their screen; enter it on yours and you're connected. They read everything in their own language."
         ],
         [
           "Talking face to face",
@@ -157,7 +160,7 @@
           "After launch, you'll get a free trial period of our premium translation (we'll announce the length once it's decided)."
         ]
       },
-      "join_note": "There's also an official Android version you can install without Google Play: <a href='{R}en/babel/'>Download (Android)</a> · On iPhone or a computer, use the browser version: <a href='{R}en/tsuuyaku.html'>Learn more</a>"
+      "join_note": "There's also an official Android version you can install without Google Play: <a href='{R}en/babel/'>Download (Android)</a>"
     },
     "enishi": {
       "small": "ENYTHING",
@@ -218,7 +221,10 @@
         ]
       ],
       "short": "Kotodama",
-      "yasumi": {"tag": "New version in preparation", "p": "Sign-ups are paused for now. We are preparing a new version under the name “Chogijiroku.”"},
+      "yasumi": {
+        "tag": "New version in preparation",
+        "p": "Sign-ups are paused for now. We are preparing a new version under the name “Chogijiroku.”"
+      },
       "join_note": "Kotodama uses the Enything tester group. If you have already joined the Enything, Babel or DOKUDAN group, skip step 1 and go to step 2.",
       "card": "A recording app for meetings and on-site talks, part of our meeting-notes system.",
       "hitokoto": "A recording app for meetings and on-site talks.<br>Just record on your phone, and the conversation is saved as text.",
@@ -288,7 +294,7 @@
     ],
     [
       "Can I join on iPhone?",
-      "Yes. Babel can be joined on iPhone with Apple's TestFlight — use the iPhone link in its section. DOKUDAN works in your iPhone's browser, with nothing to install. Enything's iPhone version is coming soon; we'll announce it on this page. Babel can also be used on iPhone as a browser version (<a href='{R}tsuuyaku.html'>details, in Japanese</a>)."
+      "You can play DOKUDAN right now in your iPhone's browser, with nothing to install. The iPhone versions of Babel and Enything are coming soon; leave your email address on this page and we'll let you know when they open."
     ],
     [
       "Do I need to sign up separately for each app?",
@@ -337,7 +343,9 @@
     "note": "Used only for beta news. You can stop it at any time.",
     "app_h": "Get {app} news by email",
     "app_p_soon": "We'll email you when sign-ups open.",
-    "app_p_yasumi": {"kotodama": "We’ll email you when sign-ups for the new version open."},
+    "app_p_yasumi": {
+      "kotodama": "We’ll email you when sign-ups for the new version open."
+    },
     "app_p_ios": "We'll email you when the iPhone version (TestFlight) opens.",
     "app_p_open": "We'll email you about new versions and other news.",
     "app": {
@@ -551,31 +559,20 @@
       ],
       "iphone": [
         {
-          "h": "On iPhone, join with “TestFlight”",
+          "h": "If you use an iPhone",
           "p": [
-            "Babel can be joined on iPhone. You'll use Apple's “TestFlight” app. DOKUDAN works right in your iPhone's browser.",
-            "Open the link for the app you want on your iPhone with the buttons below."
+            "The iPhone apps for Babel, Enything and DOKUDAN are coming soon. We'll email you when they open.",
+            "You can play DOKUDAN right now in your iPhone's browser. There's nothing to install."
           ],
           "b": [
-            "ios"
-          ]
-        },
-        {
-          "h": "Install “TestFlight” and accept",
-          "p": [
-            "Open the link → install “TestFlight” → tap “Accept” → tap “Install.”",
-            "The iPhone version of {mada} is coming soon. We'll email you when it opens."
-          ],
-          "b": [
+            "dokudan_web",
             "touroku"
           ]
         },
         {
-          "h": "All done — thank you",
+          "h": "Tell us what you think",
           "p": [
-            "Please keep the app installed for 14 days and use it now and then. The 14 days count from the day you joined.",
-            "Help us build data and you'll earn points. We're still testing how points are given, too.",
-            "Send feedback to partners@kai-lab.jp."
+            "Please send anything you notice, or anything that was hard to use, to partners@kai-lab.jp. Thank you!"
           ],
           "b": [
             "beta",
@@ -595,7 +592,8 @@
       "login": "Google sign-in screen",
       "matome": "The “Join them all” box on the beta page"
     },
-    "b_ios": "{app}: open on iPhone"
+    "b_ios": "{app}: open on iPhone",
+    "b_dokudan_web": "Open DOKUDAN in your browser"
   },
   "kotodama_apk": {
     "lead": "Can't use Google Play? You can also install it directly.",
