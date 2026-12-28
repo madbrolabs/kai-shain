@@ -28,7 +28,9 @@ sys.path[:0] = [str(KOKO), str(KOKO.parent / "atsume")]
 import mon  # noqa: E402
 import kai  # noqa: E402
 import kenpin  # noqa: E402
+import hyoushi  # noqa: E402
 import project as P  # noqa: E402
+import rireki  # noqa: E402
 import utsushi  # noqa: E402
 
 mon.pj_tsunagu()
@@ -50,6 +52,7 @@ class GitHub:
         self.pr, self.invi, self.naka, self.yatta, self.meibo, self.an, self.dame = {}, {}, {}, [], {}, {}, ""
         self.ugoki, self.kireru = {}, ""  # 本流の動き・伝わったのに返事が時間切れになる書き込み
         self.hito = {"toriyanen", "kame-ai", "warui-hito"}
+        self.eda = {}  # 公開先と本物の倉庫の、今の版
 
     def tsukuru(self, repo, n, sha, dare="toriyanen", dai="", body="", fs=(("a", 1, 0),), state="OPEN"):
         x = {"number": n, "title": dai or f"直し{n}", "body": body or "変えた所：\n- 秒数を3倍の大きさにした\n- ボタンを下に動かした", "author": {"login": dare}, "state": state,
@@ -111,6 +114,8 @@ class GitHub:
             na = next(x[5:] for x in a if str(x).startswith("name="))
             self.souko[na] = {"private": True, "files": {"README.md": "aut0"}, "act": True}
             return yoi("{}")
+        if "/git/ref/heads/" in u and repo in self.eda:
+            return yoi(self.eda[repo])
         s = self.souko.get(repo)
         if not s:
             return ng()
@@ -207,6 +212,7 @@ class Moto(unittest.TestCase):
         P.IMA_BAN.clear()
         self.g = mon.gh = GitHub()
         mon.atsumeru()
+        (N / "mon.log").write_text("", encoding="utf-8")  # 本当の今日の朝の分は、ここまでで済ませる
 
     def log(self):
         return (N / "mon.log").read_text(encoding="utf-8")
@@ -401,8 +407,11 @@ class Nagare(Moto):
         self.assertIn("部屋→岩田さん：岩田さん、一閃の「結果の秒数を、大きくしました」が採用になりました", self.log())
         self.assertIn("本物へ入れてください", self.log())
         self.assertTrue(utsushi.mada("issen"))
-        with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(kenpin.main(["ireta", "kai-issen", "1"]), 0)
+        with contextlib.redirect_stdout(io.StringIO()) as o:
+            self.assertEqual(kenpin.main(["ireta", "kai-issen", "1"]), 1, "人の書いた題が、見ずに歴へ載った")
+            self.assertIn("1行を付けて", o.getvalue())
+            self.assertFalse(self.an("iwata", 1)["ireta"])
+            self.assertEqual(kenpin.main(["ireta", "kai-issen", "1", "結果の秒数を大きくしました"]), 0)
         self.assertTrue(self.an("iwata", 1)["ireta"])
         self.assertFalse(utsushi.mada("issen"))
         with self.assertRaises(PermissionError):
@@ -538,6 +547,15 @@ class Kikaku(Moto):
         x["mergedBy"] = {"login": "toriyanen"}
         mon.atsumeru()
         self.assertNotIn("採用を通らずに", self.log())
+        # 新しい企画は、その倉庫が本物。人の題は見ずに載せず、主任へ1行を頼む。名前つきで載せられる
+        self.assertEqual(P.rireki_zenbu("i3")["reki"], [])
+        mon.atsumeru()
+        self.assertEqual(self.log().count('noseru i3 "<1行>" --an 1'), 1)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(rireki.main(["noseru", "i3", "はじめの画面を作りました", "--an", "1"]), 0)
+            self.assertEqual(rireki.main(["noseru", "i3", "もう一度載せました", "--an", "1"]), 1)
+        self.assertEqual([(y["b"], y["an"]) for y in P.rireki_zenbu("i3")["reki"]], [("はじめの画面を作りました", [{"n": 1, "d": "岩田さん"}])])
+        self.assertNotIn("本物に入りました", self.log())  # 採用の時に、もう入っている
 
     def test_miokuri(self):
         P.yaru(self.a("iwata"), "i2", "")
@@ -599,8 +617,9 @@ class Utsushi(Moto):
         utsushi.tsunagu(mon)
         p = {"moto": {"yoshi": ["ok.txt:mail"]}}
         naka = {"a.js": b"const k='sk-abcdefghijklmnopqrstuvwx'", "b.js": b"// C:\\Users\\taro\\x", "c.md": "これは特許の話".encode(), "d.txt": b"a@b.example.com", "ok.txt": b"a@b.example.com",
-                "e.html": b"http://pc.tail123.ts.net/", "f.txt": b"090-1234-5678", "g.txt": b"0.21 1.5.1 2026-12-28 x@users.noreply.github.com", "h.bin": b"\0\0sk-abcdefghijklmnopqrstuvwx"}
-        self.assertEqual({x.split(":")[0] for x in utsushi.shiraberu(p, naka)}, {"a.js", "b.js", "c.md", "d.txt", "e.html", "f.txt"})
+                "e.html": b"http://pc.tail123.ts.net/", "f.txt": b"090-1234-5678", "g.txt": b"0.21 1.5.1 2026-12-28 x@users.noreply.github.com", "h.bin": b"\0\0sk-abcdefghijklmnopqrstuvwx",
+                "i.js": b"x='" + b"Ab9/" * 200 + b"AIza" + b"c" * 40 + b"/+0a" * 200 + b"'", "j.js": b"x='" + b"Ab9/" * 200 + b"';k='AIza" + b"c" * 35 + b"'"}
+        self.assertEqual({x.split(":")[0] for x in utsushi.shiraberu(p, naka)}, {"a.js", "b.js", "c.md", "d.txt", "e.html", "f.txt", "j.js"})
 
     def test_nokotte_ireba_tomaru(self):
         utsushi.tsunagu(mon)
@@ -608,15 +627,20 @@ class Utsushi(Moto):
         self.assertIn("そのままにしました", utsushi.koushin("issen"))
 
     def test_ichinichi_ikkai(self):
+        """朝の分は、写さない。済んでいない採用と、公開先を聞けない事を、1日1回だけ知らせる"""
         utsushi.tsunagu(mon)
-        yonda = []
-        moto, utsushi.koushin = utsushi.koushin, lambda i: yonda.append(i) or "ok"
+        h = P._y("hyou.json", {})
+        h["project"][1]["koukai"] = {"repo": "nai-souko", "eda": "main"}
+        h["project"][2]["koukai"] = {"ban": A}
+        P._k("hyou.json", h)
+        P.an_kaku("issen", 1, kettei="saiyou")
+        moto, utsushi.koushin = utsushi.koushin, lambda i: self.fail("朝の分が、公開した版かを見ずに写した")
         try:
-            for h in (3, 5, 6):
-                utsushi.mainichi(mon.dt.datetime(2099, 12, 28, h, tzinfo=mon.JST))   # 集める係が本当の今日の分を先に済ませる事があるので、来ない日を使う
+            for j in (3, 5, 6):
+                utsushi.mainichi(mon.dt.datetime(2099, 12, 28, j, tzinfo=mon.JST))   # 集める係が本当の今日の分を先に済ませる事があるので、来ない日を使う
         finally:
             utsushi.koushin = moto
-        self.assertEqual(yonda, ["issen", "hivot"])
+        self.assertEqual((self.log().count("知らせ→剣ゲーム2：採用された案が、まだ本物に"), self.log().count("写しを新しく出来ませんでした：一閃"), self.log().count("写しを新しく出来ませんでした：HIVOT")), (1, 1, 0))
 
     def test_jissai_ni_utsusu(self):
         """本物の git で：入れる物だけ・置きかえ・消えた物は消える・数が違えば止まる"""
@@ -641,6 +665,7 @@ class Utsushi(Moto):
         git("commit", "-qm", "0", cwd=w)
         git("push", "-q", "origin", "HEAD:main", cwd=w)
         h = P._y("hyou.json", {})
+        h["project"][1]["koukai"] = {"repo": "moto", "eda": "main"}
         m = h["project"][1]["moto"] = {"repo": "moto", "eda": "main", "ireru": ["src", "index.html"], "kae": [{"file": "src/a.js", "kara": "http://uchi/", "made": "https://soto/", "kazu": 1}]}
         P._k("hyou.json", h)
         (w / "warui.txt").write_text("x")  # 参加者が Main という枝を送った
@@ -658,12 +683,372 @@ class Utsushi(Moto):
             self.assertEqual(subprocess.run(["git", "--git-dir", str(t / "saki.git"), "show", "main:index.html"], capture_output=True).stdout, b"<p>\r\n")
             self.assertIn(b"https://soto/", (w / "src/a.js").read_bytes())
             self.assertIn("0 枚変わった", utsushi.koushin("issen"))
+            P.an_kaku("issen", 5, kettei="saiyou", ireta="2099-01-01T00:00+09:00")  # 世に出す前に「本物に入った」を押した
+            self.assertIn("まだ世に出ていない", utsushi.koushin("issen"))
+            P.an_kaku("issen", 5, kettei="saiyou", ireta="2026-01-01T00:00+09:00")
+            self.assertIn("0 枚変わった", utsushi.koushin("issen"))
             m["kae"][0]["kazu"] = 2
             P._k("hyou.json", h)
             with self.assertRaisesRegex(RuntimeError, "数が違います"):
                 utsushi.koushin("issen")
         finally:
             mon.mirror, P.main_ban = moto, ban
+
+    def test_dashita_ban_dake(self):
+        """別の倉庫へ組み立てて出しているソフト：世に出した版と同じ中身の、いちばん古い版だけを写す"""
+        utsushi.tsunagu(mon)
+        t = N / "git2"
+        t.mkdir()
+
+        def git(*a, cwd=None):
+            return subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a], cwd=cwd, check=True, capture_output=True).stdout.decode().strip()
+
+        def ireru(r, **f):
+            for n, b in f.items():
+                q = t / r / {"html": "index.html", "e": "e/a.txt", "src": "src/a.js", "shiken": "shiken/a.js"}[n]
+                q.parent.mkdir(exist_ok=True)
+                q.write_bytes(b.encode())
+            git("add", ".", cwd=t / r)
+            git("commit", "-qm", "x", cwd=t / r)
+            return git("rev-parse", "HEAD", cwd=t / r)
+        for r in ("moto", "web"):
+            git("init", "-q", "-b", "main", str(t / r))
+        self.addCleanup(setattr, mon, "mirror", mon.mirror)
+        mon.mirror = lambda s: t / (s["repo"] + ".git")
+        for r in ("moto", "web"):
+            git("clone", "-q", "--bare", str(t / r), str(t / (r + ".git")))
+        p = {"moto": {"repo": "moto", "eda": "main"}, "koukai": {"repo": "web", "eda": "main", "onaji": ["index.html", "e"], "chigau": 1}}
+        dashita = lambda **k: utsushi.dashita({**p, **k}, utsushi.kagami("moto"))
+        html = lambda dai, sho: f"<title>{dai}</title>\n" + "".join(f"<p>{x}\n" for x in sho)
+        v1 = ireru("moto", html=html("a", "12"), e="1", src="1")
+        ireru("web", html=html("公開 a", "12"), e="1")
+        self.assertEqual(dashita(), v1)
+        ireru("moto", html=html("a", "123"), src="まだ出していない章")
+        self.assertEqual(dashita(), v1, "まだ公開していない版を選んだ")
+        ireru("web", html=html("公開 a", "124"))  # 本流に無い物を、先に公開した
+        with self.assertRaises(utsushi.Nai):
+            dashita()
+        v3 = ireru("moto", html=html("a", "124"))
+        ireru("moto", shiken="出した後の試し")
+        ireru("moto", src="出した後の直し")
+        self.assertEqual(dashita(), v3, "同じ版の、いちばん古い物でない")
+        ireru("web", e="2")  # 絵だけ替えた
+        with self.assertRaises(utsushi.Nai):
+            dashita()
+        v4 = ireru("moto", e="2")
+        self.assertEqual(dashita(), v4)
+        ireru("moto", html=html("a", "1245"))
+        self.assertEqual(dashita(), v4)
+        self.assertEqual(dashita(koukai={"ban": v1}), v1)
+        self.assertEqual(dashita(koukai={"repo": "moto", "eda": "main"}), git("rev-parse", "main", cwd=t / "moto"))
+        with self.assertRaisesRegex(RuntimeError, "決まっていません"):
+            dashita(koukai=None)
+        git("remote", "set-url", "origin", str(t / "nai"), cwd=t / "web.git")  # 公開先を取り寄せられない時は、手元の古い版で済ませずに止まる
+        with self.assertRaisesRegex(RuntimeError, "git fetch"):
+            dashita()
+
+
+class Reki(Moto):
+    """更新の歴・公開したらすぐ写し直す・表紙の絵（2026-12-28 社長「4つとも作って」）"""
+    def setUp(self):
+        super().setUp()
+        for x in (utsushi, rireki, hyoushi):
+            x.tsunagu(mon)
+        self.utsushita, self.dame, self.koushin = [], "", utsushi._koushin
+        utsushi._koushin = self.nise
+        self.addCleanup(setattr, utsushi, "_koushin", self.koushin)
+
+    def nise(self, pid):
+        self.utsushita.append(pid)
+        if self.dame:
+            if self.dame.startswith("！"):
+                raise RuntimeError(self.dame)
+            return self.dame
+        utsushi.kaku(pid, moto=self.g.eda.get("issen", ""), hi=mon.ima())
+        return "合わせました"
+
+    def rk(self, *a):
+        o = io.StringIO()
+        with contextlib.redirect_stdout(o):
+            k = rireki.main(list(a))
+        return k, o.getvalue()
+
+    def pj(self, i="issen", dare="iwata"):
+        return next(p for p in P.ichiran(self.a(dare))["project"] if p["id"] == i)
+
+    def koukai(self):
+        h = P._y("hyou.json", {})
+        h["project"][1].update(koukai={"repo": "issen-web", "eda": "main"}, moto={"repo": "issen", "eda": "main", "ireru": ["src"]})
+        P._k("hyou.json", h)
+        self.g.eda = {"issen-web": A, "issen": A}
+        self.t = mon.dt.datetime.now(mon.JST).replace(second=0, microsecond=0)
+
+    def susumu(self, **k):
+        self.t += mon.dt.timedelta(**k)
+        utsushi.sugu(self.t)
+
+    def test_kaku_koto(self):
+        for b in ("", "。", "あ" * 61, "特許の形に直しました", "社長の決めで変えました", "https://a.example を開きました", "C:/cl/x を直しました", "月額を下げました", "3,000円に下げました",
+                  "サーバーを替えました", "1万円の章を足しました", "版e8103abに直しました", "接続先を192.168.1.5に変えました", "鍵sk-abcdefghijklmnopqrstuvwxを替えました", "公開前の章を足しました", "亀井さんに頼まれた所を直しました", "版 e8103ab を入れました", "a@b.example.com を足しました", "未公開の章を足しました", "kai.tail123.ts.net に出しました"):
+            self.assertEqual(self.rk("noseru", "一閃", b)[0], 1, b)
+        self.assertEqual(self.rk("noseru", "issen", "皆さんの声で、お客さんの絵を3枚足しました", "--hi", "2026-12-01")[0], 0)
+        self.assertEqual(self.rk("kesu", "issen", "1")[0], 0)
+        (N / "scrub_words.txt").write_text("ほんみょう\n", encoding="utf-8")
+        k, o = self.rk("noseru", "一閃", "ほんみょうが直しました")
+        self.assertEqual((k, "ほんみょう" in o), (1, False))
+        self.assertEqual(self.pj()["reki"], [])
+        for a in (["noseru", "一閃"], ["noseru", "一閃", "直しました", "--an", "x"], ["miru", "一閃", "--hi", "2026-12-01"], ["kesu", "一閃", "x"], []):
+            self.assertEqual(self.rk(*a)[0], 2, a)
+        for a in (["noseru", "無い物", "直しました"], ["noseru", "はじめての練習", "直しました"], ["noseru", "一閃", "直しました", "--hi", "2099-01-01"], ["noseru", "一閃", "直しました", "--hi", "2026-02-31"], ["noseru", "一閃", "直しました", "--hi", "12/28"]):
+            self.assertEqual(self.rk(*a)[0], 1, a)
+
+    def test_naraberu(self):
+        for n in range(1, 8):
+            self.assertEqual(self.rk("noseru", "issen", f"{n}章を足しました。", "--hi", f"2026-12-{n:02}")[0], 0)
+        self.assertEqual(self.rk("noseru", "一閃", "音を足しました", "--hi", "2026-12-03")[0], 0)
+        self.assertEqual(self.rk("noseru", "一閃", "音を足しました", "--hi", "2026-12-03")[0], 1, "同じ行が2つ載った")
+        p = self.pj()
+        self.assertEqual(([x["b"] for x in p["reki"]], p["reki_motto"], p["koushin"]), (["7章を足しました", "6章を足しました", "5章を足しました", "4章を足しました", "音を足しました"], True, "2026-12-07"))
+        self.assertEqual([x["b"] for x in P.rireki_zenbu("issen")["reki"]][4:], ["音を足しました", "3章を足しました", "2章を足しました", "1章を足しました"])
+        self.assertEqual(self.rk("naosu", "一閃", "7", "7章と8章を足しました")[0], 0)
+        self.assertEqual(self.rk("kesu", "一閃", "6")[0], 0)
+        self.assertEqual(self.rk("kesu", "一閃", "6")[0], 1)
+        self.assertEqual([x["b"] for x in self.pj()["reki"]][:2], ["7章と8章を足しました", "5章を足しました"])
+        self.assertEqual(self.rk("noseru", "バベル", "字を大きくしました", "--hi", "2026-12-20")[0], 0)  # 準備中のソフトにも
+        p = self.pj("babel")
+        self.assertEqual((p["j"], p["koushin"], p["reki_motto"], p["reki"]), ("junbi", "2026-12-20", False, [{"hi": "2026-12-20", "b": "字を大きくしました", "an": []}]))
+        with self.assertRaises(ValueError):
+            P.rireki_zenbu("nai")
+        self.assertIn("7章と8章", self.rk("miru")[1])
+
+    def test_an_no_namae(self):
+        for n, s in ((1, A), (2, B)):
+            self.g.tsukuru("kai-issen", n, s, dai="結果の秒数を、大きくしました" if n == 1 else "https://x を足す")
+            mon.atsumeru()
+            self.ken(n, sha=s)
+        self.kime("shachou", 1, "saiyou")
+        self.assertEqual(self.rk("noseru", "一閃", "秒数を大きくしました", "--an", "1", "--an", "2")[0], 1, "採用していない案の名前が付いた")
+        self.assertEqual((self.pj()["reki"], self.an("iwata", 1)["ireta"]), ([], False))
+        self.assertEqual(self.rk("noseru", "一閃", "秒数を大きくしました", "--an", "1")[0], 0)
+        self.assertEqual(self.pj()["reki"][0]["an"], [{"n": 1, "d": "岩田さん"}])
+        self.assertTrue(self.an("iwata", 1)["ireta"])
+        self.assertEqual(self.log().count("が、本物に入りました"), 1)
+        self.assertEqual(self.rk("noseru", "一閃", "もう一度載せました", "--an", "1")[0], 1)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(kenpin.main(["ireta", "kai-issen", "1"]), 0)
+        self.kime("shachou", 2, "saiyou", sha=B)
+        k, o = self.rk("noseru", "一閃", "入口を足しました")  # --an を付け忘れた
+        self.assertEqual((k, "--an 2 を付けて" in o and "--hi 20" in o, "数分で" in o), (0, True, False))
+        self.assertEqual(self.rk("noseru", "一閃", "入口を足しました")[0], 1)
+        k, o = self.rk("noseru", "一閃", "入口を足しました", "--an", "2")  # 言われたとおりにもう一度＝同じ行に名前が付く
+        self.assertEqual((k, "数分で" in o, self.an("iwata", 2)["ireta"]), (0, True, True))
+        self.assertEqual([(x["b"], len(x["an"])) for x in self.pj()["reki"]], [("入口を足しました", 1), ("秒数を大きくしました", 1)])
+        self.assertTrue(P.torikesu(self.a("shachou"), "issen", 1)["ok"])  # 取り消したら、歴からも消える。消した行は主任へ
+        self.assertEqual([x["b"] for x in self.pj()["reki"]], ["入口を足しました"])
+        self.assertIn("1 番「秒数を大きくしました」も消しました", self.log())
+
+    def test_tochuu_de_kireta(self):
+        """歴に載せた直後に道具が切れても、同じ命令で続きが済む"""
+        self.g.tsukuru("kai-issen", 1, A)
+        mon.atsumeru()
+        self.ken(1)
+        self.kime("shachou", 1, "saiyou")
+        moto, P.ireta = P.ireta, lambda p, n: (_ for _ in ()).throw(RuntimeError("切れた"))
+        try:
+            self.assertEqual(self.rk("noseru", "一閃", "入口を足しました", "--an", "1")[0], 1)
+        finally:
+            P.ireta = moto
+        self.assertTrue(utsushi.mada("issen"))
+        k, o = self.rk("noseru", "一閃", "入口を足しました", "--an", "1")
+        self.assertEqual((k, "続きを済ませました" in o, utsushi.mada("issen"), len(self.pj()["reki"])), (0, True, [], 1))
+        self.assertEqual(self.log().count("が、本物に入りました"), 1)
+        self.assertEqual(self.rk("noseru", "一閃", "入口を足しました", "--an", "1")[0], 1)
+        for n, s in ((2, B), (3, C)):  # 2つ付けた1つ目の後で切れた
+            self.g.tsukuru("kai-issen", n, s)
+            mon.atsumeru()
+            self.ken(n, sha=s)
+            self.kime("shachou", n, "saiyou", sha=s)
+        moto, kazu = P.ireta, []
+        P.ireta = lambda p, n: moto(p, n) if not kazu and not kazu.append(n) else (_ for _ in ()).throw(RuntimeError("切れた"))
+        try:
+            self.assertEqual(self.rk("noseru", "一閃", "出口を足しました", "--an", "2", "--an", "3")[0], 1)
+        finally:
+            P.ireta = moto
+        self.assertEqual(utsushi.mada("issen"), ["issen#3"])
+        self.assertEqual(self.rk("noseru", "一閃", "出口を足しました", "--an", "2", "--an", "3")[0], 0)
+        self.assertEqual((utsushi.mada("issen"), len(self.pj()["reki"]), self.log().count("が、本物に入りました")), ([], 2, 3))
+
+    def test_mienai_chigai(self):
+        self.g.tsukuru("kai-issen", 1, A)
+        mon.atsumeru()
+        self.ken(1)
+        self.kime("shachou", 1, "saiyou")
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(kenpin.main(["ireta", "kai-issen", "1", "nashi"]), 0)
+        self.assertEqual((self.pj()["reki"], utsushi.mada("issen"), bool(P._y("utsushi.json", {})["issen"]["iso"])), ([], [], True))
+
+    def test_mada_musunde_inai_hito(self):
+        rireki.tasu("issen", "音を足しました", [{"n": 9, "dare": "", "github": "dare-ka"}])
+        self.assertEqual(self.pj()["reki"][0]["an"], [{"n": 0, "d": "参加した人"}])
+        h = P._y("hito.json", {})
+        h["kamei"] = {**h.get("kamei", {}), "github": "Dare-ka"}
+        P._k("hito.json", h)
+        self.assertEqual(self.pj()["reki"][0]["an"], [{"n": 0, "d": "亀井さん"}])
+
+    def test_yomenai_kami(self):
+        (P.d() / "rireki.json").write_text("{こわれた", encoding="utf-8")
+        self.assertEqual(self.pj()["reki"], [])  # ページは開く
+        self.assertEqual(self.rk("noseru", "一閃", "直しました")[0], 1)
+        self.assertEqual((P.d() / "rireki.json").read_text(encoding="utf-8"), "{こわれた", "壊れた紙を空で上書きした")
+
+    def test_sugu_utsusu(self):
+        self.koukai()
+        self.susumu()
+        self.susumu(minutes=3)
+        self.assertEqual(self.utsushita, ["issen"], "はじめの1回だけ")
+        self.g.eda["issen"] = B  # 本物の本流が動いても、公開していなければ写さない
+        self.susumu(hours=2)
+        self.assertEqual(self.utsushita, ["issen"])
+        self.g.eda["issen-web"] = B
+        self.susumu(minutes=3)
+        self.susumu(minutes=3)
+        self.assertEqual(self.utsushita, ["issen"] * 2)
+        utsushi.tanomu("issen")
+        self.susumu(minutes=3)
+        self.susumu(minutes=3)
+        self.assertEqual(self.utsushita, ["issen"] * 3)
+        moto = utsushi._koushin  # 写している最中に、また頼まれた
+        utsushi._koushin = lambda pid: (utsushi.tanomu(pid), moto(pid))[1]
+        utsushi.tanomu("issen")
+        self.susumu(minutes=3)
+        utsushi._koushin = moto
+        self.susumu(minutes=3)
+        self.susumu(minutes=3)
+        self.assertEqual(self.utsushita, ["issen"] * 5)
+        self.g.eda.pop("issen-web")  # 公開先に聞けなくても、止まらない
+        self.susumu(minutes=3)
+        self.assertIn("公開先を見に行けませんでした issen", self.log())
+
+    def test_ato_kara_honryuu(self):
+        """公開の少し後に本流へ入れる事がある：1時間は騒がずに待ち、それでも無ければ1回だけ知らせる"""
+        self.koukai()
+        self.susumu()
+        self.g.eda["issen-web"], nai = B, "参加用の写しを新しく出来ませんでした"
+        moto = utsushi._koushin
+
+        def mitsukaranai(pid):
+            self.utsushita.append("無い")
+            raise utsushi.Nai("公開した版と同じ物が見つかりません")
+        utsushi._koushin = mitsukaranai
+        self.susumu(minutes=3)
+        self.susumu(minutes=3)
+        self.assertEqual((self.utsushita, nai in self.log()), (["issen", "無い", "無い"], False))
+        utsushi._koushin = moto
+        self.susumu(minutes=3)
+        self.assertEqual((self.utsushita[-1], P._y("utsushi.json", {})["issen"]["koukai"]), ("issen", B))
+        self.g.eda["issen-web"], utsushi._koushin = C, mitsukaranai
+        self.t = self.t.replace(hour=1)  # 日をまたがない
+        for _ in range(60):
+            self.susumu(minutes=3)
+        self.assertEqual(self.log().count(nai + "：一閃"), 1)
+
+    def test_utsusenai_toki(self):
+        self.koukai()
+        self.t = self.t.replace(hour=1)
+        self.dame = "！置きかえる所の数が違います"
+        for _ in range(12):
+            self.susumu(minutes=3)
+        self.assertEqual(len(self.utsushita), 2, "30分に1回だけ試す")
+        self.assertEqual(self.log().count("参加用の写しを新しく出来ませんでした：一閃"), 1)
+        self.dame = "採用した案がまだ本物に入っていないので、" + utsushi.SONOMAMA + "（issen#1）"
+        self.susumu(minutes=31)
+        self.assertFalse(P._y("utsushi.json", {})["issen"].get("koukai"))
+        self.susumu(hours=9)  # ずっと後でも、やり直しは続く
+        self.assertEqual(len(self.utsushita), 4)
+        self.dame = ""
+        utsushi.tanomu("issen")  # 本物に入れた＝待たずに写す
+        self.susumu(minutes=3)
+        x = P._y("utsushi.json", {})["issen"]
+        self.assertEqual((x["koukai"], x["naze"], x["tsugi"], x["iso"]), (A, "", "", ""))
+
+    def test_wasuremono(self):
+        self.koukai()
+        self.susumu()
+        self.susumu(hours=2)
+        shirase = "起こす→剣ゲーム2：一閃の更新の歴に、1行がありません"
+        self.assertNotIn(shirase, self.log(), "はじめて見た時に鳴った")
+        self.g.eda["issen-web"] = B
+        self.susumu(minutes=3)
+        self.susumu(minutes=50)
+        self.assertNotIn(shirase, self.log())
+        self.susumu(minutes=20)
+        self.susumu(hours=5)
+        self.assertEqual(self.log().count(shirase), 1)
+        self.t = self.t.replace(hour=9)
+        kazu = self.log().count("知らせ→剣ゲーム2：一閃の公開先が")
+        okoshita = self.log().count(shirase)
+        for ban in (C, A, B):  # 同じ日に何度も公開：知らせは毎回、部屋を起こすのは1日1回まで
+            self.g.eda["issen-web"] = ban
+            self.susumu(minutes=3)
+            self.susumu(minutes=70)
+        self.assertEqual(self.log().count("知らせ→剣ゲーム2：一閃の公開先が") - kazu, 3)
+        self.assertLessEqual(self.log().count(shirase) - okoshita, 1)
+        okoshita = self.log().count(shirase)
+        for n, y in enumerate((lambda: self.rk("noseru", "一閃", "斬る音を変えました"), lambda: self.rk("nashi", "一閃"))):
+            self.t = mon.dt.datetime.now(mon.JST).replace(second=0, microsecond=0)
+            self.g.eda["issen-web"] = (C, A)[n]
+            self.susumu(minutes=3)
+            self.assertEqual(y()[0], 0)
+            self.susumu(hours=2)
+            self.assertEqual(self.log().count(shirase), okoshita)
+
+    def test_onaji_utsushi_wo_futari_de(self):
+        with utsushi.hitori("issen"):
+            with self.assertRaisesRegex(RuntimeError, "別の所で"):
+                utsushi.koushin("issen")
+        self.assertEqual(utsushi.koushin("issen"), "合わせました")
+
+    def test_hyoushi(self):
+        h = P._y("hyou.json", {})
+        h["project"][1]["e_moto"] = hyoushi.SAKI + "img/a.jpg"
+        h["project"][2]["e_moto"] = "https://example.invalid/a.jpg"
+        P._k("hyou.json", h)
+        f, moto, kiita = P.d() / "e" / "issen.jpg", hyoushi.toru, []
+        self.addCleanup(setattr, hyoushi, "toru", moto)
+        e = {"b": base64.b64decode(gazou("red")), "t": "1"}
+
+        def toru(url, etag):
+            kiita.append((url, etag))
+            if e["b"] is None:
+                raise RuntimeError("開けません（503）")
+            return (None if etag == e["t"] else e["b"]), e["t"]
+        hyoushi.toru = toru
+
+        def ato():
+            y = P._y("e_moto.json", {})
+            for x in y.values():
+                x["mita"] = 0
+            P._k("e_moto.json", y)
+            hyoushi.awaseru()
+        hyoushi.awaseru()
+        hyoushi.awaseru()
+        self.assertEqual(kiita, [(hyoushi.SAKI + "img/a.jpg", "")], "10分に1回・会社のサイトだけ")
+        akai = f.read_bytes()
+        self.assertGreater(self.pj()["e"], 0)
+        self.assertEqual(self.pj("hivot")["e"], 0)
+        ato()
+        self.assertEqual((kiita[-1][1], f.read_bytes()), ("1", akai))
+        e["b"] = None
+        ato()
+        ato()
+        self.assertEqual(f.read_bytes(), akai, "取れない時に絵が消えた")
+        self.assertEqual(self.log().count("表紙を取れませんでした issen"), 1)
+        e.update(b=b"<html>", t="2")
+        ato()
+        self.assertEqual(f.read_bytes(), akai, "絵でない物に替わった")
+        e.update(b=base64.b64decode(gazou("blue")))
+        ato()
+        self.assertNotEqual(f.read_bytes(), akai)
 
 
 class Ana(Moto):
@@ -974,7 +1359,7 @@ class Ana(Moto):
         self.assertEqual([json.loads(l)["n"] for l in (P.d() / "kiroku.jsonl").read_text(encoding="utf-8").splitlines()], [10])
         utsushi.tsunagu(mon)
         with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(kenpin.main(["ireta", "kai-issen", "10"]), 0)
+            self.assertEqual(kenpin.main(["ireta", "kai-issen", "10", "入口を足しました"]), 0)
         self.assertEqual(utsushi.tomeru(P.pj("issen")), "")
 
     def test_yomenai_aida(self):
@@ -1161,7 +1546,7 @@ class Michi(Moto):
                     self.assertEqual(x.status, 200)
                     self.assertIn("default-src 'none'", x.headers["Content-Security-Policy"])
                     self.assertNotIn("一閃", await x.text())
-                for m in ("api/ichiran", "api/setsumei/issen", "e/issen.jpg", "an/issen/1/ato.jpg"):
+                for m in ("api/ichiran", "api/setsumei/issen", "api/rireki/issen", "e/issen.jpg", "an/issen/1/ato.jpg"):
                     async with s.get(u + "/kai/project/" + m) as x:
                         self.assertIn(x.status, (401, 404), m)
                 async with s.post(u + "/kai/project/api/leader", json={"p": "issen", "id": "iwata"}, headers={"X-KAI": "1"}) as x:
@@ -1280,6 +1665,10 @@ def gamen(port):
     g.tsukuru("kai-issen", 1, sha, dai="結果の秒数を、大きくしました")
     g.an[sha] = {"mae.png": ("s1", gazou("#223")), "ato.png": ("s2", gazou("#a33"))}
     mon.atsumeru()
+    rireki.tsunagu(mon)
+    for n, (i, hi, bun) in enumerate((("issen", "2026-12-25", "はじめて公開しました"), ("issen", "2026-12-26", "結果を1枚の絵にして、人に見せられるようにしました"), ("issen", "2026-12-26", "開いた時に、作った所の名前が出るようにしました"),
+                                      ("issen", "2026-12-27", "ならず者の頭を描き直しました。顔つきが、にらみ・笑い・痛がりに変わります"), ("issen", "2026-12-28", "強敵17人を描き直しました"), ("issen", "2026-12-28", "刀を体に合う大きさにしました"), ("babel", "2026-12-20", "字を大きくしました"))):
+        rireki.tasu(i, bun, [{"n": 1, "dare": "iwata", "github": "toriyanen"}] if n == 5 else [], hi)
 
     async def f():
         await okosu(port)

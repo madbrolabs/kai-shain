@@ -69,18 +69,30 @@ div.machi .bts{margin-top:10px}div.machi .bt{border-color:var(--ki2);background:
 .bt[disabled]{opacity:.55;cursor:default}
 .kakusu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 p.b{white-space:pre-line;margin:0}
+ul.reki{list-style:none;margin:0;padding:4px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+ul.reki li{display:grid;grid-template-columns:7em 1fr;gap:4px 14px;padding:10px 0;border-top:1px solid var(--line)}
+ul.reki li:first-child{border-top:0}ul.reki time{color:var(--sub);font-size:14px;line-height:1.9}ul.reki p{margin:0}ul.reki p+p{margin-top:6px}
+@media (max-width:620px){ul.reki li{grid-template-columns:1fr;gap:0}}
+ul.reki .f{margin-left:4px;text-decoration:none;white-space:nowrap}ul.reki a.f{padding:3px 11px}
 </style></head><body>
 <main id="m"></main>
 <script>
 const JN={kakunin:["確認中","h"],machi:["返事待ち","k"],naoshi:["直しの途中","d"],saiyou:["採用",""],miokuri:["見送り","h"],torikeshi:["採用の取り消し","h"],torisage:["取り下げ","h"],soto:["返事の前に入りました","h"]};
-let D=null, S={f:"",q:"",zenbu:0,er:"",oy:"",ki:"",gh:"",motto:"",ka:null}, SM={};
+let D=null, S={f:"",q:"",zenbu:0,er:"",oy:"",ki:"",gh:"",motto:"",ka:null}, SM={}, SR={};
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pj=id=>D.project.find(x=>x.id===id), fuda=j=>`<span class="f ${JN[j][1]}">${JN[j][0]}</span>`;
-const e=(p,c)=>p.e?`<img src="e/${p.id}.jpg" alt="">`:`<div class="nashi" aria-hidden="true">${esc([...p.na][0])}</div>`;
+const e=(p,c)=>p.e?`<img src="e/${p.id}.jpg?v=${p.e}" alt="">`:`<div class="nashi" aria-hidden="true">${esc([...p.na][0])}</div>`;
 const ue=`<div class="ue"><a href="/kai/shain/">← 社員ページ</a><button class="modoru" data-do="tobu">アイディアと新しい企画 ↓</button></div>`;
 const shita=()=>(S.oy.trim()?`<p class="oy" role="status">${esc(S.oy)}</p>`:"")+`<p class="er" role="alert">${esc(S.er)}</p>`;
 const gyou=a=>`<a class="gyou" href="#a=${a.p}.${a.n}"><span>${esc(a.dai)}<small>${esc(a.dare)}・${esc(hi(a.hi))}</small></span>${fuda(a.j)}</a>`;
 const hi=s=>{const m=String(s).match(/^\d+-(\d+)-(\d+)/);return m?`${+m[1]}月${+m[2]}日`:""};
+const kou=s=>{const m=String(s).match(/^(\d+)-(\d+)-(\d+)/);return m?`${+m[1]===new Date().getFullYear()?"":m[1]+"年"}${+m[2]}月${+m[3]}日`:""};
+// 更新の歴：同じ日の分は、1つの日付にまとめる。残りの件数は出さない
+function reki(p){
+  const xs=SR[p.id]||p.reki;if(!xs.length)return "";
+  const hs=[...new Set(xs.map(x=>x.hi))];
+  return `<h2>更新の歴</h2><ul class="reki">${hs.map(h=>`<li><time datetime="${esc(h)}">${esc(kou(h))}</time><div>${xs.filter(x=>x.hi===h).map(x=>`<p>${esc(x.b)}${x.an.map(a=>a.n?` <a class="f" href="#a=${p.id}.${a.n}">${esc(a.d)}の案</a>`:` <span class="f">${esc(a.d)}の案</span>`).join("")}</p>`).join("")}</div></li>`).join("")}</ul>${p.reki_motto&&!SR[p.id]?`<div class="bts" style="margin-top:8px"><button class="bt w" id="rekimotto" data-do="reki">もっと見る</button></div>`:""}`;
+}
 function michi(){const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^([pai])=(.+)$/);return m?[m[1],m[2]]:["",""]}
 
 function list(){
@@ -92,8 +104,8 @@ function list(){
   return ue+ue2+(S.f==="kikaku"?"":shita())+(j.length?`<h2 style="margin-top:4px">自分の案</h2>`+j.map(gyou).join(""):"")
   +`<h1 style="margin-top:${ue2||j.length?28:4}px">${o.shachou?"プロジェクト":"どれをやってみますか？"}</h1><div class="tana">`
   +D.project.filter(p=>!p.renshuu).map(p=>{
-    const n=D.an.some(a=>a.p===p.id&&a.j==="machi"), ok=p.j==="ok", t=ok?"a":"div";
-    return `<${t} class="pj${ok?"":" yo"}"${ok?` href="#p=${p.id}"`:""}>${e(p)}<span class="n"><b>${esc(p.na)}</b><span>${esc(p.hito)}</span><span class="sh">${p.j==="tsukuru"?`<span class="f h">用意しています</span>`:!ok?`<span class="f h">準備中</span>`:p.haitta?`<span class="f">参加中</span>`:p.matte?`<span class="f h">招待を待っています</span>`:o.shachou?`<span class="f h">参加 ${p.naka.length}人</span>`:`<span class="f">参加できます</span>`}${n?`<span class="f k">返事待ちあり</span>`:""}<span>リーダー ${esc(p.leader)}</span></span></span></${t}>`}).join("")+`</div>`+ideaDan();
+    const n=D.an.some(a=>a.p===p.id&&a.j==="machi"), ok=p.j==="ok", hiraku=ok||p.j==="junbi"&&p.reki.length, t=hiraku?"a":"div";
+    return `<${t} class="pj${ok?"":" yo"}"${hiraku?` href="#p=${p.id}"`:""}>${e(p)}<span class="n"><b>${esc(p.na)}</b><span>${esc(p.hito)}</span><span class="sh">${p.j==="tsukuru"?`<span class="f h">用意しています</span>`:!ok?`<span class="f h">準備中</span>`:p.haitta?`<span class="f">参加中</span>`:p.matte?`<span class="f h">招待を待っています</span>`:o.shachou?`<span class="f h">参加 ${p.naka.length}人</span>`:`<span class="f">参加できます</span>`}${n?`<span class="f k">返事待ちあり</span>`:""}${p.koushin?`<span class="f h">${esc(kou(p.koushin))} 更新</span>`:""}<span>リーダー ${esc(p.leader)}</span></span></span></${t}>`}).join("")+`</div>`+ideaDan();
 }
 function ideaDan(){
   return `<h1 id="idea" style="margin-top:40px">まだ始まっていないアイディア</h1>
@@ -122,7 +134,9 @@ function ideaPage(id){
 const nai=()=>`<a class="modoru" href="#">← プロジェクトの一覧</a><p>見つかりません。もう始まったか、しまわれたのかもしれません。</p>`;
 
 function heya(id){
-  const p=pj(id), o=D.ore;if(!p||p.j!=="ok")return nai();
+  const p=pj(id), o=D.ore;if(!p||p.j!=="ok"&&!(p.j==="junbi"&&p.reki.length))return nai();
+  if(p.j==="junbi")return `<a class="modoru" href="#">← プロジェクトの一覧</a>
+  <div class="kao">${e(p)}<div><h1>${esc(p.na)}</h1><p>${esc(p.hito)}</p><div class="hito"><span class="f h">準備中</span><span>リーダー <b>${esc(p.leader)}</b></span></div></div></div>${reki(p)}`;
   const as=D.an.filter(a=>a.p===p.id&&(!p.renshuu||a.jibun||o.shachou)), sumi=as.filter(a=>a.j==="saiyou"), ima=as.filter(a=>a.j!=="saiyou"), mada=!o.renshuu&&!p.renshuu&&!p.jiyuu, r=D.project.find(x=>x.renshuu);
   const bt=o.shachou||p.haitta||p.matte?"":mada?`<a class="bt" href="#p=${r?r.id:""}">先に、送り方の練習をする</a>`:`<button class="bt" data-do="hairu">${p.renshuu?"練習を始める":p.boku_leader?"始める":"参加する"}</button>`;
   return `<a class="modoru" href="#">← プロジェクトの一覧</a>
@@ -142,6 +156,7 @@ function heya(id){
     :p.jiyuu&&p.boku_leader?`<li><div>AI と話しながら、作って試す</div></li><li><div>ほかの人の案は、下の「届いた案」に並ぶ</div></li>`
     :`<li><div>「こう変えたい」と AI に話して、作って試す</div></li><li><div>AI が送ると、下の「届いた案」に並ぶ</div></li>`}</ol>
     ${p.shoutai?`<div class="bts">${p.shoutai==="kigire"?`<button class="bt" data-do="hairu">招待が切れています。出し直す</button>`:`<button class="bt w" data-do="hairu">招待が無いと言われたら、出し直す</button>`}</div>`:""}</div>`:""}
+  ${reki(p)}
   ${p.hoshii.length?`<h2>こんな案がほしい</h2><div class="hako"><ul class="n">${p.hoshii.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
   ${p.renshuu&&!ima.length?"":`<h2>届いた案</h2>${ima.length?ima.map(gyou).join(""):`<p class="sub">まだありません。</p>`}`}
   ${sumi.length&&!p.renshuu?`<h2>採用された案</h2>${sumi.map(gyou).join("")}`:""}`;
@@ -208,7 +223,7 @@ async function yaru(shu,x,oy,ato){
 }
 const shoutaiBun=j=>({matte:" ",haitta:"もう入っています。そのまま始められます。"})[j.shoutai]||"招待を出しました。下の「やり方」の1から始めてください。";
 const iku=h=>{if(location.hash.slice(1)===h)return;TUGI=S.oy;location.hash=h};let TUGI="";
-addEventListener("hashchange",()=>{S.f=S.ka&&!michi()[0]?"kikaku":"";S.er=S.ki=S.gh="";S.oy=TUGI;TUGI="";kaku(1);D&&yomu(1)});
+addEventListener("hashchange",()=>{SR={};S.f=S.ka&&!michi()[0]?"kikaku":"";S.er=S.ki=S.gh="";S.oy=TUGI;TUGI="";kaku(1);D&&yomu(1)});
 document.addEventListener("input",x=>{if(x.target.id==="q"){S.q=x.target.value;$("#il").innerHTML=ideaL()}
   const f=x.target.closest('form[data-f="kikaku"]');if(f)S.ka=Object.fromEntries(new FormData(f))});
 document.addEventListener("submit",async x=>{
@@ -229,6 +244,7 @@ document.addEventListener("click",async x=>{
   switch(d.do){
     case "toji":S.f=S.er=S.gh="";S.ka=null;return kaku();
     case "motto":S.motto=id;return kaku();
+    case "reki":{b.disabled=true;const j=await fetch(`api/rireki/${id}`,{cache:"no-store"}).then(r=>r.json()).catch(()=>({}));if(michi()[1]!==id)return;if(j.ok){SR[id]=j.reki;return kaku()}b.disabled=false;b.textContent="読めませんでした。もう一度押す";return}
     case "gh":S.gh=S.gh||D.ore.github;S.f="github";S.er=S.oy="";return kaku();
     case "atteiru":return yaru("hairu",{p:id,github:S.gh,kakunin:true},shoutaiBun);
     case "na":return yaru("na_kettei",{id:d.id,github:d.g,kettei:d.k},d.k==="ok"?"確かめました。":"もう一度入れてもらいます。");

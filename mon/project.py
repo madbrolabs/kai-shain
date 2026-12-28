@@ -8,6 +8,7 @@
   /kai/project/                       … 頁（project.html）
   /kai/project/api/ichiran            … その人に見せる全部
   /kai/project/api/setsumei/{pid}     … 自分の AI に渡す説明
+  /kai/project/api/rireki/{pid}       … 更新の歴の全部（一覧には新しい5件だけ入る。rireki.py）
   /kai/project/api/{shu}（POST）      … hairu na_kettei saiyou miokuri hitokoto torikesu leader kikaku yaru yaru_kettei shimau
   /kai/project/e/{pid}.jpg ・ /kai/project/an/{pid}/{n}/{mae|ato}.jpg … 絵
   /kai/project/tamesu/{pid}/{n}       … 試す（n=0 は今の版）。別の住所（hyou.json の tameshi_url）へ飛ばす
@@ -16,6 +17,7 @@
 
 置き場（内緒の場所/project/）：
   hyou.json   … ソフトの表 {"tameshi_url","project":[{id,na,hito,repo,j,ate,hoshii,tameshi,hajime,fuda,renshuu,jiyuu,moto}]}
+                koukai＝公開先の倉庫 {"repo","eda"}（変わったら、すぐ写し直す）。e_moto＝表紙の絵の、会社のサイトでの住所（hyoushi.py）。anken＝仕事の歴での案件の名前
                 j＝ok（参加できる）/ junbi（準備中）/ tsukuru（新しい企画の倉庫を用意している途中。出来るまで集める係が続ける）
                 moto＝本物の倉庫と、写しに入れる物（utsushi.py が使う）。hoshii＝ほしい案・chuui＝AI に伝える気をつける事。jiyuu＝新しい企画（本物はこの倉庫。リーダーは直に入れてよい）
   kumi.json   … {pid:{"leader":ID,"sanka":[ID],"yobu":{ID:知らせの種類}（これから招く人）,"hazushita":[ID]（社長が外した人）}}
@@ -23,6 +25,7 @@
   an.json     … {"pid#番号":{mita,kotoba,kettei,kimeta,hi,torikeshi,ireta,e,oshita（決めを GitHub へ伝える前の控え）}}   kikaku.json … 頁から足したアイディア（形はアイディア帳の札と同じ）
   honryuu.json … {倉庫:{"t","id"：ここまで見た,"shiraseta"}}  本流に、採用を通らずに入った物の見張り
                 （hyou.json の kakusu＝アイディアの並びに出さない札の id）
+  rireki.json … 更新の歴（rireki.py）
   kiroku.jsonl … だれの案が、いつ、だれの決めで採用されたか（足すだけ・消さない）
 決める人：そのソフトのリーダー。リーダー本人の案は社長。採用の取り消しとリーダーを替えるのは社長だけ。
 GitHub の名前は本人が入れ、社長が「合っている」を押すまでは練習の倉庫にしか招かない（打ち間違い・乗っ取りで、中身がよその人へ渡らないように）。
@@ -32,6 +35,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import contextlib
 import datetime as dt
 import hashlib
 import hmac
@@ -347,24 +351,53 @@ def an_misete(a: dict, p: dict, x: dict, rec: dict, j: str, yoi: bool) -> dict:
 
 
 # ---------- 見せる物 ----------
+def reki():
+    """更新の歴の部品（rireki.py）。"""
+    import rireki
+    rireki.tsunagu(M)
+    return rireki
+
+
+def e_ban(pid: str) -> int:
+    """表紙の絵の版（新しい絵に替わったら、見ている人の画面でも替わるように）。無ければ 0。"""
+    try:
+        return int((d() / "e" / f"{pid}.jpg").stat().st_mtime)
+    except OSError:
+        return 0
+
+
+def rireki_zenbu(pid: str) -> dict:
+    p = pj(pid)
+    if not p:
+        raise ValueError("見つかりません。")
+    return {"ok": True, "reki": reki().miseru(p)}
+
+
 def ichiran(a: dict) -> dict:
     boku, sh = a["id"], a["kubun"] == "shachou"
     j, kumi, hito, an = M.rj(M.JOUTAI, {}), _y("kumi.json", {}), _y("hito.json", {}), _y("an.json", {})
     ore = hito.get(boku) or {}
     shoutai = {(s["repo"], s["github"].lower()): s for s in j.get("shoutai", [])}
-    ps, ans = [], []
+    ps, ans, R = [], [], reki()
     for p in hyou():
+        xs = prs(p, j) if p.get("j") == "ok" else []
+        try:
+            rk = R.miseru(p, xs)
+        except (OSError, ValueError, KeyError) as e:  # 歴だけが読めなくても、ページは出す
+            M.log(f"更新の歴を読めませんでした {p['id']} {e!r}")
+            rk = []
         l, ku = leader(p["id"]), kumi.get(p["id"]) or {}
         sanka = [i for i in ku.get("sanka", []) if i != l and ikiteru(i)]
         s = shoutai.get((p.get("repo"), ore.get("github", "").lower())) or {}
         matte = bool(ore.get("mada")) and boku in ku.get("yobu", {})  # 社長が GitHub の名前を確かめるのを待っている
         haitta = (boku in sanka or boku == l and not sh) and bool(ore.get("github")) and not matte
-        ps.append({"id": p["id"], "na": p["na"], "hito": p.get("hito", ""), "e": (d() / "e" / f'{p["id"]}.jpg').exists(), "leader": na(l), "leader_id": l,
+        ps.append({"id": p["id"], "na": p["na"], "hito": p.get("hito", ""), "e": e_ban(p["id"]), "leader": na(l), "leader_id": l,
                    "boku_leader": l == boku, "naka": [na(i) for i in sanka], "j": p.get("j", "junbi"), "renshuu": bool(p.get("renshuu")),
                    "jiyuu": bool(p.get("jiyuu")), "hoshii": p.get("hoshii", []), "haitta": haitta,
+                   "reki": rk[:R.MIERU], "reki_motto": len(rk) > R.MIERU, "koushin": rk[0]["hi"] if rk else "",
                    "matte": matte, "asobu": p.get("j") == "ok" and p.get("tameshi") == "shizuka",
                    "shoutai": s.get("joutai", "nai") if haitta and s.get("joutai") != "haitta" else ""})  # 倉庫にまだ入っていない人には、いつでも招待を出し直せるように
-        for x in prs(p, j) if p.get("j") == "ok" else []:
+        for x in xs:
             rec = an.get(kid(p["id"], x["n"])) or {}
             ans.append(an_misete(a, p, x, rec, *ima_no(p, x, rec)))
     o = {"ok": True, "ore": {"id": boku, "na": na(boku), "shachou": sh, "github": ore.get("github", ""), "mada": bool(ore.get("mada")), "chigau": bool(ore.get("chigau")), "renshuu": bool(ore.get("renshuu")) or sh},
@@ -851,7 +884,8 @@ def kimatta(s: dict, n: int, x: dict, k: str, dare_kimeta: str) -> None:
                "は、今回は見送りになりました。送ってくださって、ありがとうございます。") + f"\n{an_url(pid, n)}")
     if k == "saiyou" and p.get("moto"):
         M.oshiraseru(f"{na(kim)}が採用しました：{p['na']} の案 {n} 番 {M.hito_no(x['daimei'])}。{p['na']}の主任は、本物へ入れてください（写し {p['repo']} には入っています。{p['na']}の部屋が無ければ、社員ページの主任が見届ける）。\n"
-                     f"差分の出し方：gh pr diff {n} --repo {M.OWNER}/{p['repo']}（_an/ の写真は要りません）\n本物に入れたら：kenpin.py ireta {p['repo']} {n}" + M.HITO_CHUUI, p.get("ate", ""))
+                     f"差分の出し方：gh pr diff {n} --repo {M.OWNER}/{p['repo']}（_an/ の写真は要りません）\n本物に入れて、世に出した後に：rireki.py noseru {pid} \"<使う人に見える違いを1行>\" --an {n}（プロジェクトページの「更新の歴」に、出した人の名前つきで載ります）"
+                     + ("\n参加用の写しは、出してある版に留めてあります。もう一度公開したら、社員ページの主任へ知らせてください（写す版を替えます）" if (p.get("koukai") or {}).get("ban") else "") + M.HITO_CHUUI, p.get("ate", ""))
         M.okosu(p.get("ate", ""), "採用された案があります。", "本物へ入れてください。")
 
 
@@ -859,6 +893,13 @@ def kiroku(p: dict, n: int, x: dict, dare: str, kim: str, shu: str) -> None:
     with JOU, open(d() / "kiroku.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps({"hi": M.ima(), "shu": shu, "p": p["id"], "na": p["na"], "n": int(n), "dai": x["daimei"], "dare": dare, "dare_na": na(dare) if dare else "",
                             "github": x.get("dare", ""), "kimeta": kim, "url": x.get("url", "")}, ensure_ascii=False) + "\n")
+    try:  # 更新の歴。ここでつまずいても、決めた事は済んでいる
+        if shu == "torikeshi":
+            reki().an_hazusu(p["id"], n)
+        elif shu == "saiyou" and p.get("jiyuu"):
+            reki().an_shirase(p, n)
+    except Exception as e:
+        M.log(f"更新の歴でつまずき {p['id']}#{n} {e!r}")
 
 
 def hitokoto(a: dict, pid: str, n, bun: str) -> dict:
@@ -925,12 +966,15 @@ def _modosu(R: str, n: int):
 
 def torikeshi_kaku(p: dict, x: dict, rec: dict, dare_shi: str) -> None:
     """取り消しが済んだ、と記して知らせる。"""
-    n = x["n"]
+    n, gyou = x["n"], []
+    with contextlib.suppress(Exception):  # 歴の紙が読めなくても、取り消しは済ませる
+        gyou = reki().an_gyou(p["id"], n)
     an_kaku(p["id"], n, torikeshi=M.ima(), modoshi="")
     kiroku(p, n, x, github_no(x.get("dare", "")), dare_shi, "torikeshi")
     honnin_e(x, f"{p['na']}の「{M.kirei(x['daimei'], 60)}」は、採用を一度取り消しました。\n{an_url(p['id'], n)}")
-    if p.get("moto"):
-        M.oshiraseru(f"社長が採用を取り消しました：{p['na']} の案 {n} 番。" + ("本物からも外してください。" if rec.get("ireta") else "まだ本物に入れていなければ、入れないでください。"), p.get("ate", ""))
+    if p.get("moto") or gyou:
+        M.oshiraseru(f"社長が採用を取り消しました：{p['na']} の案 {n} 番。" + ("" if not p.get("moto") else "本物からも外してください。" if rec.get("ireta") else "まだ本物に入れていなければ、入れないでください。")
+                     + (f"\n更新の歴の {'と '.join(gyou)}も消しました。ほかの直しも入っていた行なら、rireki.py noseru で書き直してください。" if gyou else ""), p.get("ate", ""))
 
 
 def modoshita(p: dict, n: int) -> str:
@@ -942,14 +986,21 @@ def modoshita(p: dict, n: int) -> str:
     return "取り消し済みと記して、本人へ知らせました"
 
 
-def ireta(p: dict, n: int) -> str:
-    """採用された案を、主任が本物に入れて出した後（kenpin.py ireta から）。"""
+def ireru_yoi(p: dict, n: int) -> dict:
+    """本物に入れてよい（採用になっている）案か。違えば ValueError。"""
     rec = _y("an.json", {}).get(kid(p["id"], n)) or {}
-    if not p.get("moto") or rec.get("kettei") != "saiyou" or rec.get("torikeshi"):
-        raise ValueError("採用になっている案ではありません")
+    if rec.get("kettei") != "saiyou" or rec.get("torikeshi"):
+        raise ValueError(f"案 {n} 番は、採用になっている案ではありません")
     if rec.get("modoshi"):
-        raise ValueError("社長が取り消した案です。写しから戻して、kenpin.py torikeshi を押してください")
-    if rec.get("ireta"):
+        raise ValueError(f"案 {n} 番は、社長が取り消した案です。写しから戻して、kenpin.py torikeshi を押してください")
+    return rec
+
+
+def ireta(p: dict, n: int) -> str:
+    """採用された案を、主任が本物に入れて出した後（rireki.py noseru と kenpin.py ireta から）。"""
+    if not p.get("moto"):
+        raise ValueError(f"{p['na']}は、採用した時に本物に入っています")
+    if ireru_yoi(p, n).get("ireta"):
         return "もう記してあります"
     an_kaku(p["id"], n, ireta=M.ima())
     x = next((x for x in prs(p) if x["n"] == int(n)), {})
@@ -1267,9 +1318,11 @@ SAISOKU = 6 * 3600
 
 def atosagyou(j: dict) -> None:
     """集めた後の仕事（門番の集める係から・3分ごと）。1つでつまずいても、次へ進む。"""
+    import hyoushi
     import utsushi
     utsushi.tsunagu(M)
-    for f, *a in ((hirou, j), (tsuzuki,), *((honryuu_miru, p) for p in hyou() if p.get("j") == "ok"), (utsushi.mainichi, dt.datetime.now(M.JST))):
+    hyoushi.tsunagu(M)
+    for f, *a in ((hirou, j), (tsuzuki,), *((honryuu_miru, p) for p in hyou() if p.get("j") == "ok"), (utsushi.sugu, dt.datetime.now(M.JST)), (utsushi.mainichi, dt.datetime.now(M.JST)), (hyoushi.awaseru,)):
         try:
             f(*a)
         except Exception as e:
@@ -1439,6 +1492,9 @@ def tsukeru(app, mon_) -> None:
         n = req.query.get("an", "0")
         return await yomu(req, lambda a: {"ok": True, "md": setsumei(a, req.match_info["pid"], int(n) if re.fullmatch(r"\d{1,6}", n) else 0)})
 
+    async def r_rireki(req):
+        return await yomu(req, lambda a: rireki_zenbu(req.match_info["pid"]))
+
     async def kaku(req):
         a = kai.hito(req)
         if not a:
@@ -1512,6 +1568,7 @@ def tsukeru(app, mon_) -> None:
     r.add_get("/kai/project/", page)
     r.add_get("/kai/project/api/ichiran", r_ichiran)
     r.add_get("/kai/project/api/setsumei/{pid}", r_setsumei)
+    r.add_get("/kai/project/api/rireki/{pid}", r_rireki)
     r.add_post("/kai/project/api/{shu}", kaku)
     r.add_get("/kai/project/e/{pid}.jpg", gazou)
     r.add_get(r"/kai/project/an/{pid}/{n:\d{1,6}}/{na:mae|ato}.jpg", gazou)
